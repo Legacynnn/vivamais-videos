@@ -1,3 +1,5 @@
+import journeyFile from "../../../screens/journeys.json";
+
 const assetFiles = import.meta.glob("../../../assets/{posts,people}/**/*.{jpg,jpeg,png,webp,svg}", {
   eager: true,
   query: "?url",
@@ -10,10 +12,12 @@ const shotFiles = import.meta.glob("../../../screens/dist/shots/*.png", {
   import: "default",
 }) as Record<string, string>;
 
-const manifestFiles = import.meta.glob("../../../screens/dist/manifest.json", { eager: true, import: "default" }) as Record<
-  string,
-  Record<string, { title: string; states: string[] }>
->;
+export type Audience = "paciente" | "medico" | "empresa";
+export type Device = "mobile" | "desktop";
+
+type ManifestEntry = { title: string; states: string[]; route?: string; audience?: Audience; device?: Device; journey?: string; width?: number; height?: number };
+
+const manifestFiles = import.meta.glob("../../../screens/dist/manifest.json", { eager: true, import: "default" }) as Record<string, Record<string, ManifestEntry>>;
 
 const ASSETS = Object.fromEntries(Object.entries(assetFiles).map(([key, url]) => [key.replace("../../../", ""), url]));
 
@@ -45,39 +49,60 @@ export const highlightIcons = listAssets("assets/posts/highlights/");
 
 const manifest = Object.values(manifestFiles)[0] ?? {};
 
-export const screens: LibraryItem[] = Object.entries(shotFiles)
+export const AUDIENCES: { id: Audience; label: string }[] = [
+  { id: "paciente", label: "Paciente" },
+  { id: "medico", label: "Médico" },
+  { id: "empresa", label: "Empresa" },
+];
+
+export function audienceOf(id: string): Audience {
+  const entry = manifest[id];
+  if (entry?.audience) return entry.audience;
+  const route = entry?.route ?? "";
+  if (route.startsWith("(doctor)")) return "medico";
+  if (route.includes("painel-empresarial")) return "empresa";
+  return "paciente";
+}
+
+export function deviceOf(id: string): Device {
+  return manifest[id]?.device ?? "mobile";
+}
+
+export const allScreens: LibraryItem[] = Object.entries(shotFiles)
   .map(([key, src]) => {
     const value = key.split("/").pop()!.replace(/\.png$/, "");
     const [id, state] = value.split("--");
     const title = manifest[id]?.title ?? id;
     return { value, label: `${title} · ${state}`, src, group: id };
   })
-  .filter((s) => !s.value.startsWith("kit-"))
+  .filter((s) => !s.value.startsWith("kit-") && (!Object.keys(manifest).length || manifest[s.group!]))
   .sort((a, b) => a.label.localeCompare(b.label));
 
+export const screens: LibraryItem[] = allScreens.filter((s) => deviceOf(s.group!) === "mobile");
+export const desktopScreens: LibraryItem[] = allScreens.filter((s) => deviceOf(s.group!) === "desktop");
+
 export function screenUrl(value: string): string | undefined {
-  return screens.find((s) => s.value === value)?.src;
+  return allScreens.find((s) => s.value === value)?.src;
+}
+
+export function isDesktopScreen(value: string): boolean {
+  return deviceOf(value.split("--")[0]) === "desktop";
+}
+
+export function screenSize(value: string): { width: number; height: number } {
+  const entry = manifest[value.split("--")[0]];
+  return entry?.width && entry?.height ? { width: entry.width, height: entry.height } : deviceOf(value.split("--")[0]) === "desktop" ? { width: 1440, height: 900 } : { width: 402, height: 874 };
 }
 
 export const screenGroups: LibraryItem[] = Object.values(
-  Object.fromEntries(screens.map((s) => [s.group!, { value: s.group!, label: manifest[s.group!]?.title ?? s.group!, src: s.src }])),
+  Object.fromEntries(allScreens.map((s) => [s.group!, { value: s.group!, label: manifest[s.group!]?.title ?? s.group!, src: s.src }])),
 ).sort((a, b) => a.label.localeCompare(b.label));
 
 export function screenState(value: string): string {
   return value.split("--")[1] ?? value;
 }
 
-const JOURNEYS: { label: string; flows: string[] }[] = [
-  { label: "Entrada", flows: ["account-type", "signin"] },
-  { label: "Início", flows: ["client-home", "client-home-company", "client-home-specialties", "my-plan", "health-profile"] },
-  {
-    label: "Plantão 24h",
-    flows: ["plantao-hub", "plantao-anamnese", "plantao-anamnese-steps", "plantao-checkout", "plantao-pay", "plantao-queue", "plantao-queue-countdown", "plantao-called", "plantao-success"],
-  },
-  { label: "Buscar e agendar", flows: ["search-results", "search-filters", "specialty-picker", "search-benefit", "doctor-profile", "doctor-calendar"] },
-  { label: "Consulta", flows: ["anamnese-fill", "video-call", "call-chat", "consult-chat", "post-consultation", "consultation-record"] },
-  { label: "Super Inteligência", flows: ["ai-chat"] },
-];
+const JOURNEYS = journeyFile as Record<Audience, { label: string; flows: string[] }[]>;
 
 const STATE_WORDS: Record<string, string> = {
   default: "Padrão",
@@ -138,20 +163,29 @@ export function stateLabel(state: string): string {
     .replace(/^Posição · (\d+º)$/, "Posição $1");
 }
 
-export type ScreenFlow = { id: string; title: string; states: LibraryItem[] };
+export type ScreenFlow = { id: string; title: string; audience: Audience; device: Device; states: LibraryItem[] };
+export type ScreenJourney = { label: string; audience: Audience; flows: ScreenFlow[] };
 
 const flowOf = (id: string): ScreenFlow => {
   const order = manifest[id]?.states ?? [];
-  const states = screens.filter((s) => s.group === id).sort((a, b) => order.indexOf(screenState(a.value)) - order.indexOf(screenState(b.value)));
-  return { id, title: manifest[id]?.title ?? id, states };
+  const states = allScreens.filter((s) => s.group === id).sort((a, b) => order.indexOf(screenState(a.value)) - order.indexOf(screenState(b.value)));
+  return { id, title: manifest[id]?.title ?? id, audience: audienceOf(id), device: deviceOf(id), states };
 };
 
-export const screenJourneys: { label: string; flows: ScreenFlow[] }[] = (() => {
-  const known = new Set(JOURNEYS.flatMap((j) => j.flows));
-  const groups = JOURNEYS.map((j) => ({ label: j.label, flows: j.flows.map(flowOf).filter((f) => f.states.length) }));
-  const rest = screenGroups.filter((g) => !known.has(g.value)).map((g) => flowOf(g.value));
-  return [...groups, ...(rest.length ? [{ label: "Outros", flows: rest }] : [])].filter((g) => g.flows.length);
-})();
+export const screenJourneys: ScreenJourney[] = AUDIENCES.flatMap(({ id: audience }) => {
+  const ids = screenGroups.map((g) => g.value).filter((id) => audienceOf(id) === audience);
+  const planned = JOURNEYS[audience];
+  const known = new Set(planned.flatMap((j) => j.flows));
+  const byMeta = new Map<string, string[]>();
+  for (const id of ids.filter((id) => !known.has(id))) {
+    const label = manifest[id]?.journey ?? "Outras telas";
+    byMeta.set(label, [...(byMeta.get(label) ?? []), id]);
+  }
+  const rest = [...byMeta].sort(([a], [b]) => (a === "Outras telas" ? 1 : b === "Outras telas" ? -1 : 0)).map(([label, flows]) => ({ label, flows }));
+  return [...planned, ...rest]
+    .map((j) => ({ label: j.label, audience, flows: j.flows.filter((id) => ids.includes(id)).map(flowOf).filter((f) => f.states.length) }))
+    .filter((j) => j.flows.length);
+});
 
 export function screenFlow(value: string): ScreenFlow | undefined {
   const id = value.split("--")[0];
@@ -160,4 +194,8 @@ export function screenFlow(value: string): ScreenFlow | undefined {
 
 export function journeyOf(flowId: string): string | undefined {
   return screenJourneys.find((j) => j.flows.some((f) => f.id === flowId))?.label;
+}
+
+export function audienceLabel(audience: Audience): string {
+  return AUDIENCES.find((a) => a.id === audience)?.label ?? audience;
 }

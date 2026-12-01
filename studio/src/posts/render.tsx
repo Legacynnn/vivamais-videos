@@ -1,7 +1,7 @@
 import * as React from "react";
 import { fonts, logos, scales } from "@/brand";
 import type { ChipLayer, Frame, ImageLayer, Layer, PhoneLayer, ScreenLayer } from "./model";
-import { assetUrl, screenUrl } from "./library";
+import { assetUrl, isDesktopScreen, screenUrl } from "./library";
 import { cssColor } from "./tokens";
 import { PhotoScreen, photoHasScreen, quadBounds } from "./photo-screen";
 
@@ -274,7 +274,7 @@ function LayerContent({ layer }: { layer: Layer }) {
     case "image": {
       const img = (
         <img
-          src={assetUrl(layer.src)}
+          src={(layer.screen && isDesktopScreen(layer.screen) ? screenUrl(layer.screen) : undefined) ?? assetUrl(layer.src)}
           alt=""
           draggable={false}
           className="block size-full"

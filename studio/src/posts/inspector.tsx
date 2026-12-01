@@ -53,7 +53,7 @@ import { tokenRef } from "./tokens";
 import { AddButton, ColorField, EffectRow, IconButton, IconGroup, MiniSelect, RemoveButton, Row, Section, TextField } from "./props";
 import { ScreenPicker } from "./screen-picker";
 import { photoHasScreen } from "./photo-screen";
-import { highlightIcons, people, photoChoices, screens } from "./library";
+import { highlightIcons, isDesktopScreen, people, photoChoices, screens } from "./library";
 import type { BlendMode, ChipLayer, Corners, Layer, LogoVariant } from "./model";
 import type { Placement } from "./render";
 
@@ -225,7 +225,9 @@ export function ContentFields({ layer, onChange }: { layer: Layer; onChange: (pa
         <>
           <ImagePicker name={label} items={items.map((p) => ({ alt: p.label, src: p.src, value: p.value }))} value={layer.src} onValueChange={(src) => onChange({ src })} />
           {!layer.fill && photoHasScreen(layer.src) ? (
-            <ScreenPicker name="Tela no celular" value={layer.screen ?? ""} onChange={(screen) => onChange({ screen })} />
+            <ScreenPicker name="Tela no celular" device="mobile" value={layer.screen ?? ""} onChange={(screen) => onChange({ screen })} />
+          ) : !layer.fill && (isDesktopScreen(layer.screen ?? "") || /desktop|web|notebook/i.test(label)) ? (
+            <ScreenPicker name="Tela web (app real)" device="desktop" value={layer.screen ?? ""} onChange={(screen) => onChange({ screen })} onClear={() => onChange({ screen: undefined })} />
           ) : null}
         </>
       );
@@ -239,10 +241,10 @@ export function ContentFields({ layer, onChange }: { layer: Layer; onChange: (pa
           options={[{ label: "Imagem do Paper (não sincroniza)", value: "paper" }, ...screens.map((s) => ({ label: s.label, value: s.value }))]}
         />
       ) : (
-        <ScreenPicker name={label} value={layer.screen} onChange={(screen) => onChange({ screen })} />
+        <ScreenPicker name={label} device="mobile" value={layer.screen} onChange={(screen) => onChange({ screen })} />
       );
     case "screen":
-      return <ScreenPicker name={label} value={layer.screen} onChange={(screen) => onChange({ screen })} />;
+      return <ScreenPicker name={label} device="mobile" value={layer.screen} onChange={(screen) => onChange({ screen })} />;
     case "chip":
       return (
         <>
