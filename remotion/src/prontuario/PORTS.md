@@ -1,0 +1,21 @@
+# Port contract (prontuario)
+
+You recreate real Viva Mais app screens as DOM React components for a Remotion film. Spec: `BRIEF.md` (v2.2) in this folder; read §3, §5, §9 and the beat rows of your screens. Truth = monorepo source at commit `a4fb89449`, read with `git -C /Users/legacyn/www/vivamais/vivamais-monorepo show a4fb89449:<path>` (do NOT read the working tree, it may differ). `M` = `apps/mobile/src`, `W` = `apps/web/components/doctor`, `P` = `packages/medical-record/src`.
+
+## Rules
+- Code style: no comments, no docstrings, no section headers. TypeScript, React function components, inline styles (no Tailwind classes for mobile ports).
+- Every label verbatim from the cited code. Layout, sizes, radii, paddings, font sizes and weights read from the RN code (className tokens + StyleSheet). Do not invent UI. If code shows something the brief omits and it is on screen in that state, include it.
+- Pure components: `export function X({ s }: { s: XState })`, everything visible is a function of the `s` props (numbers 0..1 for in-component animation progress, strings for typed/streamed text, booleans). No `useCurrentFrame`, no timers, no randomness, no CSS animation/transition. Export the `XState` type.
+- Mobile screen = 390×844, absolutely positioned content inside the screen box (PhoneShell from `../../jornada/ports/PhoneShell` draws bezel, island, home bar; you draw status bar with `StatusIcons` + time `14:42`-style text where the screen shows a status bar; top inset 47, bottom inset 34).
+- Theme: `./mobile.ts` (`T` colours = app light theme with green recoloured to violet, `R` radii, `F` fonts, `SCREEN`). Font map from mobile tailwind: `font-brand` = Space Grotesk 700, `font-brand-medium` = Space Grotesk 500, `font-text` = DM Sans 400, `font-text-medium` = DM Sans 500, `font-text-bold` = DM Sans 700, `font-document*` = IBM Plex Serif 400/500/600. `text-label` = 14/20, `text-caption` = 12/16 +0.1 tracking. Space tokens: read `tokens.json` in `packages/theme` at the commit.
+- NO GREEN anywhere: never `#22C55E`, `#15803D`, `#DCFCE7`, spark `#12FFD7`/`#9CFFEC`, emerald, teal-green. Success = violet (`T.success`). Red (allergy, Desligar, live dot) and amber (Importante, allergy note in room header) stay.
+- Icons: HugeIcons line, `import { HugeIcon } from './HugeIcon'` + `import { XIcon } from '@hugeicons/core-free-icons'`, same icon names the RN code imports (`~/components/medical-record/ui/record-icons` etc. re-export hugeicons; resolve to the real name).
+- AI orb: build `./AiOrb.tsx` only if you are the agent told to; others import `{ AiOrb }` from `./AiOrb` with props `{ size: number; state: 'idle' | 'thinking' | 'writing' | 'asking' | 'listening'; t: number }` (`t` = film frame, drives the spin). Orb colours: violet/iris/azure only (no spark).
+- `data-pane="<id>"` on whole regions the camera frames (ids in BRIEF §11 and your task), with the element's real border radius set in style. `data-press="<id>"` on every press target (button, tab, field).
+- Photos: `photoOf('Maria Lima')` from `../../jornada/kit/story`; doctor self tile = `staticFile('jornada/people/...')` portrait (pick a female doctor portrait under `public/jornada/people/` or `public/prontuario/julia.jpg`). Maria's call video = `<OffthreadVideo src={staticFile('jornada/maria-call.mp4')} startFrom=... />` driven by a `videoTime` prop (seconds) — see `../../jornada/ports/SalaParts.tsx` for how jornada mounts it.
+- Story strings from `../../jornada/kit/story.ts` (`PATIENT`, `ANAMNESE`, `PLAN`, `CALL`, `SUMMARY`, `RECEITA`, `CID`, `DOCTOR`); never retype them.
+- Verify by typecheck: `cd /Users/legacyn/www/vivamais/vivamais-videos/remotion && export PATH=~/.nvm/versions/node/v24.22.3/bin:$PATH && node_modules/.bin/tsc --noEmit -p .`. Optional visual check: add a throwaway composition is NOT allowed; instead export a `const <X>_SAMPLE: XState` with a representative state, the orchestrator renders stills. Never run render/preview/stills yourself.
+- Only touch the files you are assigned. Do not edit `../../jornada/**`, `Root.tsx`, or other agents' files.
+
+## Report back
+One short message: files written, exported components + state types (field list), data-pane / data-press ids, any code fact that contradicts BRIEF.md (file:line), anything you could not find.

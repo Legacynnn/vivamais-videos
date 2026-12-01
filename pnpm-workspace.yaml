@@ -5,3 +5,4 @@ packages:
 allowBuilds:
   esbuild: true
   "@astryxdesign/core": false
+  '@parcel/watcher': false

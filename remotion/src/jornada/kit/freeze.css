@@ -1,0 +1,31 @@
+.jornada,
+.jornada *,
+.jornada *::before,
+.jornada *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.jornada {
+  --color-success: var(--color-primary);
+  --color-success-muted: var(--color-brand-violet-100, #ebe1fd);
+  --success: var(--primary);
+  --success-soft: var(--primary-soft, #ebe1fd);
+  --success-strong: var(--primary-strong);
+  font-family: 'DM Sans Variable', 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.jornada .ic-cursor,
+.jornada .ic-flight {
+  display: none !important;
+}
+
+.jornada .ic-shimmer {
+  -webkit-text-fill-color: var(--ic-base) !important;
+  background-image: none !important;
+}
+
+.jornada .vm-flat-seam > div {
+  background-color: transparent !important;
+}

@@ -4,22 +4,29 @@
   "type": "module",
   "scripts": {
     "app": "node scripts/build-app.mjs",
+    "site": "node scripts/build-site.mjs",
     "predev": "node scripts/build-app.mjs",
     "dev": "remotion studio src/index.ts",
     "prerender": "node scripts/build-app.mjs",
     "render": "remotion render src/index.ts",
-    "still": "remotion still src/index.ts"
+    "still": "remotion still src/index.ts",
+    "stills": "node scripts/stills.mjs",
+    "jornada:check": "node scripts/jornada-check.mjs"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
     "@paper-design/shaders-react": "^0.0.82",
     "@remotion/cli": "4.0.540",
-    "@remotion/google-fonts": "^4.0.540",
-    "@remotion/transitions": "^4.0.540",
+    "@remotion/google-fonts": "4.0.540",
+    "@remotion/transitions": "4.0.540",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "remotion": "4.0.540"
   },
   "devDependencies": {
+    "@remotion/bundler": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "@tailwindcss/cli": "4.3.3",
     "@types/react": "^19.2.0",
     "typescript": "^5.9.3"
   }
