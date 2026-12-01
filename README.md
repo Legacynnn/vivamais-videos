@@ -17,6 +17,17 @@ presentations/   static HTML decks (apresentação, proposta)
 tools/           repo scripts
 ```
 
+## Para quem não é dev
+
+1. Primeira vez no Mac: o dev roda `glab auth login` e `glab repo clone`; depois é só dar dois cliques em **Abrir Studio.command** (ele prepara tudo sozinho).
+2. Todo dia: dois cliques em **Abrir Studio.command**. Ele busca as novidades da equipe e abre o Studio no navegador. Deixe a janela do Terminal aberta.
+3. No Studio, o quadro **Equipe** (menu da esquerda) mostra o que é seu e ainda não foi enviado, se tem novidade da outra pessoa e se as telas do app estão em dia:
+   - **Buscar**: traz o que a outra pessoa enviou.
+   - **Enviar**: manda o que você fez (peças, imagens, vídeos, decks).
+   - **Atualizar telas do app**: aparece quando o app tem versão nova; refaz as telas dos mockups.
+4. Se as duas pessoas mexerem na mesma peça, nada se perde: fica a versão da outra pessoa e a sua como “(minha versão)”.
+5. Pedindo para a IA (Claude Code), dá para falar “envia minhas mudanças” ou “pega as novidades”.
+
 ## Setup
 
 ```bash

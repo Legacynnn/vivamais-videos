@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import { postsApi } from "./scripts/posts.mjs";
 import { referencesApi } from "./scripts/references.mjs";
+import { teamApi } from "./scripts/team.mjs";
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const monorepo = here("../.monorepo/packages");
@@ -39,7 +40,7 @@ function screenAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), screenAssets(), postsApi(), referencesApi()],
+  plugins: [react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi()],
   resolve: {
     alias: [
       { find: "@/", replacement: `${here("./src")}/` },

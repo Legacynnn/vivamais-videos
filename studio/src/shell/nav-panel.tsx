@@ -2,6 +2,7 @@ import type * as React from "react";
 import { PanelSurface } from "@/ui";
 import { cn } from "@/ui/lib/utils";
 import { logos } from "@/brand";
+import { TeamPanel } from "./team";
 
 export type NavItem = {
   id: string;
@@ -68,6 +69,7 @@ export function NavPanel({
           </div>
         ))}
       </nav>
+      <TeamPanel />
     </PanelSurface>
   );
 }
