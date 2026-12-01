@@ -13,5 +13,16 @@ export function findChrome() {
       if (existsSync(bin)) return bin;
     }
   }
+  const playwright = join(homedir(), "Library/Caches/ms-playwright");
+  if (existsSync(playwright)) {
+    for (const dir of readdirSync(playwright).filter((d) => d.startsWith("chromium")).sort().reverse()) {
+      for (const bin of [
+        join(playwright, dir, "chrome-headless-shell-mac-arm64/chrome-headless-shell"),
+        join(playwright, dir, "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"),
+        join(playwright, dir, "chrome-mac/Chromium.app/Contents/MacOS/Chromium"),
+      ])
+        if (existsSync(bin)) return bin;
+    }
+  }
   throw new Error("Chrome not found. Set CHROME=/path/to/chrome");
 }

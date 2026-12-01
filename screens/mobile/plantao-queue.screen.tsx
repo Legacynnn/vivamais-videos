@@ -2,7 +2,7 @@ import { PlantaoQueueScreen } from '~/components/plantao/PlantaoQueueScreen';
 
 import { helena, helenaQueries } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Fila do plantão', route: '(client)/plantao/queue' };
+export const meta = { audience: 'paciente', title: 'Fila do plantão', route: '(client)/plantao/queue' };
 
 const queue = (position: number) => ({
   user: helena,

@@ -1,146 +1,254 @@
 {
   "account-type": {
     "hash": "f5de0e04ec8db46aa4a9d5cbb04689c1b45941c1",
-    "commit": "d96788ae26d495728485695b86889c66ca70dec3"
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "client-home": {
-    "hash": "9b051dca4d7e5f6e1c54b5b11a2510bbcb7cfc57",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "26edb08897df862880835187b527c08a88f8c021",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "signin": {
-    "hash": "bb6ef52fb8a0b1625ae7b031b818492e77baf096",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "9ec58639d9d2b9235fac1cd0119c1bb547ae9054",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-anamnese": {
-    "hash": "47a5f56009629ad7943e14b3968ff3b85be7972d",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "4858a1e08f9a76717af45c1568f57046672399fa",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-hub": {
-    "hash": "24be50233b330f2595a656f7b058042e10f3577c",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "81116119d37b0a49a16843e38366b34c2b52c49f",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-queue": {
-    "hash": "eaaf1fa326e762885049f7c1a0f82dca118c7fda",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "c8d3a729ea1a6372d567d8829656d514c555f3d9",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "post-consultation": {
-    "hash": "beb3ccebcd80a1931a89a0621b32b8c22d425268",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "16b215eca38c3274b233d7b382139f114ec1021b",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-called": {
-    "hash": "eaaf1fa326e762885049f7c1a0f82dca118c7fda",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "c8d3a729ea1a6372d567d8829656d514c555f3d9",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "ai-chat": {
-    "hash": "8ea8825fce31a689726ecf7ab33f8a6fb4528b11",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "c53b615582fc1e47c1581fdee52b5c9ccc0c7e19",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-checkout": {
-    "hash": "11fb6b841aab2260f980b40e2f423ab788f63a74",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "aa1500b274137d47efa4d16793281e516d7f5d3f",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-pay": {
-    "hash": "26e78c403910ff89c674ef2042e492afa30cc83c",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "04fd2fba102c027db51941cc0f33a237994f6201",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-success": {
-    "hash": "5c71208f5a015ff47f58e3dce46b0bff6d24f4af",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "e95ca8f1d123556aaec6bcc0b6577371a6b75dad",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "client-home-company": {
-    "hash": "9b051dca4d7e5f6e1c54b5b11a2510bbcb7cfc57",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "26edb08897df862880835187b527c08a88f8c021",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "my-plan": {
-    "hash": "b35d0defc131963740bf2f11c0e6f0d691446e25",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "caaf176f8e12927bdb685c6c99135b90391a92d7",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "health-profile": {
-    "hash": "9460099987ef26bc2f095efe9877e6feb9fb8b76",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "1900cb82729b552bcd9c344f8d2d34d3f1dd5591",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "ai-chat-duvida": {
-    "hash": "8ea8825fce31a689726ecf7ab33f8a6fb4528b11",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "c53b615582fc1e47c1581fdee52b5c9ccc0c7e19",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-queue-countdown": {
-    "hash": "eaaf1fa326e762885049f7c1a0f82dca118c7fda",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "c8d3a729ea1a6372d567d8829656d514c555f3d9",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "plantao-anamnese-steps": {
-    "hash": "47a5f56009629ad7943e14b3968ff3b85be7972d",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "4858a1e08f9a76717af45c1568f57046672399fa",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "consult-chat": {
-    "hash": "631461b0cf176ff4d7eddd9cddef39380b669cbd",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "f079da74fa74e0c3449015afd425b495fa2d711c",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "call-chat": {
-    "hash": "1fc63ee1e13b25c82408e39289b49be674fe35a6",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "e6eb3bffdc9a2b2aec405d00a275c95fea38c533",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "consultation-record": {
-    "hash": "39737959fc51b5682f95b4f2a6f9cd82f564fe74",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "f277c4a14ccb064f5147a353c7fe45e79e6c13d5",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "kit-fields": {
     "hash": "1824aafdbd58d9c7305ee9da64eff88c3776418e",
-    "commit": "d96788ae26d495728485695b86889c66ca70dec3"
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "kit-headers": {
-    "hash": "d53f33c9fcbb31cd5664125b3df228d001e88aeb",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "9e6ca1a859249385dd3c0b918efb826a3911c409",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "kit-buttons": {
-    "hash": "60a3dd7585f20cf2bd756bd41053a52f98ddd697",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "add6220076d97694e07cb2cadbc31bf6ca99dc33",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "kit-feedback": {
-    "hash": "f1730947f5611d324c3bd0b82ad518d35566be94",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "3389332414a45b9903a033a2a2346da5b4cd7fde",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "kit-identity": {
-    "hash": "291d4272b8d37b598327467c11a94d3692ce8d42",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "e376965243a25a6962c8a4628ceac2308a1e976d",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "kit-selection": {
-    "hash": "c8dfc200a9de5c212a2d18d2f25a74d69d771046",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "d6c3d4fa2586959c35f7e46043df2fa2b93c28d7",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "search-results": {
-    "hash": "c0413dbfce29feba63f90d2405b6f128ed19b9f5",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "8080602b8517c13921b23c638c9e6c55db2f5ce7",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "search-filters": {
-    "hash": "c0413dbfce29feba63f90d2405b6f128ed19b9f5",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "8080602b8517c13921b23c638c9e6c55db2f5ce7",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "specialty-picker": {
-    "hash": "c0413dbfce29feba63f90d2405b6f128ed19b9f5",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "8080602b8517c13921b23c638c9e6c55db2f5ce7",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "doctor-profile": {
-    "hash": "27e14a17cdee917840e40b0ad0d918c070dd45c6",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "73bd953def27d5ade26ee272e2d62d8dfb63d7d2",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "anamnese-fill": {
-    "hash": "09015b686099d1b3d3ec350ca5bf364243c860f3",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "7f57027655180a8a4850e3d9b73206806ff868a0",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "video-call": {
-    "hash": "f46c5b8b585c45b357523bfdda8a7c03f7d77655",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "0e80822763723a01b33dc42926a4f1cf308daf4c",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "search-benefit": {
-    "hash": "c0413dbfce29feba63f90d2405b6f128ed19b9f5",
-    "commit": "75c216dab3af3063418f817db70e366dbcd31d73"
+    "hash": "8080602b8517c13921b23c638c9e6c55db2f5ce7",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "doctor-calendar": {
-    "hash": "f154b26f2b37a11e4e2caffd5f79625d79e34860",
-    "commit": "d96788ae26d495728485695b86889c66ca70dec3"
+    "hash": "bcca543e2ea0bcd454a31afaf5d5e2646bc6e162",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   },
   "client-home-specialties": {
-    "hash": "61bfe6274d917c4536ddb2cdf3189a1218b655e9",
-    "commit": "d96788ae26d495728485695b86889c66ca70dec3"
+    "hash": "26edb08897df862880835187b527c08a88f8c021",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-agenda": {
+    "hash": "8b253050533e9f2435d7477aec4b914405911536",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-documents-history": {
+    "hash": "cf23da75bb40a31d096cde7b125475ae403a3f5c",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-faturamento": {
+    "hash": "555ddebc9d36f4cd15b8664db618907993a354cc",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-patients": {
+    "hash": "0aec7be2e0019ad6d3aff28592f9b8ede98b7d49",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-perfil": {
+    "hash": "2d9e1eae0772cea3b7e0b545648ca700abc3704f",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-shift": {
+    "hash": "c784679e455ed60f65f060fb91fbb348cc80208c",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-dashboard": {
+    "hash": "c3a41f234693f4b6b53b5de36be4b09bb67e4060",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-ai-chat": {
+    "hash": "c53b615582fc1e47c1581fdee52b5c9ccc0c7e19",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-assistente": {
+    "hash": "825872e89e1e7657de582a3b7d09237551b74911",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-client-details": {
+    "hash": "17c817df5d087f37b6157b697ac140d87da25415",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-consultation-completed": {
+    "hash": "494f5390637cfe322771efe4f04d1f7e2690cea0",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-history": {
+    "hash": "bae50a404ec27dbf34789cae4d15032b6c42e9e1",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-patient-detail": {
+    "hash": "bca4cf04e9be8305d874c007c29965c81b6e6904",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-renewals": {
+    "hash": "fcce1ee311a4f138db4d56d29c445ad4d150dd00",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-shift-patient": {
+    "hash": "bd927fa6d5bd6caa7363ea675ac9ff1ffa73cf4b",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-shift-summary": {
+    "hash": "ac12d1b26f479206b2205666f8af399bfb4cf7cd",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "painel-empresa": {
+    "hash": "6c94892a7663de557cf906577f5b82cc721856b2",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "agendamentos": {
+    "hash": "76026fe0a37622847a65401b98ba144c9feef14f",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "alertas-saude": {
+    "hash": "276a84cef0c6a1d519c9067b40ada49e5f9237a4",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "colaboradores": {
+    "hash": "81d883342021595cf62ea1e5a9e0537d43f511bf",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "creditos": {
+    "hash": "a5dffd0540023aa24bfe890ad395ca8736a4d609",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "dependentes": {
+    "hash": "cc6ecf8c80141fc3b6ae23d43063bff3aea295f0",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "grupos-assinatura": {
+    "hash": "cc8fe55e52c19e7de88157f89a301e7e63a5e891",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "pesquisas-nr1": {
+    "hash": "6d8a607cffdc0a8920c7daae3bc04d6f8dff6ea8",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "planos-colaboradores": {
+    "hash": "683bba266c8654da00aac210de776bec963e3476",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "planos-creditos": {
+    "hash": "d27dc4616ba95074e8e27dff00049237077830ab",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "relatorios": {
+    "hash": "e841354a9c4c08e9103f543fa1f5433099d694c8",
+    "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
   }
 }

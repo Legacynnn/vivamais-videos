@@ -38,6 +38,18 @@ A state is a fixture (`fixture.ts`):
 
 Shared data lives in `fixtures/`. When a hook cannot be fed through queries, put a replacement at `mocks/<path under ~/>` (see `mocks/contexts/auth-context.tsx`).
 
+## Web screens (desktop)
+
+`web/*.screen.tsx` are screens from `.monorepo/apps/web` (Next.js, Tailwind 4, `@vivamais/web-ui`). Same contract as mobile, plus `meta.device: 'desktop'`, and the same build: `pnpm run screens` (or `pnpm run screens <id>`) builds both folders. Ids must be unique across `mobile/` and `web/`.
+
+- Rendered at 1440×900 (2x) into the same `dist/shots`, `assets/screens/html` and `manifest.json`. Manifest entries carry `device` (`mobile` | `desktop`), `width` and `height`.
+- CSS is `assets/screens/web.css`: the web app's own Tailwind (`web-ui` foundation + `apps/web/app/globals.css`, compiled by the Tailwind 4 CLI from `remotion/`), every selector scoped under `.vmw`, with DM Sans / Space Grotesk. The screen markup is wrapped in `<div class="vmw">`; the parent needs `position: relative` and a 1440×900 box. Load `web.css` next to (not instead of) `screens.css` when mixing.
+- `resolver-web.mjs` maps `@/` to `apps/web`, `@vivamais/*` to the checkout, and real packages (react, radix, recharts, framer-motion...) to `studio/node_modules`. Unknown packages become inert stubs. `web-shims/` replaces `next/navigation`, `next/link`, `next/image`, `next/dynamic`; `@tanstack/react-query` uses the mobile query mock.
+- `fixture.ts` fields work as on mobile (`queries` by SDK query key, `params`, `pathname`, `user`, `press`), plus `search` (URL query params) and `http`: `[{ match, data }]` for pages that call axios directly (`@/api/api` is `web/mocks/api/api.ts`, first entry whose `match` is contained in the URL wins). Replace a hook or module with a file at `web/mocks/<path under @/>` (see `web/mocks/contexts/useAuth.tsx`).
+- The panel layout (sidebar, header) is the real `painel-empresarial/layout.tsx`: wrap the page with `panel(Page)` from `kit/panel.tsx`. Pages that redirect or are server components import the client component instead.
+- The browser clock is fixed to 2026-11-26 (America/Sao_Paulo) so dates and "this month" are stable; write fixtures against that day (`fixtures/company.ts` holds Construtora Horizonte, ~124 colaboradores, credits, invoices).
+- `pnpm run screens <id> --keys` lists the query keys a web screen asks for, as on mobile.
+
 ## Component sheets
 
 `mobile/kit-*.screen.tsx` lay out the app's `components/ui` primitives (buttons, selection, fields, headers, feedback, identity) with the helpers in `kit/sheet.tsx`. They build like any screen; the Studio's UI mobile page shows them at full height. Add a sheet when a primitive is missing from the kit.
@@ -53,12 +65,17 @@ In a composition or deck, leave a marker; `pnpm run sync` fills it and copies th
 
 The parent needs `position: relative` and a 402×874 box. Target elements by `aria-label` or `data-testid` (the app's `accessibilityLabel` and `testID`). Screens carry `data-layout-ignore`: the HyperFrames layout and contrast audits skip product UI, so check overlays on top of a screen in snapshots.
 
+## Users and journeys
+
+Every screen's `meta` sets `audience`: `paciente`, `medico` or `empresa`. `journeys.json` orders each audience's flows into journeys; the Studio picker and `pnpm run screens:list [audience]` both read it. Add a new screen id to its journey there.
+
 ## Staying current
 
-`pnpm run sync:monorepo` moves `.monorepo` to the latest `main`, regenerates brand colours and rebuilds screens. `screens.lock.json` records the hash of every app file each screen bundles; when the app changed under a screen the build says so. Compare the new shot, re-check videos that use the screen, then `pnpm run screens --stamp <id>`.
+`pnpm run sync:monorepo` moves `.monorepo` to the latest `hml` (ref in `monorepo.json`), regenerates brand colours and rebuilds screens. `screens.lock.json` records the hash of every app file each screen bundles; when the app changed under a screen the build says so. Compare the new shot, re-check videos that use the screen, then `pnpm run screens --stamp <id>`.
 
 ## Limits
 
 - Tab bar and navigation headers come from layouts, not screens; compose them in the screen file when a video needs them.
 - Skia, maps, video and WebView render empty.
-- `apps/web` screens are not wired yet.
+- Web screens render the client component of a page; server components, server actions and real HTTP are not run. Data comes from fixtures only.
+- Recharts animates in JS, so web screens are built with `useReducedMotion` forced on (shim in `web-shims/`) to settle instantly.

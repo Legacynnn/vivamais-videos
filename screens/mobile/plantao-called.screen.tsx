@@ -2,7 +2,7 @@ import { PlantaoQueueScreen } from '~/components/plantao/PlantaoQueueScreen';
 
 import { camila, helena, helenaQueries } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Médico chamou', route: '(client)/plantao/queue' };
+export const meta = { audience: 'paciente', title: 'Médico chamou', route: '(client)/plantao/queue' };
 
 const doctor = { name: camila.name, avatarUrl: camila.photo, crm: camila.crm, specialty: camila.specialty };
 

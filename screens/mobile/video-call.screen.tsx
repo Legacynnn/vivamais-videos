@@ -13,7 +13,7 @@ import anaPhoto from '@screens/../assets/people/ana.jpg';
 import { anaCompany } from '@screens/fixtures/ana-company';
 import { consultChat, consultChatQueries } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Consulta por vídeo', route: '(client)/video-call/[consultationId]' };
+export const meta = { audience: 'paciente', title: 'Consulta por vídeo', route: '(client)/video-call/[consultationId]' };
 
 const queries = [{ key: ['userProfile'], data: anaCompany }, ...consultChatQueries.slice(1)];
 

@@ -2,7 +2,7 @@ import { PlantaoAnamneseFillScreen } from '~/components/anamnese/PlantaoAnamnese
 
 import { helena, helenaQueries, plantaoAnamnese } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Anamnese do plantão', route: '(client)/plantao/anamnese' };
+export const meta = { audience: 'paciente', title: 'Anamnese do plantão', route: '(client)/plantao/anamnese' };
 
 const fill = (steps: number) => ({ user: helena, queries: helenaQueries, anamnese: plantaoAnamnese, press: Array(steps).fill('Continuar') });
 

@@ -1,8 +1,8 @@
-import { AIChatScreen } from '~/components/ai-chat/AIChatScreen';
+import { VivaAIChatScreen } from '~/components/ai-chat/VivaAIChatScreen';
 
 import { anaCompany, anaCompanyQueries } from '@screens/fixtures/ana-company';
 
-export const meta = { title: 'Super Inteligência · dúvida', route: '(client)/ai-chat' };
+export const meta = { audience: 'paciente', title: 'Super Inteligência · dúvida', route: '(client)/ai-chat' };
 
 const at = (m: number) => `2026-11-11T08:${String(m).padStart(2, '0')}:00-03:00`;
 
@@ -34,9 +34,10 @@ const conversation = {
 export const states = {
   answer: {
     user: anaCompany,
-    queries: [...anaCompanyQueries, { key: ['/ai/conversations/conv-ana/'], data: conversation }],
-    props: { conversationId: 'conv-ana', conversationsRoute: '/(client)/ai-conversations', plansRoute: '/(client)/plans', profileId: 'profile-ana' },
+    queries: anaCompanyQueries,
+    vivaMessages: conversation.messages,
+    props: { agent: 'patient', conversationId: 'conv-ana', profileId: 'profile-ana' },
   },
 };
 
-export default AIChatScreen;
+export default VivaAIChatScreen;

@@ -7,7 +7,7 @@ import { BehindHome } from '@screens/kit/behind-home';
 import { SheetBackdrop } from '@screens/kit/sheets';
 import { anaCompany, searchQueries } from '@screens/fixtures/agendamento';
 
-export const meta = { title: 'Buscar médicos', route: '(client)/search' };
+export const meta = { audience: 'paciente', title: 'Buscar médicos', route: '(client)/search' };
 
 const route = { focus: true, query: undefined, benefitId: undefined, originX: null, originY: null, originWidth: null, originHeight: null };
 const list = (specialty: string) => ({ ...route, specialty });

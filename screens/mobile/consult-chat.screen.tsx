@@ -2,7 +2,7 @@ import { ClientChatScreen } from '~/components/chat/ClientChatScreen';
 
 import { consultChat, consultChatMessages, consultChatQueries, helena } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Consulta por chat', route: '(client)/chat/[consultationId]' };
+export const meta = { audience: 'paciente', title: 'Consulta por chat', route: '(client)/chat/[consultationId]' };
 
 const props = { consultationId: 'consult-chat-helena', readOnly: false };
 const upTo = (count: number, typing?: string) => ({

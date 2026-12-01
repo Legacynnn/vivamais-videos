@@ -7,7 +7,10 @@ import { build } from "esbuild";
 import puppeteer from "puppeteer-core";
 import { findChrome } from "../tools/chrome.mjs";
 import { git, readLock, requireCheckout, root } from "../tools/monorepo.mjs";
-import { define, extensions, media, patchInterop, resolver } from "./resolver.mjs";
+import * as mobileResolver from "./resolver.mjs";
+import * as webResolver from "./resolver-web.mjs";
+import { patchInterop } from "./resolver.mjs";
+import { buildWebCss } from "./web-css.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const mono = requireCheckout();
@@ -19,15 +22,23 @@ const args = process.argv.slice(2);
 const stamp = args.includes("--stamp");
 const showKeys = args.includes("--keys");
 const only = args.filter((arg) => !arg.startsWith("--"));
+const WEB_NOW = new Date("2026-11-26T13:00:00Z").getTime();
 
 const blobs = new Map(
-  git("ls-tree", "-r", "HEAD", "apps/mobile", "packages")
+  git("ls-tree", "-r", "HEAD", "apps/mobile", "apps/web", "packages")
     .split("\n")
     .map((line) => line.split(/\s+/))
     .map(([, , hash, ...path]) => [path.join(" "), hash])
 );
 
-async function bundle(file) {
+const targets = {
+  mobile: { dir: "mobile", cache, scope: "vms", css: "screens.css", device: "mobile", width: 402, height: 874, scale: 3, settle: 150, ...mobileResolver, plugin: mobileResolver.resolver },
+  web: { dir: "web", cache: join(cache, "web"), scope: "vmw", css: "web.css", device: "desktop", width: 1440, height: 900, scale: 2, settle: 600, ...webResolver, plugin: webResolver.resolver },
+};
+
+async function bundle(file, target) {
+  const { define, extensions, media, plugin } = target;
+  const cache = target.cache;
   const id = basename(file).replace(/\.screen\.tsx$/, "");
   const entry = `
 import * as screen from ${JSON.stringify(file)};
@@ -61,7 +72,7 @@ window.__vms = {
     assetNames: "img/[name]-[hash]",
     publicPath: "assets/screens",
     define,
-    plugins: [resolver],
+    plugins: [plugin],
   });
   const bundlePath = join(cache, `${id}.js`);
   const code = readFileSync(bundlePath, "utf8");
@@ -75,41 +86,79 @@ window.__vms = {
   return { id, bundlePath, sources, hash: digest.digest("hex") };
 }
 
-const files = readdirSync(join(here, "mobile"))
-  .filter((name) => name.endsWith(".screen.tsx"))
-  .filter((name) => !only.length || only.includes(name.replace(/\.screen\.tsx$/, "")))
-  .map((name) => join(here, "mobile", name));
+const listed = (target) =>
+  readdirSync(join(here, target.dir))
+    .filter((name) => name.endsWith(".screen.tsx"))
+    .filter((name) => !only.length || only.includes(name.replace(/\.screen\.tsx$/, "")))
+    .map((name) => ({ file: join(here, target.dir, name), target }));
+const files = [...listed(targets.mobile), ...listed(targets.web)];
+const webSelected = files.some((entry) => entry.target === targets.web);
+const seen = new Map();
+for (const { file } of files) {
+  const id = basename(file).replace(/\.screen\.tsx$/, "");
+  if (seen.has(id)) throw new Error(`screen id "${id}" exists in both ${seen.get(id)} and ${relative(here, file)}`);
+  seen.set(id, relative(here, file));
+}
 
 if (!only.length) rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(out, "html"), { recursive: true });
 mkdirSync(join(dist, "shots"), { recursive: true });
 execFileSync("npx", ["tailwindcss", "-c", join(here, "tailwind.config.cjs"), "-i", join(here, "base.css"), "-o", join(out, "screens.css"), "--minify"], { cwd: root, stdio: ["ignore", "ignore", "pipe"] });
 cpSync(join(root, "brand/fonts"), join(out, "fonts"), { recursive: true });
-const host = join(dist, "_host.html");
-writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/screens/screens.css"><style>html,body{margin:0;width:402px;height:874px;overflow:hidden}</style></head><body><div id="root" class="vms"></div></body></html>`);
+if (webSelected) {
+  await buildWebCss(join(out, "web.css"));
+  cpSync(join(mono, "apps/web/public"), join(out, "img/web-public"), { recursive: true, filter: (path) => !/\.(mp4|js|xls|vtt)$/.test(path) });
+}
 
 const lock = existsSync(lockFile) ? JSON.parse(readFileSync(lockFile, "utf8")) : {};
 const commit = readLock().sha;
 const manifest = existsSync(join(dist, "manifest.json")) ? JSON.parse(readFileSync(join(dist, "manifest.json"), "utf8")) : {};
 const failed = [];
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit"] });
-const page = await browser.newPage();
-await page.setViewport({ width: 402, height: 874, deviceScaleFactor: 3 });
 const errors = [];
-page.on("pageerror", (error) => errors.push(error.message));
+const pages = new Map();
 
-for (const file of files) {
+async function pageFor(target) {
+  if (pages.has(target)) return pages.get(target);
+  const host = join(dist, `_host-${target.scope}.html`);
+  const { scope, width, height } = target;
+  writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/screens/${target.css}"><style>html,body{margin:0;width:${width}px;height:${height}px;overflow:hidden}</style></head><body><div id="root" class="${scope}"></div></body></html>`);
+  const page = await browser.newPage();
+  await page.setViewport({ width, height, deviceScaleFactor: target.scale });
+  if (target === targets.web) {
+    await page.emulateTimezone("America/Sao_Paulo");
+    await page.evaluateOnNewDocument(`(() => {
+      const Real = Date;
+      const offset = ${WEB_NOW} - Real.now();
+      class Fixed extends Real {
+        constructor(...args) { args.length ? super(...args) : super(Real.now() + offset); }
+        static now() { return Real.now() + offset; }
+      }
+      window.Date = Fixed;
+    })()`);
+  }
+  page.on("pageerror", (error) => errors.push(error.message));
+  const entry = { page, host };
+  pages.set(target, entry);
+  return entry;
+}
+
+for (const { file, target } of files) {
   const name = basename(file);
   try {
-    const screen = await bundle(file);
-    if (existsSync(join(cache, "img"))) cpSync(join(cache, "img"), join(out, "img"), { recursive: true });
+    const { page, host } = await pageFor(target);
+    const screen = await bundle(file, target);
+    if (existsSync(join(target.cache, "img"))) cpSync(join(target.cache, "img"), join(out, "img"), { recursive: true });
     await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
+    errors.length = 0;
     await page.addScriptTag({ path: screen.bundlePath });
+    if (errors.length) throw new Error(errors[0]);
     const { meta, states } = await page.evaluate(() => ({ meta: window.__vms.meta, states: window.__vms.states }));
     for (const state of states) {
       errors.length = 0;
       await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
       await page.addScriptTag({ path: screen.bundlePath });
+      if (target === targets.web) await page.evaluate(() => Promise.all(["400", "500", "700"].flatMap((w) => [`${w} 14px "DM Sans"`, `${w} 14px "Space Grotesk"`]).map((font) => document.fonts.load(font))));
       await page.evaluate((name) => window.__vms.mount(name, document.getElementById("root")), state);
       if (errors.length) throw new Error(`${state}: ${errors[0]}`);
       for (const label of await page.evaluate((name) => window.__vms.press(name), state)) {
@@ -124,21 +173,21 @@ for (const file of files) {
         if (!found) throw new Error(`${state}: nothing to press for "${label}"`);
         await new Promise((done) => setTimeout(done, 60));
       }
-      await page.evaluate(async () => {
+      await page.evaluate(async (settle) => {
         await document.fonts.ready;
         await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
-        await new Promise((done) => setTimeout(done, 150));
-      });
+        await new Promise((done) => setTimeout(done, settle));
+      }, target.settle);
       if (errors.length) throw new Error(`${state}: ${errors[0]}`);
       const html = await page.evaluate(() => document.getElementById("root").innerHTML);
-      writeFileSync(join(out, "html", `${screen.id}--${state}.html`), `<div class="vms" data-screen="${screen.id}" data-state="${state}" data-layout-ignore>${html}</div>\n`);
+      writeFileSync(join(out, "html", `${screen.id}--${state}.html`), `<div class="${target.scope}" data-screen="${screen.id}" data-state="${state}" data-layout-ignore>${html}</div>\n`);
       await page.screenshot({ path: join(dist, "shots", `${screen.id}--${state}.png`) });
       if (showKeys) for (const [key, hit] of await page.evaluate(() => window.__vms.queries())) console.log(`  ${screen.id}/${state} ${hit ? "fed " : "idle"} ${key}`);
     }
     const known = lock[screen.id];
     const changed = Boolean(known) && known.hash !== screen.hash && known.commit !== commit;
     if (stamp || !changed) lock[screen.id] = { hash: screen.hash, commit };
-    manifest[screen.id] = { ...meta, states, sources: screen.sources.length, changed: changed && !stamp };
+    manifest[screen.id] = { ...meta, device: target.device, width: target.width, height: target.height, states, sources: screen.sources.length, changed: changed && !stamp };
     console.log(`${screen.id}: ${states.join(", ")} (${screen.sources.length} app files)${changed && !stamp ? ` — app source changed since ${known.commit.slice(0, 9)}; review the shots, then \`pnpm run screens --stamp ${screen.id}\`` : ""}`);
   } catch (error) {
     failed.push(name);
@@ -147,18 +196,21 @@ for (const file of files) {
 }
 
 await browser.close();
-rmSync(host, { force: true });
+for (const { host } of pages.values()) rmSync(host, { force: true });
 writeFileSync(lockFile, `${JSON.stringify(lock, null, 2)}\n`);
 writeFileSync(join(dist, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
 const cards = Object.entries(manifest)
   .flatMap(([id, entry]) =>
-    entry.states.map((state) => `<figure><div class="phone">${readFileSync(join(out, "html", `${id}--${state}.html`), "utf8")}</div><figcaption><b>${id}</b> ${state}${entry.changed ? " · changed upstream" : ""}<br>${entry.title ?? ""}</figcaption></figure>`)
+    entry.states.map((state) => {
+      const desktop = entry.device === "desktop";
+      return `<figure><div class="${desktop ? "desktop" : "phone"}">${readFileSync(join(out, "html", `${id}--${state}.html`), "utf8")}</div><figcaption><b>${id}</b> ${state}${entry.changed ? " · changed upstream" : ""}<br>${entry.title ?? ""}</figcaption></figure>`;
+    })
   )
   .join("\n");
 writeFileSync(
   join(dist, "index.html"),
-  `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Viva Mais screens</title><link rel="stylesheet" href="assets/screens/screens.css"><style>body{margin:0;padding:40px;background:#F3F4FA;font:14px/20px system-ui;color:#17151E;display:flex;flex-wrap:wrap;gap:40px}figure{margin:0}.phone{position:relative;width:402px;height:874px;border-radius:54px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(53,14,111,.18)}figcaption{margin-top:14px;color:#726F80}figcaption b{color:#17151E}</style></head><body>${cards}</body></html>\n`
+  `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Viva Mais screens</title><link rel="stylesheet" href="assets/screens/screens.css"><link rel="stylesheet" href="assets/screens/web.css"><style>body{margin:0;padding:40px;background:#F3F4FA;font:14px/20px system-ui;color:#17151E;display:flex;flex-wrap:wrap;gap:40px}figure{margin:0}.phone{position:relative;width:402px;height:874px;border-radius:54px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(53,14,111,.18)}.desktop{position:relative;width:720px;height:450px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(53,14,111,.18)}.desktop>.vmw{inset:auto;top:0;left:0;width:1440px;height:900px;transform:scale(.5);transform-origin:0 0}figcaption{margin-top:14px;color:#726F80}figcaption b{color:#17151E}</style></head><body>${cards}</body></html>\n`
 );
 console.log(`screens/dist: ${Object.keys(manifest).length} screens${failed.length ? `, ${failed.length} failed` : ""}`);
 if (failed.length) process.exit(1);

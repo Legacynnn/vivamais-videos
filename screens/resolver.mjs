@@ -23,6 +23,7 @@ const packages = {
   "react-native-uitextview": shim("pkg-uitextview.cjs"),
   "react-native-keyboard-controller": shim("pkg-keyboard.cjs"),
   "react-native-gesture-handler": shim("pkg-gesture.cjs"),
+  "react-native-gesture-handler/ReanimatedSwipeable": shim("pkg-swipeable.cjs"),
   "@legendapp/list": shim("pkg-legendList.cjs"),
   "@legendapp/list/reanimated": shim("pkg-legendList.cjs"),
   "@gorhom/bottom-sheet": shim("bottom-sheet.jsx"),

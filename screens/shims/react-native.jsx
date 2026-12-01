@@ -71,11 +71,12 @@ const Text = React.forwardRef(function Text({ className, style, children, number
   );
 });
 
-const ScrollView = React.forwardRef(function ScrollView({ className, style, contentContainerStyle, contentContainerClassName, horizontal, children, onLayout, onContentSizeChange, ...rest }, forwarded) {
+const ScrollView = React.forwardRef(function ScrollView({ className, style, contentContainerStyle, contentContainerClassName, horizontal, children, onLayout, onContentSizeChange, contentOffset, ...rest }, forwarded) {
   const ref = useNode(forwarded, onLayout);
+  const shift = contentOffset && (contentOffset.y || contentOffset.x) ? { transform: `translate(${-(contentOffset.x || 0)}px, ${-(contentOffset.y || 0)}px)` } : null;
   return (
     <div ref={ref} className={cx("rn-view rn-scroll", horizontal && "rn-row", className)} style={css(style)} {...domProps(rest)}>
-      <div className={cx("rn-view rn-scroll-content", horizontal && "rn-row", contentContainerClassName)} style={css(contentContainerStyle)}>
+      <div className={cx("rn-view rn-scroll-content", horizontal && "rn-row", contentContainerClassName)} style={shift ? { ...css(contentContainerStyle), ...shift } : css(contentContainerStyle)}>
         {children}
       </div>
     </div>

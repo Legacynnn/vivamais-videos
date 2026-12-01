@@ -15,7 +15,7 @@ import {
 import { anaCompany } from '@screens/fixtures/ana-company';
 import { rafaelPartner } from '@screens/fixtures/agendamento';
 
-export const meta = { title: 'Chat durante a chamada', route: '(client)/video-call/[consultationId]' };
+export const meta = { audience: 'paciente', title: 'Chat durante a chamada', route: '(client)/video-call/[consultationId]' };
 
 const greeting = chatMessage('call-1', doctorSender, '09:31', {
   content: 'Oi, Helena! Pode me mandar uma foto do remédio que você tomou?',

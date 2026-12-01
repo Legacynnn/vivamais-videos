@@ -1,7 +1,7 @@
 import SearchResults from './search-results.screen';
 import { anaCompany, searchQueries } from '@screens/fixtures/agendamento';
 
-export const meta = { title: 'Busca por benefício', route: '(client)/search?benefit_id' };
+export const meta = { audience: 'paciente', title: 'Busca por benefício', route: '(client)/search?benefit_id' };
 
 const route = { focus: true, query: undefined, specialty: undefined, benefitId: 'b-especialistas', originX: null, originY: null, originWidth: null, originHeight: null };
 

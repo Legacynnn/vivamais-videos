@@ -66,6 +66,7 @@ function syncScreens(dir) {
   }
   if (!used) return [];
   copy(join(screens, "screens.css"), join(dir, "assets/screens/screens.css"));
+  if (existsSync(join(screens, "web.css"))) copy(join(screens, "web.css"), join(dir, "assets/screens/web.css"));
   for (const file of readdirSync(join(screens, "fonts"))) copy(join(screens, "fonts", file), join(dir, "assets/screens/fonts", file));
   return ["/assets/screens/"];
 }

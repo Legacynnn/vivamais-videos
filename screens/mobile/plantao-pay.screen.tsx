@@ -2,7 +2,7 @@ import { PlantaoPayScreen } from '~/components/plantao/PlantaoPayScreen';
 
 import { states as checkout } from '@screens/mobile/plantao-checkout.screen';
 
-export const meta = { title: 'Pagamento do plantão', route: '(client)/plantao/pay' };
+export const meta = { audience: 'paciente', title: 'Pagamento do plantão', route: '(client)/plantao/pay' };
 
 const { user, queries } = checkout.default;
 

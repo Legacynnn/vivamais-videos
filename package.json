@@ -11,6 +11,8 @@
     "monorepo:status": "node tools/sync-monorepo.mjs --status",
     "setup:monorepo": "node tools/sync-monorepo.mjs --locked && node tools/sync-brand.mjs && node screens/build.mjs",
     "screens": "node screens/build.mjs",
+    "screens:list": "node tools/screens-list.mjs",
+    "equipe": "node tools/team.mjs",
     "new": "node tools/new-video.mjs",
     "check": "node tools/check.mjs",
     "stock": "node tools/stock.mjs",

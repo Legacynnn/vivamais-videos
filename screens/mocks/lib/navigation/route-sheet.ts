@@ -48,3 +48,5 @@ export function createRouteSheet<Request extends RouteSheetRequest>(_href: unkno
 
   return { useOpener, useRequest, closeQuietly: () => set(null) };
 }
+
+export function afterSheetCloses(_action: () => void) {}

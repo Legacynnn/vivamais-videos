@@ -8,7 +8,7 @@ import { BRAND } from '~/theme/colors';
 
 import { helena } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Registro da consulta', route: '(client)/post-consultation (registro)' };
+export const meta = { audience: 'paciente', title: 'Registro da consulta', route: '(client)/post-consultation (registro)' };
 
 const turn = (i: number, speaker: 'medico' | 'paciente', startMs: number, text: string) => ({ key: String(i), speaker, startMs, text });
 

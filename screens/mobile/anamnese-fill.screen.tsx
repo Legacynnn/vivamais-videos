@@ -2,7 +2,7 @@ import { AnamneseFillScreen } from '~/components/anamnese/AnamneseFillScreen';
 
 import { anaAnamnese, anaCompany, anamneseQueries } from '@screens/fixtures/anamnese-ana';
 
-export const meta = { title: 'Anamnese da consulta', route: '(client)/anamnese/fill/[responseId]' };
+export const meta = { audience: 'paciente', title: 'Anamnese da consulta', route: '(client)/anamnese/fill/[responseId]' };
 
 const fill = (press: string[]) => ({
   user: anaCompany,

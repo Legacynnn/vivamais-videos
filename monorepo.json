@@ -1,6 +1,6 @@
 {
   "url": "https://gitlab.com/vivamais-ai/vivamais-monorepo.git",
-  "ref": "main",
+  "ref": "hml",
   "paths": [
     "/packages/theme/",
     "/packages/web-ui/",
@@ -19,6 +19,12 @@
     "/apps/mobile/PRODUCT.md",
     "/apps/web/app/",
     "/apps/web/components/",
+    "/apps/web/utils/",
+    "/apps/web/types/",
+    "/apps/web/lib/",
+    "/apps/web/hooks/",
+    "/apps/web/contexts/",
+    "/apps/web/api/",
     "/apps/web/public/",
     "/apps/web/package.json",
     "/apps/site/src/",

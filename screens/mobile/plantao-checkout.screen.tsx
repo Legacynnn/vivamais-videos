@@ -2,7 +2,7 @@ import { PlantaoCheckoutScreen } from '~/components/plantao/PlantaoCheckoutScree
 
 import { ana, patientQueries } from '@screens/fixtures/patient';
 
-export const meta = { title: 'Checkout do plantão', route: '(client)/plantao/checkout' };
+export const meta = { audience: 'paciente', title: 'Checkout do plantão', route: '(client)/plantao/checkout' };
 
 const user = { ...ana, profile: { ...ana.profile, credit: { is_active: true, monthly_limit: '300.00', used_amount: '0.00' } } };
 

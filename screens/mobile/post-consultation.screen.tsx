@@ -2,7 +2,7 @@ import { PostConsultationScreen } from '~/components/consultation/post/PostConsu
 
 import { helena, postConsultationQueries } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Pós-consulta', route: '(client)/post-consultation' };
+export const meta = { audience: 'paciente', title: 'Pós-consulta', route: '(client)/post-consultation' };
 
 const post = (ready: boolean) => ({ user: helena, queries: postConsultationQueries(ready), props: { consultationId: 'consult-helena' } });
 

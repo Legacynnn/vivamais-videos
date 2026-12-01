@@ -6,7 +6,7 @@ import { BehindHome } from '@screens/kit/behind-home';
 import { SheetBackdrop } from '@screens/kit/sheets';
 import { anaCompany, searchQueries, specialtyList } from '@screens/fixtures/agendamento';
 
-export const meta = { title: 'Especialidade e formato', route: '(client)/search-specialty' };
+export const meta = { audience: 'paciente', title: 'Especialidade e formato', route: '(client)/search-specialty' };
 
 const route = { focus: true, query: undefined, benefitId: undefined, originX: null, originY: null, originWidth: null, originHeight: null, specialty: 'Clínica geral' };
 const options = specialtyList.results.map(({ name, icon }) => ({ id: name, label: name, icon }));

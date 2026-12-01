@@ -1,0 +1,143 @@
+{
+  "paciente": [
+    {
+      "label": "Entrada",
+      "flows": [
+        "account-type",
+        "signin"
+      ]
+    },
+    {
+      "label": "Início",
+      "flows": [
+        "client-home",
+        "client-home-company",
+        "client-home-specialties",
+        "my-plan",
+        "health-profile"
+      ]
+    },
+    {
+      "label": "Plantão 24h",
+      "flows": [
+        "plantao-hub",
+        "plantao-anamnese",
+        "plantao-anamnese-steps",
+        "plantao-checkout",
+        "plantao-pay",
+        "plantao-queue",
+        "plantao-queue-countdown",
+        "plantao-called",
+        "plantao-success"
+      ]
+    },
+    {
+      "label": "Buscar e agendar",
+      "flows": [
+        "search-results",
+        "search-filters",
+        "specialty-picker",
+        "search-benefit",
+        "doctor-profile",
+        "doctor-calendar"
+      ]
+    },
+    {
+      "label": "Consulta",
+      "flows": [
+        "anamnese-fill",
+        "video-call",
+        "call-chat",
+        "consult-chat",
+        "post-consultation",
+        "consultation-record"
+      ]
+    },
+    {
+      "label": "Super Inteligência",
+      "flows": [
+        "ai-chat",
+        "ai-chat-duvida"
+      ]
+    }
+  ],
+  "medico": [
+    {
+      "label": "Início",
+      "flows": [
+        "doctor-dashboard",
+        "doctor-agenda",
+        "doctor-perfil"
+      ]
+    },
+    {
+      "label": "Pacientes",
+      "flows": [
+        "doctor-patients",
+        "doctor-patient-detail",
+        "doctor-history",
+        "doctor-renewals"
+      ]
+    },
+    {
+      "label": "Consulta",
+      "flows": [
+        "doctor-client-details",
+        "doctor-consultation-completed",
+        "doctor-documents-history"
+      ]
+    },
+    {
+      "label": "Plantão",
+      "flows": [
+        "doctor-shift",
+        "doctor-shift-patient",
+        "doctor-shift-summary"
+      ]
+    },
+    {
+      "label": "Super Inteligência",
+      "flows": [
+        "doctor-assistente",
+        "doctor-ai-chat"
+      ]
+    },
+    {
+      "label": "Faturamento",
+      "flows": [
+        "doctor-faturamento"
+      ]
+    }
+  ],
+  "empresa": [
+    {
+      "label": "Painel",
+      "flows": [
+        "painel-empresa",
+        "alertas-saude",
+        "relatorios"
+      ]
+    },
+    {
+      "label": "Pessoas",
+      "flows": [
+        "colaboradores",
+        "dependentes",
+        "grupos-assinatura"
+      ]
+    },
+    {
+      "label": "Créditos",
+      "flows": [
+        "creditos"
+      ]
+    },
+    {
+      "label": "Saúde e NR-1",
+      "flows": [
+        "agendamentos",
+        "pesquisas-nr1"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { HealthProfileScreen } from '~/components/profile/HealthProfileScreen';
 
 import { anaCompany, anaCompanyQueries } from '@screens/fixtures/ana-company';
 
-export const meta = { title: 'Ficha de saúde', route: '(client)/health-profile' };
+export const meta = { audience: 'paciente', title: 'Ficha de saúde', route: '(client)/health-profile' };
 
 const ficha = {
   id: 'ficha-ana',

@@ -2,7 +2,7 @@ import { VivaAIChatScreen } from '~/components/ai-chat/VivaAIChatScreen';
 
 import { aiConsultationCardio, aiConsultationSummary, aiConversation, helena, helenaQueries } from '@screens/fixtures/helena';
 
-export const meta = { title: 'Super Inteligência', route: '(client)/ai-chat' };
+export const meta = { audience: 'paciente', title: 'Super Inteligência', route: '(client)/ai-chat' };
 
 const props = { agent: 'patient', profileId: 'profile-helena' };
 
