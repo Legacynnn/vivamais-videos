@@ -100,7 +100,6 @@ for (const { file } of files) {
   seen.set(id, relative(here, file));
 }
 
-if (!only.length) rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(out, "html"), { recursive: true });
 mkdirSync(join(dist, "shots"), { recursive: true });
 execFileSync("npx", ["tailwindcss", "-c", join(here, "tailwind.config.cjs"), "-i", join(here, "base.css"), "-o", join(out, "screens.css"), "--minify"], { cwd: root, stdio: ["ignore", "ignore", "pipe"] });
@@ -113,6 +112,11 @@ if (webSelected) {
 const lock = existsSync(lockFile) ? JSON.parse(readFileSync(lockFile, "utf8")) : {};
 const commit = readLock().sha;
 const manifest = existsSync(join(dist, "manifest.json")) ? JSON.parse(readFileSync(join(dist, "manifest.json"), "utf8")) : {};
+const previous = structuredClone(manifest);
+const dropFiles = (id, state) => {
+  rmSync(join(out, "html", `${id}--${state}.html`), { force: true });
+  rmSync(join(dist, "shots", `${id}--${state}.png`), { force: true });
+};
 const failed = [];
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit"] });
 const errors = [];
@@ -188,8 +192,11 @@ for (const { file, target } of files) {
     const changed = Boolean(known) && known.hash !== screen.hash && known.commit !== commit;
     if (stamp || !changed) lock[screen.id] = { hash: screen.hash, commit };
     manifest[screen.id] = { ...meta, device: target.device, width: target.width, height: target.height, states, sources: screen.sources.length, changed: changed && !stamp };
+    for (const stale of (previous[screen.id]?.states ?? []).filter((s) => !states.includes(s))) dropFiles(screen.id, stale);
     console.log(`${screen.id}: ${states.join(", ")} (${screen.sources.length} app files)${changed && !stamp ? ` — app source changed since ${known.commit.slice(0, 9)}; review the shots, then \`pnpm run screens --stamp ${screen.id}\`` : ""}`);
   } catch (error) {
+    const id = name.replace(/\.screen\.tsx$/, "");
+    if (manifest[id]) manifest[id] = { ...manifest[id], stale: true };
     failed.push(name);
     console.error(`${name}: ${String(error.message ?? error).split("\n").slice(0, 8).join("\n")}`);
   }
@@ -197,6 +204,12 @@ for (const { file, target } of files) {
 
 await browser.close();
 for (const { host } of pages.values()) rmSync(host, { force: true });
+if (!only.length) {
+  for (const id of Object.keys(manifest).filter((id) => !seen.has(id))) {
+    for (const state of manifest[id].states) dropFiles(id, state);
+    delete manifest[id];
+  }
+}
 writeFileSync(lockFile, `${JSON.stringify(lock, null, 2)}\n`);
 writeFileSync(join(dist, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 

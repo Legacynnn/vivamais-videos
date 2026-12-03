@@ -1,0 +1,95 @@
+name: screens
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if hml did not move
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [monorepo-hml]
+  push:
+    branches: [main]
+    paths:
+      - "screens/**"
+      - "!screens/dist/**"
+      - "!screens/screens.lock.json"
+      - "monorepo.json"
+      - ".github/workflows/screens.yml"
+
+concurrency:
+  group: screens
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.diff.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            monorepo.json
+            monorepo.lock
+          sparse-checkout-cone-mode: false
+      - id: diff
+        env:
+          AUTH: ${{ secrets.MONOREPO_AUTH }}
+          FORCE: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.force) }}
+        run: |
+          url=$(jq -r .url monorepo.json | sed "s#https://#https://${AUTH}@#")
+          ref=$(jq -r .ref monorepo.json)
+          head=$(git ls-remote "$url" "refs/heads/$ref" | cut -f1)
+          locked=$(jq -r .sha monorepo.lock)
+          echo "$ref remote ${head:0:9}, locked ${locked:0:9}"
+          if [ "$FORCE" = "true" ] || [ "$head" != "$locked" ]; then echo build=true >> "$GITHUB_OUTPUT"; fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Fetch monorepo
+        env:
+          AUTH: ${{ secrets.MONOREPO_AUTH }}
+        run: |
+          git config --global url."https://${AUTH}@gitlab.com/".insteadOf "https://gitlab.com/"
+          node tools/sync-monorepo.mjs
+          node tools/sync-brand.mjs
+          node studio/scripts/link-monorepo.mjs
+      - name: Build screens
+        id: screens
+        continue-on-error: true
+        run: node screens/build.mjs
+      - name: Commit
+        run: |
+          git config user.name "vivamais-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A screens/dist screens/screens.lock.json monorepo.lock brand/tokens.json brand/tokens.css brand/app-ui.css
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          sha=$(jq -r .sha monorepo.lock); date=$(jq -r .date monorepo.lock)
+          git commit -q -m "chore(screens): app screens from hml ${sha:0:9} (${date})"
+          for attempt in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+      - if: steps.screens.outcome == 'failure'
+        run: |
+          echo "::error::Some screens failed to build; they kept their previous shots (stale: true in manifest.json)."
+          exit 1

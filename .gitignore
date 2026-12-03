@@ -17,7 +17,6 @@ rive/out/
 _measure.html
 .monorepo/
 screens/.cache/
-screens/dist/
 studio/dist/
 
 assets/posts/generated/

@@ -4,7 +4,7 @@ App screens rendered from the real app source, for videos, decks and static ads.
 
 ## How it works
 
-`pnpm run screens` bundles every `mobile/*.screen.tsx` with esbuild, mounts it in headless Chrome at 402×874 and writes to `dist/` (gitignored):
+`pnpm run screens` bundles every `mobile/*.screen.tsx` with esbuild, mounts it in headless Chrome at 402×874 and writes to `dist/` (committed; CI owns it):
 
 - `assets/screens/html/<id>--<state>.html`: static markup, one file per state.
 - `assets/screens/screens.css`: Tailwind compiled with the app's own `tailwind.config.js`, scoped under `.vms`, no transitions.
@@ -71,7 +71,9 @@ Every screen's `meta` sets `audience`: `paciente`, `medico` or `empresa`. `journ
 
 ## Staying current
 
-`pnpm run sync:monorepo` moves `.monorepo` to the latest `hml` (ref in `monorepo.json`), regenerates brand colours and rebuilds screens. `screens.lock.json` records the hash of every app file each screen bundles; when the app changed under a screen the build says so. Compare the new shot, re-check videos that use the screen, then `pnpm run screens --stamp <id>`.
+The `screens` GitHub Action keeps `dist/` current: every hour it compares `hml` with `monorepo.lock`, and on a move (or a push touching `screens/`, or a manual run) it fetches the monorepo, regenerates brand colours, runs the full build on macOS and commits `dist/`, `screens.lock.json`, `monorepo.lock` and the brand files. A screen that fails keeps its previous shots and gets `stale: true` in `manifest.json`; the run is marked failed so the dev sees it. Run it by hand with `gh workflow run screens.yml` (add `-f force=true` to rebuild without an `hml` move).
+
+Locally, `pnpm run screens <id>` previews a screen you are writing; push the `.screen.tsx` and CI builds the committed version. `pnpm run sync:monorepo` does the CI job on your machine when you need it now. `screens.lock.json` records the hash of every app file each screen bundles; when the app changed under a screen the build says so (`changed` in the manifest). Compare the new shot, re-check videos that use the screen, then `pnpm run screens --stamp <id>`.
 
 ## Limits
 

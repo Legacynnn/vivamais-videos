@@ -40,11 +40,11 @@ fi
 say "Instalando dependências (raiz + studio + remotion)"
 pnpm install
 
-say "Baixando o monorepo (versão do monorepo.lock) e gerando cores e telas do app"
+say "Baixando o código do app (versão do monorepo.lock); as telas já vêm prontas no repo"
 if ! pnpm run setup:monorepo; then
   echo
   if [ -d .monorepo/.git ]; then
-    echo "Alguma tela do app não gerou (veja acima). O Studio abre mesmo assim."
+    echo "Algo falhou ao preparar o código do app (veja acima). O Studio abre mesmo assim."
   else
     echo "Não deu pra baixar o monorepo. Confira o acesso a gitlab.com/vivamais-ai/vivamais-monorepo"
     echo "(glab auth login, respondendo Yes para autenticar o git) e rode: pnpm run setup:monorepo"

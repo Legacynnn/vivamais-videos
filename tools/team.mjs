@@ -106,6 +106,9 @@ function stage(n, path) {
   return r.status === 0 ? r.stdout : null;
 }
 
+const generated = (path) =>
+  ["monorepo.lock", "screens/screens.lock.json", "pnpm-lock.yaml", "brand/tokens.css", "brand/app-ui.css"].includes(path) || path.startsWith("screens/dist/");
+
 function resolveConflicts() {
   const conflicted = must("diff", "--name-only", "--diff-filter=U").split("\n").filter(Boolean);
   const kept = [];
@@ -113,7 +116,7 @@ function resolveConflicts() {
   for (const path of conflicted) {
     const mine = stage(2, path);
     const theirs = stage(3, path);
-    if (path === "monorepo.lock" || path === "screens/screens.lock.json" || path === "pnpm-lock.yaml") {
+    if (generated(path)) {
       must("checkout", "--theirs", "--", path);
       pin = true;
     } else if (/^posts\/[^/]+\.json$/.test(path) && mine && theirs) {
@@ -159,8 +162,8 @@ function afterPull(before, after, forcePin) {
     if (!pnpm(["install"], "Instalando o que mudou nas dependências")) notes.push("A instalação de dependências falhou; chame o dev.");
     else notes.push("Dependências atualizadas: feche e abra o Studio de novo se algo parecer estranho.");
   }
-  if (forcePin || touched.some((p) => p === "monorepo.lock" || p === "monorepo.json" || (p.startsWith("screens/") && !p.startsWith("screens/dist")))) {
-    if (!pnpm(["run", "setup:monorepo"], "Gerando as telas do app na versão da equipe (leva alguns minutos)")) notes.push("Algumas telas do app não geraram; o resto funciona.");
+  if (forcePin || touched.some((p) => p === "monorepo.lock" || p === "monorepo.json")) {
+    if (!pnpm(["run", "setup:monorepo"], "Atualizando o código do app usado pelo Studio")) notes.push("Não consegui baixar o código do app (UI web e Tokens podem ficar desatualizados); as telas já vieram prontas.");
   } else if (touched.some((p) => p.startsWith("brand/"))) {
     pnpm(["run", "sync:brand"], "Atualizando a marca");
   }
@@ -211,11 +214,12 @@ function monorepoState() {
   const local = existsSync(join(root, ".monorepo/.git")) ? run("git", ["-C", join(root, ".monorepo"), "rev-parse", "HEAD"], { quiet: true }).out : null;
   const remote = run("git", ["ls-remote", config.url, `refs/heads/${config.ref}`], { quiet: true, timeout: 20000 });
   const head = remote.ok ? remote.out.split(/\s+/)[0] : null;
-  const built = existsSync(join(root, "screens/dist/manifest.json"));
   return {
     ref: config.ref,
     date: lock?.date ?? null,
-    local: Boolean(lock && local === lock.sha && built),
+    sha: lock?.sha ?? null,
+    local: existsSync(join(root, "screens/dist/manifest.json")),
+    fetched: Boolean(lock && local === lock.sha),
     latest: head ? head === lock?.sha : null,
   };
 }
@@ -240,17 +244,20 @@ export function status() {
 }
 
 function screens() {
+  const got = pull();
+  const notes = [...got.notes];
   const state = monorepoState();
-  if (!state.local) {
-    if (!pnpm(["run", "setup:monorepo"], "Gerando as telas do app na versão da equipe (leva alguns minutos)")) return { notes: ["Algumas telas do app não geraram; o resto funciona."] };
-    pnpm(["run", "sync"], "Copiando telas para vídeos e decks");
-    return { notes: ["Telas do app geradas na versão da equipe."] };
+  if (!state.fetched && !pnpm(["run", "setup:monorepo"], "Atualizando o código do app usado pelo Studio")) {
+    notes.push("Não consegui baixar o código do app (UI web e Tokens podem ficar desatualizados); as telas funcionam.");
   }
-  if (state.latest === false) {
-    if (!pnpm(["run", "sync:monorepo"], `Baixando o app mais novo (${config.ref}) e gerando as telas (leva alguns minutos)`)) return { notes: ["Algumas telas do app não geraram; o resto funciona."] };
-    return { notes: ["Telas atualizadas com o app mais novo. Clique em Enviar para a equipe receber também."] };
-  }
-  return { notes: ["As telas do app já estão em dia."] };
+  if (state.latest !== false) return { ...got, notes: [...notes, "As telas do app já estão em dia."] };
+  const asked = run("gh", ["workflow", "run", "screens.yml", "-f", "force=false"], { quiet: true, timeout: 20000 }).ok;
+  notes.push(
+    asked
+      ? "O app tem versão nova. Pedi para o GitHub gerar as telas; em uns 10 minutos clique em Buscar para recebê-las."
+      : "O app tem versão nova. O GitHub gera as telas sozinho a cada hora; clique em Buscar mais tarde."
+  );
+  return { ...got, notes };
 }
 
 const actions = {
@@ -279,7 +286,7 @@ if (isMain) {
     else if (action === "status") {
       say(result.mine.length ? `Suas mudanças ainda não enviadas: ${result.mine.join(", ")}` : "Tudo seu já foi enviado.");
       say(result.behind ? `${result.behind} novidade(s) da equipe:\n  ${result.incoming.join("\n  ")}` : "Nenhuma novidade da equipe.");
-      say(`Telas do app (${result.monorepo.ref} ${result.monorepo.date}): ${!result.monorepo.local ? "precisam ser geradas" : result.monorepo.latest === false ? "há versão mais nova do app" : "em dia"}`);
+      say(`Telas do app (${result.monorepo.ref} ${result.monorepo.date}): ${!result.monorepo.local ? "faltando, clique em Buscar" : result.monorepo.latest === false ? "o app tem versão mais nova; o GitHub gera em até 1h" : "em dia"}`);
     } else for (const note of [...(result.notes ?? []), ...(result.kept ?? []).map((k) => `Guardei sua versão também: ${k}`)]) say(note);
   } catch (error) {
     const message = error instanceof Friendly ? error.message : `Algo deu errado: ${String(error.message ?? error).split("\n")[0]}`;

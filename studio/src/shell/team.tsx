@@ -11,7 +11,7 @@ type Status = {
   mine?: string[];
   behind?: number;
   incoming?: string[];
-  monorepo?: { ref: string; date: string | null; local: boolean; latest: boolean | null };
+  monorepo?: { ref: string; date: string | null; local: boolean; fetched: boolean; latest: boolean | null };
 };
 
 type Action = "buscar" | "enviar" | "telas";
@@ -182,7 +182,7 @@ export function TeamPanel() {
   const mine = status?.mine ?? [];
   const behind = status?.behind ?? 0;
   const mono = status?.monorepo;
-  const screensNeed = mono ? !mono.local || mono.latest === false : false;
+  const screensNeed = mono ? !mono.local || !mono.fetched || mono.latest === false : false;
   const failed = status && status.ok === false;
 
   return (
@@ -215,8 +215,8 @@ export function TeamPanel() {
           {mono ? (
             <Row
               label="Telas do app"
-              value={!mono.local ? "gerar" : mono.latest === false ? "versão nova" : `em dia · ${date(mono.date)}`}
-              tone={screensNeed ? "warn" : "ok"}
+              value={!mono.local ? "faltando" : mono.latest === false ? "nova a caminho" : `em dia · ${date(mono.date)}`}
+              tone={!mono.local ? "warn" : mono.latest === false ? "idle" : "ok"}
               title={`App ${mono.ref} de ${date(mono.date)}`}
             />
           ) : null}
@@ -241,8 +241,8 @@ export function TeamPanel() {
           {screensNeed ? (
             <ActionButton
               icon={<DeviceMobile />}
-              label={!mono?.local ? "Gerar telas do app" : "Atualizar telas do app"}
-              title="Baixa o app mais novo e refaz as telas dos mockups"
+              label="Atualizar telas do app"
+              title="Traz as telas prontas que o GitHub gerou do app mais novo"
               onClick={() => void start("telas")}
             />
           ) : null}

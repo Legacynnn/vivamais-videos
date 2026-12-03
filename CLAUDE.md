@@ -1,11 +1,11 @@
 # Viva Mais media
 
-Brand, videos, and presentations for Viva Mais. Standalone repo linked to the product monorepo: `pnpm run sync:monorepo` fetches `hml` (ref in `monorepo.json`) into `.monorepo/` (gitignored, pinned in `monorepo.lock`), regenerates brand colours from `packages/theme`, and rebuilds the screen library. `pnpm run monorepo:status` says whether the pin is behind.
+Brand, videos, and presentations for Viva Mais. Standalone repo linked to the product monorepo. The `screens` GitHub Action (`.github/workflows/screens.yml`, macOS runner, hourly check plus on push to `screens/`) moves the pin to the latest `hml` (ref in `monorepo.json`, pin in `monorepo.lock`), regenerates brand colours from `packages/theme`, rebuilds the screen library and commits `screens/dist`, so a pull is all anyone needs for current screens and colours. `.monorepo/` (gitignored) is only the app source for the Studio's UI web and Tokens pages and for agents reading `CONTEXT.md`/`DESIGN.md`: `pnpm run setup:monorepo` fetches the pinned commit. `pnpm run sync:monorepo` does the whole CI job locally (dev only, then commit). A SessionStart hook (`tools/agent-brief.mjs`) tells agents how fresh the screens are.
 
 ## Layout
 
 - `brand/` — single source of truth for the brand: `tokens.json` (palette, gradients, fonts, radii, eases), generated `tokens.css`, `app-ui.css` (app tokens, only for mimicking app UI), `fonts/`, `logos/`, `frame.md` (design + motion spec), `formats.json`.
-- `screens/` — app screens rendered from the real app source in `.monorepo`, with fixtures; output in `screens/dist` (markup, CSS, stills, gallery). Read `screens/README.md` before adding or using a screen.
+- `screens/` — app screens rendered from the real app source in `.monorepo`, with fixtures; output in `screens/dist` (markup, CSS, stills, gallery), committed by CI; never hand-edit it. Read `screens/README.md` before adding or using a screen.
 - `assets/` — shared media library (app illustrations and icons, doctor portraits, personas, footage). One copy each; videos list what they use in `assets.json`.
 - `videos/` — HyperFrames projects: `ads/`, `tutorials/`, `clips/`, plus `kit/`, `capture/`, `templates/`. Read `videos/CLAUDE.md` before touching any video.
 - `presentations/` — static HTML decks (apresentação + proposta), not HyperFrames. Read `presentations/README.md` before editing a deck.
@@ -17,7 +17,7 @@ Package manager: the root, `studio/` and `remotion/` are one pnpm workspace (`pn
 
 ## Team
 
-Two people use this repo locally, one dev and one non-dev. `pnpm run equipe [status|buscar|enviar|telas]` is the sync both the Studio's Equipe panel and you use: `buscar` merges the remote (same-post conflicts keep both, the local one as `<id>-minha-versao`) and runs install/screens/sync when needed, `enviar` commits everything, pulls and pushes, `telas` regenerates or bumps the app screens. When someone asks to save, send, or get updates, run it instead of raw git, and answer non-devs in plain pt-BR. `Abrir Studio.command` is their launcher.
+Two people use this repo locally, one dev and one non-dev. `pnpm run equipe [status|buscar|enviar|telas]` is the sync both the Studio's Equipe panel and you use: `buscar` merges the remote (same-post conflicts keep both, the local one as `<id>-minha-versao`) and runs install/app-source fetch/sync when needed, `enviar` commits everything, pulls and pushes, `telas` pulls the CI-built screens and asks the Action to run when `hml` moved. Conflicts on `screens/dist` and generated brand files take the remote side. When someone asks to save, send, or get updates, run it instead of raw git, and answer non-devs in plain pt-BR. `Abrir Studio.command` is their launcher.
 
 ## Making videos
 

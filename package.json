@@ -9,7 +9,7 @@
     "sync:brand": "node tools/sync-brand.mjs && node tools/sync.mjs",
     "sync:monorepo": "node tools/sync-monorepo.mjs && node tools/sync-brand.mjs && node screens/build.mjs && node tools/sync.mjs",
     "monorepo:status": "node tools/sync-monorepo.mjs --status",
-    "setup:monorepo": "node tools/sync-monorepo.mjs --locked && node tools/sync-brand.mjs && node screens/build.mjs",
+    "setup:monorepo": "node tools/sync-monorepo.mjs --locked && node tools/sync-brand.mjs",
     "screens": "node screens/build.mjs",
     "screens:list": "node tools/screens-list.mjs",
     "equipe": "node tools/team.mjs",

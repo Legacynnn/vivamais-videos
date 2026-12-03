@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [{ "type": "command", "command": "PATH=\"$PATH:/usr/local/bin:/opt/homebrew/bin:$(ls -d \"$HOME\"/.nvm/versions/node/*/bin 2>/dev/null | tail -1)\" node \"$CLAUDE_PROJECT_DIR/tools/agent-brief.mjs\"", "timeout": 15 }]
+      }
+    ]
+  }
+}
