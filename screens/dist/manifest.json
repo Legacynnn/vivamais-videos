@@ -1,0 +1,849 @@
+{
+  "account-type": {
+    "audience": "paciente",
+    "title": "Tipo de conta",
+    "route": "(auth)/account-type",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 15,
+    "changed": false
+  },
+  "ai-chat-duvida": {
+    "audience": "paciente",
+    "title": "Super Inteligência · dúvida",
+    "route": "(client)/ai-chat",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "answer"
+    ],
+    "sources": 120,
+    "changed": false
+  },
+  "ai-chat": {
+    "audience": "paciente",
+    "title": "Super Inteligência",
+    "route": "(client)/ai-chat",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "empty",
+      "answer",
+      "summary",
+      "cardio"
+    ],
+    "sources": 120,
+    "changed": false
+  },
+  "anamnese-fill": {
+    "audience": "paciente",
+    "title": "Anamnese da consulta",
+    "route": "(client)/anamnese/fill/[responseId]",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "symptom",
+      "since",
+      "pain",
+      "health",
+      "sent"
+    ],
+    "sources": 134,
+    "changed": false
+  },
+  "call-chat": {
+    "audience": "paciente",
+    "title": "Chat durante a chamada",
+    "route": "(client)/video-call/[consultationId]",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "button",
+      "open",
+      "picker",
+      "photo",
+      "pdf",
+      "rafael-open",
+      "rafael-photo"
+    ],
+    "sources": 110,
+    "changed": false
+  },
+  "client-home-company": {
+    "audience": "paciente",
+    "title": "Início do colaborador",
+    "route": "(client)/(tabs)/index",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "loading"
+    ],
+    "sources": 229,
+    "changed": false
+  },
+  "client-home-specialties": {
+    "audience": "paciente",
+    "title": "Início com especialidades",
+    "route": "(client)/(tabs)/index",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 229,
+    "changed": false
+  },
+  "client-home": {
+    "audience": "paciente",
+    "title": "Início do paciente",
+    "route": "(client)/(tabs)/index",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "video",
+      "helena",
+      "empty"
+    ],
+    "sources": 229,
+    "changed": false
+  },
+  "consult-chat": {
+    "audience": "paciente",
+    "title": "Consulta por chat",
+    "route": "(client)/chat/[consultationId]",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "m1",
+      "typing",
+      "m2",
+      "m3",
+      "m4",
+      "full"
+    ],
+    "sources": 119,
+    "changed": false
+  },
+  "consultation-record": {
+    "audience": "paciente",
+    "title": "Registro da consulta",
+    "route": "(client)/post-consultation (registro)",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "transcript",
+      "summary",
+      "documents"
+    ],
+    "sources": 39,
+    "changed": false
+  },
+  "doctor-agenda": {
+    "title": "Agenda",
+    "route": "(doctor)/(tabs)/consultas/index",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "calendar",
+      "list"
+    ],
+    "sources": 125,
+    "changed": false
+  },
+  "doctor-ai-chat": {
+    "title": "Chat com a IA",
+    "route": "(doctor)/ai-chat",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "empty",
+      "answer"
+    ],
+    "sources": 120,
+    "changed": false
+  },
+  "doctor-assistente": {
+    "title": "Assistente",
+    "route": "(doctor)/(tabs)/assistente",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 82,
+    "changed": false
+  },
+  "doctor-calendar": {
+    "title": "Calendário do médico",
+    "route": "(client)/doctor/[id]/calendar",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "open",
+      "picked",
+      "preco-open",
+      "preco-picked"
+    ],
+    "sources": 130,
+    "changed": false
+  },
+  "doctor-client-details": {
+    "title": "Detalhes da consulta",
+    "route": "(doctor)/client-details",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "agendada",
+      "concluida"
+    ],
+    "sources": 163,
+    "changed": false
+  },
+  "doctor-consultation-completed": {
+    "title": "Consulta concluída",
+    "route": "(doctor)/consultation/completed",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 187,
+    "changed": false
+  },
+  "doctor-dashboard": {
+    "title": "Início do médico",
+    "route": "(doctor)/(tabs)/dashboard",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 207,
+    "changed": false
+  },
+  "doctor-documents-history": {
+    "title": "Histórico de documentos",
+    "route": "(doctor)/documents-history",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 90,
+    "changed": false
+  },
+  "doctor-faturamento": {
+    "title": "Faturamento",
+    "route": "(doctor)/(tabs)/faturamento/index",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 88,
+    "changed": false
+  },
+  "doctor-history": {
+    "title": "Histórico do paciente",
+    "route": "(doctor)/medical-record/history",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 116,
+    "changed": false
+  },
+  "doctor-patient-detail": {
+    "title": "Paciente",
+    "route": "(doctor)/patients/[id]",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 110,
+    "changed": false
+  },
+  "doctor-patients": {
+    "title": "Pacientes",
+    "route": "(doctor)/patients/index",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 75,
+    "changed": false
+  },
+  "doctor-perfil": {
+    "title": "Perfil do médico",
+    "route": "(doctor)/(tabs)/perfil/index",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 116,
+    "changed": false
+  },
+  "doctor-profile": {
+    "title": "Perfil do médico",
+    "route": "(client)/doctor/[id]",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "day",
+      "day-tarde",
+      "slot",
+      "preco-default",
+      "preco-day",
+      "preco-day-tarde",
+      "preco-slot"
+    ],
+    "sources": 125,
+    "changed": false
+  },
+  "doctor-renewals": {
+    "title": "Renovações",
+    "route": "(doctor)/renewals",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 86,
+    "changed": false
+  },
+  "doctor-shift-patient": {
+    "title": "Paciente do plantão",
+    "route": "(doctor)/plantao/patient-detail",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 86,
+    "changed": false
+  },
+  "doctor-shift-summary": {
+    "title": "Resumo do plantão",
+    "route": "(doctor)/plantao/summary",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 75,
+    "changed": false
+  },
+  "doctor-shift": {
+    "title": "Plantão do médico",
+    "route": "(doctor)/plantao/index",
+    "audience": "medico",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "lobby",
+      "queue",
+      "in-progress",
+      "empty"
+    ],
+    "sources": 112,
+    "changed": false
+  },
+  "health-profile": {
+    "audience": "paciente",
+    "title": "Ficha de saúde",
+    "route": "(client)/health-profile",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 99,
+    "changed": false
+  },
+  "kit-buttons": {
+    "title": "Kit · Botões",
+    "route": "kit/buttons",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 10,
+    "changed": false
+  },
+  "kit-feedback": {
+    "title": "Kit · Feedback",
+    "route": "kit/feedback",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 13,
+    "changed": false
+  },
+  "kit-fields": {
+    "title": "Kit · Campos",
+    "route": "kit/fields",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 7,
+    "changed": false
+  },
+  "kit-headers": {
+    "title": "Kit · Cabeçalhos",
+    "route": "kit/headers",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 10,
+    "changed": false
+  },
+  "kit-identity": {
+    "title": "Kit · Identidade",
+    "route": "kit/identity",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 45,
+    "changed": false
+  },
+  "kit-selection": {
+    "title": "Kit · Seleção",
+    "route": "kit/selection",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 13,
+    "changed": false
+  },
+  "my-plan": {
+    "audience": "paciente",
+    "title": "Meu plano",
+    "route": "(client)/plans",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "company"
+    ],
+    "sources": 109,
+    "changed": false
+  },
+  "plantao-anamnese-steps": {
+    "audience": "paciente",
+    "title": "Anamnese do plantão · passos",
+    "route": "(client)/plantao/anamnese",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "since-blank",
+      "where"
+    ],
+    "sources": 134,
+    "changed": false
+  },
+  "plantao-anamnese": {
+    "audience": "paciente",
+    "title": "Anamnese do plantão",
+    "route": "(client)/plantao/anamnese",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "empty",
+      "symptom",
+      "since",
+      "pain",
+      "health",
+      "done"
+    ],
+    "sources": 134,
+    "changed": false
+  },
+  "plantao-called": {
+    "audience": "paciente",
+    "title": "Médico chamou",
+    "route": "(client)/plantao/queue",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "reading",
+      "calling"
+    ],
+    "sources": 246,
+    "changed": false
+  },
+  "plantao-checkout": {
+    "audience": "paciente",
+    "title": "Checkout do plantão",
+    "route": "(client)/plantao/checkout",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "credit"
+    ],
+    "sources": 145,
+    "changed": false
+  },
+  "plantao-hub": {
+    "audience": "paciente",
+    "title": "Plantão",
+    "route": "(client)/(tabs)/plantao",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "video",
+      "chat"
+    ],
+    "sources": 120,
+    "changed": false
+  },
+  "plantao-pay": {
+    "audience": "paciente",
+    "title": "Pagamento do plantão",
+    "route": "(client)/plantao/pay",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "credit"
+    ],
+    "sources": 187,
+    "changed": false
+  },
+  "plantao-queue-countdown": {
+    "audience": "paciente",
+    "title": "Fila do plantão · 2º",
+    "route": "(client)/plantao/queue",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "position-2"
+    ],
+    "sources": 246,
+    "changed": false
+  },
+  "plantao-queue": {
+    "audience": "paciente",
+    "title": "Fila do plantão",
+    "route": "(client)/plantao/queue",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "position-4",
+      "position-3",
+      "position-1"
+    ],
+    "sources": 246,
+    "changed": false
+  },
+  "plantao-success": {
+    "audience": "paciente",
+    "title": "Plantão confirmado",
+    "route": "(client)/plantao/success",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 74,
+    "changed": false
+  },
+  "post-consultation": {
+    "audience": "paciente",
+    "title": "Pós-consulta",
+    "route": "(client)/post-consultation",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "preparing",
+      "ready"
+    ],
+    "sources": 135,
+    "changed": false
+  },
+  "search-benefit": {
+    "audience": "paciente",
+    "title": "Busca por benefício",
+    "route": "(client)/search?benefit_id",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "especialistas",
+      "preco"
+    ],
+    "sources": 274,
+    "changed": false
+  },
+  "search-filters": {
+    "audience": "paciente",
+    "title": "Filtros da busca",
+    "route": "(client)/search-filters",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "set"
+    ],
+    "sources": 274,
+    "changed": false
+  },
+  "search-results": {
+    "audience": "paciente",
+    "title": "Buscar médicos",
+    "route": "(client)/search",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "loading",
+      "clinica",
+      "cardio",
+      "cardio-filtered"
+    ],
+    "sources": 274,
+    "changed": false
+  },
+  "signin": {
+    "audience": "paciente",
+    "title": "Entrar",
+    "route": "(auth)/signin",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "filled"
+    ],
+    "sources": 44,
+    "changed": false
+  },
+  "specialty-picker": {
+    "audience": "paciente",
+    "title": "Especialidade e formato",
+    "route": "(client)/search-specialty",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "open",
+      "cardio"
+    ],
+    "sources": 274,
+    "changed": false
+  },
+  "video-call": {
+    "audience": "paciente",
+    "title": "Consulta por vídeo",
+    "route": "(client)/video-call/[consultationId]",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "in-call"
+    ],
+    "sources": 153,
+    "changed": false
+  },
+  "agendamentos": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Agendar consulta",
+    "route": "painel-empresarial/agendamentos/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "pessoa",
+      "medicos"
+    ],
+    "sources": 90,
+    "changed": false
+  },
+  "alertas-saude": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Alertas de saúde",
+    "route": "painel-empresarial/alertas/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 62,
+    "changed": false
+  },
+  "colaboradores": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Colaboradores",
+    "route": "painel-empresarial/funcionarios/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 75,
+    "changed": false
+  },
+  "creditos": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Créditos",
+    "route": "painel-empresarial/creditos/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "consumo",
+      "configuracao",
+      "faturas"
+    ],
+    "sources": 97,
+    "changed": false
+  },
+  "dependentes": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Dependentes",
+    "route": "painel-empresarial/dependentes/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 71,
+    "changed": false
+  },
+  "grupos-assinatura": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Grupos de assinatura",
+    "route": "painel-empresarial/grupos-assinatura/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 98,
+    "changed": false
+  },
+  "painel-empresa": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Painel da empresa",
+    "route": "painel-empresarial/home/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 93,
+    "changed": false
+  },
+  "pesquisas-nr1": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Pesquisas NR-1",
+    "route": "painel-empresarial/pesquisas-nr1/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 64,
+    "changed": false
+  },
+  "relatorios": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Relatórios",
+    "route": "painel-empresarial/relatorios/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 73,
+    "changed": false
+  }
+}
