@@ -22,8 +22,8 @@
     "states": [
       "answer"
     ],
-    "sources": 120,
-    "changed": false
+    "sources": 134,
+    "changed": true
   },
   "ai-chat": {
     "audience": "paciente",
@@ -38,8 +38,8 @@
       "summary",
       "cardio"
     ],
-    "sources": 120,
-    "changed": false
+    "sources": 134,
+    "changed": true
   },
   "anamnese-fill": {
     "audience": "paciente",
@@ -55,8 +55,8 @@
       "health",
       "sent"
     ],
-    "sources": 134,
-    "changed": false
+    "sources": 136,
+    "changed": true
   },
   "call-chat": {
     "audience": "paciente",
@@ -74,8 +74,8 @@
       "rafael-open",
       "rafael-photo"
     ],
-    "sources": 110,
-    "changed": false
+    "sources": 112,
+    "changed": true
   },
   "client-home-company": {
     "audience": "paciente",
@@ -88,8 +88,8 @@
       "default",
       "loading"
     ],
-    "sources": 229,
-    "changed": false
+    "sources": 235,
+    "changed": true
   },
   "client-home-specialties": {
     "audience": "paciente",
@@ -101,8 +101,8 @@
     "states": [
       "default"
     ],
-    "sources": 229,
-    "changed": false
+    "sources": 235,
+    "changed": true
   },
   "client-home": {
     "audience": "paciente",
@@ -117,8 +117,8 @@
       "helena",
       "empty"
     ],
-    "sources": 229,
-    "changed": false
+    "sources": 235,
+    "changed": true
   },
   "consult-chat": {
     "audience": "paciente",
@@ -135,8 +135,8 @@
       "m4",
       "full"
     ],
-    "sources": 119,
-    "changed": false
+    "sources": 129,
+    "changed": true
   },
   "consultation-record": {
     "audience": "paciente",
@@ -164,8 +164,8 @@
       "calendar",
       "list"
     ],
-    "sources": 125,
-    "changed": false
+    "sources": 127,
+    "changed": true
   },
   "doctor-ai-chat": {
     "title": "Chat com a IA",
@@ -178,8 +178,8 @@
       "empty",
       "answer"
     ],
-    "sources": 120,
-    "changed": false
+    "sources": 134,
+    "changed": true
   },
   "doctor-assistente": {
     "title": "Assistente",
@@ -191,8 +191,8 @@
     "states": [
       "default"
     ],
-    "sources": 82,
-    "changed": false
+    "sources": 92,
+    "changed": true
   },
   "doctor-calendar": {
     "title": "Calendário do médico",
@@ -206,8 +206,8 @@
       "preco-open",
       "preco-picked"
     ],
-    "sources": 130,
-    "changed": false
+    "sources": 132,
+    "changed": true
   },
   "doctor-client-details": {
     "title": "Detalhes da consulta",
@@ -220,8 +220,8 @@
       "agendada",
       "concluida"
     ],
-    "sources": 163,
-    "changed": false
+    "sources": 167,
+    "changed": true
   },
   "doctor-consultation-completed": {
     "title": "Consulta concluída",
@@ -233,8 +233,8 @@
     "states": [
       "default"
     ],
-    "sources": 187,
-    "changed": false
+    "sources": 189,
+    "changed": true
   },
   "doctor-dashboard": {
     "title": "Início do médico",
@@ -246,8 +246,8 @@
     "states": [
       "default"
     ],
-    "sources": 207,
-    "changed": false
+    "sources": 209,
+    "changed": true
   },
   "doctor-documents-history": {
     "title": "Histórico de documentos",
@@ -259,8 +259,8 @@
     "states": [
       "default"
     ],
-    "sources": 90,
-    "changed": false
+    "sources": 92,
+    "changed": true
   },
   "doctor-faturamento": {
     "title": "Faturamento",
@@ -272,8 +272,8 @@
     "states": [
       "default"
     ],
-    "sources": 88,
-    "changed": false
+    "sources": 90,
+    "changed": true
   },
   "doctor-history": {
     "title": "Histórico do paciente",
@@ -285,8 +285,8 @@
     "states": [
       "default"
     ],
-    "sources": 116,
-    "changed": false
+    "sources": 118,
+    "changed": true
   },
   "doctor-patient-detail": {
     "title": "Paciente",
@@ -298,8 +298,8 @@
     "states": [
       "default"
     ],
-    "sources": 110,
-    "changed": false
+    "sources": 3630,
+    "changed": true
   },
   "doctor-patients": {
     "title": "Pacientes",
@@ -311,8 +311,8 @@
     "states": [
       "default"
     ],
-    "sources": 75,
-    "changed": false
+    "sources": 77,
+    "changed": true
   },
   "doctor-perfil": {
     "title": "Perfil do médico",
@@ -324,8 +324,8 @@
     "states": [
       "default"
     ],
-    "sources": 116,
-    "changed": false
+    "sources": 120,
+    "changed": true
   },
   "doctor-profile": {
     "title": "Perfil do médico",
@@ -343,8 +343,8 @@
       "preco-day-tarde",
       "preco-slot"
     ],
-    "sources": 125,
-    "changed": false
+    "sources": 127,
+    "changed": true
   },
   "doctor-renewals": {
     "title": "Renovações",
@@ -356,8 +356,8 @@
     "states": [
       "default"
     ],
-    "sources": 86,
-    "changed": false
+    "sources": 88,
+    "changed": true
   },
   "doctor-shift-patient": {
     "title": "Paciente do plantão",
@@ -369,8 +369,8 @@
     "states": [
       "default"
     ],
-    "sources": 86,
-    "changed": false
+    "sources": 88,
+    "changed": true
   },
   "doctor-shift-summary": {
     "title": "Resumo do plantão",
@@ -382,8 +382,8 @@
     "states": [
       "default"
     ],
-    "sources": 75,
-    "changed": false
+    "sources": 77,
+    "changed": true
   },
   "doctor-shift": {
     "title": "Plantão do médico",
@@ -398,8 +398,8 @@
       "in-progress",
       "empty"
     ],
-    "sources": 112,
-    "changed": false
+    "sources": 114,
+    "changed": true
   },
   "health-profile": {
     "audience": "paciente",
@@ -411,8 +411,8 @@
     "states": [
       "default"
     ],
-    "sources": 99,
-    "changed": false
+    "sources": 3609,
+    "changed": true
   },
   "kit-buttons": {
     "title": "Kit · Botões",
@@ -460,7 +460,7 @@
       "default"
     ],
     "sources": 10,
-    "changed": false
+    "changed": true
   },
   "kit-identity": {
     "title": "Kit · Identidade",
@@ -471,8 +471,8 @@
     "states": [
       "default"
     ],
-    "sources": 45,
-    "changed": false
+    "sources": 47,
+    "changed": true
   },
   "kit-selection": {
     "title": "Kit · Seleção",
@@ -484,7 +484,7 @@
       "default"
     ],
     "sources": 13,
-    "changed": false
+    "changed": true
   },
   "my-plan": {
     "audience": "paciente",
@@ -496,8 +496,8 @@
     "states": [
       "company"
     ],
-    "sources": 109,
-    "changed": false
+    "sources": 121,
+    "changed": true
   },
   "plantao-anamnese-steps": {
     "audience": "paciente",
@@ -510,8 +510,8 @@
       "since-blank",
       "where"
     ],
-    "sources": 134,
-    "changed": false
+    "sources": 136,
+    "changed": true
   },
   "plantao-anamnese": {
     "audience": "paciente",
@@ -528,8 +528,8 @@
       "health",
       "done"
     ],
-    "sources": 134,
-    "changed": false
+    "sources": 136,
+    "changed": true
   },
   "plantao-called": {
     "audience": "paciente",
@@ -542,8 +542,8 @@
       "reading",
       "calling"
     ],
-    "sources": 246,
-    "changed": false
+    "sources": 260,
+    "changed": true
   },
   "plantao-checkout": {
     "audience": "paciente",
@@ -556,8 +556,8 @@
       "default",
       "credit"
     ],
-    "sources": 145,
-    "changed": false
+    "sources": 174,
+    "changed": true
   },
   "plantao-hub": {
     "audience": "paciente",
@@ -570,8 +570,8 @@
       "video",
       "chat"
     ],
-    "sources": 120,
-    "changed": false
+    "sources": 125,
+    "changed": true
   },
   "plantao-pay": {
     "audience": "paciente",
@@ -583,8 +583,8 @@
     "states": [
       "credit"
     ],
-    "sources": 187,
-    "changed": false
+    "sources": 209,
+    "changed": true
   },
   "plantao-queue-countdown": {
     "audience": "paciente",
@@ -596,8 +596,8 @@
     "states": [
       "position-2"
     ],
-    "sources": 246,
-    "changed": false
+    "sources": 260,
+    "changed": true
   },
   "plantao-queue": {
     "audience": "paciente",
@@ -611,8 +611,8 @@
       "position-3",
       "position-1"
     ],
-    "sources": 246,
-    "changed": false
+    "sources": 260,
+    "changed": true
   },
   "plantao-success": {
     "audience": "paciente",
@@ -624,8 +624,8 @@
     "states": [
       "default"
     ],
-    "sources": 74,
-    "changed": false
+    "sources": 76,
+    "changed": true
   },
   "post-consultation": {
     "audience": "paciente",
@@ -638,8 +638,8 @@
       "preparing",
       "ready"
     ],
-    "sources": 135,
-    "changed": false
+    "sources": 138,
+    "changed": true
   },
   "search-benefit": {
     "audience": "paciente",
@@ -652,8 +652,8 @@
       "especialistas",
       "preco"
     ],
-    "sources": 274,
-    "changed": false
+    "sources": 280,
+    "changed": true
   },
   "search-filters": {
     "audience": "paciente",
@@ -666,8 +666,8 @@
       "default",
       "set"
     ],
-    "sources": 274,
-    "changed": false
+    "sources": 280,
+    "changed": true
   },
   "search-results": {
     "audience": "paciente",
@@ -682,8 +682,8 @@
       "cardio",
       "cardio-filtered"
     ],
-    "sources": 274,
-    "changed": false
+    "sources": 280,
+    "changed": true
   },
   "signin": {
     "audience": "paciente",
@@ -697,7 +697,7 @@
       "filled"
     ],
     "sources": 44,
-    "changed": false
+    "changed": true
   },
   "specialty-picker": {
     "audience": "paciente",
@@ -710,8 +710,8 @@
       "open",
       "cardio"
     ],
-    "sources": 274,
-    "changed": false
+    "sources": 280,
+    "changed": true
   },
   "video-call": {
     "audience": "paciente",
@@ -723,8 +723,8 @@
     "states": [
       "in-call"
     ],
-    "sources": 153,
-    "changed": false
+    "sources": 155,
+    "changed": true
   },
   "agendamentos": {
     "audience": "empresa",
@@ -738,7 +738,7 @@
       "medicos"
     ],
     "sources": 90,
-    "changed": false
+    "changed": true
   },
   "alertas-saude": {
     "audience": "empresa",
@@ -751,7 +751,7 @@
       "default"
     ],
     "sources": 62,
-    "changed": false
+    "changed": true
   },
   "colaboradores": {
     "audience": "empresa",
@@ -764,7 +764,7 @@
       "default"
     ],
     "sources": 75,
-    "changed": false
+    "changed": true
   },
   "creditos": {
     "audience": "empresa",
@@ -779,7 +779,7 @@
       "faturas"
     ],
     "sources": 97,
-    "changed": false
+    "changed": true
   },
   "dependentes": {
     "audience": "empresa",
@@ -792,7 +792,7 @@
       "default"
     ],
     "sources": 71,
-    "changed": false
+    "changed": true
   },
   "grupos-assinatura": {
     "audience": "empresa",
@@ -805,7 +805,7 @@
       "default"
     ],
     "sources": 98,
-    "changed": false
+    "changed": true
   },
   "painel-empresa": {
     "audience": "empresa",
@@ -818,7 +818,7 @@
       "default"
     ],
     "sources": 93,
-    "changed": false
+    "changed": true
   },
   "pesquisas-nr1": {
     "audience": "empresa",
@@ -831,7 +831,7 @@
       "default"
     ],
     "sources": 64,
-    "changed": false
+    "changed": true
   },
   "relatorios": {
     "audience": "empresa",
@@ -844,6 +844,6 @@
       "default"
     ],
     "sources": 73,
-    "changed": false
+    "changed": true
   }
 }
