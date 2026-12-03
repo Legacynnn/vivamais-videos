@@ -8,6 +8,7 @@ import { defineConfig } from "vite";
 import { postsApi } from "./scripts/posts.mjs";
 import { referencesApi } from "./scripts/references.mjs";
 import { teamApi } from "./scripts/team.mjs";
+import { videosApi } from "./scripts/videos.mjs";
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const monorepo = here("../.monorepo/packages");
@@ -40,9 +41,10 @@ function screenAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi()],
+  plugins: [videosApi(), react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi()],
   resolve: {
     alias: [
+      { find: "@vm-remotion/registry", replacement: here("../remotion/src/registry.ts") },
       { find: "@/", replacement: `${here("./src")}/` },
       { find: "@brand/", replacement: `${here("../brand")}/` },
       { find: "@monorepo/", replacement: `${monorepo}/` },
@@ -55,13 +57,13 @@ export default defineConfig({
       { find: "@screens/", replacement: `${here("../screens/dist")}/` },
       { find: "storybook/test", replacement: here("./src/monorepo/storybook-test.ts") },
     ],
-    dedupe: ["react", "react-dom"],
+    dedupe: ["react", "react-dom", "remotion", "@remotion/player", "@remotion/transitions", "@remotion/google-fonts"],
   },
   build: {
     rollupOptions: {
-      input: { main: here("./index.html"), frame: here("./frame.html"), render: here("./render.html") },
+      input: { main: here("./index.html"), frame: here("./frame.html"), render: here("./render.html"), video: here("./video.html") },
     },
   },
-  optimizeDeps: { entries: ["index.html", "frame.html", "render.html"] },
+  optimizeDeps: { entries: ["index.html", "frame.html", "render.html", "video.html"] },
   server: { port: 4610, fs: { allow: [here("..")] } },
 });

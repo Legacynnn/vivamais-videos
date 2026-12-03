@@ -35,6 +35,9 @@
     "@radix-ui/react-slot": "^1.5.0",
     "@radix-ui/react-tabs": "^1.2.1",
     "@radix-ui/react-tooltip": "^1.4.1",
+    "@remotion/google-fonts": "4.0.540",
+    "@remotion/player": "4.0.540",
+    "@remotion/transitions": "4.0.540",
     "@stylexjs/stylex": "^0.19.2",
     "@tiptap/core": "^3.32.0",
     "@tiptap/extensions": "^3.32.0",
@@ -54,6 +57,7 @@
     "react-hook-form": "^7.92.0",
     "react-resizable-panels": "^4.10.0",
     "recharts": "^3.11.0",
+    "remotion": "4.0.540",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
     "zod": "^4.6.7"

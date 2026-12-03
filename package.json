@@ -25,7 +25,9 @@
     "imagine": "node tools/imagine.mjs",
     "ref": "node tools/ref.mjs",
     "remotion": "pnpm --dir remotion dev",
-    "remotion:render": "pnpm --dir remotion render"
+    "remotion:render": "pnpm --dir remotion render",
+    "video:comentarios": "node remotion/scripts/comments.mjs",
+    "video:capas": "node remotion/scripts/posters.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^7.0.5",

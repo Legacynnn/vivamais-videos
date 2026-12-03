@@ -1,0 +1,10 @@
+import type { ComponentType } from "react";
+type Any = ComponentType<any>;
+export const ActiveFilterChips: Any, CategoryChips: Any, Chip: Any, SkeletonBox: Any, DoctorRow: Any, SearchHeader: Any, Text: Any;
+export const BRAND: any, SURFACE: any, THEMES: any;
+export const formatBRLLabel: (n: number) => string;
+export const SpecialtyPickerScreen: Any, pickerStates: any, getSpecialtyImage: (ref: { name?: string; icon?: string }) => any;
+export const HomeScreen: Any, MyPlanScreen: Any, SearchResultsScreen: Any, DoctorProfileScreen: Any, AnamneseFillScreen: Any, VideoCallScreen: Any;
+export const homeStates: any, myPlanStates: any, searchStates: any, profileStates: any, anamneseStates: any, callStates: any, searchQueries: any, anaAnamnese: any;
+export const today: string, tomorrow: string;
+export const photos: Record<string, string>;

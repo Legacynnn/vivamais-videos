@@ -186,6 +186,15 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.4.1
         version: 1.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@remotion/google-fonts':
+        specifier: 4.0.540
+        version: 4.0.540(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@remotion/player':
+        specifier: 4.0.540
+        version: 4.0.540(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@remotion/transitions':
+        specifier: 4.0.540
+        version: 4.0.540(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@stylexjs/stylex':
         specifier: ^0.19.2
         version: 0.19.2
@@ -243,6 +252,9 @@ importers:
       recharts:
         specifier: ^3.11.0
         version: 3.11.1(@types/react@19.3.0)(react-dom@19.2.0(react@19.2.0))(react-is@19.3.1)(react@19.2.0)(redux@5.0.1)
+      remotion:
+        specifier: 4.0.540
+        version: 4.0.540(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       sonner:
         specifier: ^2.0.7
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)

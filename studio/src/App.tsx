@@ -17,6 +17,7 @@ import { MobileKitPage, WebKitPage } from "@/pages/kit";
 import { LibraryPage } from "@/posts/library-page";
 import { ReferencesPage } from "@/references/page";
 import { TokensPage } from "@/pages/tokens";
+import { VideosPage } from "@/videos/page";
 
 const GROUPS: NavGroup[] = [
   { label: "Marca", items: [{ id: "showcase", label: "Showcase", icon: <Shapes /> }] },
@@ -37,7 +38,7 @@ const GROUPS: NavGroup[] = [
     ],
   },
   { label: "Inspiração", items: [{ id: "references", label: "Referências", icon: <BookmarksSimple />, ready: true }] },
-  { label: "Motion", items: [{ id: "videos", label: "Vídeos", icon: <FilmSlate /> }] },
+  { label: "Motion", items: [{ id: "videos", label: "Vídeos", icon: <FilmSlate />, ready: true }] },
 ];
 
 const PAGES: Record<string, () => React.JSX.Element> = {
@@ -46,10 +47,11 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   mobile: MobileKitPage,
   library: LibraryPage,
   references: ReferencesPage,
+  videos: VideosPage,
 };
 
 function readHash(): string {
-  const id = window.location.hash.replace(/^#\/?/, "") || "tokens";
+  const id = window.location.hash.replace(/^#\/?/, "").split("/")[0] || "tokens";
   return ["posts", "sequences", "covers"].includes(id) ? "library" : id;
 }
 

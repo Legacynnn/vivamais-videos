@@ -6,11 +6,19 @@ const REF = /vm:([a-z0-9][a-z0-9-]*)\/([A-Za-z0-9_-]+)(?:\/([A-Za-z0-9_-]+))?/g;
 
 const args = process.argv.slice(2);
 const json = args.includes("--json");
-const input = args.filter((a) => a !== "--json").join(" ") || (process.stdin.isTTY ? "" : readFileSync(0, "utf8"));
+const raw = args.filter((a) => a !== "--json").join(" ") || (process.stdin.isTTY ? "" : readFileSync(0, "utf8"));
+const VIDEO = /vm:video\/[\w.-]+(?:@\d+|#c\w+)?/g;
+const videos = raw.match(VIDEO) ?? [];
+if (videos.length) {
+  const { describeRef } = await import("../remotion/scripts/comments.mjs");
+  for (const v of videos) console.log(describeRef(v));
+}
+const input = raw.replace(VIDEO, "");
 const refs = [...input.matchAll(REF)];
 
+if (!refs.length && videos.length) process.exit(0);
 if (!refs.length) {
-  console.error("usage: pnpm run ref vm:<doc>/<frame>[/<layer>] [--json]");
+  console.error("usage: pnpm run ref vm:<doc>/<frame>[/<layer>] | vm:video/<id>[@frame|#comment] [--json]");
   process.exit(1);
 }
 
