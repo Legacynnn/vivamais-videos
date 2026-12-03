@@ -32,6 +32,18 @@ export function formatGroup(doc: PostDoc): FormatFilter {
   return "post";
 }
 
+export type DocAudience = NonNullable<PostDoc["audience"]>;
+
+export const DOC_AUDIENCES: { id: DocAudience; label: string; note: string }[] = [
+  { id: "paciente", label: "Paciente", note: "Peças para quem usa o app: plantão, Viva, receita, família" },
+  { id: "medico", label: "Médico", note: "Peças para médicos que atendem pela Viva Mais" },
+  { id: "empresa", label: "Empresa", note: "Peças B2B: RH, benefício da equipe, painel da empresa" },
+];
+
+export function audienceOfDoc(doc: PostDoc): DocAudience {
+  return doc.audience ?? ((doc.topics ?? []).includes("Empresas") ? "empresa" : "paciente");
+}
+
 export function styleOf(doc: PostDoc): string {
   return doc.style ?? FALLBACK_STYLE;
 }

@@ -11,13 +11,14 @@ import { IconButton, MiniSelect } from "./props";
 import { useFocusMode } from "@/shell/focus";
 import { photos, screens } from "./library";
 import { cloneWithIds, findLayer, isTopLevel, mapLayers, slugify, uid, walk, type Frame, type Kind, type Layer, type Override, type PostDoc } from "./model";
-import { BENEFITS, benefitLayer } from "./presets";
-import { STYLES, TOPICS, cloneFrame } from "./catalog";
+import { BENEFITS, FRAME_PRESETS, TEXTURES, benefitLayer, textureLayer } from "./presets";
+import { DOC_AUDIENCES, STYLES, TOPICS, audienceOfDoc, cloneFrame, type DocAudience } from "./catalog";
+import { AudienceContext } from "./audience-context";
 import { place, type Placement } from "./render";
 import { api, pickExportFolder, saveExport, type usePosts } from "./store";
 import { referencesApi } from "@/references/store";
 
-const PLACE_KEYS = new Set(["x", "y", "w", "h", "rotate", "hidden"]);
+const PLACE_KEYS = new Set(["x", "y", "w", "h", "rotate", "hidden", "scale"]);
 
 function readPref(key: string, fallback: string): string {
   try {
@@ -141,7 +142,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
   const layer = frame && selection?.layer ? findLayer(frame.layers, selection.layer) : undefined;
   const topLevel = !!(frame && layer && isTopLevel(frame, layer.id));
   const overrides = native ? undefined : doc?.overrides?.[format.id];
-  const placement = frame && layer && topLevel && doc ? place(layer, size, doc.base, overrides?.[layer.id]) : undefined;
+  const placement = frame && layer && topLevel && doc ? place(layer, size, doc.base, overrides?.[layer.id], frame.layers) : undefined;
 
   React.useEffect(() => writePref(prefKey, format.id), [prefKey, format.id]);
   React.useEffect(() => {
@@ -184,7 +185,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
       const keys = Object.keys(patch);
       if (!native && keys.length && keys.every((k) => PLACE_KEYS.has(k))) {
         const forFormat = { ...(d.overrides?.[format.id] ?? {}) };
-        forFormat[layerId] = { ...place(l, size, d.base, forFormat[layerId]), ...(patch as Override) };
+        forFormat[layerId] = { ...place(l, size, d.base, forFormat[layerId], owner?.layers), ...(patch as Override) };
         return { ...d, overrides: { ...d.overrides, [format.id]: forFormat } };
       }
       return { ...d, frames: d.frames.map((f) => (f.id === frameId ? { ...f, layers: mapLayers(f.layers, (x) => (x.id === layerId ? ({ ...x, ...patch } as Layer) : x)) } : f)) };
@@ -388,6 +389,17 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     setSelection({ frame: frame.id, layer: made.id });
   }
 
+  function addLayers(made: Layer[], aboveBackground = false) {
+    if (!frame || !made.length) return;
+    updateFrame(frame.id, (f) => {
+      if (!aboveBackground) return { ...f, layers: [...f.layers, ...made] };
+      const bg = backgroundLayer(f);
+      const index = bg ? f.layers.indexOf(bg) + 1 + (f.layers[f.layers.indexOf(bg) + 1]?.type === "screen" ? 1 : 0) : 0;
+      return { ...f, layers: [...f.layers.slice(0, index), ...made, ...f.layers.slice(index)] };
+    });
+    setSelection({ frame: frame.id, layer: made[made.length - 1].id });
+  }
+
   function reorderLayer(fromId: string, toId: string, pos: "above" | "below") {
     if (!frame || fromId === toId) return;
     updateFrame(frame.id, (f) => {
@@ -439,7 +451,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
   }
 
   const ids = selectedIds(selection);
-  const placeOf = (l: Layer) => place(l, size, doc.base, overrides?.[l.id]);
+  const placeOf = (l: Layer) => place(l, size, doc.base, overrides?.[l.id], frame?.layers);
   const keyState = React.useRef({ frame, layer, doc, placement, topLevel, ids });
   keyState.current = { frame, layer, doc, placement, topLevel, ids };
 
@@ -524,6 +536,12 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     <Panel title={KIND_LABEL[kind]} className="max-h-full w-[300px]">
       <PanelSection title={doc.name} description={doc.source ? `Base: ${doc.source}` : undefined} {...fold("doc")}>
         <TextInput name="Nome" value={doc.name} commitOnBlur onValueChange={(name) => commit({ ...doc, name })} />
+        <Select
+          name="Público"
+          value={audienceOfDoc(doc)}
+          onValueChange={(audience) => commit({ ...doc, audience: audience as DocAudience })}
+          options={DOC_AUDIENCES.map((a) => ({ label: a.label, value: a.id }))}
+        />
         <Select
           name="Estilo"
           value={doc.style ?? ""}
@@ -691,6 +709,24 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
           }}
           options={[{ label: "+ Benefício flutuante…", value: "" }, ...BENEFITS.map((b) => ({ label: b.label, value: b.label }))]}
         />
+        <MiniSelect
+          label="Inserir moldura"
+          value=""
+          onChange={(label) => {
+            const preset = FRAME_PRESETS.find((x) => x.label === label);
+            if (preset) addLayers(preset.build(doc.base));
+          }}
+          options={[{ label: "+ Moldura…", value: "" }, ...FRAME_PRESETS.map((p) => ({ label: p.label, value: p.label }))]}
+        />
+        <MiniSelect
+          label="Inserir textura"
+          value=""
+          onChange={(label) => {
+            const texture = TEXTURES.find((x) => x.label === label);
+            if (texture) addLayers([textureLayer(texture, doc.base)], true);
+          }}
+          options={[{ label: "+ Textura…", value: "" }, ...TEXTURES.map((t) => ({ label: t.label, value: t.label }))]}
+        />
       </div>
       <div
         className="flex min-h-0 flex-col gap-px overflow-y-auto border-t border-[color:color-mix(in_oklab,var(--border)_8%,transparent)] px-1.5 py-1.5"
@@ -725,6 +761,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
   const artboard = { width: size.width * frames.length + FRAME_GAP * (frames.length - 1), height: size.height, label: `${doc.id}-${format.id}-${frames.length}-${size.width}` };
 
   return (
+    <AudienceContext.Provider value={audienceOfDoc(doc)}>
     <Workspace
       artboard={artboard}
       panel={panel}
@@ -751,5 +788,6 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
           onTransform={(f, l, patch) => updateLayer(f, l, patch, false)}
         />
     </Workspace>
+    </AudienceContext.Provider>
   );
 }

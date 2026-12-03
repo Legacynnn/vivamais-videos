@@ -1,4 +1,5 @@
 import * as React from "react";
+import { AudienceContext } from "./audience-context";
 import { createPortal } from "react-dom";
 import { CaretLeft, CaretRight, MagnifyingGlass, SquaresFour, X } from "@phosphor-icons/react";
 import { cn } from "@/ui/lib/utils";
@@ -58,11 +59,18 @@ function Browser({ value, device, onChange, onClose, anchor }: { value: string; 
   const journeys = screenJourneys.filter((j) => j.flows.some((f) => f.device === device)).map((j) => ({ ...j, flows: j.flows.filter((f) => f.device === device) }));
   const audiences = AUDIENCES.map((a) => ({ ...a, count: journeys.filter((j) => j.audience === a.id).reduce((n, j) => n + j.flows.length, 0) }));
   const current = screenFlow(value);
+  const docAudience = React.useContext(AudienceContext);
   const [audience, setAudience] = React.useState<Audience>(() =>
-    current && current.device === device ? current.audience : (audiences.find((a) => a.count)?.id ?? "paciente"),
+    docAudience && audiences.some((a) => a.id === docAudience && a.count)
+      ? docAudience
+      : current && current.device === device
+        ? current.audience
+        : (audiences.find((a) => a.count)?.id ?? "paciente"),
   );
   const visible = journeys.filter((j) => j.audience === audience);
-  const [flowId, setFlowId] = React.useState<string | undefined>(() => (current && current.device === device ? current.id : visible[0]?.flows[0]?.id));
+  const [flowId, setFlowId] = React.useState<string | undefined>(() =>
+    current && current.device === device && current.audience === audience ? current.id : visible[0]?.flows[0]?.id,
+  );
   const flows = journeys.flatMap((j) => j.flows);
   const flow = flows.find((f) => f.id === flowId && f.audience === audience) ?? visible[0]?.flows[0];
   const q = query.trim().toLowerCase();

@@ -73,10 +73,9 @@ export async function exportPost(id, origin, format, frameId, layerIds) {
     await page.goto(`${origin}/render.html?id=${encodeURIComponent(id)}&format=${encodeURIComponent(fmt)}${only}`, { waitUntil: "networkidle0" });
     await page.waitForFunction("window.__postReady === true", { timeout: 30000 });
     if (errors.length) throw new Error(errors.join("\n"));
-    const size = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
-    await page.setViewport({ width: Math.ceil(size.width), height: Math.ceil(size.height), deviceScaleFactor: SUPERSAMPLE });
-
     if (layerIds) {
+      const size = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
+      await page.setViewport({ width: Math.ceil(size.width), height: Math.ceil(size.height), deviceScaleFactor: SUPERSAMPLE });
       const frameLayers = doc.frames.find((f) => f.id === frameId)?.layers ?? [];
       const pads = Object.fromEntries(
         layerIds.map((lid) => {
@@ -112,18 +111,23 @@ export async function exportPost(id, origin, format, frameId, layerIds) {
     const frames = await page.$$eval("[data-frame]", (els) =>
       els.map((el) => {
         const r = el.getBoundingClientRect();
-        return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height, slices: Number(el.dataset.slices || 1) };
+        return { id: el.dataset.frame, width: r.width, height: r.height, slices: Number(el.dataset.slices || 1) };
       }),
     );
 
     const files = [];
     let n = 1;
     for (const [i, box] of frames.entries()) {
-      const width = box.width / box.slices;
+      const width = Math.round(box.width / box.slices);
+      const height = Math.round(box.height);
       for (let s = 0; s < box.slices; s++) {
+        await page.setViewport({ width, height, deviceScaleFactor: SUPERSAMPLE });
+        await page.goto(`${origin}/render.html?id=${encodeURIComponent(id)}&format=${encodeURIComponent(fmt)}&frame=${encodeURIComponent(box.id)}&slice=${s}`, { waitUntil: "networkidle0" });
+        await page.waitForFunction("window.__postReady === true", { timeout: 30000 });
+        if (errors.length) throw new Error(errors.join("\n"));
         const label = box.slices > 1 ? `parte-${s + 1}` : slug(doc.frames[i].name);
         const file = join(out, `${String(n++).padStart(2, "0")}-${label}.png`);
-        const shot = await page.screenshot({ clip: { x: box.x + s * width, y: box.y, width, height: box.height } });
+        const shot = await page.screenshot({ clip: { x: 0, y: 0, width, height } });
         writeFileSync(file, downsample(Buffer.from(shot), SUPERSAMPLE));
         files.push(resolve(file).slice(root.length));
       }

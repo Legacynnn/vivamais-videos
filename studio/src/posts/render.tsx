@@ -2,8 +2,9 @@ import * as React from "react";
 import { fonts, logos, scales } from "@/brand";
 import type { ChipLayer, Frame, ImageLayer, Layer, PhoneLayer, ScreenLayer } from "./model";
 import { assetUrl, isDesktopScreen, screenUrl } from "./library";
-import { cssColor } from "./tokens";
+import { cssColor, isPaint } from "./tokens";
 import { PhotoScreen, photoHasScreen, quadBounds } from "./photo-screen";
+import { autoSized, frameLayout, legacyPlace, setMeasured, type Placement } from "./reflow";
 
 const INK = scales.ink["900"];
 const BODY = scales.ink["600"];
@@ -199,7 +200,8 @@ function resolveUrls(style: Record<string, string | number> | undefined): React.
   if (!style) return undefined;
   const out: Record<string, string | number> = {};
   for (const [k, v] of Object.entries(style)) {
-    out[k] = typeof v === "string" && v.includes("url(") ? v.replace(/url\((["']?)([^)"']+)\1\)/g, (_m, _q, path) => `url("${assetUrl(path)}")`) : v;
+    const resolved = typeof v === "string" && v.includes("{") ? cssColor(v) : v;
+    out[k] = typeof resolved === "string" && resolved.includes("url(") ? resolved.replace(/url\((["']?)([^)"']+)\1\)/g, (_m, _q, path) => `url("${assetUrl(path)}")`) : resolved;
   }
   return out as React.CSSProperties;
 }
@@ -300,7 +302,7 @@ function LayerContent({ layer }: { layer: Layer }) {
             fontWeight: layer.weight ?? (layer.font === "display" ? 500 : 400),
             lineHeight: `${layer.leading ?? Math.round(layer.size * (layer.font === "display" ? 1 : 1.35))}px`,
             letterSpacing: `${layer.tracking ?? (layer.font === "display" ? -0.045 : 0)}em`,
-            color: cssColor(layer.color),
+            ...textPaint(layer.color),
             textAlign: layer.align,
             textTransform: layer.upper ? "uppercase" : undefined,
           }}
@@ -333,13 +335,26 @@ function LayerContent({ layer }: { layer: Layer }) {
   }
 }
 
+function textPaint(color: string): React.CSSProperties {
+  if (!isPaint(color)) return { color: cssColor(color), WebkitTextFillColor: cssColor(color) };
+  return {
+    color: "transparent",
+    backgroundImage: cssColor(color),
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    WebkitBoxDecorationBreak: "clone",
+    boxDecorationBreak: "clone",
+  };
+}
+
 function RunsOrEdit({ layer }: { layer: Extract<Layer, { type: "text" }> }) {
   const { active } = React.useContext(EditContext);
   if (active) return <Edit layerId={layer.id} field="text" value={layer.text} />;
   return (
     <>
       {layer.runs!.map((run, i) => (
-        <span key={i} style={run.style?.color ? { ...resolveUrls(run.style), color: cssColor(String(run.style.color)) } : resolveUrls(run.style)}>
+        <span key={i} style={run.style?.color ? { ...resolveUrls(run.style), ...textPaint(String(run.style.color)) } : resolveUrls(run.style)}>
           {run.text}
         </span>
       ))}
@@ -414,41 +429,16 @@ function NestedLayer({ layer }: { layer: Layer }) {
   );
 }
 
-export type Placement = { x: number; y: number; w?: number; h?: number; rotate?: number; hidden?: boolean };
-
-const TALLER_TOP_SHARE = 0.43;
+export type { Placement } from "./reflow";
 
 export function place(
   layer: Layer,
   frame: { width: number; height: number },
   base: { width: number; height: number },
   override?: Partial<Placement>,
+  layers?: Layer[],
 ): Placement {
-  if (layer.fill) return { x: 0, y: 0, w: frame.width, h: frame.height, rotate: layer.rotate, hidden: override?.hidden ?? layer.hidden };
-  const delta = frame.height - base.height;
-  const dx = (frame.width - base.width) / 2;
-  if (delta > 0) {
-    const lift = Math.round(delta * TALLER_TOP_SHARE);
-    const top = layer.y <= 0;
-    const bottom = layer.h !== undefined && layer.y + layer.h >= base.height - 2;
-    const y = top ? layer.y : layer.y + lift;
-    const h = layer.h === undefined ? undefined : layer.h + (top ? lift : 0) + (bottom ? delta - lift : 0);
-    return { x: layer.x + (frame.width === base.width ? 0 : dx), y, w: layer.w, h, rotate: layer.rotate, hidden: layer.hidden, ...override };
-  }
-  const anchor = layer.anchor ?? "top";
-  const touchesBottom = layer.h !== undefined && layer.y + layer.h >= base.height - 2;
-  const touchesTop = layer.y <= 0;
-  const shift = touchesBottom && !touchesTop
-    ? delta
-    : touchesTop
-      ? 0
-      : anchor === "top"
-        ? delta > 0 ? delta * 0.3 : 0
-        : anchor === "bottom"
-          ? delta > 0 ? delta * 0.55 : delta
-          : delta / 2;
-  const stretch = touchesTop && touchesBottom && layer.h !== undefined ? layer.h + delta : layer.h;
-  const auto = { x: layer.x + (frame.width === base.width ? 0 : dx), y: Math.round(layer.y + shift), w: layer.w, h: stretch, rotate: layer.rotate, hidden: layer.hidden };
+  const auto = (layers && frameLayout(layers, frame, base).get(layer.id)) ?? legacyPlace(layer, frame, base);
   return { ...auto, ...override };
 }
 
@@ -490,7 +480,7 @@ export function LayerView({
         rotate: placement.rotate ? `${placement.rotate}deg` : undefined,
         transformOrigin: "0 0",
         opacity: layer.type === "screen" ? undefined : layer.opacity,
-        scale: layer.scale && layer.scale !== 1 ? String(layer.scale) : undefined,
+        scale: (placement.scale ?? layer.scale) && (placement.scale ?? layer.scale) !== 1 ? String(placement.scale ?? layer.scale) : undefined,
         ...geometryFree(resolveUrls(layer.style), placement),
         ...layerFilter(layer),
         ...(layer.type === "image" && (layer.style?.borderRadius || layer.blur) ? { overflow: "hidden" } : {}),
@@ -519,8 +509,31 @@ export function FrameView({
   overrides?: Record<string, Partial<Placement>>;
   renderLayer?: (layer: Layer, placement: Placement) => React.ReactNode;
 }) {
+  const root = React.useRef<HTMLDivElement>(null);
+  const [, bump] = React.useReducer((n: number) => n + 1, 0);
+  const reflows = width === base.width && height !== base.height;
+  React.useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const measure = () => {
+      let changed = false;
+      for (const layer of frame.layers) {
+        if (!autoSized(layer) || layer.hidden) continue;
+        const node = el.querySelector<HTMLElement>(`:scope > [data-layer="${layer.id}"]`);
+        if (node && setMeasured(layer, node.offsetHeight) && reflows) changed = true;
+      }
+      if (changed) bump();
+    };
+    measure();
+    let live = true;
+    document.fonts.ready.then(() => live && measure());
+    return () => {
+      live = false;
+    };
+  });
   return (
     <div
+      ref={root}
       data-frame-view=""
       className="relative overflow-hidden"
       style={{ width, height, background: cssColor(frame.background), WebkitFontSmoothing: "antialiased", fontFamily: TEXT }}
@@ -529,7 +542,7 @@ export function FrameView({
         if (layer.type === "screen") {
           const photo = frame.layers.find((l) => l.id === layer.photo);
           if (!photo || photo.type !== "image" || photo.hidden) return null;
-          const pp = place(photo, { width, height }, base, overrides?.[photo.id]);
+          const pp = place(photo, { width, height }, base, overrides?.[photo.id], frame.layers);
           const box = { x: pp.x, y: pp.y, w: pp.w ?? width, h: pp.h ?? height, rotate: pp.rotate };
           const bounds = quadBounds(photo, box);
           if (!bounds || layer.hidden) return null;
@@ -541,7 +554,7 @@ export function FrameView({
             </React.Fragment>
           );
         }
-        const placement = place(layer, { width, height }, base, overrides?.[layer.id]);
+        const placement = place(layer, { width, height }, base, overrides?.[layer.id], frame.layers);
         return renderLayer ? renderLayer(layer, placement) : <LayerView key={layer.id} layer={layer} placement={placement} />;
       })}
     </div>

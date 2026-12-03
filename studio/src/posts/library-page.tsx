@@ -2,7 +2,7 @@ import * as React from "react";
 import { ArrowLeft, MagnifyingGlass, Plus, X } from "@phosphor-icons/react";
 import { cn } from "@/ui/lib/utils";
 import { FORMATS, FORMAT_BY_ID, frameSize } from "./formats";
-import { FALLBACK_STYLE, FORMAT_FILTERS, STYLES, TOPICS, canJoin, formatGroup, groupByStyle, joinDocs, styleOf, type FormatFilter } from "./catalog";
+import { DOC_AUDIENCES, FALLBACK_STYLE, FORMAT_FILTERS, STYLES, TOPICS, audienceOfDoc, canJoin, formatGroup, groupByStyle, joinDocs, styleOf, type DocAudience, type FormatFilter } from "./catalog";
 import { PostsEditor } from "./editor";
 import { slugify, type PostDoc } from "./model";
 import { blankFrames } from "./presets";
@@ -189,6 +189,7 @@ export function LibraryPage() {
   const store = usePosts();
   const { docs, put } = store;
   const [openId, setOpenId] = React.useState(() => readPref("open", ""));
+  const [aud, setAud] = React.useState(() => readPref("audience", "") as DocAudience | "");
   const [folder, setFolder] = React.useState(() => readPref("folder", ""));
   const [query, setQuery] = React.useState("");
   const [formatFilter, setFormatFilter] = React.useState<FormatFilter>(() => readPref("format", "all") as FormatFilter);
@@ -197,15 +198,22 @@ export function LibraryPage() {
 
   React.useEffect(() => writePref("open", openId), [openId]);
   React.useEffect(() => writePref("folder", folder), [folder]);
+  React.useEffect(() => writePref("audience", aud), [aud]);
+  React.useEffect(() => {
+    if (!aud && folder) setFolder("");
+  }, [aud, folder]);
   React.useEffect(() => writePref("format", formatFilter), [formatFilter]);
 
-  const all = React.useMemo(() => docs ?? [], [docs]);
-  const open = all.find((d) => d.id === openId);
+  const every = React.useMemo(() => docs ?? [], [docs]);
+  const open = every.find((d) => d.id === openId);
+  const audLabel = DOC_AUDIENCES.find((a) => a.id === aud)?.label ?? "";
+  const all = React.useMemo(() => (aud ? every.filter((d) => audienceOfDoc(d) === aud) : every), [every, aud]);
   const folders = React.useMemo(() => {
+    if (!aud) return [];
     const carousels = all.filter(isCarousel);
     const rest = groupByStyle(all.filter((d) => !isCarousel(d)));
     return carousels.length ? ([[CAROUSELS, carousels], ...rest] as [string, PostDoc[]][]) : rest;
-  }, [all]);
+  }, [all, aud]);
   const inFolder = React.useMemo(() => folders.find(([name]) => name === folder)?.[1] ?? [], [folders, folder]);
   const q = query.trim().toLowerCase();
 
@@ -231,12 +239,21 @@ export function LibraryPage() {
       if (picked.length) setPicked([]);
       else if (query) setQuery("");
       else if (folder) setFolder("");
+      else if (aud) setAud("");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, picked.length, query, folder]);
+  }, [open, picked.length, query, folder, aud]);
 
   if (open) return <PostsEditor key={open.id} store={store} doc={open} onOpen={setOpenId} onClose={() => setOpenId("")} />;
+
+  function enterAudience(next: DocAudience) {
+    setAud(next);
+    setFolder("");
+    setTopic(null);
+    setQuery("");
+    setFormatFilter("all");
+  }
 
   function enter(name: string) {
     setFolder(name);
@@ -250,13 +267,13 @@ export function LibraryPage() {
     const base = { width: format.width, height: format.height };
     const id = uniqueId(all, `${format.id}-nova-peca`);
     const style = folder && folder !== FALLBACK_STYLE && folder !== CAROUSELS ? folder : STYLES[0].id;
-    put({ id, name: "Nova peça", kind: format.kind, format: format.id, style, topics: [], base, frames: blankFrames(format, base), updatedAt: "" });
+    put({ id, name: "Nova peça", kind: format.kind, format: format.id, style, audience: aud || "paciente", topics: [], base, frames: blankFrames(format, base), updatedAt: "" });
     setOpenId(id);
   }
 
   function join() {
     const id = uniqueId(all, "seq-carrossel-montado");
-    put(joinDocs(selected, id, "Carrossel · Montado"));
+    put({ ...joinDocs(selected, id, "Carrossel · Montado"), audience: aud || audienceOfDoc(selected[0]) });
     setPicked([]);
     setOpenId(id);
   }
@@ -274,21 +291,25 @@ export function LibraryPage() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-8 py-10 pr-10 pl-[264px]">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-2">
-            {folder ? (
-              <button type="button" onClick={() => setFolder("")} className={cn("flex w-fit cursor-pointer items-center gap-1.5 text-[12.5px] hover:text-[color:var(--foreground)]", muted)}>
+            {aud ? (
+              <button type="button" onClick={() => (folder ? setFolder("") : setAud(""))} className={cn("flex w-fit cursor-pointer items-center gap-1.5 text-[12.5px] hover:text-[color:var(--foreground)]", muted)}>
                 <ArrowLeft className="size-3.5" />
-                Biblioteca
+                {folder ? `Biblioteca · ${audLabel}` : "Biblioteca"}
               </button>
             ) : (
-              <span className={cn("text-[12.5px]", muted)}>{all.length} peças em {folders.length} pastas</span>
+              <span className={cn("text-[12.5px]", muted)}>{every.length} peças para {DOC_AUDIENCES.length} públicos</span>
             )}
             <h1 className="text-[30px] leading-[34px] font-medium tracking-[-0.02em]" style={{ fontFamily: "Space Grotesk" }}>
-              {folder || "Biblioteca"}
+              {folder || audLabel || "Biblioteca"}
             </h1>
-            {folder ? <p className={cn("max-w-[560px] text-[13px]", muted)}>{styleNote(folder)}</p> : null}
+            {folder ? (
+              <p className={cn("max-w-[560px] text-[13px]", muted)}>{styleNote(folder)}</p>
+            ) : aud ? (
+              <p className={cn("max-w-[560px] text-[13px]", muted)}>{DOC_AUDIENCES.find((a) => a.id === aud)?.note}</p>
+            ) : null}
           </div>
           <div className="flex items-center gap-2">
-            <SearchBox value={query} onChange={setQuery} placeholder={folder ? `Buscar em ${folder}` : "Buscar em todas as peças"} />
+            <SearchBox value={query} onChange={setQuery} placeholder={folder ? `Buscar em ${folder}` : aud ? `Buscar em ${audLabel}` : "Buscar em todas as peças"} />
             <button
               type="button"
               onClick={createBlank}
@@ -336,10 +357,15 @@ export function LibraryPage() {
         ) : (
           <>
             <section className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-x-7 gap-y-10">
-              {folders.map(([name, list], i) => (
-                <FolderCard key={name} name={name} note={styleNote(name)} docs={list} index={i} onOpen={() => enter(name)} />
-              ))}
+              {aud
+                ? folders.map(([name, list], i) => <FolderCard key={name} name={name} note={styleNote(name)} docs={list} index={i} onOpen={() => enter(name)} />)
+                : DOC_AUDIENCES.map((a, i) => (
+                    <FolderCard key={a.id} name={a.label} note={a.note} docs={every.filter((d) => audienceOfDoc(d) === a.id)} index={i} onOpen={() => enterAudience(a.id)} />
+                  ))}
             </section>
+            {aud && !folders.length ? (
+              <p className={cn("py-10 text-center text-[14px]", muted)}>Nenhuma peça para {audLabel.toLowerCase()} ainda. Comece em Nova peça.</p>
+            ) : null}
             {recent.length ? (
               <section className="flex flex-col gap-4">
                 <h2 className="text-[13px] font-medium">Editadas recentemente</h2>
@@ -369,6 +395,19 @@ export function LibraryPage() {
             {STYLES.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.id}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Mudar público"
+            value=""
+            onChange={(e) => e.target.value && selected.forEach((d) => put({ ...d, audience: e.target.value as DocAudience }))}
+            className="h-8 cursor-pointer rounded-lg bg-[color:color-mix(in_oklab,var(--foreground)_6%,transparent)] px-2 text-[12.5px] outline-none [&>option]:bg-[color:var(--background)]"
+          >
+            <option value="">Mover pra público…</option>
+            {DOC_AUDIENCES.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.label}
               </option>
             ))}
           </select>

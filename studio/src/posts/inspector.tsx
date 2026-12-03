@@ -49,7 +49,7 @@ import { ImagePicker, Select, Switch, TextInput, selectedImageOutlineClassName }
 import { gradients, logos, scales } from "@/brand";
 import { cn } from "@/ui/lib/utils";
 import { NumberField, TextAreaField } from "./fields";
-import { tokenRef } from "./tokens";
+import { cssColor, isPaint } from "./tokens";
 import { AddButton, ColorField, EffectRow, IconButton, IconGroup, MiniSelect, RemoveButton, Row, Section, TextField } from "./props";
 import { ScreenPicker } from "./screen-picker";
 import { photoHasScreen } from "./photo-screen";
@@ -280,11 +280,18 @@ const WEIGHTS = [
 ];
 
 const ANCHORS = [
-  { value: "top" as const, label: "Fica no topo" },
-  { value: "center" as const, label: "Fica no centro" },
-  { value: "bottom" as const, label: "Fica na base" },
+  { value: "auto" as const, label: "Acompanha o bloco" },
+  { value: "keep" as const, label: "Acompanha, sem reduzir" },
+  { value: "top" as const, label: "Preso no topo" },
+  { value: "bottom" as const, label: "Preso na base" },
   { value: "fill" as const, label: "Preenche a tela" },
 ];
+
+type AdaptChoice = (typeof ANCHORS)[number]["value"];
+
+const adaptOf = (layer: Layer): AdaptChoice => (layer.fill ? "fill" : (layer.adapt ?? "auto"));
+
+const adaptPatch = (v: AdaptChoice): Partial<Layer> => (v === "fill" ? { fill: true, adapt: undefined } : { fill: undefined, adapt: v === "auto" ? undefined : v });
 
 function measure(id: string): { w: number; h: number } | undefined {
   const el = document.querySelector<HTMLElement>(`[data-frame-view] [data-layer="${id}"]`);
@@ -442,15 +449,15 @@ export function LayerDesign({
             <NumberField name="Giro" label={<ArrowClockwise />} fill={false} min={-180} max={180} step={0.5} unit="°" value={placement.rotate ?? 0} onValueChange={(r) => onPlace({ rotate: r || undefined })} />
             <MiniSelect
               label="Ao mudar de formato"
-              value={layer.fill ? "fill" : (layer.anchor ?? "top")}
+              value={adaptOf(layer)}
               options={ANCHORS}
-              onChange={(v) => onChange(v === "fill" ? { fill: true } : { fill: undefined, anchor: v })}
+              onChange={(v) => onChange(adaptPatch(v))}
             />
           </Row>
         </Section>
       ) : !nested && layer.fill ? (
         <Section title="Posição">
-          <MiniSelect label="Ao mudar de formato" value="fill" options={ANCHORS} onChange={(v) => onChange(v === "fill" ? { fill: true } : { fill: undefined, anchor: v })} />
+          <MiniSelect label="Ao mudar de formato" value="fill" options={ANCHORS} onChange={(v) => onChange(adaptPatch(v))} />
         </Section>
       ) : null}
 
@@ -604,49 +611,19 @@ export function LayerDesign({
 
       {layer.type === "text" ? (
         <Section title="Preenchimento">
-          <ColorField value={layer.color} onChange={(color) => onChange({ color })} />
+          <PaintField value={layer.color} solidDefault="{white}" gradientDefault={gradients["texto-claro"]} onChange={(color) => onChange({ color })} />
           {layer.runs?.some((r) => r.style?.color) ? <p className="text-[11px] opacity-50">Trechos com cor própria mantêm a cor deles.</p> : null}
         </Section>
       ) : null}
 
       {layer.type === "rect" ? (
         <Section title="Preenchimento">
-          {(() => {
-            const bg = String(layer.background ?? layer.style?.backgroundImage ?? layer.style?.backgroundColor ?? "");
-            const solid = /^#[0-9a-f]{6,8}$/i.test(bg) || !!tokenRef(bg);
-            const set = (background: string) => onChange({ background, style: { ...layer.style, backgroundImage: undefined as never, backgroundColor: undefined as never } });
-            return (
-              <>
-                <IconGroup
-                  value={solid || !bg ? "solid" : "gradient"}
-                  onChange={(v) => set(v === "solid" ? "{violet.500}" : gradients[Object.keys(gradients)[0]] ?? bg)}
-                  options={[
-                    { value: "solid", label: "Cor sólida", icon: <Square weight="fill" /> },
-                    { value: "gradient", label: "Gradiente", icon: <SquareHalf weight="fill" /> },
-                  ]}
-                />
-                {solid || !bg ? (
-                  <ColorField value={bg || "#FFFFFF"} onChange={set} />
-                ) : (
-                  <>
-                    <div className="grid grid-cols-6 gap-1">
-                      {Object.entries(gradients).map(([name, g]) => (
-                        <button
-                          key={name}
-                          type="button"
-                          title={name}
-                          onClick={() => set(g)}
-                          className={cn("aspect-square cursor-pointer rounded-[5px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]", bg === g && "ring-2 ring-[color:var(--accent)]")}
-                          style={{ background: g }}
-                        />
-                      ))}
-                    </div>
-                    <TextField label="CSS do preenchimento" mono value={bg} onCommit={set} />
-                  </>
-                )}
-              </>
-            );
-          })()}
+          <PaintField
+            value={String(layer.background ?? layer.style?.backgroundImage ?? layer.style?.backgroundColor ?? "")}
+            solidDefault="{violet.500}"
+            gradientDefault={gradients.selo}
+            onChange={(background) => onChange({ background, style: { ...layer.style, backgroundImage: undefined as never, backgroundColor: undefined as never } })}
+          />
         </Section>
       ) : null}
 
@@ -862,6 +839,41 @@ export function MultiDesign({
           />
         </Row>
       </Section>
+    </>
+  );
+}
+
+function PaintField({ value, solidDefault, gradientDefault, onChange }: { value: string; solidDefault: string; gradientDefault: string; onChange: (value: string) => void }) {
+  const solid = !isPaint(value);
+  return (
+    <>
+      <IconGroup
+        value={solid ? "solid" : "gradient"}
+        onChange={(v) => onChange(v === "solid" ? solidDefault : gradientDefault)}
+        options={[
+          { value: "solid", label: "Cor sólida", icon: <Square weight="fill" /> },
+          { value: "gradient", label: "Gradiente", icon: <SquareHalf weight="fill" /> },
+        ]}
+      />
+      {solid ? (
+        <ColorField value={value || "#FFFFFF"} onChange={onChange} />
+      ) : (
+        <>
+          <div className="grid grid-cols-6 gap-1">
+            {Object.entries(gradients).map(([name, g]) => (
+              <button
+                key={name}
+                type="button"
+                title={name}
+                onClick={() => onChange(g)}
+                className={cn("aspect-square cursor-pointer rounded-[5px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]", value === g && "ring-2 ring-[color:var(--accent)]")}
+                style={{ background: cssColor(g) }}
+              />
+            ))}
+          </div>
+          <TextField label="CSS do preenchimento" mono value={value} onCommit={onChange} />
+        </>
+      )}
     </>
   );
 }

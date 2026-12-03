@@ -200,7 +200,7 @@ export function PostCanvas({
       sx: event.clientX,
       sy: event.clientY,
       items: movable.map((l) => {
-        const p = place(l, size, doc.base, (overrides as Record<string, Override> | undefined)?.[l.id]);
+        const p = place(l, size, doc.base, (overrides as Record<string, Override> | undefined)?.[l.id], frame.layers);
         return { id: l.id, x: p.x, y: p.y };
       }),
       box,
@@ -250,7 +250,7 @@ export function PostCanvas({
   function transformTarget(frame: Frame, layerId: string): TransformTarget | undefined {
     const layer = frame.layers.find((l) => l.id === layerId);
     if (!layer || layer.locked || layer.fill || layer.type === "screen" || editing === layer.id) return;
-    const placement = place(layer, size, doc.base, (overrides as Record<string, Override> | undefined)?.[layer.id]);
+    const placement = place(layer, size, doc.base, (overrides as Record<string, Override> | undefined)?.[layer.id], frame.layers);
     return {
       layer,
       placement,
@@ -401,7 +401,7 @@ function scalePatch(layer: Layer, placement: Placement, k: number): Partial<Laye
     case "logo":
       return { h: Math.round((placement.h ?? 40) * k) };
     default:
-      return { scale: r((layer.scale ?? 1) * k) };
+      return { scale: r((placement.scale ?? layer.scale ?? 1) * k) };
   }
 }
 

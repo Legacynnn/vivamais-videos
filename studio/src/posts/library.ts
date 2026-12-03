@@ -12,6 +12,8 @@ const shotFiles = import.meta.glob("../../../screens/dist/shots/*.png", {
   import: "default",
 }) as Record<string, string>;
 
+import photoAudience from "../../../assets/posts/photo-audience.json";
+
 export type Audience = "paciente" | "medico" | "empresa";
 export type Device = "mobile" | "desktop";
 
@@ -54,6 +56,12 @@ export const AUDIENCES: { id: Audience; label: string }[] = [
   { id: "medico", label: "Médico" },
   { id: "empresa", label: "Empresa" },
 ];
+
+const PHOTO_AUDIENCE = photoAudience as Partial<Record<Audience, string[]>>;
+
+export function photoFits(path: string, audience: Audience): boolean {
+  return audience === "paciente" || (PHOTO_AUDIENCE[audience] ?? []).some((prefix) => path.startsWith(prefix));
+}
 
 export function audienceOf(id: string): Audience {
   const entry = manifest[id];

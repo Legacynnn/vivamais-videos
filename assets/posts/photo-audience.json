@@ -1,0 +1,23 @@
+{
+  "medico": [
+    "assets/people/doctors/",
+    "assets/posts/photos/medica-",
+    "assets/posts/photos/medico-",
+    "assets/posts/photos/retrato-medico-",
+    "assets/posts/photos/ambiente-consultorio"
+  ],
+  "empresa": [
+    "assets/posts/photos/home-office",
+    "assets/posts/photos/uniforme-intervalo",
+    "assets/posts/photos/metro-jovem",
+    "assets/posts/photos/rua-analise",
+    "assets/posts/photos/jovem-viva",
+    "assets/posts/photos/retrato-0",
+    "assets/posts/photos/retrato-janela",
+    "assets/posts/photos/maos-0",
+    "assets/posts/photos/maos-inicio",
+    "assets/posts/photos/maos-jovem-sala",
+    "assets/posts/photos/cozinha-manha",
+    "assets/posts/photos/empresa-"
+  ]
+}

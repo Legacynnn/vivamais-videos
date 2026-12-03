@@ -16,9 +16,14 @@ const colors = flat(Object.entries(tokens.color)).map(([name, value]) => [
   name,
   value.replace(/^\{(\w+)\.(\w+)\}$/, (_, family, step) => `var(--vm-${family}-${step})`),
 ]);
+const refVar = (value) =>
+  value.replace(/\{([\w-]+)(?:\.([\w-]+))?\}(?:\/(\d{1,3}))?/g, (_, family, step, alpha) => {
+    const v = `var(--vm-${family}${step ? `-${step}` : ""})`;
+    return alpha ? `color-mix(in srgb, ${v} ${alpha}%, transparent)` : v;
+  });
 const groups = [vars("vm", colors)].concat(
   ["gradient", "font", "radius", "ease"].map((group) =>
-    vars(`vm-${group === "gradient" ? "grad" : group}`, Object.entries(tokens[group]))
+    vars(`vm-${group === "gradient" ? "grad" : group}`, Object.entries(tokens[group]).map(([name, value]) => [name, refVar(String(value))]))
   )
 );
 writeFileSync(brand("tokens.css"), `${faces}\n\n:root {\n${groups.join("\n")}\n}\n`);

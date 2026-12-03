@@ -2,6 +2,8 @@ export type Style = Record<string, string | number>;
 
 export type Anchor = "top" | "center" | "bottom";
 
+export type Adapt = "top" | "bottom" | "keep";
+
 export type LayerBase = {
   id: string;
   name: string;
@@ -15,6 +17,7 @@ export type LayerBase = {
   locked?: boolean;
   slot?: string;
   anchor?: Anchor;
+  adapt?: Adapt;
   fill?: boolean;
   style?: Style;
   scale?: number;
@@ -102,7 +105,7 @@ export type Frame = { id: string; name: string; background: string; layers: Laye
 
 export type Kind = "post" | "sequence" | "cover";
 
-export type Override = Partial<Pick<LayerBase, "x" | "y" | "w" | "h" | "rotate" | "hidden">>;
+export type Override = Partial<Pick<LayerBase, "x" | "y" | "w" | "h" | "rotate" | "hidden" | "scale">>;
 
 export type PostDoc = {
   id: string;
@@ -113,6 +116,7 @@ export type PostDoc = {
   frames: Frame[];
   overrides?: Record<string, Record<string, Override>>;
   style?: string;
+  audience?: "paciente" | "medico" | "empresa";
   topics?: string[];
   source?: string;
   updatedAt: string;

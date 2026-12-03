@@ -48,9 +48,13 @@ export function makeRef(path: string, alpha = 1): string {
 
 const hex2 = (n: number) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 
+const EMBEDDED = /\{([\w-]+(?:\.[\w-]+)?)\}(?:\/(\d{1,3}))?/g;
+
+export const isPaint = (value: string | undefined): boolean => !!value && value.includes("gradient(");
+
 export function cssColor<T extends string | undefined>(value: T): T {
   const ref = tokenRef(value);
-  if (!ref) return value;
+  if (!ref) return (value && value.includes("{") ? value.replace(EMBEDDED, (m) => (tokenRef(m) ? cssColor(m) : m)) : value) as T;
   const hex = tokenValue(ref.path)!;
   if (ref.alpha >= 1 || !/^#[0-9a-f]{6}$/i.test(hex)) return hex as T;
   return `${hex}${hex2(ref.alpha * 255)}` as T;

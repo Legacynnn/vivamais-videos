@@ -2,7 +2,8 @@ import * as React from "react";
 import { Field, selectedImageOutlineClassName } from "@/ui";
 import { cn } from "@/ui/lib/utils";
 import { gradients } from "@/brand";
-import { people, photos, screens, type LibraryItem } from "./library";
+import { audienceLabel, people, photoFits, photos, screens, type LibraryItem } from "./library";
+import { AudienceContext } from "./audience-context";
 import { SCREEN_PHOTOS, photoHasScreen } from "./photo-screen";
 import { cssColor } from "./tokens";
 import { uid, type Frame, type ImageLayer, type Layer, type ScreenLayer } from "./model";
@@ -35,7 +36,7 @@ export const BACKGROUNDS: Category[] = [
     id: "cor",
     label: "Gradientes e cores",
     items: [
-      ...Object.entries(gradients).map(([name, css]) => ({ value: css, label: name, css })),
+      ...Object.entries(gradients).map(([name, css]) => ({ value: css, label: name, css: cssColor(css) })),
       ...SOLIDS.map(([label, ref]) => ({ value: ref, label: `${label} · token`, css: cssColor(ref) })),
     ],
   },
@@ -129,14 +130,29 @@ function Grid({ items, value, aspect, columns, onPick }: { items: Swatch[]; valu
 }
 
 export function BackgroundPicker({ frame, onChange }: { frame: Frame; onChange: (frame: Frame) => void }) {
+  const audience = React.useContext(AudienceContext);
+  const narrow = !!audience && audience !== "paciente";
+  const [all, setAll] = React.useState(false);
+  const categories = narrow && !all
+    ? BACKGROUNDS.map((c) => (c.id === "cor" ? c : { ...c, items: c.items.filter((i) => photoFits(i.value, audience)) })).filter((c) => c.items.length)
+    : BACKGROUNDS;
   const value = currentBackground(frame);
-  const owner = BACKGROUNDS.find((c) => c.items.some((i) => i.value === value))?.id ?? BACKGROUNDS[0]?.id ?? "";
+  const owner = categories.find((c) => c.items.some((i) => i.value === value))?.id ?? categories[0]?.id ?? "";
   const [tab, setTab] = React.useState(owner);
   React.useEffect(() => setTab(owner), [frame.id]);
-  const category = BACKGROUNDS.find((c) => c.id === tab) ?? BACKGROUNDS[0];
+  const category = categories.find((c) => c.id === tab) ?? categories[0];
   return (
     <Field className="min-w-0 !gap-[10px]">
-      <Chips options={BACKGROUNDS.map((c) => ({ value: c.id, label: `${c.label} ${c.items.length}` }))} value={tab} onChange={setTab} />
+      <Chips options={categories.map((c) => ({ value: c.id, label: `${c.label} ${c.items.length}` }))} value={category?.id ?? ""} onChange={setTab} />
+      {narrow ? (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          className="w-fit cursor-pointer text-[11.5px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)] underline-offset-2 hover:text-[color:var(--foreground)] hover:underline"
+        >
+          {all ? `Só fotos de ${audienceLabel(audience).toLowerCase()}` : "Ver todas as fotos"}
+        </button>
+      ) : null}
       {category ? (
         <Grid
           items={category.items}
