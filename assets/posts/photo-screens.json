@@ -754,5 +754,248 @@
     "radius": 31.0,
     "mask": "assets/posts/screens/uniforme-intervalo.png",
     "v": 1795381876
+  },
+  "assets/posts/photos/medico-home-office-celular.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        808.0,
+        1216.7
+      ],
+      [
+        1018.8,
+        1217.0
+      ],
+      [
+        1019.0,
+        1654.1
+      ],
+      [
+        808.0,
+        1663.7
+      ]
+    ],
+    "radius": 47.1,
+    "mask": "assets/posts/screens/medico-home-office-celular.png",
+    "v": 1796263173
+  },
+  "assets/posts/photos/medica-sofa-cadastro.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        1278.8,
+        902.7
+      ],
+      [
+        1488.7,
+        903.0
+      ],
+      [
+        1481.5,
+        1350.7
+      ],
+      [
+        1271.7,
+        1347.4
+      ]
+    ],
+    "radius": 37.4,
+    "mask": "assets/posts/screens/medica-sofa-cadastro.png",
+    "v": 1796263212
+  },
+  "assets/posts/photos/medica-celular-receita.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        1310.7,
+        1088.2
+      ],
+      [
+        1518.1,
+        1091.3
+      ],
+      [
+        1509.3,
+        1537.8
+      ],
+      [
+        1302.8,
+        1531.9
+      ]
+    ],
+    "radius": 33.5,
+    "mask": "assets/posts/screens/medica-celular-receita.png",
+    "v": 1796264740
+  },
+  "assets/posts/photos/medico-celular-renovacao.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        1092.0,
+        1252.9
+      ],
+      [
+        1314.4,
+        1251.7
+      ],
+      [
+        1312.1,
+        1677.6
+      ],
+      [
+        1092.0,
+        1690.5
+      ]
+    ],
+    "radius": 32.8,
+    "mask": "assets/posts/screens/medico-celular-renovacao.png",
+    "v": 1796264741
+  },
+  "assets/posts/photos/medica-mao-celular-consultorio.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        1070.8,
+        524.9
+      ],
+      [
+        1474.3,
+        521.6
+      ],
+      [
+        1473.2,
+        1424.6
+      ],
+      [
+        1078.2,
+        1428.2
+      ]
+    ],
+    "radius": 50.4,
+    "mask": "assets/posts/screens/medica-mao-celular-consultorio.png",
+    "v": 1796264765
+  },
+  "assets/posts/photos/medica-plantao-selfie.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        400.8,
+        1280.4
+      ],
+      [
+        641.3,
+        1281.1
+      ],
+      [
+        637.1,
+        1774.0
+      ],
+      [
+        397.2,
+        1774.0
+      ]
+    ],
+    "radius": 42.1,
+    "mask": "assets/posts/screens/medica-plantao-selfie.png",
+    "v": 1796264801
+  },
+  "assets/posts/photos/medico-plantao-celular.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        773.1,
+        1090.0
+      ],
+      [
+        1026.5,
+        1090.0
+      ],
+      [
+        1022.7,
+        1624.9
+      ],
+      [
+        770.7,
+        1623.9
+      ]
+    ],
+    "radius": 110.9,
+    "mask": "assets/posts/screens/medico-plantao-celular.png",
+    "v": 1796264801
+  },
+  "assets/posts/photos/medica-sofa-renovacao.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        1384.3,
+        1111.9
+      ],
+      [
+        1595.1,
+        1114.2
+      ],
+      [
+        1589.3,
+        1564.8
+      ],
+      [
+        1379.2,
+        1568.9
+      ]
+    ],
+    "radius": 37.2,
+    "mask": "assets/posts/screens/medica-sofa-renovacao.png",
+    "v": 1796264992
+  },
+  "assets/posts/photos/medica-capa-acompanhamento.jpg": {
+    "size": [
+      1792,
+      2400
+    ],
+    "quad": [
+      [
+        794.2,
+        966.3
+      ],
+      [
+        1000.8,
+        971.3
+      ],
+      [
+        991.9,
+        1410.4
+      ],
+      [
+        785.6,
+        1406.7
+      ]
+    ],
+    "radius": 35.8,
+    "mask": "assets/posts/screens/medica-capa-acompanhamento.png",
+    "v": 1796265044
   }
 }

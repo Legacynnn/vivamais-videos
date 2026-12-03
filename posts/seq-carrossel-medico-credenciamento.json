@@ -1,0 +1,2602 @@
+{
+  "id": "seq-carrossel-medico-credenciamento",
+  "name": "Carrossel · Médico · Credenciamento",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Conteúdo",
+  "audience": "medico",
+  "topics": [
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "mc-f1",
+      "name": "01 Capa",
+      "background": "linear-gradient(160deg, {violet.600} 0%, {violet.800} 100%)",
+      "layers": [
+        {
+          "id": "mc001",
+          "type": "rect",
+          "name": "Forma",
+          "x": 340,
+          "y": -620,
+          "w": 1300,
+          "h": 1300,
+          "background": "{violet.500}/45",
+          "radius": 650,
+          "anchor": "top"
+        },
+        {
+          "id": "mc002",
+          "type": "rect",
+          "name": "Forma",
+          "x": -620,
+          "y": 980,
+          "w": 1300,
+          "h": 1300,
+          "background": "{violet.500}/45",
+          "radius": 650,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mc003",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.18,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mc004",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 180,
+          "h": 46,
+          "anchor": "top"
+        },
+        {
+          "id": "mc005",
+          "type": "text",
+          "name": "Título",
+          "x": 96,
+          "y": 330,
+          "text": "Médico, atender\npela Viva Mais\ncomeça no app.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 900,
+          "weight": 600,
+          "leading": 108,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Médico, atender\npela Viva Mais\n"
+            },
+            {
+              "text": "começa no app.",
+              "style": {
+                "background": "{violet.950}",
+                "padding": "0 16px 4px",
+                "borderRadius": "12px",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc006",
+          "type": "rect",
+          "name": "Barra",
+          "x": 96,
+          "y": 730,
+          "w": 8,
+          "h": 120,
+          "background": "{violet.950}",
+          "radius": 4,
+          "anchor": "top"
+        },
+        {
+          "id": "mc007",
+          "type": "text",
+          "name": "Texto",
+          "x": 128,
+          "y": 724,
+          "text": "O credenciamento tem 4 passos.\nA gente mostra cada um.",
+          "font": "body",
+          "size": 46,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 800,
+          "leading": 54,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "O credenciamento tem "
+            },
+            {
+              "text": "4 passos.\n",
+              "style": {
+                "fontWeight": 700
+              }
+            },
+            {
+              "text": "A gente mostra cada um."
+            }
+          ]
+        },
+        {
+          "id": "mc008",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 96,
+          "y": 1000,
+          "w": 208,
+          "h": 120,
+          "background": "{white}/12",
+          "radius": 22,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/25",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc009",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 118,
+          "y": 1014,
+          "text": "01",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc010",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 118,
+          "y": 1068,
+          "text": "Conta",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 150,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "mc011",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 320,
+          "y": 1000,
+          "w": 208,
+          "h": 120,
+          "background": "{white}/12",
+          "radius": 22,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/25",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc012",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 342,
+          "y": 1014,
+          "text": "02",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc013",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 342,
+          "y": 1068,
+          "text": "Documentos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 150,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "mc014",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 544,
+          "y": 1000,
+          "w": 208,
+          "h": 120,
+          "background": "{white}/12",
+          "radius": 22,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/25",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc015",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 566,
+          "y": 1014,
+          "text": "03",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc016",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 566,
+          "y": 1068,
+          "text": "Conselho",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 150,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "mc017",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 768,
+          "y": 1000,
+          "w": 208,
+          "h": 120,
+          "background": "{white}/12",
+          "radius": 22,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/25",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc018",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 790,
+          "y": 1014,
+          "text": "04",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc019",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 790,
+          "y": 1068,
+          "text": "Revisão",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 150,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "mc020",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1220,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-f2",
+      "name": "02 Conta",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "mc021",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medica-sofa-cadastro.jpg",
+          "x": -470,
+          "y": -300,
+          "w": 1600,
+          "h": 2143,
+          "fit": "cover",
+          "position": "50% 50%",
+          "anchor": "top",
+          "slot": "Foto"
+        },
+        {
+          "id": "mc022",
+          "type": "screen",
+          "name": "Tela na foto",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-perfil--default",
+          "photo": "mc021"
+        },
+        {
+          "id": "mc023",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 300,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {ink.950}/55 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "mc024",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 780,
+          "w": 1080,
+          "h": 570,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {violet.950}/0 0%, {violet.950}/85 45%, {violet.950}/95 100%)"
+          }
+        },
+        {
+          "id": "mc025",
+          "type": "rect",
+          "name": "Progresso 1",
+          "x": 80,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc026",
+          "type": "rect",
+          "name": "Progresso 2",
+          "x": 262,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc027",
+          "type": "rect",
+          "name": "Progresso 3",
+          "x": 444,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc028",
+          "type": "rect",
+          "name": "Progresso 4",
+          "x": 626,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc029",
+          "type": "text",
+          "name": "Progresso · rótulo",
+          "x": 820,
+          "y": 64,
+          "text": "Passo 1 de 4",
+          "font": "body",
+          "size": 26,
+          "color": "{white}/85",
+          "anchor": "top",
+          "w": 180,
+          "weight": 600,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mc030",
+          "type": "text",
+          "name": "Número",
+          "x": 64,
+          "y": 870,
+          "text": "01",
+          "font": "display",
+          "size": 230,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 600,
+          "weight": 600,
+          "leading": 207,
+          "tracking": -0.06
+        },
+        {
+          "id": "mc031",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 1080,
+          "text": "Crie sua conta",
+          "font": "display",
+          "size": 66,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 900,
+          "weight": 600,
+          "leading": 69,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc032",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 1160,
+          "text": "Baixe o app e cadastre-se com seu CRM e sua especialidade.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "bottom",
+          "w": 780,
+          "leading": 40,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Baixe o app e cadastre-se com "
+            },
+            {
+              "text": "seu CRM e sua especialidade.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc033",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1196,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-f3",
+      "name": "03 Documentos",
+      "background": "linear-gradient(160deg, {violet.600} 0%, {violet.800} 100%)",
+      "layers": [
+        {
+          "id": "mc034",
+          "type": "rect",
+          "name": "Forma",
+          "x": 260,
+          "y": 640,
+          "w": 1400,
+          "h": 1400,
+          "background": "{violet.500}/40",
+          "radius": 700,
+          "anchor": "top"
+        },
+        {
+          "id": "mc035",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.18,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mc036",
+          "type": "rect",
+          "name": "Progresso 1",
+          "x": 80,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc037",
+          "type": "rect",
+          "name": "Progresso 2",
+          "x": 262,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc038",
+          "type": "rect",
+          "name": "Progresso 3",
+          "x": 444,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc039",
+          "type": "rect",
+          "name": "Progresso 4",
+          "x": 626,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc040",
+          "type": "text",
+          "name": "Progresso · rótulo",
+          "x": 820,
+          "y": 64,
+          "text": "Passo 2 de 4",
+          "font": "body",
+          "size": 26,
+          "color": "{white}/85",
+          "anchor": "top",
+          "w": 180,
+          "weight": 600,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mc041",
+          "type": "text",
+          "name": "Número",
+          "x": 64,
+          "y": 150,
+          "text": "02",
+          "font": "display",
+          "size": 230,
+          "color": "{white}/30",
+          "anchor": "top",
+          "w": 600,
+          "weight": 600,
+          "leading": 207,
+          "tracking": -0.06
+        },
+        {
+          "id": "mc042",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 360,
+          "text": "Envie seus documentos\ne o certificado.",
+          "font": "display",
+          "size": 74,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 900,
+          "weight": 600,
+          "leading": 80,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Envie seus documentos\n"
+            },
+            {
+              "text": "e o certificado.",
+              "style": {
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc043",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "doctor-perfil--default",
+          "x": 650,
+          "y": 600,
+          "w": 430,
+          "anchor": "top",
+          "rotate": 4
+        },
+        {
+          "id": "mc044",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 600,
+          "w": 560,
+          "h": 170,
+          "background": "{white}/10",
+          "radius": 26,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/22",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc045",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 6h15l9 9v27H13z\"/><path d=\"M28 6v9h9M19 25h12M19 32h12\"/></svg>",
+          "x": 110,
+          "y": 642,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "mc046",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 186,
+          "y": 632,
+          "text": "Documentos",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 430,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc047",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 186,
+          "y": 682,
+          "text": "Enviados pelo app, direto\nno seu perfil.",
+          "font": "body",
+          "size": 25,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 430,
+          "leading": 32,
+          "tracking": 0
+        },
+        {
+          "id": "mc048",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 794,
+          "w": 560,
+          "h": 170,
+          "background": "{white}/10",
+          "radius": 26,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/22",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc049",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"20\" r=\"12\"/><path d=\"M18 30l-4 12 10-5 10 5-4-12M19 20l4 4 7-7\"/></svg>",
+          "x": 110,
+          "y": 836,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "mc050",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 186,
+          "y": 826,
+          "text": "Certificado ICP",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 430,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc051",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 186,
+          "y": 876,
+          "text": "O certificado digital que\nassina seus documentos.",
+          "font": "body",
+          "size": 25,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 430,
+          "leading": 32,
+          "tracking": 0
+        },
+        {
+          "id": "mc052",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 1000,
+          "text": "Tudo vai para a revisão da equipe.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 540,
+          "leading": 38,
+          "tracking": 0
+        },
+        {
+          "id": "mc053",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 80,
+          "y": 1220,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-f4",
+      "name": "04 Conselho",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "mc054",
+          "type": "svg",
+          "name": "Anel",
+          "markup": "<svg viewBox=\"0 0 1000 1000\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"500\" cy=\"500\" r=\"430.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"140\"/></svg>",
+          "x": 640,
+          "y": 1080,
+          "w": 800,
+          "h": 800,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc055",
+          "type": "svg",
+          "name": "Anel",
+          "markup": "<svg viewBox=\"0 0 1000 1000\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"500\" cy=\"500\" r=\"440.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"120\"/></svg>",
+          "x": -380,
+          "y": 1100,
+          "w": 600,
+          "h": 600,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "mc056",
+          "type": "image",
+          "name": "Textura · Pontos",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.16,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mc057",
+          "type": "rect",
+          "name": "Progresso 1",
+          "x": 80,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{violet.500}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc058",
+          "type": "rect",
+          "name": "Progresso 2",
+          "x": 262,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{violet.500}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc059",
+          "type": "rect",
+          "name": "Progresso 3",
+          "x": 444,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{violet.500}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc060",
+          "type": "rect",
+          "name": "Progresso 4",
+          "x": 626,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{violet.200}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc061",
+          "type": "text",
+          "name": "Progresso · rótulo",
+          "x": 820,
+          "y": 64,
+          "text": "Passo 3 de 4",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 180,
+          "weight": 600,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mc062",
+          "type": "text",
+          "name": "Número",
+          "x": 64,
+          "y": 150,
+          "text": "03",
+          "font": "display",
+          "size": 230,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {iris.500} 100%)",
+          "anchor": "top",
+          "w": 600,
+          "weight": 600,
+          "leading": 207,
+          "tracking": -0.06
+        },
+        {
+          "id": "mc063",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 380,
+          "text": "Seu registro é conferido\nno conselho.",
+          "font": "display",
+          "size": 70,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 920,
+          "weight": 600,
+          "leading": 76,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Seu registro é conferido\nno conselho."
+            }
+          ]
+        },
+        {
+          "id": "mc064",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 556,
+          "text": "A checagem do CRM é automática. Passou, sua conta fica Verificada.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.900}",
+          "anchor": "top",
+          "w": 780,
+          "leading": 44,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "A checagem do CRM é "
+            },
+            {
+              "text": "automática.",
+              "style": {
+                "fontWeight": 700
+              }
+            },
+            {
+              "text": " Passou, sua conta fica "
+            },
+            {
+              "text": "Verificada.",
+              "style": {
+                "fontWeight": 700,
+                "color": "{violet.600}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc065",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 720,
+          "w": 920,
+          "h": 300,
+          "background": "{tile}",
+          "radius": 30,
+          "anchor": "top"
+        },
+        {
+          "id": "mc066",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 120,
+          "y": 752,
+          "text": "Verificado já libera",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 600,
+          "weight": 600,
+          "leading": 39,
+          "tracking": 0
+        },
+        {
+          "id": "mc067",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 120,
+          "y": 816,
+          "w": 40,
+          "h": 40,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc068",
+          "type": "text",
+          "name": "Item",
+          "x": 180,
+          "y": 812,
+          "text": "Seus próprios pacientes",
+          "font": "display",
+          "size": 40,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 760,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc069",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 120,
+          "y": 890,
+          "w": 40,
+          "h": 40,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc070",
+          "type": "text",
+          "name": "Item",
+          "x": 180,
+          "y": 886,
+          "text": "Consultas de teste com eles",
+          "font": "display",
+          "size": 40,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 760,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc071",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 120,
+          "y": 964,
+          "w": 40,
+          "h": 40,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc072",
+          "type": "text",
+          "name": "Item",
+          "x": 180,
+          "y": 960,
+          "text": "Chat com a IA e consulta guiada",
+          "font": "display",
+          "size": 40,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 760,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc073",
+          "type": "rect",
+          "name": "Faixa",
+          "x": 80,
+          "y": 1060,
+          "w": 920,
+          "h": 110,
+          "background": "{violet.950}",
+          "radius": 22,
+          "anchor": "top"
+        },
+        {
+          "id": "mc074",
+          "type": "text",
+          "name": "Faixa · texto",
+          "x": 120,
+          "y": 1096,
+          "text": "Se o conselho não responder, nosso time confere.",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 860,
+          "weight": 600,
+          "leading": 39,
+          "tracking": 0
+        },
+        {
+          "id": "mc075",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1240,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.500}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-f5",
+      "name": "05 Revisão",
+      "background": "radial-gradient(70% 55% at 50% 0%, {violet.500}/85 0%, transparent 75%), linear-gradient(180deg, {violet.900} 0%, {violet.950} 100%)",
+      "layers": [
+        {
+          "id": "mc076",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.2,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mc077",
+          "type": "rect",
+          "name": "Brilho",
+          "x": 420,
+          "y": 520,
+          "w": 1000,
+          "h": 1000,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(closest-side, {violet.500}/45 0%, transparent 100%)",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "mc078",
+          "type": "rect",
+          "name": "Progresso 1",
+          "x": 80,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc079",
+          "type": "rect",
+          "name": "Progresso 2",
+          "x": 262,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc080",
+          "type": "rect",
+          "name": "Progresso 3",
+          "x": 444,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc081",
+          "type": "rect",
+          "name": "Progresso 4",
+          "x": 626,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc082",
+          "type": "text",
+          "name": "Progresso · rótulo",
+          "x": 820,
+          "y": 64,
+          "text": "Passo 4 de 4",
+          "font": "body",
+          "size": 26,
+          "color": "{white}/85",
+          "anchor": "top",
+          "w": 180,
+          "weight": 600,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mc083",
+          "type": "text",
+          "name": "Número",
+          "x": 64,
+          "y": 150,
+          "text": "04",
+          "font": "display",
+          "size": 230,
+          "color": "linear-gradient(90deg, {violet.300} 0%, {iris.300} 100%)",
+          "anchor": "top",
+          "w": 600,
+          "weight": 600,
+          "leading": 207,
+          "tracking": -0.06
+        },
+        {
+          "id": "mc084",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 380,
+          "text": "A equipe revisa\ne aprova.",
+          "font": "display",
+          "size": 74,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 920,
+          "weight": 600,
+          "leading": 80,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "A equipe revisa\n"
+            },
+            {
+              "text": "e aprova.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 55%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc085",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 570,
+          "text": "Aprovado, você libera:",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 520,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mc086",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "doctor-dashboard--default",
+          "x": 620,
+          "y": 560,
+          "w": 440,
+          "anchor": "top",
+          "rotate": 4
+        },
+        {
+          "id": "mc087",
+          "type": "rect",
+          "name": "Selo · fundo",
+          "x": 80,
+          "y": 650,
+          "w": 400,
+          "h": 96,
+          "background": "{white}",
+          "radius": 28,
+          "anchor": "top",
+          "rotate": -3,
+          "dropShadow": {
+            "x": 0,
+            "y": 24,
+            "blur": 50,
+            "color": "{violet.950}/50"
+          }
+        },
+        {
+          "id": "mc088",
+          "type": "svg",
+          "name": "Selo · ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 108,
+          "y": 678,
+          "w": 40,
+          "h": 40,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          },
+          "rotate": -3
+        },
+        {
+          "id": "mc089",
+          "type": "text",
+          "name": "Selo · texto",
+          "x": 166,
+          "y": 674,
+          "text": "Consultas pagas",
+          "font": "display",
+          "size": 38,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 290,
+          "weight": 600,
+          "leading": 44,
+          "tracking": -0.035,
+          "rotate": -3
+        },
+        {
+          "id": "mc090",
+          "type": "rect",
+          "name": "Selo · fundo",
+          "x": 80,
+          "y": 790,
+          "w": 460,
+          "h": 140,
+          "background": "{white}",
+          "radius": 28,
+          "anchor": "top",
+          "rotate": 2,
+          "dropShadow": {
+            "x": 0,
+            "y": 24,
+            "blur": 50,
+            "color": "{violet.950}/50"
+          }
+        },
+        {
+          "id": "mc091",
+          "type": "svg",
+          "name": "Selo · ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 108,
+          "y": 840,
+          "w": 40,
+          "h": 40,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          },
+          "rotate": 2
+        },
+        {
+          "id": "mc092",
+          "type": "text",
+          "name": "Selo · texto",
+          "x": 166,
+          "y": 814,
+          "text": "Perfil visível para\nos pacientes",
+          "font": "display",
+          "size": 38,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 350,
+          "weight": 600,
+          "leading": 44,
+          "tracking": -0.035,
+          "rotate": 2
+        },
+        {
+          "id": "mc093",
+          "type": "rect",
+          "name": "Selo · fundo",
+          "x": 80,
+          "y": 970,
+          "w": 280,
+          "h": 96,
+          "background": "{white}",
+          "radius": 28,
+          "anchor": "top",
+          "rotate": -2,
+          "dropShadow": {
+            "x": 0,
+            "y": 24,
+            "blur": 50,
+            "color": "{violet.950}/50"
+          }
+        },
+        {
+          "id": "mc094",
+          "type": "svg",
+          "name": "Selo · ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 108,
+          "y": 998,
+          "w": 40,
+          "h": 40,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          },
+          "rotate": -2
+        },
+        {
+          "id": "mc095",
+          "type": "text",
+          "name": "Selo · texto",
+          "x": 166,
+          "y": 994,
+          "text": "Plantão",
+          "font": "display",
+          "size": 38,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 170,
+          "weight": 600,
+          "leading": 44,
+          "tracking": -0.035,
+          "rotate": -2
+        },
+        {
+          "id": "mc096",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 80,
+          "y": 1220,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-f6",
+      "name": "06 Enquanto isso",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "mc097",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medico-laptop-treino.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 45%",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto"
+        },
+        {
+          "id": "mc098",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 300,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {ink.950}/50 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "mc099",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 640,
+          "w": 1080,
+          "h": 710,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {violet.950}/0 0%, {violet.950}/85 40%, {violet.950}/95 100%)"
+          }
+        },
+        {
+          "id": "mc100",
+          "type": "rect",
+          "name": "Progresso 1",
+          "x": 80,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc101",
+          "type": "rect",
+          "name": "Progresso 2",
+          "x": 262,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc102",
+          "type": "rect",
+          "name": "Progresso 3",
+          "x": 444,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc103",
+          "type": "rect",
+          "name": "Progresso 4",
+          "x": 626,
+          "y": 78,
+          "w": 170,
+          "h": 10,
+          "background": "{white}/25",
+          "radius": 5,
+          "anchor": "top"
+        },
+        {
+          "id": "mc104",
+          "type": "text",
+          "name": "Progresso · rótulo",
+          "x": 820,
+          "y": 64,
+          "text": "Enquanto isso",
+          "font": "body",
+          "size": 26,
+          "color": "{white}/85",
+          "anchor": "top",
+          "w": 180,
+          "weight": 600,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mc105",
+          "type": "text",
+          "name": "Etiqueta",
+          "x": 80,
+          "y": 760,
+          "text": "Enquanto isso",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "bottom",
+          "weight": 600,
+          "leading": 39,
+          "tracking": 0,
+          "style": {
+            "background": "{violet.500}",
+            "padding": "8px 22px 10px",
+            "borderRadius": "12px",
+            "width": "max-content"
+          },
+          "rotate": -3
+        },
+        {
+          "id": "mc106",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 830,
+          "text": "Treine antes do\nprimeiro paciente.",
+          "font": "display",
+          "size": 70,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 920,
+          "weight": 600,
+          "leading": 74,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc107",
+          "type": "rect",
+          "name": "Cartão 1",
+          "x": 80,
+          "y": 1010,
+          "w": 450,
+          "h": 200,
+          "background": "{white}/12",
+          "radius": 26,
+          "anchor": "bottom",
+          "stroke": {
+            "color": "{white}/22",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc108",
+          "type": "text",
+          "name": "Cartão 1 · título",
+          "x": 112,
+          "y": 1036,
+          "text": "Consulta guiada",
+          "font": "display",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 400,
+          "weight": 600,
+          "leading": 35,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc109",
+          "type": "text",
+          "name": "Cartão 1 · texto",
+          "x": 112,
+          "y": 1086,
+          "text": "Uma consulta roteirizada nas telas reais, com dados de exemplo.",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.100}",
+          "anchor": "bottom",
+          "w": 390,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "mc110",
+          "type": "rect",
+          "name": "Cartão 2",
+          "x": 550,
+          "y": 1010,
+          "w": 450,
+          "h": 200,
+          "background": "{white}/12",
+          "radius": 26,
+          "anchor": "bottom",
+          "stroke": {
+            "color": "{white}/22",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc111",
+          "type": "text",
+          "name": "Cartão 2 · título",
+          "x": 582,
+          "y": 1036,
+          "text": "Paciente teste",
+          "font": "display",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 400,
+          "weight": 600,
+          "leading": 35,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc112",
+          "type": "text",
+          "name": "Cartão 2 · texto",
+          "x": 582,
+          "y": 1086,
+          "text": "Um paciente fictício só seu, para testar prontuário e documentos.",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.100}",
+          "anchor": "bottom",
+          "w": 390,
+          "leading": 31,
+          "tracking": 0
+        }
+      ]
+    },
+    {
+      "id": "mc-f7",
+      "name": "07 Níveis",
+      "background": "linear-gradient(160deg, {violet.600} 0%, {violet.800} 100%)",
+      "layers": [
+        {
+          "id": "mc113",
+          "type": "rect",
+          "name": "Forma",
+          "x": -500,
+          "y": -700,
+          "w": 1300,
+          "h": 1300,
+          "background": "{violet.500}/40",
+          "radius": 650,
+          "anchor": "top"
+        },
+        {
+          "id": "mc114",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.1,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mc115",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.16,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mc116",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 64,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mc117",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 200,
+          "text": "O que cada etapa\nlibera.",
+          "font": "display",
+          "size": 78,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 900,
+          "weight": 600,
+          "leading": 84,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "O que cada etapa\n"
+            },
+            {
+              "text": "libera.",
+              "style": {
+                "background": "{violet.950}",
+                "padding": "0 16px 4px",
+                "borderRadius": "12px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc118",
+          "type": "rect",
+          "name": "Nível",
+          "x": 80,
+          "y": 460,
+          "w": 920,
+          "h": 210,
+          "background": "{white}/8",
+          "radius": 28,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/16",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc119",
+          "type": "text",
+          "name": "Nível · número",
+          "x": 116,
+          "y": 500,
+          "text": "1",
+          "font": "display",
+          "size": 96,
+          "color": "{white}/45",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 100,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc120",
+          "type": "text",
+          "name": "Nível · título",
+          "x": 270,
+          "y": 500,
+          "text": "Cadastrado",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 700,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc121",
+          "type": "text",
+          "name": "Nível · texto",
+          "x": 270,
+          "y": 560,
+          "text": "Explora o app, usa o chat com a IA\n(com limite diário) e a consulta guiada.",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 690,
+          "leading": 36,
+          "tracking": 0
+        },
+        {
+          "id": "mc122",
+          "type": "rect",
+          "name": "Nível",
+          "x": 80,
+          "y": 694,
+          "w": 920,
+          "h": 210,
+          "background": "{white}/8",
+          "radius": 28,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/16",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc123",
+          "type": "text",
+          "name": "Nível · número",
+          "x": 116,
+          "y": 734,
+          "text": "2",
+          "font": "display",
+          "size": 96,
+          "color": "{white}/45",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 100,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc124",
+          "type": "text",
+          "name": "Nível · título",
+          "x": 270,
+          "y": 734,
+          "text": "Verificado",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 700,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc125",
+          "type": "text",
+          "name": "Nível · texto",
+          "x": 270,
+          "y": 794,
+          "text": "Registro conferido: seus pacientes\ne consultas de teste.",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 690,
+          "leading": 36,
+          "tracking": 0
+        },
+        {
+          "id": "mc126",
+          "type": "rect",
+          "name": "Nível",
+          "x": 80,
+          "y": 928,
+          "w": 920,
+          "h": 210,
+          "background": "{white}/14",
+          "radius": 28,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/30",
+            "width": 2
+          }
+        },
+        {
+          "id": "mc127",
+          "type": "text",
+          "name": "Nível · número",
+          "x": 116,
+          "y": 968,
+          "text": "3",
+          "font": "display",
+          "size": 96,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 140,
+          "weight": 600,
+          "leading": 100,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc128",
+          "type": "text",
+          "name": "Nível · título",
+          "x": 270,
+          "y": 968,
+          "text": "Aprovado",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 700,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc129",
+          "type": "text",
+          "name": "Nível · texto",
+          "x": 270,
+          "y": 1028,
+          "text": "Revisão da equipe: consultas pagas,\nperfil visível e plantão.",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 690,
+          "leading": 36,
+          "tracking": 0
+        },
+        {
+          "id": "mc130",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1220,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-f8",
+      "name": "08 CTA",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "mc131",
+          "type": "svg",
+          "name": "Anel",
+          "markup": "<svg viewBox=\"0 0 1000 1000\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"500\" cy=\"500\" r=\"415.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"170\"/></svg>",
+          "x": 560,
+          "y": 380,
+          "w": 1000,
+          "h": 1000,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc132",
+          "type": "rect",
+          "name": "Forma",
+          "x": -80,
+          "y": -100,
+          "w": 160,
+          "h": 1550,
+          "background": "{violet.500}",
+          "radius": 80,
+          "anchor": "top"
+        },
+        {
+          "id": "mc133",
+          "type": "image",
+          "name": "Textura · Pontos",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.14,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mc134",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "doctor-perfil--default",
+          "x": 590,
+          "y": 470,
+          "w": 400,
+          "anchor": "top",
+          "rotate": -4
+        },
+        {
+          "id": "mc135",
+          "type": "text",
+          "name": "Título",
+          "x": 120,
+          "y": 150,
+          "text": "Baixe o app e faça\nseu credenciamento.",
+          "font": "display",
+          "size": 70,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 880,
+          "weight": 600,
+          "leading": 78,
+          "tracking": -0.035,
+          "style": {
+            "background": "{violet.950}",
+            "padding": "28px 40px 34px",
+            "borderRadius": "22px",
+            "width": "max-content"
+          }
+        },
+        {
+          "id": "mc136",
+          "type": "text",
+          "name": "Faixa",
+          "x": 120,
+          "y": 470,
+          "text": "Atenda pela\nViva Mais.",
+          "font": "display",
+          "size": 52,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 440,
+          "weight": 600,
+          "leading": 58,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc137",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 120,
+          "y": 640,
+          "w": 400,
+          "h": 96,
+          "background": "{tile}",
+          "radius": 22,
+          "anchor": "top"
+        },
+        {
+          "id": "mc138",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 148,
+          "y": 662,
+          "text": "01",
+          "font": "display",
+          "size": 44,
+          "color": "{violet.500}",
+          "anchor": "top",
+          "w": 80,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc139",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 236,
+          "y": 668,
+          "text": "Conta",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 220,
+          "weight": 600,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mc140",
+          "type": "svg",
+          "name": "Passo · ok",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 460,
+          "y": 672,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc141",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 120,
+          "y": 756,
+          "w": 400,
+          "h": 96,
+          "background": "{tile}",
+          "radius": 22,
+          "anchor": "top"
+        },
+        {
+          "id": "mc142",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 148,
+          "y": 778,
+          "text": "02",
+          "font": "display",
+          "size": 44,
+          "color": "{violet.500}",
+          "anchor": "top",
+          "w": 80,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc143",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 236,
+          "y": 784,
+          "text": "Documentos",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 220,
+          "weight": 600,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mc144",
+          "type": "svg",
+          "name": "Passo · ok",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 460,
+          "y": 788,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc145",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 120,
+          "y": 872,
+          "w": 400,
+          "h": 96,
+          "background": "{tile}",
+          "radius": 22,
+          "anchor": "top"
+        },
+        {
+          "id": "mc146",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 148,
+          "y": 894,
+          "text": "03",
+          "font": "display",
+          "size": 44,
+          "color": "{violet.500}",
+          "anchor": "top",
+          "w": 80,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc147",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 236,
+          "y": 900,
+          "text": "Conselho",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 220,
+          "weight": 600,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mc148",
+          "type": "svg",
+          "name": "Passo · ok",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 460,
+          "y": 904,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc149",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 120,
+          "y": 988,
+          "w": 400,
+          "h": 96,
+          "background": "{tile}",
+          "radius": 22,
+          "anchor": "top"
+        },
+        {
+          "id": "mc150",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 148,
+          "y": 1010,
+          "text": "04",
+          "font": "display",
+          "size": 44,
+          "color": "{violet.500}",
+          "anchor": "top",
+          "w": 80,
+          "weight": 600,
+          "leading": 46,
+          "tracking": -0.035
+        },
+        {
+          "id": "mc151",
+          "type": "text",
+          "name": "Passo · nome",
+          "x": 236,
+          "y": 1016,
+          "text": "Revisão",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 220,
+          "weight": 600,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mc152",
+          "type": "svg",
+          "name": "Passo · ok",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 460,
+          "y": 1020,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mc153",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 120,
+          "y": 1210,
+          "h": 50,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T02:35:48.000Z",
+  "overrides": {
+    "story": {
+      "mc004": {
+        "x": 96,
+        "y": 270
+      },
+      "mc025": {
+        "x": 80,
+        "y": 268
+      },
+      "mc026": {
+        "x": 262,
+        "y": 268
+      },
+      "mc027": {
+        "x": 444,
+        "y": 268
+      },
+      "mc028": {
+        "x": 626,
+        "y": 268
+      },
+      "mc029": {
+        "x": 820,
+        "y": 254
+      },
+      "mc036": {
+        "x": 80,
+        "y": 268
+      },
+      "mc037": {
+        "x": 262,
+        "y": 268
+      },
+      "mc038": {
+        "x": 444,
+        "y": 268
+      },
+      "mc039": {
+        "x": 626,
+        "y": 268
+      },
+      "mc040": {
+        "x": 820,
+        "y": 254
+      },
+      "mc057": {
+        "x": 80,
+        "y": 268
+      },
+      "mc058": {
+        "x": 262,
+        "y": 268
+      },
+      "mc059": {
+        "x": 444,
+        "y": 268
+      },
+      "mc060": {
+        "x": 626,
+        "y": 268
+      },
+      "mc061": {
+        "x": 820,
+        "y": 254
+      },
+      "mc078": {
+        "x": 80,
+        "y": 268
+      },
+      "mc079": {
+        "x": 262,
+        "y": 268
+      },
+      "mc080": {
+        "x": 444,
+        "y": 268
+      },
+      "mc081": {
+        "x": 626,
+        "y": 268
+      },
+      "mc082": {
+        "x": 820,
+        "y": 254
+      },
+      "mc100": {
+        "x": 80,
+        "y": 268
+      },
+      "mc101": {
+        "x": 262,
+        "y": 268
+      },
+      "mc102": {
+        "x": 444,
+        "y": 268
+      },
+      "mc103": {
+        "x": 626,
+        "y": 268
+      },
+      "mc104": {
+        "x": 820,
+        "y": 254
+      },
+      "mc116": {
+        "x": 970,
+        "y": 256
+      }
+    },
+    "square": {
+      "mc062": {
+        "x": 64,
+        "y": 110
+      },
+      "mc063": {
+        "x": 80,
+        "y": 330
+      },
+      "mc064": {
+        "x": 80,
+        "y": 500
+      },
+      "mc065": {
+        "x": 80,
+        "y": 620,
+        "w": 920,
+        "h": 300
+      },
+      "mc066": {
+        "x": 120,
+        "y": 650,
+        "scale": 1
+      },
+      "mc067": {
+        "x": 120,
+        "y": 716,
+        "w": 40,
+        "h": 40
+      },
+      "mc068": {
+        "x": 180,
+        "y": 712,
+        "scale": 1
+      },
+      "mc069": {
+        "x": 120,
+        "y": 790,
+        "w": 40,
+        "h": 40
+      },
+      "mc070": {
+        "x": 180,
+        "y": 786,
+        "scale": 1
+      },
+      "mc071": {
+        "x": 120,
+        "y": 864,
+        "w": 40,
+        "h": 40
+      },
+      "mc072": {
+        "x": 180,
+        "y": 860,
+        "scale": 1
+      },
+      "mc073": {
+        "hidden": true
+      },
+      "mc074": {
+        "hidden": true
+      },
+      "mc075": {
+        "x": 900,
+        "y": 990
+      }
+    }
+  }
+}

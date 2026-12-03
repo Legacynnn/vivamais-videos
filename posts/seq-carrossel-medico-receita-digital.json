@@ -1,0 +1,1605 @@
+{
+  "id": "seq-carrossel-medico-receita-digital",
+  "name": "Carrossel · Médico · Receita digital",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Foto com UI",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Documentos e receita"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "source": "Referência: Conexa · Novembro Azul (capa forte, faixas em escala, marca-texto sobre foto, vidro fosco, CTA)",
+  "frames": [
+    {
+      "id": "frd01",
+      "name": "01 Capa",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "rd001",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medico-retrato-receita.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "slot": "Foto",
+          "fill": true,
+          "position": "50% 30%"
+        },
+        {
+          "id": "rd002",
+          "type": "rect",
+          "name": "Vidro",
+          "x": 80,
+          "y": 110,
+          "w": 920,
+          "h": 1130,
+          "background": "{white}/5",
+          "radius": 36,
+          "anchor": "center",
+          "backdropBlur": 20,
+          "blurOutside": true,
+          "stroke": {
+            "color": "{white}/55",
+            "width": 2
+          }
+        },
+        {
+          "id": "rd003",
+          "type": "rect",
+          "name": "Véu",
+          "x": 80,
+          "y": 110,
+          "w": 920,
+          "h": 1130,
+          "anchor": "center",
+          "style": {
+            "backgroundImage": "linear-gradient(90deg, {violet.950}/85 0%, {violet.950}/62 50%, {violet.950}/0 80%), linear-gradient(180deg, {violet.950}/0 50%, {violet.950}/70 100%)",
+            "borderRadius": "36px"
+          }
+        },
+        {
+          "id": "rd004",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "wordmarkWhite",
+          "x": 128,
+          "y": 166,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "rd005",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 904,
+          "y": 160,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "rd006",
+          "type": "text",
+          "name": "Título",
+          "x": 128,
+          "y": 520,
+          "text": "A classe da receita vem do remédio.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 96,
+          "tracking": -0.035,
+          "w": 620,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "A classe da receita "
+            },
+            {
+              "text": "vem do remédio.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rd007",
+          "type": "text",
+          "name": "Sub",
+          "x": 128,
+          "y": 1040,
+          "text": "Você prescreve. O app separa um documento para cada classe.",
+          "font": "body",
+          "size": 32,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 42,
+          "tracking": 0,
+          "w": 600,
+          "runs": [
+            {
+              "text": "Você prescreve. O app separa "
+            },
+            {
+              "text": "um documento para cada classe.",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "rd008",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 1272,
+          "text": "Para médicos que atendem pela Viva Mais",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/70",
+          "anchor": "bottom",
+          "leading": 28,
+          "tracking": 0,
+          "w": 920
+        }
+      ]
+    },
+    {
+      "id": "frd02",
+      "name": "02 Burocracia",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "rd009",
+          "type": "image",
+          "name": "Textura · Brilhos difusos",
+          "src": "assets/posts/textures/bolhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.45,
+          "locked": true,
+          "blend": "screen"
+        },
+        {
+          "id": "rd010",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rd011",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 400,
+          "text": "Prescrever devia ser só a parte clínica.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "w": 880,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Prescrever devia ser "
+            },
+            {
+              "text": "só a parte clínica.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rd012",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 720,
+          "text": "Classe, numeração, assinatura, arquivo. No app, isso vem junto com a prescrição.",
+          "font": "body",
+          "size": 38,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 52,
+          "tracking": 0,
+          "w": 760,
+          "runs": [
+            {
+              "text": "Classe, numeração, assinatura, arquivo. "
+            },
+            {
+              "text": "No app, isso vem junto com a prescrição.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rd013",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd014",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frd03",
+      "name": "03 Faixas",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "rd015",
+          "type": "rect",
+          "name": "Faixa · Uma receita,",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 140,
+          "background": "{iris.100}"
+        },
+        {
+          "id": "rd016",
+          "type": "rect",
+          "name": "Faixa · um documento",
+          "x": 0,
+          "y": 140,
+          "w": 1080,
+          "h": 140,
+          "background": "{iris.50}"
+        },
+        {
+          "id": "rd017",
+          "type": "rect",
+          "name": "Faixa · para cada",
+          "x": 0,
+          "y": 280,
+          "w": 1080,
+          "h": 140,
+          "background": "{violet.50}"
+        },
+        {
+          "id": "rd018",
+          "type": "rect",
+          "name": "Faixa · classe.",
+          "x": 0,
+          "y": 420,
+          "w": 1080,
+          "h": 140,
+          "background": "{white}"
+        },
+        {
+          "id": "rd019",
+          "type": "rect",
+          "name": "Faixa · Simples",
+          "x": 0,
+          "y": 560,
+          "w": 1080,
+          "h": 170,
+          "background": "{violet.200}"
+        },
+        {
+          "id": "rd020",
+          "type": "rect",
+          "name": "Faixa · Controle especial",
+          "x": 0,
+          "y": 730,
+          "w": 1080,
+          "h": 170,
+          "background": "{violet.400}"
+        },
+        {
+          "id": "rd021",
+          "type": "rect",
+          "name": "Faixa · Notificação B",
+          "x": 0,
+          "y": 900,
+          "w": 1080,
+          "h": 170,
+          "background": "{violet.600}"
+        },
+        {
+          "id": "rd022",
+          "type": "rect",
+          "name": "Faixa · Notificação A",
+          "x": 0,
+          "y": 1070,
+          "w": 1080,
+          "h": 170,
+          "background": "{violet.800}"
+        },
+        {
+          "id": "rd023",
+          "type": "rect",
+          "name": "Faixa · rodapé",
+          "x": 0,
+          "y": 1240,
+          "w": 1080,
+          "h": 110,
+          "background": "{violet.950}"
+        },
+        {
+          "id": "rd024",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rd025",
+          "type": "text",
+          "name": "Linha · Uma receita,",
+          "x": 96,
+          "y": 20,
+          "text": "Uma receita,",
+          "font": "display",
+          "size": 104,
+          "color": "{iris.400}",
+          "anchor": "top",
+          "leading": 104,
+          "tracking": -0.035,
+          "w": 900,
+          "weight": 600,
+          "slot": "Título"
+        },
+        {
+          "id": "rd026",
+          "type": "text",
+          "name": "Linha · um documento",
+          "x": 96,
+          "y": 160,
+          "text": "um documento",
+          "font": "display",
+          "size": 104,
+          "color": "{violet.400}",
+          "anchor": "top",
+          "leading": 104,
+          "tracking": -0.035,
+          "w": 900,
+          "weight": 600
+        },
+        {
+          "id": "rd027",
+          "type": "text",
+          "name": "Linha · para cada",
+          "x": 96,
+          "y": 300,
+          "text": "para cada",
+          "font": "display",
+          "size": 104,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "leading": 104,
+          "tracking": -0.035,
+          "w": 900,
+          "weight": 600
+        },
+        {
+          "id": "rd028",
+          "type": "text",
+          "name": "Linha · classe.",
+          "x": 96,
+          "y": 440,
+          "text": "classe.",
+          "font": "display",
+          "size": 104,
+          "color": "{violet.800}",
+          "anchor": "top",
+          "leading": 104,
+          "tracking": -0.035,
+          "w": 900,
+          "weight": 600
+        },
+        {
+          "id": "rd029",
+          "type": "text",
+          "name": "Classe · Simples",
+          "x": 96,
+          "y": 616,
+          "text": "Simples",
+          "font": "display",
+          "size": 54,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "w": 640,
+          "weight": 600
+        },
+        {
+          "id": "rd030",
+          "type": "text",
+          "name": "Documento 1",
+          "x": 700,
+          "y": 628,
+          "text": "documento 1",
+          "font": "mono",
+          "size": 26,
+          "color": "{violet.900}/70",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 284,
+          "align": "right"
+        },
+        {
+          "id": "rd031",
+          "type": "text",
+          "name": "Classe · Controle especial",
+          "x": 96,
+          "y": 786,
+          "text": "Controle especial",
+          "font": "display",
+          "size": 54,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "w": 640,
+          "weight": 600
+        },
+        {
+          "id": "rd032",
+          "type": "text",
+          "name": "Documento 2",
+          "x": 700,
+          "y": 798,
+          "text": "documento 2",
+          "font": "mono",
+          "size": 26,
+          "color": "{white}/75",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 284,
+          "align": "right"
+        },
+        {
+          "id": "rd033",
+          "type": "text",
+          "name": "Classe · Notificação B",
+          "x": 96,
+          "y": 956,
+          "text": "Notificação B",
+          "font": "display",
+          "size": 54,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "w": 640,
+          "weight": 600
+        },
+        {
+          "id": "rd034",
+          "type": "text",
+          "name": "Documento 3",
+          "x": 700,
+          "y": 968,
+          "text": "documento 3",
+          "font": "mono",
+          "size": 26,
+          "color": "{white}/75",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 284,
+          "align": "right"
+        },
+        {
+          "id": "rd035",
+          "type": "text",
+          "name": "Classe · Notificação A",
+          "x": 96,
+          "y": 1126,
+          "text": "Notificação A",
+          "font": "display",
+          "size": 54,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "w": 640,
+          "weight": 600
+        },
+        {
+          "id": "rd036",
+          "type": "text",
+          "name": "Documento 4",
+          "x": 700,
+          "y": 1138,
+          "text": "documento 4",
+          "font": "mono",
+          "size": 26,
+          "color": "{white}/75",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 284,
+          "align": "right"
+        },
+        {
+          "id": "rd037",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd038",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frd04",
+      "name": "04 Assinatura",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "rd039",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medica-celular-receita.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "slot": "Foto",
+          "fill": true,
+          "position": "50% 30%"
+        },
+        {
+          "id": "rd040",
+          "type": "screen",
+          "name": "Tela na foto",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-client-details--concluida",
+          "photo": "rd039"
+        },
+        {
+          "id": "rd041",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 760,
+          "w": 1080,
+          "h": 590,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/82 55%, {violet.950}/92 100%)"
+          }
+        },
+        {
+          "id": "rd042",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 900,
+          "text": "Assinada com o seu\ncertificado ICP.",
+          "font": "display",
+          "size": 72,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 100,
+          "tracking": -0.035,
+          "w": 900,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Assinada com o seu\ncertificado ICP.",
+              "style": {
+                "background": "{violet.500}",
+                "padding": "0px 18px 6px",
+                "borderRadius": "12px",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rd043",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 1124,
+          "text": "Cada documento sai com a sua assinatura digital, direto da consulta.",
+          "font": "body",
+          "size": 32,
+          "color": "{white}/90",
+          "anchor": "bottom",
+          "leading": 42,
+          "tracking": 0,
+          "w": 760
+        },
+        {
+          "id": "rd044",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd045",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frd05",
+      "name": "05 SNCR",
+      "background": "{violet.500}",
+      "layers": [
+        {
+          "id": "rd046",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.16,
+          "locked": true
+        },
+        {
+          "id": "rd047",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rd048",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 110,
+          "text": "Controle\nespecial?\nA numeração\nvem do SNCR.",
+          "font": "display",
+          "size": 120,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 122,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "slot": "Título"
+        },
+        {
+          "id": "rd049",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 690,
+          "text": "Você autoriza com o seu login gov.br e o número entra no documento.",
+          "font": "body",
+          "size": 40,
+          "color": "{white}/90",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": 0,
+          "w": 780,
+          "runs": [
+            {
+              "text": "Você autoriza com o seu "
+            },
+            {
+              "text": "login gov.br",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " e o número entra no documento."
+            }
+          ]
+        },
+        {
+          "id": "rd050",
+          "type": "text",
+          "name": "Selo",
+          "x": 80,
+          "y": 880,
+          "text": "SNCR · sistema da Anvisa para controle especial",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.900}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 500,
+          "rotate": -3,
+          "style": {
+            "background": "{white}",
+            "padding": "14px 24px",
+            "borderRadius": "14px",
+            "width": "max-content",
+            "whiteSpace": "nowrap",
+            "boxShadow": "0 24px 48px -18px {violet.950}/60"
+          }
+        },
+        {
+          "id": "rd051",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd052",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frd06",
+      "name": "06 Prontuário",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "rd053",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medico-consultorio-laptop.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "slot": "Foto",
+          "fill": true,
+          "position": "50% 50%"
+        },
+        {
+          "id": "rd054",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1080,
+          "w": 1080,
+          "h": 270,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/70 100%)"
+          }
+        },
+        {
+          "id": "rd055",
+          "type": "rect",
+          "name": "Vidro",
+          "x": 60,
+          "y": 300,
+          "w": 640,
+          "h": 520,
+          "background": "linear-gradient(160deg, {white}/70 0%, {white}/42 100%)",
+          "radius": 40,
+          "anchor": "center",
+          "backdropBlur": 30,
+          "style": {
+            "boxShadow": "0 30px 80px -20px {violet.950}/35"
+          }
+        },
+        {
+          "id": "rd056",
+          "type": "text",
+          "name": "Título",
+          "x": 120,
+          "y": 380,
+          "text": "Tudo fica no prontuário.",
+          "font": "display",
+          "size": 64,
+          "color": "{violet.800}",
+          "anchor": "center",
+          "leading": 68,
+          "tracking": -0.035,
+          "w": 540,
+          "weight": 600,
+          "slot": "Título"
+        },
+        {
+          "id": "rd057",
+          "type": "text",
+          "name": "Texto",
+          "x": 120,
+          "y": 560,
+          "text": "Receitas, atestados e pedidos de exame ficam no histórico de documentos, por paciente. Precisou rever? É só buscar.",
+          "font": "body",
+          "size": 31,
+          "color": "{ink.700}",
+          "anchor": "center",
+          "leading": 43,
+          "tracking": 0,
+          "w": 530,
+          "runs": [
+            {
+              "text": "Receitas, atestados e pedidos de exame ficam no "
+            },
+            {
+              "text": "histórico de documentos",
+              "style": {
+                "fontWeight": 600,
+                "color": "{violet.800}"
+              }
+            },
+            {
+              "text": ", por paciente. Precisou rever? É só buscar."
+            }
+          ]
+        },
+        {
+          "id": "rd058",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd059",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frd07",
+      "name": "07 Histórico",
+      "background": "radial-gradient(60% 55% at 92% 4%, {iris.200} 0%, transparent 70%), radial-gradient(60% 60% at 4% 100%, {violet.200}/80 0%, transparent 70%), linear-gradient(180deg, {violet.50} 0%, {white} 100%)",
+      "layers": [
+        {
+          "id": "rd060",
+          "type": "image",
+          "name": "Textura · Pontos violeta",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true
+        },
+        {
+          "id": "rd061",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 100,
+          "text": "Fechou a consulta,\nos documentos já estão lá.",
+          "font": "display",
+          "size": 72,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 78,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Fechou a consulta,\n"
+            },
+            {
+              "text": "os documentos já estão lá.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.600} 0%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rd062",
+          "type": "phone",
+          "name": "Celular · consulta",
+          "screen": "doctor-consultation-completed--default",
+          "x": 110,
+          "y": 390,
+          "w": 360,
+          "anchor": "center",
+          "rotate": -4
+        },
+        {
+          "id": "rd063",
+          "type": "phone",
+          "name": "Celular · documentos",
+          "screen": "doctor-documents-history--default",
+          "x": 600,
+          "y": 440,
+          "w": 360,
+          "anchor": "center",
+          "rotate": 4
+        },
+        {
+          "id": "rd064",
+          "type": "text",
+          "name": "Selo",
+          "x": 500,
+          "y": 1080,
+          "text": "Busca por paciente, filtro por tipo.",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 38,
+          "tracking": 0,
+          "weight": 500,
+          "rotate": -5,
+          "style": {
+            "backgroundImage": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+            "padding": "18px 26px",
+            "borderRadius": "14px",
+            "width": "max-content",
+            "whiteSpace": "nowrap",
+            "boxShadow": "0 24px 48px -18px {violet.950}/60"
+          }
+        },
+        {
+          "id": "rd065",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd066",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frd08",
+      "name": "08 CTA",
+      "background": "linear-gradient(180deg, {violet.50} 0%, {violet.100} 100%)",
+      "layers": [
+        {
+          "id": "rd067",
+          "type": "image",
+          "name": "Textura · Pontos violeta",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.18,
+          "locked": true
+        },
+        {
+          "id": "rd068",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.18,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rd069",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Atenda pela\nViva Mais.",
+          "font": "display",
+          "size": 120,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 160,
+          "tracking": -0.035,
+          "w": 900,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Atenda pela\nViva Mais.",
+              "style": {
+                "background": "{violet.500}",
+                "padding": "0px 22px 10px",
+                "borderRadius": "16px",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rd070",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 560,
+          "text": "Receita, assinatura e histórico no mesmo app, entre uma consulta e outra.",
+          "font": "body",
+          "size": 40,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": 0,
+          "w": 800,
+          "runs": [
+            {
+              "text": "Receita, assinatura e histórico",
+              "style": {
+                "fontWeight": 600,
+                "color": "{violet.800}"
+              }
+            },
+            {
+              "text": " no mesmo app, entre uma consulta e outra."
+            }
+          ]
+        },
+        {
+          "id": "rd071",
+          "type": "rect",
+          "name": "Cartão app",
+          "x": 80,
+          "y": 780,
+          "w": 820,
+          "h": 180,
+          "background": "{violet.950}",
+          "radius": 32,
+          "anchor": "bottom"
+        },
+        {
+          "id": "rd072",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 124,
+          "y": 832,
+          "h": 74,
+          "anchor": "bottom"
+        },
+        {
+          "id": "rd073",
+          "type": "text",
+          "name": "App Store",
+          "x": 640,
+          "y": 818,
+          "text": "App Store",
+          "font": "body",
+          "size": 24,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 220,
+          "weight": 600,
+          "align": "center",
+          "style": {
+            "background": "{violet.600}",
+            "padding": "10px 0",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "rd074",
+          "type": "text",
+          "name": "Google Play",
+          "x": 640,
+          "y": 886,
+          "text": "Google Play",
+          "font": "body",
+          "size": 24,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 220,
+          "weight": 600,
+          "align": "center",
+          "style": {
+            "background": "{violet.600}",
+            "padding": "10px 0",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "rd075",
+          "type": "text",
+          "name": "Chamada",
+          "x": 80,
+          "y": 1020,
+          "text": "Baixe o app e faça seu credenciamento.",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.800}",
+          "anchor": "bottom",
+          "leading": 46,
+          "tracking": 0,
+          "w": 900,
+          "weight": 600
+        },
+        {
+          "id": "rd076",
+          "type": "text",
+          "name": "Rodapé · série",
+          "x": 80,
+          "y": 1262,
+          "text": "Receita digital · para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Receita digital",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " · para médicos"
+            }
+          ]
+        },
+        {
+          "id": "rd077",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 964,
+          "y": 1252,
+          "h": 40,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T02:40:15.102796+00:00",
+  "overrides": {
+    "story": {
+      "rd015": {
+        "y": 0,
+        "h": 390
+      },
+      "rd016": {
+        "y": 390,
+        "h": 140
+      },
+      "rd017": {
+        "y": 530,
+        "h": 140
+      },
+      "rd018": {
+        "y": 670,
+        "h": 140
+      },
+      "rd019": {
+        "y": 810,
+        "h": 170
+      },
+      "rd020": {
+        "y": 980,
+        "h": 170
+      },
+      "rd021": {
+        "y": 1150,
+        "h": 170
+      },
+      "rd022": {
+        "y": 1320,
+        "h": 170
+      },
+      "rd023": {
+        "y": 1490,
+        "h": 430
+      },
+      "rd024": {
+        "y": 0,
+        "h": 1920
+      },
+      "rd025": {
+        "y": 270
+      },
+      "rd026": {
+        "y": 410
+      },
+      "rd027": {
+        "y": 550
+      },
+      "rd028": {
+        "y": 690
+      },
+      "rd029": {
+        "y": 866
+      },
+      "rd030": {
+        "y": 878
+      },
+      "rd031": {
+        "y": 1036
+      },
+      "rd032": {
+        "y": 1048
+      },
+      "rd033": {
+        "y": 1206
+      },
+      "rd034": {
+        "y": 1218
+      },
+      "rd035": {
+        "y": 1376
+      },
+      "rd036": {
+        "y": 1388
+      },
+      "rd037": {
+        "y": 1530
+      },
+      "rd038": {
+        "y": 1520
+      }
+    },
+    "square": {
+      "rd015": {
+        "y": 0,
+        "h": 120
+      },
+      "rd016": {
+        "y": 120,
+        "h": 120
+      },
+      "rd017": {
+        "y": 240,
+        "h": 120
+      },
+      "rd018": {
+        "y": 360,
+        "h": 120
+      },
+      "rd019": {
+        "y": 480,
+        "h": 125
+      },
+      "rd020": {
+        "y": 605,
+        "h": 125
+      },
+      "rd021": {
+        "y": 730,
+        "h": 125
+      },
+      "rd022": {
+        "y": 855,
+        "h": 125
+      },
+      "rd023": {
+        "y": 980,
+        "h": 100
+      },
+      "rd024": {
+        "y": 0,
+        "h": 1080
+      },
+      "rd025": {
+        "x": 96,
+        "y": 12,
+        "scale": 0.92
+      },
+      "rd026": {
+        "x": 96,
+        "y": 132,
+        "scale": 0.92
+      },
+      "rd027": {
+        "x": 96,
+        "y": 252,
+        "scale": 0.92
+      },
+      "rd028": {
+        "x": 96,
+        "y": 372,
+        "scale": 0.92
+      },
+      "rd029": {
+        "x": 96,
+        "y": 514,
+        "scale": 1
+      },
+      "rd030": {
+        "x": 700,
+        "y": 526,
+        "scale": 1
+      },
+      "rd031": {
+        "x": 96,
+        "y": 639,
+        "scale": 1
+      },
+      "rd032": {
+        "x": 700,
+        "y": 651,
+        "scale": 1
+      },
+      "rd033": {
+        "x": 96,
+        "y": 764,
+        "scale": 1
+      },
+      "rd034": {
+        "x": 700,
+        "y": 776,
+        "scale": 1
+      },
+      "rd035": {
+        "x": 96,
+        "y": 889,
+        "scale": 1
+      },
+      "rd036": {
+        "x": 700,
+        "y": 901,
+        "scale": 1
+      },
+      "rd037": {
+        "x": 80,
+        "y": 1014,
+        "scale": 1
+      },
+      "rd038": {
+        "x": 964,
+        "y": 1008
+      },
+      "rd061": {
+        "x": 80,
+        "y": 80,
+        "scale": 1
+      },
+      "rd062": {
+        "x": 130,
+        "y": 290,
+        "scale": 0.83
+      },
+      "rd063": {
+        "x": 620,
+        "y": 330,
+        "scale": 0.83
+      },
+      "rd064": {
+        "x": 500,
+        "y": 880,
+        "scale": 1
+      },
+      "rd065": {
+        "x": 80,
+        "y": 1004,
+        "scale": 1
+      },
+      "rd066": {
+        "x": 964,
+        "y": 996
+      }
+    }
+  }
+}

@@ -1,0 +1,1685 @@
+{
+  "id": "seq-carrossel-medico-turno-plantao",
+  "name": "Carrossel · Médico · Turno de plantão",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Foto editorial",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Plantão"
+  ],
+  "source": "ref:mwslzhsq-17c404",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fmtp011",
+      "name": "01 Capa",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "mtp001",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medica-plantao-selfie.jpg",
+          "fit": "cover",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto",
+          "position": "50% 40%"
+        },
+        {
+          "id": "mtp002",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-shift--lobby",
+          "photo": "mtp001"
+        },
+        {
+          "id": "mtp003",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 460,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/55 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "mtp004",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 760,
+          "w": 1080,
+          "h": 590,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/0 0%, {ink.950}/70 100%)"
+          }
+        },
+        {
+          "id": "mtp005",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp006",
+          "type": "text",
+          "name": "Palavra · seu próximo",
+          "x": 80,
+          "y": 112,
+          "text": "Seu próximo",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/45"
+          }
+        },
+        {
+          "id": "mtp007",
+          "type": "text",
+          "name": "Palavra · plantão",
+          "x": 610,
+          "y": 232,
+          "text": "plantão",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/45"
+          }
+        },
+        {
+          "id": "mtp008",
+          "type": "text",
+          "name": "Palavra · cabe",
+          "x": 610,
+          "y": 880,
+          "text": "cabe",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "background": "{violet.500}",
+            "padding": "6px 26px 14px",
+            "borderRadius": "16px",
+            "boxShadow": "0 20px 40px -16px {violet.950}/60"
+          },
+          "rotate": -3
+        },
+        {
+          "id": "mtp009",
+          "type": "text",
+          "name": "Palavra · no celular",
+          "x": 450,
+          "y": 1060,
+          "text": "no celular.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/45"
+          }
+        },
+        {
+          "id": "mtp010",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        }
+      ]
+    },
+    {
+      "id": "fmtp022",
+      "name": "02 Fila",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "mtp012",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp013",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.1,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mtp016",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "children": [
+            {
+              "id": "mtp014",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "Você fica online.\nA fila vem até você.",
+              "font": "display",
+              "size": 108,
+              "color": "{violet.200}/80",
+              "anchor": "top",
+              "leading": 112,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "Você fica online.\n"
+                },
+                {
+                  "text": "A fila vem até você.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {iris.300} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mtp015",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Pacientes entram na fila do plantão por ordem de chegada, pra uma consulta imediata. Quem você chamar fica com você.",
+              "font": "body",
+              "size": 44,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Pacientes entram na fila do plantão "
+                },
+                {
+                  "text": "por ordem de chegada",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": ", pra uma consulta imediata. "
+                },
+                {
+                  "text": "Quem você chamar fica com você.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.300}"
+                  }
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ],
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          }
+        },
+        {
+          "id": "mtp017",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Um turno de plantão na Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Um turno de "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " na Viva Mais"
+            }
+          ]
+        },
+        {
+          "id": "mtp018",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mtp019",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp020",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp021",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para quem atende",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmtp030",
+      "name": "03 Foto · fila",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "mtp023",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medico-plantao-celular.jpg",
+          "fit": "cover",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto",
+          "position": "50% 50%"
+        },
+        {
+          "id": "mtp024",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-shift--queue",
+          "photo": "mtp023"
+        },
+        {
+          "id": "mtp025",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1040,
+          "w": 1080,
+          "h": 310,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/0 0%, {ink.950}/62 100%)"
+          }
+        },
+        {
+          "id": "mtp026",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.2,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp027",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp028",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp029",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para quem atende",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmtp041",
+      "name": "04 Anamnese",
+      "background": "linear-gradient(180deg, {violet.50} 0%, {violet.100} 100%)",
+      "layers": [
+        {
+          "id": "mtp031",
+          "type": "image",
+          "name": "Textura · Pontos violeta",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mtp032",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp035",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "children": [
+            {
+              "id": "mtp033",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "A anamnese chega antes de você chamar.",
+              "font": "display",
+              "size": 112,
+              "color": "{violet.950}/60",
+              "anchor": "top",
+              "leading": 114,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "A anamnese chega "
+                },
+                {
+                  "text": "antes de você chamar.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mtp034",
+              "type": "text",
+              "name": "Selo",
+              "x": 0,
+              "y": 0,
+              "text": "O paciente responde enquanto espera. Você lê e chama quando quiser.",
+              "font": "body",
+              "size": 32,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 40,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "O paciente "
+                },
+                {
+                  "text": "responde enquanto espera.",
+                  "style": {
+                    "fontWeight": 600
+                  }
+                },
+                {
+                  "text": " Você lê e chama quando quiser."
+                }
+              ],
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+                "padding": "20px 28px",
+                "borderRadius": "14px",
+                "marginTop": "-58px",
+                "marginLeft": "380px",
+                "maxWidth": "480px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60"
+              },
+              "rotate": -4
+            }
+          ],
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          }
+        },
+        {
+          "id": "mtp036",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Um turno de plantão na Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Um turno de "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " na Viva Mais"
+            }
+          ]
+        },
+        {
+          "id": "mtp037",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mtp038",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp039",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp040",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para quem atende",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmtp054",
+      "name": "05 Vídeo ou chat",
+      "background": "radial-gradient(70% 55% at 50% 0%, {violet.500}/85 0%, transparent 75%), linear-gradient(180deg, {violet.900} 0%, {violet.950} 100%)",
+      "layers": [
+        {
+          "id": "mtp042",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp043",
+          "type": "image",
+          "name": "Textura · Contornos",
+          "src": "assets/posts/textures/contornos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.1,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mtp044",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 168,
+          "text": "Por vídeo ou chat,\ndireto da fila.",
+          "font": "display",
+          "size": 96,
+          "color": "{violet.200}/80",
+          "anchor": "top",
+          "leading": 100,
+          "tracking": -0.035,
+          "weight": 600,
+          "w": 920,
+          "runs": [
+            {
+              "text": "Por vídeo ou chat,\n"
+            },
+            {
+              "text": "direto da fila.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mtp045",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 392,
+          "text": "O paciente entra direto, sem sala de espera. O próximo espera você terminar.",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": 0,
+          "w": 860,
+          "runs": [
+            {
+              "text": "O paciente entra direto, "
+            },
+            {
+              "text": "sem sala de espera",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": ". O próximo espera você terminar."
+            }
+          ]
+        },
+        {
+          "id": "mtp046",
+          "type": "phone",
+          "name": "Celular · em atendimento",
+          "slot": "Tela",
+          "x": 130,
+          "y": 600,
+          "w": 380,
+          "screen": "doctor-shift--in-progress",
+          "anchor": "top",
+          "rotate": -6
+        },
+        {
+          "id": "mtp047",
+          "type": "phone",
+          "name": "Celular · pré-consulta",
+          "slot": "Tela",
+          "x": 540,
+          "y": 560,
+          "w": 400,
+          "screen": "doctor-shift-patient--default",
+          "anchor": "top",
+          "rotate": 4
+        },
+        {
+          "id": "mtp048",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1060,
+          "w": 1080,
+          "h": 290,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/95 70%)"
+          }
+        },
+        {
+          "id": "mtp049",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Um turno de plantão na Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Um turno de "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " na Viva Mais"
+            }
+          ]
+        },
+        {
+          "id": "mtp050",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mtp051",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp052",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp053",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para quem atende",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmtp065",
+      "name": "06 Documentos",
+      "background": "linear-gradient(180deg, {violet.50} 0%, {violet.100} 100%)",
+      "layers": [
+        {
+          "id": "mtp055",
+          "type": "image",
+          "name": "Textura · Pontos violeta",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mtp056",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp059",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "children": [
+            {
+              "id": "mtp057",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "No fim, receita e atestado saem assinados dali mesmo.",
+              "font": "display",
+              "size": 112,
+              "color": "{violet.950}/60",
+              "anchor": "top",
+              "leading": 114,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "No fim, receita e atestado "
+                },
+                {
+                  "text": "saem assinados",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                },
+                {
+                  "text": " dali mesmo."
+                }
+              ]
+            },
+            {
+              "id": "mtp058",
+              "type": "text",
+              "name": "Selo",
+              "x": 0,
+              "y": 0,
+              "text": "A classe da receita vem do próprio medicamento: uma receita por classe.",
+              "font": "body",
+              "size": 32,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 40,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "A classe da receita "
+                },
+                {
+                  "text": "vem do próprio medicamento",
+                  "style": {
+                    "fontWeight": 600
+                  }
+                },
+                {
+                  "text": ": uma receita por classe."
+                }
+              ],
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+                "padding": "20px 28px",
+                "borderRadius": "14px",
+                "marginTop": "-56px",
+                "marginLeft": "330px",
+                "maxWidth": "500px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60"
+              },
+              "rotate": 3
+            }
+          ],
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          }
+        },
+        {
+          "id": "mtp060",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Um turno de plantão na Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Um turno de "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " na Viva Mais"
+            }
+          ]
+        },
+        {
+          "id": "mtp061",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mtp062",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp063",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp064",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para quem atende",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmtp077",
+      "name": "07 Resumo",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "mtp066",
+          "type": "image",
+          "name": "Foto da próxima",
+          "x": 1020,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medico-plantao-notebook.jpg",
+          "fit": "cover",
+          "anchor": "top",
+          "position": "50% 50%"
+        },
+        {
+          "id": "mtp067",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp068",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 200,
+          "text": "Encerrou?\nO resumo vem na hora.",
+          "font": "display",
+          "size": 92,
+          "color": "{violet.200}/80",
+          "anchor": "top",
+          "leading": 96,
+          "tracking": -0.035,
+          "weight": 600,
+          "w": 600,
+          "runs": [
+            {
+              "text": "Encerrou?\n"
+            },
+            {
+              "text": "O resumo vem na hora.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mtp069",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 560,
+          "text": "Duração, atendimentos e quem você atendeu. O valor entra no Faturamento quando cada pagamento é confirmado.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 500,
+          "runs": [
+            {
+              "text": "Duração, atendimentos e quem você atendeu",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": ". O valor entra no Faturamento quando cada pagamento é confirmado."
+            }
+          ]
+        },
+        {
+          "id": "mtp070",
+          "type": "phone",
+          "name": "Celular · resumo",
+          "slot": "Tela",
+          "x": 650,
+          "y": 500,
+          "w": 350,
+          "screen": "doctor-shift-summary--default",
+          "anchor": "top",
+          "rotate": 3
+        },
+        {
+          "id": "mtp071",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1100,
+          "w": 1020,
+          "h": 250,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/0 0%, {ink.950}/95 70%)"
+          }
+        },
+        {
+          "id": "mtp072",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Um turno de plantão na Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Um turno de "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " na Viva Mais"
+            }
+          ]
+        },
+        {
+          "id": "mtp073",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mtp074",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp075",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp076",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para quem atende",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmtp091",
+      "name": "08 CTA",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "mtp078",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medico-plantao-notebook.jpg",
+          "fit": "cover",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto",
+          "position": "50% 40%"
+        },
+        {
+          "id": "mtp079",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 300,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/60 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "mtp080",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 560,
+          "w": 1080,
+          "h": 790,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/80 45%, {violet.950}/95 100%)"
+          }
+        },
+        {
+          "id": "mtp081",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mtp082",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 740,
+          "text": "Seu próximo plantão\npode ser daqui.",
+          "font": "display",
+          "size": 96,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 100,
+          "tracking": -0.035,
+          "weight": 600,
+          "w": 900,
+          "runs": [
+            {
+              "text": "Seu próximo plantão\n"
+            },
+            {
+              "text": "pode ser daqui.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mtp083",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 955,
+          "text": "Atenda pela Viva Mais. Baixe o app e faça seu credenciamento. Com o cadastro aprovado, é só entrar no plantão.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "bottom",
+          "leading": 46,
+          "tracking": 0,
+          "w": 860,
+          "runs": [
+            {
+              "text": "Atenda pela Viva Mais.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " Baixe o app e faça seu credenciamento. Com o cadastro aprovado, é só entrar no plantão."
+            }
+          ]
+        },
+        {
+          "id": "mtp084",
+          "type": "logo",
+          "name": "Ícone do app",
+          "variant": "appIcon",
+          "x": 80,
+          "y": 1128,
+          "h": 112,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mtp085",
+          "type": "text",
+          "name": "App · nome",
+          "x": 216,
+          "y": 1140,
+          "text": "Viva Mais",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 42,
+          "tracking": -0.035,
+          "weight": 600,
+          "w": 300
+        },
+        {
+          "id": "mtp086",
+          "type": "text",
+          "name": "App · sub",
+          "x": 216,
+          "y": 1186,
+          "text": "Para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 30,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mtp087",
+          "type": "text",
+          "name": "Loja · App Store",
+          "x": 560,
+          "y": 1132,
+          "text": "App Store",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 32,
+          "tracking": 0,
+          "weight": 600,
+          "style": {
+            "background": "{white}/16",
+            "padding": "10px 26px",
+            "borderRadius": "999px",
+            "width": "220px",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "mtp088",
+          "type": "text",
+          "name": "Loja · Google Play",
+          "x": 560,
+          "y": 1190,
+          "text": "Google Play",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 32,
+          "tracking": 0,
+          "weight": 600,
+          "style": {
+            "background": "{white}/16",
+            "padding": "10px 26px",
+            "borderRadius": "999px",
+            "width": "220px",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "mtp089",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Um turno de plantão na Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 700,
+          "runs": [
+            {
+              "text": "Um turno de "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " na Viva Mais"
+            }
+          ]
+        },
+        {
+          "id": "mtp090",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "story": {
+      "mtp006": {
+        "x": 80,
+        "y": 290
+      },
+      "mtp007": {
+        "x": 610,
+        "y": 410
+      },
+      "mtp010": {
+        "x": 970,
+        "y": 256
+      },
+      "mtp089": {
+        "x": 80,
+        "y": 262
+      },
+      "mtp090": {
+        "x": 970,
+        "y": 256
+      },
+      "mtp019": {
+        "x": 80,
+        "y": 1500
+      },
+      "mtp021": {
+        "x": 600,
+        "y": 1500
+      },
+      "mtp020": {
+        "x": 522,
+        "y": 1496
+      },
+      "mtp027": {
+        "x": 80,
+        "y": 1500
+      },
+      "mtp029": {
+        "x": 600,
+        "y": 1500
+      },
+      "mtp028": {
+        "x": 522,
+        "y": 1496
+      },
+      "mtp038": {
+        "x": 80,
+        "y": 1500
+      },
+      "mtp040": {
+        "x": 600,
+        "y": 1500
+      },
+      "mtp039": {
+        "x": 522,
+        "y": 1496
+      },
+      "mtp051": {
+        "x": 80,
+        "y": 1500
+      },
+      "mtp053": {
+        "x": 600,
+        "y": 1500
+      },
+      "mtp052": {
+        "x": 522,
+        "y": 1496
+      },
+      "mtp062": {
+        "x": 80,
+        "y": 1500
+      },
+      "mtp064": {
+        "x": 600,
+        "y": 1500
+      },
+      "mtp063": {
+        "x": 522,
+        "y": 1496
+      },
+      "mtp074": {
+        "x": 80,
+        "y": 1500
+      },
+      "mtp076": {
+        "x": 600,
+        "y": 1500
+      },
+      "mtp075": {
+        "x": 522,
+        "y": 1496
+      },
+      "mtp048": {
+        "x": 0,
+        "y": 1240,
+        "w": 1080,
+        "h": 680
+      },
+      "mtp071": {
+        "x": 0,
+        "y": 1280,
+        "w": 1020,
+        "h": 640
+      }
+    },
+    "square": {
+      "mtp027": {
+        "x": 80,
+        "y": 980
+      },
+      "mtp029": {
+        "x": 600,
+        "y": 980
+      },
+      "mtp074": {
+        "x": 80,
+        "y": 980
+      },
+      "mtp076": {
+        "x": 600,
+        "y": 980
+      },
+      "mtp069": {
+        "x": 80,
+        "y": 470
+      }
+    }
+  },
+  "updatedAt": "2026-12-03T02:37:22.000Z"
+}

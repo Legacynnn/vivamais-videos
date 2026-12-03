@@ -1,0 +1,1794 @@
+{
+  "id": "seq-carrossel-medico-faturamento",
+  "name": "Carrossel · Médico · Faturamento",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Mockup de celular",
+  "audience": "medico",
+  "topics": [
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "mf-f1",
+      "name": "01 Capa",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "mf001",
+          "type": "rect",
+          "name": "Brilho",
+          "x": 380,
+          "y": -420,
+          "w": 1100,
+          "h": 1100,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(closest-side, {violet.500}/75 0%, transparent 100%)",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "mf002",
+          "type": "rect",
+          "name": "Brilho",
+          "x": -420,
+          "y": 520,
+          "w": 1000,
+          "h": 1000,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(closest-side, {violet.700}/80 0%, transparent 100%)",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "mf003",
+          "type": "rect",
+          "name": "Brilho",
+          "x": 560,
+          "y": 760,
+          "w": 900,
+          "h": 900,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(closest-side, {iris.500}/35 0%, transparent 100%)",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "mf004",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mf005",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf006",
+          "type": "text",
+          "name": "Série",
+          "x": 600,
+          "y": 72,
+          "text": "Para médicos",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "w": 400,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mf007",
+          "type": "text",
+          "name": "Título",
+          "x": 70,
+          "y": 150,
+          "text": "Quanto você já\nganhou este mês?",
+          "font": "display",
+          "size": 100,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 940,
+          "weight": 600,
+          "leading": 104,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Quanto você já\n"
+            },
+            {
+              "text": "ganhou este mês?",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 55%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "align": "center"
+        },
+        {
+          "id": "mf008",
+          "type": "rect",
+          "name": "Linha 1 · fundo",
+          "x": 150,
+          "y": 400,
+          "w": 780,
+          "h": 100,
+          "background": "{white}/7",
+          "radius": 30,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/18",
+            "width": 2
+          }
+        },
+        {
+          "id": "mf009",
+          "type": "text",
+          "name": "Linha 1 · rótulo",
+          "x": 190,
+          "y": 428,
+          "text": "Antes:",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 200,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mf010",
+          "type": "text",
+          "name": "Linha 1 · valor",
+          "x": 340,
+          "y": 426,
+          "text": "extrato, planilha, anotação",
+          "font": "display",
+          "size": 38,
+          "color": "{white}/80",
+          "anchor": "top",
+          "w": 560,
+          "weight": 500,
+          "leading": 40,
+          "tracking": -0.035,
+          "align": "right"
+        },
+        {
+          "id": "mf011",
+          "type": "rect",
+          "name": "Linha 2 · fundo",
+          "x": 150,
+          "y": 526,
+          "w": 780,
+          "h": 108,
+          "background": "linear-gradient(100deg, {violet.500} 0%, {violet.600} 100%)",
+          "radius": 30,
+          "anchor": "top",
+          "dropShadow": {
+            "x": 0,
+            "y": 24,
+            "blur": 70,
+            "color": "{violet.500}/70"
+          }
+        },
+        {
+          "id": "mf012",
+          "type": "text",
+          "name": "Linha 2 · rótulo",
+          "x": 190,
+          "y": 560,
+          "text": "No app:",
+          "font": "body",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 200,
+          "leading": 44,
+          "tracking": 0
+        },
+        {
+          "id": "mf013",
+          "type": "text",
+          "name": "Linha 2 · valor",
+          "x": 340,
+          "y": 550,
+          "text": "uma tela só",
+          "font": "display",
+          "size": 58,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 540,
+          "weight": 600,
+          "leading": 60,
+          "tracking": -0.035,
+          "align": "right"
+        },
+        {
+          "id": "mf014",
+          "type": "svg",
+          "name": "Clique",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 6v8M24 34v8M6 24h8M34 24h8M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5\"/></svg>",
+          "x": 890,
+          "y": 560,
+          "w": 72,
+          "h": 72,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "mf015",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "doctor-faturamento--default",
+          "x": 300,
+          "y": 700,
+          "w": 480,
+          "anchor": "top"
+        }
+      ]
+    },
+    {
+      "id": "mf-f2",
+      "name": "02 Foto",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "mf016",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medico-home-office-celular.jpg",
+          "x": -87,
+          "y": -210,
+          "w": 1254,
+          "h": 1680,
+          "fit": "cover",
+          "position": "50% 50%",
+          "anchor": "top",
+          "slot": "Foto"
+        },
+        {
+          "id": "mf017",
+          "type": "screen",
+          "name": "Tela na foto",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-dashboard--default",
+          "photo": "mf016"
+        },
+        {
+          "id": "mf018",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 380,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {ink.950}/75 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "mf019",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 860,
+          "w": 1080,
+          "h": 490,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {violet.950}/0 0%, {violet.950}/88 55%, {violet.950}/95 100%)"
+          }
+        },
+        {
+          "id": "mf020",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 70,
+          "text": "Para médicos · Faturamento no app",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Para médicos · "
+            },
+            {
+              "text": "Faturamento no app",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf021",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 64,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf022",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 1010,
+          "text": "Entre uma consulta e outra,\ntudo no celular.",
+          "font": "display",
+          "size": 70,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 900,
+          "weight": 600,
+          "leading": 76,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Entre uma consulta e outra,\n"
+            },
+            {
+              "text": "tudo no celular.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 55%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf023",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 1180,
+          "text": "Agenda, renovações e faturamento no mesmo app.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.100}",
+          "anchor": "bottom",
+          "w": 760,
+          "leading": 39,
+          "tracking": 0
+        },
+        {
+          "id": "mf024",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1196,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-f3",
+      "name": "03 Na tela",
+      "background": "linear-gradient(160deg, {violet.600} 0%, {violet.800} 100%)",
+      "layers": [
+        {
+          "id": "mf025",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.12,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mf026",
+          "type": "rect",
+          "name": "Brilho",
+          "x": -300,
+          "y": 900,
+          "w": 900,
+          "h": 900,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(closest-side, {violet.400}/45 0%, transparent 100%)",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "mf027",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 70,
+          "text": "Para médicos · Faturamento no app",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Para médicos · "
+            },
+            {
+              "text": "Faturamento no app",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf028",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 64,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf029",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Tudo o que entra,\nnuma tela só.",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 920,
+          "weight": 600,
+          "leading": 88,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Tudo o que entra,\n"
+            },
+            {
+              "text": "numa tela só.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 55%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf030",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 380,
+          "text": "Abra o Faturamento e veja:",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 600,
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "mf031",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "doctor-faturamento--default",
+          "x": 650,
+          "y": 500,
+          "w": 470,
+          "anchor": "top",
+          "rotate": 3
+        },
+        {
+          "id": "mf032",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 470,
+          "w": 540,
+          "h": 146,
+          "background": "{white}/9",
+          "radius": 26,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/20",
+            "width": 2
+          }
+        },
+        {
+          "id": "mf033",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"12\" width=\"36\" height=\"26\" rx=\"6\"/><path d=\"M6 19h36M31 28h4\"/></svg>",
+          "x": 110,
+          "y": 510,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.200}"
+          }
+        },
+        {
+          "id": "mf034",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 188,
+          "y": 500,
+          "text": "Disponível para saque",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 410,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf035",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 188,
+          "y": 550,
+          "text": "O que já pode ir pra sua conta",
+          "font": "body",
+          "size": 25,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 410,
+          "leading": 32,
+          "tracking": 0
+        },
+        {
+          "id": "mf036",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 636,
+          "w": 540,
+          "h": 146,
+          "background": "{white}/9",
+          "radius": 26,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/20",
+            "width": 2
+          }
+        },
+        {
+          "id": "mf037",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"17\"/><path d=\"M24 14v10l7 5\"/></svg>",
+          "x": 110,
+          "y": 676,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.200}"
+          }
+        },
+        {
+          "id": "mf038",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 188,
+          "y": 666,
+          "text": "A liberar",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 410,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf039",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 188,
+          "y": 716,
+          "text": "O que entra nos próximos dias",
+          "font": "body",
+          "size": 25,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 410,
+          "leading": 32,
+          "tracking": 0
+        },
+        {
+          "id": "mf040",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 802,
+          "w": 540,
+          "h": 146,
+          "background": "{white}/9",
+          "radius": 26,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/20",
+            "width": 2
+          }
+        },
+        {
+          "id": "mf041",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 40h32M13 33V22M22 33V12M31 33V18\"/></svg>",
+          "x": 110,
+          "y": 842,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.200}"
+          }
+        },
+        {
+          "id": "mf042",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 188,
+          "y": 832,
+          "text": "Resumo do mês",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 410,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf043",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 188,
+          "y": 882,
+          "text": "Faturado, sacado e a receber",
+          "font": "body",
+          "size": 25,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 410,
+          "leading": 32,
+          "tracking": 0
+        },
+        {
+          "id": "mf044",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 968,
+          "w": 540,
+          "h": 146,
+          "background": "{white}/9",
+          "radius": 26,
+          "anchor": "top",
+          "stroke": {
+            "color": "{white}/20",
+            "width": 2
+          }
+        },
+        {
+          "id": "mf045",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 13h23M17 24h23M17 35h23\"/><circle cx=\"9\" cy=\"13\" r=\"1.6\"/><circle cx=\"9\" cy=\"24\" r=\"1.6\"/><circle cx=\"9\" cy=\"35\" r=\"1.6\"/></svg>",
+          "x": 110,
+          "y": 1008,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.200}"
+          }
+        },
+        {
+          "id": "mf046",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 188,
+          "y": 998,
+          "text": "Movimentações",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 410,
+          "weight": 600,
+          "leading": 42,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf047",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 188,
+          "y": 1048,
+          "text": "Consulta por consulta",
+          "font": "body",
+          "size": 25,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 410,
+          "leading": 32,
+          "tracking": 0
+        }
+      ]
+    },
+    {
+      "id": "mf-f4",
+      "name": "04 Repasse",
+      "background": "radial-gradient(60% 55% at 92% 4%, {iris.200} 0%, transparent 70%), radial-gradient(60% 60% at 4% 100%, {violet.200}/80 0%, transparent 70%), linear-gradient(180deg, {violet.50} 0%, {white} 100%)",
+      "layers": [
+        {
+          "id": "mf048",
+          "type": "image",
+          "name": "Textura · Pontos",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mf049",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 70,
+          "text": "Para médicos · Faturamento no app",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Para médicos · "
+            },
+            {
+              "text": "Faturamento no app",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf050",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 64,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf051",
+          "type": "text",
+          "name": "Etiqueta",
+          "x": 80,
+          "y": 180,
+          "text": "Benefício de empresa",
+          "font": "body",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "weight": 600,
+          "leading": 44,
+          "tracking": 0,
+          "style": {
+            "background": "{violet.500}",
+            "padding": "10px 24px 12px",
+            "borderRadius": "14px",
+            "width": "max-content"
+          },
+          "rotate": -3
+        },
+        {
+          "id": "mf052",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 270,
+          "text": "Atendeu pelo benefício\nda empresa? Você recebe\no repasse.",
+          "font": "display",
+          "size": 78,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 920,
+          "weight": 600,
+          "leading": 84,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Atendeu pelo benefício\nda empresa? Você recebe\no "
+            },
+            {
+              "text": "repasse.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf053",
+          "type": "rect",
+          "name": "Cartão A",
+          "x": 80,
+          "y": 600,
+          "w": 450,
+          "h": 400,
+          "background": "{tile}",
+          "radius": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "mf054",
+          "type": "text",
+          "name": "Cartão A · símbolo",
+          "x": 120,
+          "y": 630,
+          "text": "R$",
+          "font": "display",
+          "size": 150,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {iris.500} 100%)",
+          "anchor": "top",
+          "w": 380,
+          "weight": 600,
+          "leading": 160,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf055",
+          "type": "text",
+          "name": "Cartão A · título",
+          "x": 120,
+          "y": 820,
+          "text": "Valor fixo",
+          "font": "display",
+          "size": 48,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 380,
+          "weight": 600,
+          "leading": 50,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf056",
+          "type": "text",
+          "name": "Cartão A · texto",
+          "x": 120,
+          "y": 884,
+          "text": "Um valor definido\npor consulta.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "w": 380,
+          "leading": 38,
+          "tracking": 0
+        },
+        {
+          "id": "mf057",
+          "type": "rect",
+          "name": "Cartão B",
+          "x": 550,
+          "y": 600,
+          "w": 450,
+          "h": 400,
+          "background": "{tile}",
+          "radius": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "mf058",
+          "type": "text",
+          "name": "Cartão B · símbolo",
+          "x": 590,
+          "y": 630,
+          "text": "%",
+          "font": "display",
+          "size": 150,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {iris.500} 100%)",
+          "anchor": "top",
+          "w": 380,
+          "weight": 600,
+          "leading": 160,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf059",
+          "type": "text",
+          "name": "Cartão B · título",
+          "x": 590,
+          "y": 820,
+          "text": "Percentual",
+          "font": "display",
+          "size": 48,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 380,
+          "weight": 600,
+          "leading": 50,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf060",
+          "type": "text",
+          "name": "Cartão B · texto",
+          "x": 590,
+          "y": 884,
+          "text": "Uma parte do preço\nde tabela da consulta.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "w": 380,
+          "leading": 38,
+          "tracking": 0
+        },
+        {
+          "id": "mf061",
+          "type": "rect",
+          "name": "Barra",
+          "x": 80,
+          "y": 1050,
+          "w": 8,
+          "h": 120,
+          "background": "{violet.500}",
+          "radius": 4,
+          "anchor": "top"
+        },
+        {
+          "id": "mf062",
+          "type": "text",
+          "name": "Nota",
+          "x": 112,
+          "y": 1052,
+          "text": "A regra é definida em cada benefício e o valor cai no seu Faturamento.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 820,
+          "leading": 42,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "A regra é "
+            },
+            {
+              "text": "definida em cada benefício",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " e o valor cai no seu Faturamento."
+            }
+          ]
+        },
+        {
+          "id": "mf063",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1220,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.500}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-f5",
+      "name": "05 Renovação",
+      "background": "radial-gradient(70% 55% at 50% 0%, {violet.500}/85 0%, transparent 75%), linear-gradient(180deg, {violet.900} 0%, {violet.950} 100%)",
+      "layers": [
+        {
+          "id": "mf064",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mf065",
+          "type": "rect",
+          "name": "Brilho",
+          "x": 500,
+          "y": 600,
+          "w": 900,
+          "h": 900,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(closest-side, {violet.500}/40 0%, transparent 100%)",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "mf066",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 70,
+          "text": "Para médicos · Faturamento no app",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Para médicos · "
+            },
+            {
+              "text": "Faturamento no app",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf067",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 64,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf068",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Renovação de receita\ntambém entra.",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 920,
+          "weight": 600,
+          "leading": 88,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Renovação de receita\n"
+            },
+            {
+              "text": "também entra.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 55%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf069",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 380,
+          "text": "O paciente de uma consulta recente pede pra renovar a receita. Você aprova ou recusa, sem nova consulta.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 860,
+          "leading": 44,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "O paciente de uma consulta recente pede pra renovar a receita. "
+            },
+            {
+              "text": "Você aprova ou recusa,",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " sem nova consulta."
+            }
+          ]
+        },
+        {
+          "id": "mf070",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "doctor-dashboard--default",
+          "x": 540,
+          "y": 560,
+          "w": 480,
+          "anchor": "top",
+          "rotate": 4
+        },
+        {
+          "id": "mf071",
+          "type": "rect",
+          "name": "Selo · fundo",
+          "x": 80,
+          "y": 700,
+          "w": 480,
+          "h": 170,
+          "background": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 60%, {iris.400} 100%)",
+          "radius": 22,
+          "anchor": "top",
+          "rotate": -4,
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{violet.950}/60"
+          }
+        },
+        {
+          "id": "mf072",
+          "type": "text",
+          "name": "Selo · texto",
+          "x": 116,
+          "y": 738,
+          "text": "Pago pelo seu\npreço de renovação.",
+          "font": "body",
+          "size": 38,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 420,
+          "leading": 44,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Pago pelo seu\n"
+            },
+            {
+              "text": "preço de renovação.",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "rotate": -4
+        },
+        {
+          "id": "mf073",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 960,
+          "text": "Você define o valor, acima do mínimo da plataforma.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "w": 420,
+          "leading": 36,
+          "tracking": 0
+        }
+      ]
+    },
+    {
+      "id": "mf-f6",
+      "name": "06 Carteira",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "mf074",
+          "type": "svg",
+          "name": "Anel",
+          "markup": "<svg viewBox=\"0 0 1000 1000\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"500\" cy=\"500\" r=\"430.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"140\"/></svg>",
+          "x": 720,
+          "y": -440,
+          "w": 700,
+          "h": 700,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mf075",
+          "type": "svg",
+          "name": "Anel",
+          "markup": "<svg viewBox=\"0 0 1000 1000\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"500\" cy=\"500\" r=\"425.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"150\"/></svg>",
+          "x": -420,
+          "y": 980,
+          "w": 760,
+          "h": 760,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.400}/80"
+          }
+        },
+        {
+          "id": "mf076",
+          "type": "image",
+          "name": "Textura · Pontos",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.16,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mf077",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 70,
+          "text": "Para médicos · Faturamento no app",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Para médicos · "
+            },
+            {
+              "text": "Faturamento no app",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf078",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 64,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf079",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 250,
+          "text": "Carteira não\né faturamento.",
+          "font": "display",
+          "size": 88,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 900,
+          "weight": 600,
+          "leading": 92,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Carteira não\né faturamento."
+            }
+          ]
+        },
+        {
+          "id": "mf080",
+          "type": "rect",
+          "name": "Linha 1",
+          "x": 80,
+          "y": 520,
+          "w": 920,
+          "h": 190,
+          "background": "{violet.950}",
+          "radius": 30,
+          "anchor": "top"
+        },
+        {
+          "id": "mf081",
+          "type": "text",
+          "name": "Linha 1 · rótulo",
+          "x": 124,
+          "y": 556,
+          "text": "Faturamento",
+          "font": "display",
+          "size": 46,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 560,
+          "weight": 600,
+          "leading": 48,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf082",
+          "type": "text",
+          "name": "Linha 1 · texto",
+          "x": 124,
+          "y": 616,
+          "text": "O que você ganha: consultas, repasses e renovações.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "w": 820,
+          "leading": 38,
+          "tracking": 0
+        },
+        {
+          "id": "mf083",
+          "type": "rect",
+          "name": "Linha 2",
+          "x": 80,
+          "y": 736,
+          "w": 920,
+          "h": 190,
+          "background": "linear-gradient(100deg, {violet.500} 0%, {violet.600} 100%)",
+          "radius": 30,
+          "anchor": "top",
+          "dropShadow": {
+            "x": 0,
+            "y": 24,
+            "blur": 60,
+            "color": "{violet.500}/50"
+          }
+        },
+        {
+          "id": "mf084",
+          "type": "text",
+          "name": "Linha 2 · rótulo",
+          "x": 124,
+          "y": 772,
+          "text": "Carteira",
+          "font": "display",
+          "size": 46,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 560,
+          "weight": 600,
+          "leading": 48,
+          "tracking": -0.035
+        },
+        {
+          "id": "mf085",
+          "type": "text",
+          "name": "Linha 2 · texto",
+          "x": 124,
+          "y": 832,
+          "text": "Crédito na plataforma para pagar o seu plano.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 820,
+          "leading": 38,
+          "tracking": 0
+        },
+        {
+          "id": "mf086",
+          "type": "rect",
+          "name": "Faixa",
+          "x": 80,
+          "y": 1000,
+          "w": 920,
+          "h": 120,
+          "background": "{tile}",
+          "radius": 24,
+          "anchor": "top"
+        },
+        {
+          "id": "mf087",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25l9 9 19-20\"/></svg>",
+          "x": 120,
+          "y": 1034,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "mf088",
+          "type": "text",
+          "name": "Faixa · texto",
+          "x": 196,
+          "y": 1024,
+          "text": "Cada saldo no seu lugar, sem misturar as contas.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 770,
+          "weight": 600,
+          "leading": 38,
+          "tracking": 0
+        },
+        {
+          "id": "mf089",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 24h32M27 12l12 12-12 12\"/></svg>",
+          "x": 900,
+          "y": 1220,
+          "w": 96,
+          "h": 60,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.500}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-f7",
+      "name": "07 CTA",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "mf090",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medica-consultorio-sorriso.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 70%",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto"
+        },
+        {
+          "id": "mf091",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 560,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {white}/80 0%, {white}/55 55%, {white}/0 100%)"
+          }
+        },
+        {
+          "id": "mf092",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1000,
+          "w": 1080,
+          "h": 350,
+          "background": "transparent",
+          "radius": 0,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {violet.950}/0 0%, {violet.950}/80 100%)"
+          }
+        },
+        {
+          "id": "mf093",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 80,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mf094",
+          "type": "text",
+          "name": "Série",
+          "x": 600,
+          "y": 72,
+          "text": "Para médicos",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "w": 400,
+          "leading": 34,
+          "tracking": 0,
+          "align": "right"
+        },
+        {
+          "id": "mf095",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 150,
+          "text": "Atenda pela\nViva Mais.",
+          "font": "display",
+          "size": 96,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 920,
+          "weight": 600,
+          "leading": 100,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Atenda pela\n"
+            },
+            {
+              "text": "Viva Mais.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mf096",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 370,
+          "text": "Baixe o app e faça seu credenciamento.",
+          "font": "body",
+          "size": 38,
+          "color": "{ink.900}",
+          "anchor": "top",
+          "w": 820,
+          "weight": 500,
+          "leading": 49,
+          "tracking": 0
+        },
+        {
+          "id": "mf097",
+          "type": "chip",
+          "name": "Baixe o app",
+          "variant": "cta",
+          "title": "Baixe o app",
+          "x": 80,
+          "y": 1160,
+          "anchor": "bottom",
+          "tone": "violet",
+          "scale": 1.2
+        },
+        {
+          "id": "mf098",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 1196,
+          "h": 44,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T02:35:48.000Z",
+  "overrides": {
+    "story": {
+      "mf005": {
+        "x": 80,
+        "y": 262
+      },
+      "mf006": {
+        "x": 600,
+        "y": 268
+      },
+      "mf020": {
+        "x": 80,
+        "y": 262
+      },
+      "mf021": {
+        "x": 970,
+        "y": 256
+      },
+      "mf027": {
+        "x": 80,
+        "y": 262
+      },
+      "mf028": {
+        "x": 970,
+        "y": 256
+      },
+      "mf049": {
+        "x": 80,
+        "y": 262
+      },
+      "mf050": {
+        "x": 970,
+        "y": 256
+      },
+      "mf066": {
+        "x": 80,
+        "y": 262
+      },
+      "mf067": {
+        "x": 970,
+        "y": 256
+      },
+      "mf077": {
+        "x": 80,
+        "y": 262
+      },
+      "mf078": {
+        "x": 970,
+        "y": 256
+      },
+      "mf093": {
+        "x": 80,
+        "y": 262
+      },
+      "mf094": {
+        "x": 600,
+        "y": 268
+      },
+      "mf015": {
+        "x": 240,
+        "y": 880,
+        "scale": 1.25
+      },
+      "mf031": {
+        "x": 640,
+        "y": 860,
+        "scale": 1.28
+      },
+      "mf018": {
+        "y": 0,
+        "h": 620
+      },
+      "mf091": {
+        "y": 0,
+        "h": 980
+      },
+      "mf095": {
+        "x": 80,
+        "y": 400
+      },
+      "mf096": {
+        "x": 80,
+        "y": 620
+      }
+    },
+    "square": {
+      "mf096": {
+        "hidden": true
+      },
+      "mf018": {
+        "y": 0,
+        "h": 360
+      }
+    }
+  }
+}

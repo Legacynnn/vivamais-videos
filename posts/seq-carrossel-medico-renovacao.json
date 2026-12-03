@@ -1,0 +1,1265 @@
+{
+  "id": "seq-carrossel-medico-renovacao",
+  "name": "Carrossel · Médico · Renovação de receita",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Gráfico",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Documentos e receita"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "source": "Referência: Docway · evolução/nova solução (capa com selo, contorno, foto, checklist, pílulas, CTA)",
+  "frames": [
+    {
+      "id": "frn01",
+      "name": "01 Capa",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "rn001",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medica-sofa-renovacao.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "slot": "Foto",
+          "fill": true,
+          "position": "50% 40%"
+        },
+        {
+          "id": "rn002",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.15,
+          "locked": true
+        },
+        {
+          "id": "rn003",
+          "type": "screen",
+          "name": "Tela na foto",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-renewals--default",
+          "photo": "rn001"
+        },
+        {
+          "id": "rn004",
+          "type": "rect",
+          "name": "Véu",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/20 0%, {violet.950}/0 35%, {violet.950}/0 55%, {violet.950}/45 68%, {violet.950}/92 100%)"
+          }
+        },
+        {
+          "id": "rn005",
+          "type": "svg",
+          "name": "Selo circular",
+          "markup": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><defs><path id=\"c\" d=\"M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0\"/></defs><circle cx=\"100\" cy=\"100\" r=\"97\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/><text font-family=\"Space Grotesk, sans-serif\" font-size=\"15.5\" font-weight=\"600\" letter-spacing=\"2.6\" fill=\"currentColor\"><textPath href=\"#c\">RENOVAÇÃO DE RECEITA · PARA MÉDICOS · </textPath></text></svg>",
+          "x": 820,
+          "y": 70,
+          "w": 190,
+          "h": 190,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "rn006",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 885,
+          "y": 135,
+          "h": 60,
+          "anchor": "top"
+        },
+        {
+          "id": "rn007",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 880,
+          "text": "Renovar a receita\nsem nova consulta?",
+          "font": "display",
+          "size": 80,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 86,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 700,
+          "runs": [
+            {
+              "text": "Renovar a receita\n"
+            },
+            {
+              "text": "sem nova consulta?",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "upper": true,
+          "slot": "Título"
+        },
+        {
+          "id": "rn008",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 416,
+          "y": 1180,
+          "h": 64,
+          "anchor": "bottom"
+        },
+        {
+          "id": "rn009",
+          "type": "text",
+          "name": "Nota",
+          "x": 40,
+          "y": 1300,
+          "text": "Imagens geradas por inteligência artificial.",
+          "font": "body",
+          "size": 18,
+          "color": "{white}/60",
+          "anchor": "bottom",
+          "leading": 24,
+          "tracking": 0,
+          "w": 600
+        }
+      ]
+    },
+    {
+      "id": "frn02",
+      "name": "02 Conversa",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "rn010",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.16,
+          "locked": true
+        },
+        {
+          "id": "rn011",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rn012",
+          "type": "rect",
+          "name": "Contorno",
+          "x": 72,
+          "y": 340,
+          "w": 1100,
+          "h": 680,
+          "background": "transparent",
+          "radius": 44,
+          "anchor": "center",
+          "stroke": {
+            "color": "{violet.300}/70",
+            "width": 2
+          }
+        },
+        {
+          "id": "rn013",
+          "type": "text",
+          "name": "Texto",
+          "x": 126,
+          "y": 420,
+          "text": "Se o paciente da semana passada só precisa da mesma receita de novo…",
+          "font": "body",
+          "size": 52,
+          "color": "{white}",
+          "anchor": "center",
+          "leading": 66,
+          "tracking": 0,
+          "w": 800
+        },
+        {
+          "id": "rn014",
+          "type": "text",
+          "name": "Título",
+          "x": 126,
+          "y": 690,
+          "text": "Não precisa de outra consulta.",
+          "font": "display",
+          "size": 96,
+          "color": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+          "anchor": "center",
+          "leading": 100,
+          "tracking": -0.035,
+          "w": 880,
+          "weight": 700,
+          "slot": "Título"
+        },
+        {
+          "id": "rn015",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 416,
+          "y": 1180,
+          "h": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frn03",
+      "name": "03 Pedido",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "rn016",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/medico-celular-renovacao.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "slot": "Foto",
+          "fill": true,
+          "position": "50% 20%"
+        },
+        {
+          "id": "rn017",
+          "type": "screen",
+          "name": "Tela na foto",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-patient-detail--default",
+          "photo": "rn016"
+        },
+        {
+          "id": "rn018",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 520,
+          "w": 1080,
+          "h": 830,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(90deg, {violet.950}/88 0%, {violet.950}/60 52%, {violet.950}/0 62%), linear-gradient(in oklab 180deg, {violet.950}/0 50%, {violet.950}/92 100%)",
+            "maskImage": "linear-gradient(180deg, transparent 0%, black 28%)",
+            "WebkitMaskImage": "linear-gradient(180deg, transparent 0%, black 28%)"
+          }
+        },
+        {
+          "id": "rn019",
+          "type": "rect",
+          "name": "Contorno",
+          "x": -40,
+          "y": 590,
+          "w": 1060,
+          "h": 500,
+          "background": "transparent",
+          "radius": 44,
+          "anchor": "bottom",
+          "stroke": {
+            "color": "{violet.300}/60",
+            "width": 2
+          }
+        },
+        {
+          "id": "rn020",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 720,
+          "text": "O pedido chega até você.\nO paciente de uma consulta recente pede pelo app. Você vê o remédio e o recado antes de decidir.",
+          "font": "body",
+          "size": 38,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 52,
+          "tracking": 0,
+          "w": 520,
+          "runs": [
+            {
+              "text": "O pedido chega até você.\n",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone",
+                "fontWeight": 700
+              }
+            },
+            {
+              "text": "O paciente de uma consulta recente pede pelo app. Você vê o remédio e o recado antes de decidir."
+            }
+          ]
+        },
+        {
+          "id": "rn021",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 416,
+          "y": 1180,
+          "h": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frn04",
+      "name": "04 Atalho",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "rn022",
+          "type": "image",
+          "name": "Textura · Linhas diagonais",
+          "src": "assets/posts/textures/linhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.06,
+          "locked": true
+        },
+        {
+          "id": "rn023",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rn024",
+          "type": "text",
+          "name": "Intro",
+          "x": 120,
+          "y": 140,
+          "text": "Para quem já é seu paciente,\na Viva Mais tem um atalho:",
+          "font": "body",
+          "size": 50,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 64,
+          "tracking": 0,
+          "w": 840
+        },
+        {
+          "id": "rn025",
+          "type": "text",
+          "name": "Título",
+          "x": 120,
+          "y": 330,
+          "text": "Renovação de receita",
+          "font": "display",
+          "size": 66,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 70,
+          "tracking": -0.035,
+          "w": 700,
+          "weight": 700,
+          "runs": [
+            {
+              "text": "Renovação",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            },
+            {
+              "text": " de receita"
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rn026",
+          "type": "svg",
+          "name": "Ícone renovação",
+          "markup": "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"10\" width=\"48\" height=\"64\" rx=\"8\"/><path d=\"M32 28h24M32 40h24M32 52h12\"/><circle cx=\"68\" cy=\"70\" r=\"18\" fill=\"none\"/><path d=\"M60 66a9 9 0 0 1 15-4M76 74a9 9 0 0 1-15 4\"/><path d=\"M75 56v6h-6M61 84v-6h6\"/></svg>",
+          "x": 870,
+          "y": 300,
+          "w": 96,
+          "h": 96,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "rn027",
+          "type": "rect",
+          "name": "Cartão 1",
+          "x": 120,
+          "y": 520,
+          "w": 840,
+          "h": 152,
+          "background": "{tile}",
+          "radius": 30,
+          "anchor": "center"
+        },
+        {
+          "id": "rn028",
+          "type": "svg",
+          "name": "Check 1",
+          "markup": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"currentColor\"/><path d=\"M19 33l9 9 17-19\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 162,
+          "y": 564,
+          "w": 64,
+          "h": 64,
+          "anchor": "center",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "rn029",
+          "type": "text",
+          "name": "Item 1",
+          "x": 260,
+          "y": 554,
+          "text": "Sem nova consulta: você revisa o pedido e decide.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 42,
+          "tracking": 0,
+          "w": 660
+        },
+        {
+          "id": "rn030",
+          "type": "rect",
+          "name": "Cartão 2",
+          "x": 120,
+          "y": 696,
+          "w": 840,
+          "h": 152,
+          "background": "{tile}",
+          "radius": 30,
+          "anchor": "center"
+        },
+        {
+          "id": "rn031",
+          "type": "svg",
+          "name": "Check 2",
+          "markup": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"currentColor\"/><path d=\"M19 33l9 9 17-19\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 162,
+          "y": 740,
+          "w": 64,
+          "h": 64,
+          "anchor": "center",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "rn032",
+          "type": "text",
+          "name": "Item 2",
+          "x": 260,
+          "y": 751,
+          "text": "Aprova e assina de novo, ou recusa.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 42,
+          "tracking": 0,
+          "w": 660
+        },
+        {
+          "id": "rn033",
+          "type": "rect",
+          "name": "Cartão 3",
+          "x": 120,
+          "y": 872,
+          "w": 840,
+          "h": 152,
+          "background": "{tile}",
+          "radius": 30,
+          "anchor": "center"
+        },
+        {
+          "id": "rn034",
+          "type": "svg",
+          "name": "Check 3",
+          "markup": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"currentColor\"/><path d=\"M19 33l9 9 17-19\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 162,
+          "y": 916,
+          "w": 64,
+          "h": 64,
+          "anchor": "center",
+          "style": {
+            "color": "{violet.500}"
+          }
+        },
+        {
+          "id": "rn035",
+          "type": "text",
+          "name": "Item 3",
+          "x": 260,
+          "y": 927,
+          "text": "Recebe pelo seu preço de renovação.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 42,
+          "tracking": 0,
+          "w": 660
+        },
+        {
+          "id": "rn036",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 416,
+          "y": 1180,
+          "h": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frn05",
+      "name": "05 Lista",
+      "background": "radial-gradient(70% 55% at 50% 0%, {violet.500}/85 0%, transparent 75%), linear-gradient(180deg, {violet.900} 0%, {violet.950} 100%)",
+      "layers": [
+        {
+          "id": "rn037",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.14,
+          "locked": true
+        },
+        {
+          "id": "rn038",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rn039",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 100,
+          "text": "Os pedidos ficam\nnuma lista só.",
+          "font": "display",
+          "size": 72,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 78,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Os pedidos ficam\n"
+            },
+            {
+              "text": "numa lista só.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "rn040",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 290,
+          "text": "Em Renovações de receita, cada pedido mostra o paciente, o remédio e o recado dele.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 860
+        },
+        {
+          "id": "rn041",
+          "type": "phone",
+          "name": "Celular · paciente",
+          "screen": "doctor-patient-detail--default",
+          "x": 610,
+          "y": 470,
+          "w": 320,
+          "anchor": "center",
+          "rotate": 5
+        },
+        {
+          "id": "rn042",
+          "type": "phone",
+          "name": "Celular · renovações",
+          "screen": "doctor-renewals--default",
+          "x": 130,
+          "y": 420,
+          "w": 340,
+          "anchor": "center",
+          "rotate": -3
+        },
+        {
+          "id": "rn043",
+          "type": "text",
+          "name": "Selo",
+          "x": 560,
+          "y": 1010,
+          "text": "Paciente de consulta recente",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 38,
+          "tracking": 0,
+          "weight": 500,
+          "rotate": -4,
+          "style": {
+            "backgroundImage": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+            "padding": "16px 24px",
+            "borderRadius": "14px",
+            "width": "max-content",
+            "whiteSpace": "nowrap",
+            "boxShadow": "0 24px 48px -18px {violet.950}/60"
+          }
+        },
+        {
+          "id": "rn044",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 416,
+          "y": 1180,
+          "h": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frn06",
+      "name": "06 Na prática",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "rn045",
+          "type": "image",
+          "name": "Textura · Linhas diagonais",
+          "src": "assets/posts/textures/linhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.06,
+          "locked": true
+        },
+        {
+          "id": "rn046",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rn047",
+          "type": "text",
+          "name": "Abertura",
+          "x": 120,
+          "y": 120,
+          "text": "Na prática, funciona assim:",
+          "font": "body",
+          "size": 44,
+          "color": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+          "anchor": "top",
+          "leading": 56,
+          "tracking": 0,
+          "w": 840,
+          "align": "center"
+        },
+        {
+          "id": "rn048",
+          "type": "text",
+          "name": "Título",
+          "x": 120,
+          "y": 190,
+          "text": "Do pedido à receita\nassinada, pelo app.",
+          "font": "display",
+          "size": 54,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 62,
+          "tracking": -0.035,
+          "w": 840,
+          "weight": 600,
+          "align": "center",
+          "slot": "Título"
+        },
+        {
+          "id": "rn049",
+          "type": "rect",
+          "name": "Pílula 1",
+          "x": 128,
+          "y": 400,
+          "w": 824,
+          "h": 86,
+          "background": "{tile}",
+          "radius": 43,
+          "anchor": "center"
+        },
+        {
+          "id": "rn050",
+          "type": "text",
+          "name": "Passo 1",
+          "x": 128,
+          "y": 423,
+          "text": "O paciente pede a renovação",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 40,
+          "tracking": 0,
+          "w": 824,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "rn051",
+          "type": "rect",
+          "name": "Pílula 2",
+          "x": 128,
+          "y": 506,
+          "w": 824,
+          "h": 86,
+          "background": "{tile}",
+          "radius": 43,
+          "anchor": "center"
+        },
+        {
+          "id": "rn052",
+          "type": "text",
+          "name": "Passo 2",
+          "x": 128,
+          "y": 529,
+          "text": "O pedido entra em Renovações de receita",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 40,
+          "tracking": 0,
+          "w": 824,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "rn053",
+          "type": "rect",
+          "name": "Pílula 3",
+          "x": 128,
+          "y": 612,
+          "w": 824,
+          "h": 86,
+          "background": "{tile}",
+          "radius": 43,
+          "anchor": "center"
+        },
+        {
+          "id": "rn054",
+          "type": "text",
+          "name": "Passo 3",
+          "x": 128,
+          "y": 635,
+          "text": "Você revisa remédio e recado",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 40,
+          "tracking": 0,
+          "w": 824,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "rn055",
+          "type": "rect",
+          "name": "Pílula 4",
+          "x": 128,
+          "y": 718,
+          "w": 824,
+          "h": 86,
+          "background": "{tile}",
+          "radius": 43,
+          "anchor": "center"
+        },
+        {
+          "id": "rn056",
+          "type": "text",
+          "name": "Passo 4",
+          "x": 128,
+          "y": 741,
+          "text": "Aprova e assina, ou recusa",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 40,
+          "tracking": 0,
+          "w": 824,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "rn057",
+          "type": "rect",
+          "name": "Pílula 5",
+          "x": 128,
+          "y": 824,
+          "w": 824,
+          "h": 86,
+          "background": "{tile}",
+          "radius": 43,
+          "anchor": "center"
+        },
+        {
+          "id": "rn058",
+          "type": "text",
+          "name": "Passo 5",
+          "x": 128,
+          "y": 847,
+          "text": "Sem abrir horário na agenda",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 40,
+          "tracking": 0,
+          "w": 824,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "rn059",
+          "type": "text",
+          "name": "Fecho",
+          "x": 120,
+          "y": 1000,
+          "text": "Tudo pelo celular, entre uma consulta e outra.",
+          "font": "body",
+          "size": 38,
+          "color": "{white}/90",
+          "anchor": "top",
+          "leading": 50,
+          "tracking": 0,
+          "w": 840,
+          "align": "center"
+        },
+        {
+          "id": "rn060",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 416,
+          "y": 1180,
+          "h": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "frn07",
+      "name": "07 CTA",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "rn061",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.16,
+          "locked": true
+        },
+        {
+          "id": "rn062",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "rn063",
+          "type": "svg",
+          "name": "Selo circular",
+          "markup": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><defs><path id=\"c\" d=\"M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0\"/></defs><circle cx=\"100\" cy=\"100\" r=\"97\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/><text font-family=\"Space Grotesk, sans-serif\" font-size=\"15.5\" font-weight=\"600\" letter-spacing=\"2.6\" fill=\"currentColor\"><textPath href=\"#c\">RENOVAÇÃO DE RECEITA · PARA MÉDICOS · </textPath></text></svg>",
+          "x": 440,
+          "y": 130,
+          "w": 200,
+          "h": 200,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "rn064",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 504,
+          "y": 194,
+          "h": 72,
+          "anchor": "top"
+        },
+        {
+          "id": "rn065",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 450,
+          "text": "Atenda pela\nViva Mais.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Atenda pela\n"
+            },
+            {
+              "text": "Viva Mais.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "align": "center",
+          "slot": "Título"
+        },
+        {
+          "id": "rn066",
+          "type": "rect",
+          "name": "Contorno",
+          "x": 122,
+          "y": 720,
+          "w": 836,
+          "h": 190,
+          "background": "transparent",
+          "radius": 32,
+          "anchor": "center",
+          "stroke": {
+            "color": "{white}/60",
+            "width": 2
+          }
+        },
+        {
+          "id": "rn067",
+          "type": "text",
+          "name": "Chamada",
+          "x": 160,
+          "y": 788,
+          "text": "Baixe o app e faça seu credenciamento.",
+          "font": "body",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "center",
+          "leading": 54,
+          "tracking": 0,
+          "w": 760,
+          "runs": [
+            {
+              "text": "Baixe o app e faça seu "
+            },
+            {
+              "text": "credenciamento.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone",
+                "fontWeight": 700
+              }
+            }
+          ],
+          "align": "center"
+        },
+        {
+          "id": "rn068",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 350,
+          "y": 1090,
+          "h": 98,
+          "anchor": "bottom"
+        },
+        {
+          "id": "rn069",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 1270,
+          "text": "Disponível para iOS e Android.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/55",
+          "anchor": "bottom",
+          "leading": 28,
+          "tracking": 0,
+          "w": 920,
+          "align": "center"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T02:40:15.102969+00:00",
+  "overrides": {
+    "story": {
+      "rn001": {
+        "x": -330,
+        "y": 0,
+        "w": 1434,
+        "h": 1920
+      },
+      "rn018": {
+        "y": 560,
+        "h": 1360
+      },
+      "rn019": {
+        "y": 960,
+        "h": 420
+      },
+      "rn020": {
+        "y": 1010
+      },
+      "rn021": {
+        "y": 1500
+      },
+      "rn007": {
+        "y": 1290
+      },
+      "rn008": {
+        "y": 1484
+      },
+      "rn009": {
+        "y": 1552
+      }
+    },
+    "square": {
+      "rn039": {
+        "x": 80,
+        "y": 70,
+        "scale": 1
+      },
+      "rn040": {
+        "x": 80,
+        "y": 236,
+        "scale": 1
+      },
+      "rn042": {
+        "x": 150,
+        "y": 350,
+        "scale": 0.85
+      },
+      "rn041": {
+        "x": 600,
+        "y": 390,
+        "scale": 0.84
+      },
+      "rn043": {
+        "x": 540,
+        "y": 840,
+        "scale": 1
+      },
+      "rn044": {
+        "x": 416,
+        "y": 990
+      },
+      "rn047": {
+        "x": 120,
+        "y": 70,
+        "scale": 1
+      },
+      "rn048": {
+        "x": 120,
+        "y": 130,
+        "scale": 1
+      },
+      "rn059": {
+        "x": 120,
+        "y": 830,
+        "scale": 1
+      },
+      "rn060": {
+        "x": 416,
+        "y": 970
+      },
+      "rn021": {
+        "x": 416,
+        "y": 996
+      },
+      "rn049": {
+        "x": 128,
+        "y": 300,
+        "h": 86
+      },
+      "rn050": {
+        "x": 128,
+        "y": 323,
+        "scale": 1
+      },
+      "rn051": {
+        "x": 128,
+        "y": 400,
+        "h": 86
+      },
+      "rn052": {
+        "x": 128,
+        "y": 423,
+        "scale": 1
+      },
+      "rn053": {
+        "x": 128,
+        "y": 500,
+        "h": 86
+      },
+      "rn054": {
+        "x": 128,
+        "y": 523,
+        "scale": 1
+      },
+      "rn055": {
+        "x": 128,
+        "y": 600,
+        "h": 86
+      },
+      "rn056": {
+        "x": 128,
+        "y": 623,
+        "scale": 1
+      },
+      "rn057": {
+        "x": 128,
+        "y": 700,
+        "h": 86
+      },
+      "rn058": {
+        "x": 128,
+        "y": 723,
+        "scale": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,2710 @@
+{
+  "id": "seq-carrossel-medico-verificado",
+  "name": "Carrossel · Médico · Perfil Verificado",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Gráfico",
+  "audience": "medico",
+  "topics": [
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fmv01",
+      "name": "01 Capa",
+      "background": "linear-gradient(160deg, {violet.600} 0%, {violet.800} 100%)",
+      "layers": [
+        {
+          "id": "mv001",
+          "type": "image",
+          "name": "Textura · Brilhos difusos",
+          "src": "assets/posts/textures/bolhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.45,
+          "locked": true,
+          "blend": "screen"
+        },
+        {
+          "id": "mv002",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mv028",
+          "type": "group",
+          "name": "Rede de médicos",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "children": [
+            {
+              "id": "mv003",
+              "type": "svg",
+              "name": "Rede · linhas",
+              "markup": "<svg viewBox=\"0 0 1080 1350\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><line x1=\"540\" y1=\"690\" x2=\"560\" y2=\"190\"/><line x1=\"540\" y1=\"690\" x2=\"165\" y2=\"350\"/><line x1=\"540\" y1=\"690\" x2=\"930\" y2=\"470\"/><line x1=\"540\" y1=\"690\" x2=\"95\" y2=\"760\"/><line x1=\"540\" y1=\"690\" x2=\"975\" y2=\"880\"/><line x1=\"540\" y1=\"690\" x2=\"200\" y2=\"1170\"/><line x1=\"540\" y1=\"690\" x2=\"740\" y2=\"1150\"/><line x1=\"540\" y1=\"690\" x2=\"270\" y2=\"110\"/><line x1=\"540\" y1=\"690\" x2=\"930\" y2=\"190\"/><line x1=\"540\" y1=\"690\" x2=\"70\" y2=\"990\"/><line x1=\"540\" y1=\"690\" x2=\"460\" y2=\"1090\"/><line x1=\"540\" y1=\"690\" x2=\"1000\" y2=\"1210\"/></svg>",
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1350,
+              "opacity": 0.45,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0,
+                "color": "{violet.200}"
+              }
+            },
+            {
+              "id": "mv005",
+              "type": "group",
+              "name": "Retrato a",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 450,
+                "top": 80,
+                "width": 220,
+                "height": 220,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv004",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 657,
+                  "h": 880,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -53,
+                    "top": -37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv007",
+              "type": "group",
+              "name": "Retrato b",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 80,
+                "top": 265,
+                "width": 170,
+                "height": 170,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv006",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 508,
+                  "h": 680,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -298,
+                    "top": -31
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv009",
+              "type": "group",
+              "name": "Retrato c",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 855,
+                "top": 395,
+                "width": 150,
+                "height": 150,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv008",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 448,
+                  "h": 600,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -36,
+                    "top": -230
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv011",
+              "type": "group",
+              "name": "Retrato h",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 45,
+                "top": 710,
+                "width": 100,
+                "height": 100,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv010",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 299,
+                  "h": 400,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -174,
+                    "top": -15
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv013",
+              "type": "group",
+              "name": "Retrato d",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 915,
+                "top": 820,
+                "width": 120,
+                "height": 120,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv012",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 358,
+                  "h": 480,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -209,
+                    "top": -184
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv015",
+              "type": "group",
+              "name": "Retrato e",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 110,
+                "top": 1080,
+                "width": 180,
+                "height": 180,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv014",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 538,
+                  "h": 720,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -43,
+                    "top": -507
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv017",
+              "type": "group",
+              "name": "Retrato j",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 655,
+                "top": 1065,
+                "width": 170,
+                "height": 170,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv016",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 508,
+                  "h": 680,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -299,
+                    "top": -266
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv019",
+              "type": "group",
+              "name": "Retrato g",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 242,
+                "top": 82,
+                "width": 56,
+                "height": 56,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv018",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 167,
+                  "h": 224,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -13,
+                    "top": -9
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv021",
+              "type": "group",
+              "name": "Retrato l",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 903,
+                "top": 163,
+                "width": 54,
+                "height": 54,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv020",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 161,
+                  "h": 216,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -95,
+                    "top": -152
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv023",
+              "type": "group",
+              "name": "Retrato i",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 40,
+                "top": 960,
+                "width": 60,
+                "height": 60,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv022",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 179,
+                  "h": 240,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -16,
+                    "top": -92
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv025",
+              "type": "group",
+              "name": "Retrato f",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 427,
+                "top": 1057,
+                "width": 66,
+                "height": 66,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv024",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 197,
+                  "h": 264,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -116,
+                    "top": -187
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv027",
+              "type": "group",
+              "name": "Retrato k",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 974,
+                "top": 1184,
+                "width": 52,
+                "height": 52,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv026",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 155,
+                  "h": 208,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -14,
+                    "top": -147
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mv030",
+          "type": "group",
+          "name": "Selo",
+          "x": 0,
+          "y": 440,
+          "w": 1080,
+          "anchor": "top",
+          "children": [
+            {
+              "id": "mv029",
+              "type": "text",
+              "name": "Selo · texto",
+              "x": 0,
+              "y": 0,
+              "text": "Credenciamento · perfil Verificado",
+              "font": "body",
+              "size": 24,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 30,
+              "tracking": 0.06,
+              "weight": 600,
+              "style": {
+                "background": "{violet.950}",
+                "padding": "14px 30px",
+                "borderRadius": "999px"
+              },
+              "upper": true
+            }
+          ],
+          "style": {
+            "display": "flex",
+            "justifyContent": "center"
+          }
+        },
+        {
+          "id": "mv031",
+          "type": "text",
+          "name": "Título",
+          "x": 150,
+          "y": 530,
+          "text": "Do cadastro ao\nperfil Verificado.",
+          "font": "display",
+          "size": 86,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "w": 780,
+          "weight": 600,
+          "align": "center",
+          "runs": [
+            {
+              "text": "Do cadastro ao\nperfil "
+            },
+            {
+              "text": "Verificado.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv032",
+          "type": "text",
+          "name": "Texto",
+          "x": 230,
+          "y": 820,
+          "text": "Seu registro é conferido no conselho e cada etapa libera mais do app.",
+          "font": "body",
+          "size": 31,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 41,
+          "tracking": 0,
+          "w": 620,
+          "align": "center",
+          "runs": [
+            {
+              "text": "Seu "
+            },
+            {
+              "text": "registro é conferido no conselho",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " e cada etapa libera mais do app."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fmv02",
+      "name": "02 Credenciamento",
+      "background": "radial-gradient(60% 55% at 92% 4%, {iris.200} 0%, transparent 70%), radial-gradient(60% 60% at 4% 100%, {violet.200}/80 0%, transparent 70%), linear-gradient(180deg, {violet.50} 0%, {white} 100%)",
+      "layers": [
+        {
+          "id": "mv033",
+          "type": "image",
+          "name": "Textura · Pontos violeta",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.22,
+          "locked": true
+        },
+        {
+          "id": "mv034",
+          "type": "rect",
+          "name": "Textura · Arcos (traço violeta)",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "{violet.400}",
+          "anchor": "top",
+          "style": {
+            "maskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px -80px, {black} 0px, {black} 360px, transparent 362px)",
+            "WebkitMaskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px -80px, {black} 0px, {black} 360px, transparent 362px)",
+            "maskSize": "1620px 2880px, 100% 100%",
+            "WebkitMaskSize": "1620px 2880px, 100% 100%",
+            "maskPosition": "-440px -80px, 0px 0px",
+            "WebkitMaskPosition": "-440px -80px, 0px 0px",
+            "maskRepeat": "no-repeat",
+            "WebkitMaskRepeat": "no-repeat",
+            "maskComposite": "intersect",
+            "WebkitMaskComposite": "source-in"
+          },
+          "opacity": 0.6,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mv035",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Médico, perfil Verificado",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 760,
+          "runs": [
+            {
+              "text": "Médico, "
+            },
+            {
+              "text": "perfil Verificado",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv036",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mv037",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 160,
+          "text": "Credenciamento:\ntudo pelo app.",
+          "font": "display",
+          "size": 76,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 82,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Credenciamento:\n"
+            },
+            {
+              "text": "tudo pelo app.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv038",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 352,
+          "text": "Dá pra pausar e continuar depois, no celular ou na web.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 880,
+          "runs": [
+            {
+              "text": "Dá pra pausar e continuar depois, "
+            },
+            {
+              "text": "no celular ou na web.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{ink.900}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv039",
+          "type": "rect",
+          "name": "Passo 01 · cartão",
+          "x": 80,
+          "y": 450,
+          "w": 920,
+          "h": 168,
+          "background": "{tile}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv040",
+          "type": "text",
+          "name": "Passo 01 · número",
+          "x": 120,
+          "y": 490,
+          "text": "01",
+          "font": "display",
+          "size": 76,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 130,
+          "weight": 600
+        },
+        {
+          "id": "mv041",
+          "type": "text",
+          "name": "Passo 01 · título",
+          "x": 270,
+          "y": 486,
+          "text": "Dados profissionais",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.035,
+          "w": 690,
+          "weight": 600
+        },
+        {
+          "id": "mv042",
+          "type": "text",
+          "name": "Passo 01 · texto",
+          "x": 270,
+          "y": 538,
+          "text": "Registro no conselho, profissão e especialidades.",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 690
+        },
+        {
+          "id": "mv043",
+          "type": "rect",
+          "name": "Passo 02 · cartão",
+          "x": 80,
+          "y": 636,
+          "w": 920,
+          "h": 168,
+          "background": "{tile}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv044",
+          "type": "text",
+          "name": "Passo 02 · número",
+          "x": 120,
+          "y": 676,
+          "text": "02",
+          "font": "display",
+          "size": 76,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 130,
+          "weight": 600
+        },
+        {
+          "id": "mv045",
+          "type": "text",
+          "name": "Passo 02 · título",
+          "x": 270,
+          "y": 672,
+          "text": "Documentos",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.035,
+          "w": 690,
+          "weight": 600
+        },
+        {
+          "id": "mv046",
+          "type": "text",
+          "name": "Passo 02 · texto",
+          "x": 270,
+          "y": 724,
+          "text": "Enviados direto pelo app, sem papel.",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 690
+        },
+        {
+          "id": "mv047",
+          "type": "rect",
+          "name": "Passo 03 · cartão",
+          "x": 80,
+          "y": 822,
+          "w": 920,
+          "h": 168,
+          "background": "{tile}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv048",
+          "type": "text",
+          "name": "Passo 03 · número",
+          "x": 120,
+          "y": 862,
+          "text": "03",
+          "font": "display",
+          "size": 76,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 130,
+          "weight": 600
+        },
+        {
+          "id": "mv049",
+          "type": "text",
+          "name": "Passo 03 · título",
+          "x": 270,
+          "y": 858,
+          "text": "Certificado ICP",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.035,
+          "w": 690,
+          "weight": 600
+        },
+        {
+          "id": "mv050",
+          "type": "text",
+          "name": "Passo 03 · texto",
+          "x": 270,
+          "y": 910,
+          "text": "O mesmo que assina suas receitas e documentos.",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 690
+        },
+        {
+          "id": "mv051",
+          "type": "rect",
+          "name": "Passo 04 · cartão",
+          "x": 80,
+          "y": 1008,
+          "w": 920,
+          "h": 168,
+          "background": "{tile}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv052",
+          "type": "text",
+          "name": "Passo 04 · número",
+          "x": 120,
+          "y": 1048,
+          "text": "04",
+          "font": "display",
+          "size": 76,
+          "color": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 130,
+          "weight": 600
+        },
+        {
+          "id": "mv053",
+          "type": "text",
+          "name": "Passo 04 · título",
+          "x": 270,
+          "y": 1044,
+          "text": "Revisão do time",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.035,
+          "w": 690,
+          "weight": 600
+        },
+        {
+          "id": "mv054",
+          "type": "text",
+          "name": "Passo 04 · texto",
+          "x": 270,
+          "y": 1096,
+          "text": "Tudo segue para a análise da equipe Viva Mais.",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 690
+        },
+        {
+          "id": "mv055",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mv056",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mv057",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Para médicos",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "fmv03",
+      "name": "03 Conselho",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "mv058",
+          "type": "image",
+          "name": "Foto",
+          "x": 250,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medica-consultorio-notebook.jpg",
+          "fit": "cover",
+          "position": "50% 50%",
+          "anchor": "top",
+          "slot": "Foto"
+        },
+        {
+          "id": "mv059",
+          "type": "rect",
+          "name": "Tinta violeta",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "{violet.700}",
+          "anchor": "top",
+          "opacity": 0.4,
+          "fill": true,
+          "blend": "multiply"
+        },
+        {
+          "id": "mv060",
+          "type": "rect",
+          "name": "Véu lateral",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "transparent",
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 90deg, {violet.950} 0%, {violet.950}/92 30%, {violet.950}/0 72%)"
+          },
+          "fill": true
+        },
+        {
+          "id": "mv061",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 900,
+          "w": 1080,
+          "h": 450,
+          "background": "transparent",
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/80 100%)"
+          }
+        },
+        {
+          "id": "mv062",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.22,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mv063",
+          "type": "text",
+          "name": "Chamada",
+          "x": 80,
+          "y": 140,
+          "text": "Qualificação conferida.",
+          "font": "display",
+          "size": 54,
+          "color": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+          "anchor": "top",
+          "leading": 60,
+          "tracking": -0.035,
+          "w": 560,
+          "weight": 600
+        },
+        {
+          "id": "mv064",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 290,
+          "text": "Direto no conselho.",
+          "font": "display",
+          "size": 110,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 110,
+          "tracking": -0.035,
+          "w": 600,
+          "weight": 600
+        },
+        {
+          "id": "mv065",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 560,
+          "text": "O app confere seu registro no CRM, CRP ou no conselho da sua profissão, automaticamente. Quando o conselho não responde, nosso time confere.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 520,
+          "runs": [
+            {
+              "text": "O app confere seu registro no "
+            },
+            {
+              "text": "CRM, CRP ou no conselho da sua profissão",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": ", automaticamente. Quando o conselho não responde, "
+            },
+            {
+              "text": "nosso time confere.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv066",
+          "type": "svg",
+          "name": "Selo circular",
+          "markup": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><defs><path id=\"vmbadge\" d=\"M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0\"/></defs><circle cx=\"100\" cy=\"100\" r=\"97\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\"0.55\"/><text font-family=\"DM Sans, sans-serif\" font-size=\"14.5\" font-weight=\"600\" letter-spacing=\"2.6\" fill=\"currentColor\"><textPath href=\"#vmbadge\">PERFIL VERIFICADO · CONFERIDO NO CONSELHO ·</textPath></text></svg>",
+          "x": 830,
+          "y": 90,
+          "w": 200,
+          "h": 200,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "mv067",
+          "type": "logo",
+          "name": "Selo · símbolo",
+          "variant": "symbolWhite",
+          "x": 895,
+          "y": 155,
+          "h": 70,
+          "anchor": "top"
+        },
+        {
+          "id": "mv068",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 1170,
+          "h": 70,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "fmv04",
+      "name": "04 Certificado ICP",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "mv069",
+          "type": "rect",
+          "name": "Textura · Arcos (traço violeta)",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "{violet.400}",
+          "anchor": "top",
+          "style": {
+            "maskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px -100px, {black} 0px, {black} 420px, transparent 422px)",
+            "WebkitMaskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px -100px, {black} 0px, {black} 420px, transparent 422px)",
+            "maskSize": "1728px 3072px, 100% 100%",
+            "WebkitMaskSize": "1728px 3072px, 100% 100%",
+            "maskPosition": "-548px -100px, 0px 0px",
+            "WebkitMaskPosition": "-548px -100px, 0px 0px",
+            "maskRepeat": "no-repeat",
+            "WebkitMaskRepeat": "no-repeat",
+            "maskComposite": "intersect",
+            "WebkitMaskComposite": "source-in",
+            "transform": "scale(-1, -1)",
+            "transformOrigin": "50% 50%"
+          },
+          "opacity": 0.7,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mv070",
+          "type": "rect",
+          "name": "Textura · Arcos (traço violeta)",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "{violet.400}",
+          "anchor": "top",
+          "style": {
+            "maskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px 400px, {black} 0px, {black} 200px, transparent 202px)",
+            "WebkitMaskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px 400px, {black} 0px, {black} 200px, transparent 202px)",
+            "maskSize": "1512px 2688px, 100% 100%",
+            "WebkitMaskSize": "1512px 2688px, 100% 100%",
+            "maskPosition": "-332px 400px, 0px 0px",
+            "WebkitMaskPosition": "-332px 400px, 0px 0px",
+            "maskRepeat": "no-repeat",
+            "WebkitMaskRepeat": "no-repeat",
+            "maskComposite": "intersect",
+            "WebkitMaskComposite": "source-in"
+          },
+          "opacity": 0.6,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mv071",
+          "type": "rect",
+          "name": "Textura · Arcos (traço violeta)",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "{violet.400}",
+          "anchor": "top",
+          "style": {
+            "maskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px 950px, {black} 0px, {black} 200px, transparent 202px)",
+            "WebkitMaskImage": "url(assets/posts/textures/arcos.svg), radial-gradient(circle at 1180px 950px, {black} 0px, {black} 200px, transparent 202px)",
+            "maskSize": "1512px 2688px, 100% 100%",
+            "WebkitMaskSize": "1512px 2688px, 100% 100%",
+            "maskPosition": "-332px 950px, 0px 0px",
+            "WebkitMaskPosition": "-332px 950px, 0px 0px",
+            "maskRepeat": "no-repeat",
+            "WebkitMaskRepeat": "no-repeat",
+            "maskComposite": "intersect",
+            "WebkitMaskComposite": "source-in",
+            "transform": "scale(1, -1)",
+            "transformOrigin": "50% 50%"
+          },
+          "opacity": 0.6,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "mv072",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Médico, perfil Verificado",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 760,
+          "runs": [
+            {
+              "text": "Médico, "
+            },
+            {
+              "text": "perfil Verificado",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv073",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mv074",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Ou com o seu\ncertificado ICP.",
+          "font": "display",
+          "size": 84,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Ou com o seu\n"
+            },
+            {
+              "text": "certificado ICP.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv075",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 470,
+          "text": "Com um certificado ICP válido, seu perfil fica Verificado mesmo enquanto o registro ainda está em conferência.",
+          "font": "body",
+          "size": 33,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 45,
+          "tracking": 0,
+          "w": 460,
+          "runs": [
+            {
+              "text": "Com um "
+            },
+            {
+              "text": "certificado ICP válido",
+              "style": {
+                "fontWeight": 600,
+                "color": "{ink.900}"
+              }
+            },
+            {
+              "text": ", seu perfil fica Verificado mesmo enquanto o registro ainda está em conferência."
+            }
+          ]
+        },
+        {
+          "id": "mv076",
+          "type": "text",
+          "name": "Selo",
+          "x": 84,
+          "y": 830,
+          "text": "O mesmo certificado\nassina suas receitas.",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 38,
+          "tracking": 0,
+          "weight": 500,
+          "runs": [
+            {
+              "text": "O mesmo certificado\n"
+            },
+            {
+              "text": "assina suas receitas.",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "style": {
+            "backgroundImage": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+            "padding": "18px 26px",
+            "borderRadius": "16px",
+            "boxShadow": "0 24px 48px -18px {violet.700}/60"
+          },
+          "rotate": -4
+        },
+        {
+          "id": "mv077",
+          "type": "phone",
+          "name": "Celular · perfil do médico",
+          "screen": "doctor-perfil--default",
+          "x": 580,
+          "y": 380,
+          "w": 420,
+          "anchor": "bottom"
+        },
+        {
+          "id": "mv078",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "mv079",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "fmv05",
+      "name": "05 Níveis",
+      "background": "radial-gradient(70% 55% at 50% 0%, {violet.500}/85 0%, transparent 75%), linear-gradient(180deg, {violet.900} 0%, {violet.950} 100%)",
+      "layers": [
+        {
+          "id": "mv081",
+          "type": "image",
+          "name": "Textura · Contornos",
+          "src": "assets/posts/textures/contornos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.12,
+          "locked": true
+        },
+        {
+          "id": "mv082",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.2,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mv083",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Médico, perfil Verificado",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 760,
+          "runs": [
+            {
+              "text": "Médico, "
+            },
+            {
+              "text": "perfil Verificado",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv084",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mv085",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 160,
+          "text": "Cada etapa\nlibera mais.",
+          "font": "display",
+          "size": 80,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 86,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Cada etapa\n"
+            },
+            {
+              "text": "libera mais.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv086",
+          "type": "rect",
+          "name": "Linha do tempo",
+          "x": 117,
+          "y": 470,
+          "w": 3,
+          "h": 640,
+          "background": "{violet.300}/50",
+          "anchor": "top",
+          "radius": 2
+        },
+        {
+          "id": "mv087",
+          "type": "rect",
+          "name": "Nível 1 · ponto",
+          "x": 102,
+          "y": 494,
+          "w": 32,
+          "h": 32,
+          "background": "{violet.300}",
+          "anchor": "top",
+          "radius": 16,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.400}/30"
+          }
+        },
+        {
+          "id": "mv088",
+          "type": "rect",
+          "name": "Nível 1 · cartão",
+          "x": 170,
+          "y": 410,
+          "w": 830,
+          "h": 210,
+          "background": "{white}/8",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv089",
+          "type": "text",
+          "name": "Nível 1 · rótulo",
+          "x": 214,
+          "y": 444,
+          "text": "Nível 1",
+          "font": "body",
+          "size": 22,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 28,
+          "tracking": 0.08,
+          "w": 300,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "mv090",
+          "type": "text",
+          "name": "Nível 1 · título",
+          "x": 214,
+          "y": 474,
+          "text": "Cadastrado",
+          "font": "display",
+          "size": 42,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": -0.035,
+          "w": 740,
+          "weight": 600
+        },
+        {
+          "id": "mv091",
+          "type": "text",
+          "name": "Nível 1 · texto",
+          "x": 214,
+          "y": 530,
+          "text": "Explore o app, use o chat com a IA (com limite diário) e faça a consulta guiada.",
+          "font": "body",
+          "size": 27,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 740
+        },
+        {
+          "id": "mv092",
+          "type": "rect",
+          "name": "Nível 2 · ponto",
+          "x": 102,
+          "y": 744,
+          "w": 32,
+          "h": 32,
+          "background": "{white}",
+          "anchor": "top",
+          "radius": 16,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.400}/30"
+          }
+        },
+        {
+          "id": "mv093",
+          "type": "rect",
+          "name": "Nível 2 · cartão",
+          "x": 170,
+          "y": 660,
+          "w": 830,
+          "h": 210,
+          "background": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+          "anchor": "top",
+          "radius": 28,
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{violet.950}/60"
+          }
+        },
+        {
+          "id": "mv094",
+          "type": "text",
+          "name": "Nível 2 · rótulo",
+          "x": 214,
+          "y": 694,
+          "text": "Nível 2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/70",
+          "anchor": "top",
+          "leading": 28,
+          "tracking": 0.08,
+          "w": 300,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "mv095",
+          "type": "text",
+          "name": "Nível 2 · título",
+          "x": 214,
+          "y": 724,
+          "text": "Verificado",
+          "font": "display",
+          "size": 42,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": -0.035,
+          "w": 740,
+          "weight": 600
+        },
+        {
+          "id": "mv096",
+          "type": "text",
+          "name": "Nível 2 · texto",
+          "x": 214,
+          "y": 780,
+          "text": "Registro conferido ou certificado ICP válido: atenda seus próprios pacientes e marque consultas de teste.",
+          "font": "body",
+          "size": 27,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 740
+        },
+        {
+          "id": "mv097",
+          "type": "svg",
+          "name": "Nível 2 · selo",
+          "markup": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.8l2.3 1.7 2.9-.1.9 2.7 2.3 1.8-.9 2.7.9 2.8-2.3 1.7-.9 2.8-2.9-.1L12 21.2l-2.3-1.7-2.9.1-.9-2.8-2.3-1.7.9-2.8-.9-2.7 2.3-1.8.9-2.7 2.9.1z\"/><path d=\"m8.6 12.2 2.3 2.3 4.5-4.6\"/></svg>",
+          "x": 912,
+          "y": 690,
+          "w": 56,
+          "h": 56,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "mv098",
+          "type": "rect",
+          "name": "Nível 3 · ponto",
+          "x": 102,
+          "y": 994,
+          "w": 32,
+          "h": 32,
+          "background": "{violet.300}",
+          "anchor": "top",
+          "radius": 16,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.400}/30"
+          }
+        },
+        {
+          "id": "mv099",
+          "type": "rect",
+          "name": "Nível 3 · cartão",
+          "x": 170,
+          "y": 910,
+          "w": 830,
+          "h": 210,
+          "background": "{white}/8",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv100",
+          "type": "text",
+          "name": "Nível 3 · rótulo",
+          "x": 214,
+          "y": 944,
+          "text": "Nível 3",
+          "font": "body",
+          "size": 22,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 28,
+          "tracking": 0.08,
+          "w": 300,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "mv101",
+          "type": "text",
+          "name": "Nível 3 · título",
+          "x": 214,
+          "y": 974,
+          "text": "Aprovado",
+          "font": "display",
+          "size": 42,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": -0.035,
+          "w": 740,
+          "weight": 600
+        },
+        {
+          "id": "mv102",
+          "type": "text",
+          "name": "Nível 3 · texto",
+          "x": 214,
+          "y": 1030,
+          "text": "Depois da revisão do time: consultas pagas, perfil listado para pacientes e plantão.",
+          "font": "body",
+          "size": 27,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 740
+        }
+      ]
+    },
+    {
+      "id": "fmv06",
+      "name": "06 Teste antes",
+      "background": "radial-gradient(60% 55% at 15% 10%, {iris.400}/80 0%, transparent 70%), radial-gradient(55% 60% at 95% 85%, {azure.500}/45 0%, transparent 70%), linear-gradient(170deg, {violet.800} 0%, {violet.950} 100%)",
+      "layers": [
+        {
+          "id": "mv103",
+          "type": "image",
+          "name": "Textura · Linhas diagonais",
+          "src": "assets/posts/textures/linhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.06,
+          "locked": true
+        },
+        {
+          "id": "mv104",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.2,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mv105",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Médico, perfil Verificado",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 760,
+          "runs": [
+            {
+              "text": "Médico, "
+            },
+            {
+              "text": "perfil Verificado",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv106",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "mv107",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 160,
+          "text": "Teste tudo antes do\nprimeiro paciente.",
+          "font": "display",
+          "size": 76,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 82,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Teste tudo antes do\n"
+            },
+            {
+              "text": "primeiro paciente.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv108",
+          "type": "rect",
+          "name": "Cartão 1",
+          "x": 80,
+          "y": 430,
+          "w": 520,
+          "h": 330,
+          "background": "{white}/10",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv109",
+          "type": "svg",
+          "name": "Cartão 1 · ícone",
+          "markup": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"3\"/><path d=\"m10 9.2 5 2.8-5 2.8z\" fill=\"currentColor\"/></svg>",
+          "x": 116,
+          "y": 466,
+          "w": 72,
+          "h": 72,
+          "anchor": "top",
+          "style": {
+            "color": "{white}",
+            "background": "{violet.500}",
+            "borderRadius": "22px",
+            "padding": "16px"
+          }
+        },
+        {
+          "id": "mv110",
+          "type": "text",
+          "name": "Cartão 1 · título",
+          "x": 116,
+          "y": 564,
+          "text": "Consulta guiada",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": -0.035,
+          "w": 450,
+          "weight": 600
+        },
+        {
+          "id": "mv111",
+          "type": "text",
+          "name": "Cartão 1 · texto",
+          "x": 116,
+          "y": 622,
+          "text": "Uma consulta roteirizada nas telas reais, da pré à pós-consulta, com dados de exemplo.",
+          "font": "body",
+          "size": 27,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 450
+        },
+        {
+          "id": "mv112",
+          "type": "rect",
+          "name": "Cartão 2",
+          "x": 80,
+          "y": 790,
+          "w": 520,
+          "h": 330,
+          "background": "{white}/10",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "mv113",
+          "type": "svg",
+          "name": "Cartão 2 · ícone",
+          "markup": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8.5\" r=\"3.8\"/><path d=\"M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6\"/></svg>",
+          "x": 116,
+          "y": 826,
+          "w": 72,
+          "h": 72,
+          "anchor": "top",
+          "style": {
+            "color": "{white}",
+            "background": "{violet.500}",
+            "borderRadius": "22px",
+            "padding": "16px"
+          }
+        },
+        {
+          "id": "mv114",
+          "type": "text",
+          "name": "Cartão 2 · título",
+          "x": 116,
+          "y": 924,
+          "text": "Paciente teste",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": -0.035,
+          "w": 450,
+          "weight": 600
+        },
+        {
+          "id": "mv115",
+          "type": "text",
+          "name": "Cartão 2 · texto",
+          "x": 116,
+          "y": 982,
+          "text": "Um paciente fictício que já é seu, pra testar prontuário, documentos e consultas.",
+          "font": "body",
+          "size": 27,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 450
+        },
+        {
+          "id": "mv116",
+          "type": "phone",
+          "name": "Celular · detalhes da consulta",
+          "screen": "doctor-client-details--agendada",
+          "x": 640,
+          "y": 440,
+          "w": 380,
+          "anchor": "bottom",
+          "rotate": 4
+        },
+        {
+          "id": "mv117",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 1170,
+          "text": "Nada feito com o paciente teste tem valor médico.",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 32,
+          "tracking": 0,
+          "w": 560
+        }
+      ]
+    },
+    {
+      "id": "fmv07",
+      "name": "07 CTA",
+      "background": "linear-gradient(160deg, {violet.600} 0%, {violet.800} 100%)",
+      "layers": [
+        {
+          "id": "mv118",
+          "type": "image",
+          "name": "Textura · Brilhos difusos",
+          "src": "assets/posts/textures/bolhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.45,
+          "locked": true,
+          "blend": "screen"
+        },
+        {
+          "id": "mv119",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 0%",
+          "opacity": 0.25,
+          "locked": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "mv141",
+          "type": "group",
+          "name": "Rede de médicos",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "children": [
+            {
+              "id": "mv120",
+              "type": "svg",
+              "name": "Rede · linhas",
+              "markup": "<svg viewBox=\"0 0 1080 1350\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><line x1=\"540\" y1=\"680\" x2=\"180\" y2=\"260\"/><line x1=\"540\" y1=\"680\" x2=\"900\" y2=\"230\"/><line x1=\"540\" y1=\"680\" x2=\"120\" y2=\"640\"/><line x1=\"540\" y1=\"680\" x2=\"960\" y2=\"700\"/><line x1=\"540\" y1=\"680\" x2=\"250\" y2=\"1130\"/><line x1=\"540\" y1=\"680\" x2=\"830\" y2=\"1150\"/><line x1=\"540\" y1=\"680\" x2=\"560\" y2=\"120\"/><line x1=\"540\" y1=\"680\" x2=\"40\" y2=\"920\"/><line x1=\"540\" y1=\"680\" x2=\"1030\" y2=\"980\"/><line x1=\"540\" y1=\"680\" x2=\"540\" y2=\"1260\"/></svg>",
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1350,
+              "opacity": 0.45,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0,
+                "color": "{violet.200}"
+              }
+            },
+            {
+              "id": "mv122",
+              "type": "group",
+              "name": "Retrato f",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 85,
+                "top": 165,
+                "width": 190,
+                "height": 190,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv121",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 567,
+                  "h": 760,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -332,
+                    "top": -538
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv124",
+              "type": "group",
+              "name": "Retrato j",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 820,
+                "top": 150,
+                "width": 160,
+                "height": 160,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv123",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 478,
+                  "h": 640,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -282,
+                    "top": -251
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv126",
+              "type": "group",
+              "name": "Retrato d",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 65,
+                "top": 585,
+                "width": 110,
+                "height": 110,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv125",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 329,
+                  "h": 440,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -191,
+                    "top": -169
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv128",
+              "type": "group",
+              "name": "Retrato a",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 900,
+                "top": 640,
+                "width": 120,
+                "height": 120,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv127",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 358,
+                  "h": 480,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -29,
+                    "top": -20
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv130",
+              "type": "group",
+              "name": "Retrato c",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 165,
+                "top": 1045,
+                "width": 170,
+                "height": 170,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv129",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 508,
+                  "h": 680,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -41,
+                    "top": -261
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv132",
+              "type": "group",
+              "name": "Retrato k",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 735,
+                "top": 1055,
+                "width": 190,
+                "height": 190,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv131",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 567,
+                  "h": 760,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -49,
+                    "top": -538
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv134",
+              "type": "group",
+              "name": "Retrato h",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 525,
+                "top": 85,
+                "width": 70,
+                "height": 70,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv133",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 209,
+                  "h": 280,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -122,
+                    "top": -10
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv136",
+              "type": "group",
+              "name": "Retrato e",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 12,
+                "top": 892,
+                "width": 56,
+                "height": 56,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv135",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 167,
+                  "h": 224,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -13,
+                    "top": -158
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv138",
+              "type": "group",
+              "name": "Retrato b",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 1000,
+                "top": 950,
+                "width": 60,
+                "height": 60,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv137",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-1.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 179,
+                  "h": 240,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -105,
+                    "top": -11
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mv140",
+              "type": "group",
+              "name": "Retrato l",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "style": {
+                "position": "absolute",
+                "left": 512,
+                "top": 1232,
+                "width": 56,
+                "height": 56,
+                "borderRadius": "50%",
+                "overflow": "hidden",
+                "boxShadow": "0 0 0 5px {violet.100}, 0 30px 60px -20px {violet.950}/70"
+              },
+              "children": [
+                {
+                  "id": "mv139",
+                  "type": "image",
+                  "name": "Retrato",
+                  "src": "assets/posts/photos/medico-retratos-grade-2.jpg",
+                  "x": 0,
+                  "y": 0,
+                  "w": 167,
+                  "h": 224,
+                  "fit": "cover",
+                  "position": "50% 50%",
+                  "style": {
+                    "position": "absolute",
+                    "left": -99,
+                    "top": -158
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mv142",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 455,
+          "y": 380,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "mv143",
+          "type": "text",
+          "name": "Título",
+          "x": 150,
+          "y": 470,
+          "text": "Atenda pela\nViva Mais.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 96,
+          "tracking": -0.035,
+          "w": 780,
+          "weight": 600,
+          "align": "center",
+          "runs": [
+            {
+              "text": "Atenda pela\n"
+            },
+            {
+              "text": "Viva Mais.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mv144",
+          "type": "text",
+          "name": "Texto",
+          "x": 230,
+          "y": 700,
+          "text": "Baixe o app e faça seu credenciamento.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0,
+          "w": 620,
+          "align": "center"
+        },
+        {
+          "id": "mv146",
+          "type": "group",
+          "name": "Botão",
+          "x": 0,
+          "y": 820,
+          "w": 1080,
+          "anchor": "top",
+          "children": [
+            {
+              "id": "mv145",
+              "type": "chip",
+              "name": "Botão baixar",
+              "variant": "cta",
+              "title": "Baixe o app",
+              "x": 0,
+              "y": 0,
+              "anchor": "top"
+            }
+          ],
+          "style": {
+            "display": "flex",
+            "justifyContent": "center"
+          }
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "story": {
+      "mv028": {
+        "x": 0,
+        "y": 285,
+        "h": 1350
+      },
+      "mv030": {
+        "x": 0,
+        "y": 725
+      },
+      "mv031": {
+        "x": 150,
+        "y": 815
+      },
+      "mv032": {
+        "x": 230,
+        "y": 1105
+      },
+      "mv141": {
+        "x": 0,
+        "y": 285,
+        "h": 1350
+      },
+      "mv142": {
+        "x": 455,
+        "y": 665
+      },
+      "mv143": {
+        "x": 150,
+        "y": 755
+      },
+      "mv144": {
+        "x": 230,
+        "y": 985
+      },
+      "mv146": {
+        "x": 0,
+        "y": 1105
+      },
+      "mv068": {
+        "x": 80,
+        "y": 1470
+      }
+    },
+    "square": {
+      "mv028": {
+        "x": 108,
+        "y": 0,
+        "scale": 0.8,
+        "h": 1350
+      },
+      "mv030": {
+        "x": 108,
+        "y": 352,
+        "scale": 0.8
+      },
+      "mv031": {
+        "x": 228,
+        "y": 424,
+        "scale": 0.8
+      },
+      "mv032": {
+        "x": 292,
+        "y": 656,
+        "scale": 0.8
+      },
+      "mv141": {
+        "x": 108,
+        "y": 0,
+        "scale": 0.8,
+        "h": 1350
+      },
+      "mv142": {
+        "x": 472,
+        "y": 304,
+        "scale": 0.8
+      },
+      "mv143": {
+        "x": 228,
+        "y": 376,
+        "scale": 0.8
+      },
+      "mv144": {
+        "x": 292,
+        "y": 560,
+        "scale": 0.8
+      },
+      "mv146": {
+        "x": 108,
+        "y": 656,
+        "scale": 0.8
+      }
+    }
+  },
+  "updatedAt": "2026-12-03T03:00:00.000Z"
+}

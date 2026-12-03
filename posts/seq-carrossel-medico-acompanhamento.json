@@ -1,0 +1,1510 @@
+{
+  "id": "seq-carrossel-medico-acompanhamento",
+  "name": "Carrossel · Médico · Acompanhamento",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Foto com UI",
+  "audience": "medico",
+  "topics": [
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fma01",
+      "name": "01 Capa",
+      "background": "{violet.600}",
+      "layers": [
+        {
+          "id": "ma001",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medica-capa-acompanhamento.jpg",
+          "fit": "cover",
+          "position": "50% 40%",
+          "anchor": "top",
+          "slot": "Foto",
+          "fill": true
+        },
+        {
+          "id": "ma002",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-patient-detail--default",
+          "photo": "ma001"
+        },
+        {
+          "id": "ma003",
+          "type": "rect",
+          "name": "Véu esquerda",
+          "x": 0,
+          "y": 0,
+          "w": 640,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 90deg, {violet.500}/45 0%, {violet.500}/0 100%)"
+          },
+          "fill": false
+        },
+        {
+          "id": "ma004",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 980,
+          "w": 1080,
+          "h": 370,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.900}/0 0%, {violet.900}/55 100%)"
+          }
+        },
+        {
+          "id": "ma005",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "ma006",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 72,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "ma007",
+          "type": "text",
+          "name": "Título · 1",
+          "x": 80,
+          "y": 172,
+          "text": "Entre uma\nconsulta\ne outra,",
+          "font": "display",
+          "size": 82,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "w": 440,
+          "weight": 600,
+          "leading": 86,
+          "tracking": -0.035
+        },
+        {
+          "id": "ma008",
+          "type": "text",
+          "name": "Título · 2",
+          "x": 80,
+          "y": 880,
+          "text": "o cuidado\ncontinua.",
+          "font": "display",
+          "size": 80,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 440,
+          "weight": 600,
+          "leading": 86,
+          "tracking": -0.035
+        },
+        {
+          "id": "ma009",
+          "type": "svg",
+          "name": "Ícone sino",
+          "x": 80,
+          "y": 1140,
+          "w": 44,
+          "h": 44,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M24 5c-7.2 0-13 5.8-13 13v8.2l-3.6 6.4A2 2 0 0 0 9.1 36h29.8a2 2 0 0 0 1.7-3.4L37 26.2V18c0-7.2-5.8-13-13-13z\"/><path d=\"M18.5 39a5.6 5.6 0 0 0 11 0z\"/><path d=\"M6 14.5c1-4 3.3-7.4 6.4-9.6M42 14.5c-1-4-3.3-7.4-6.4-9.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\"/></svg>",
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.950}"
+          }
+        },
+        {
+          "id": "ma010",
+          "type": "text",
+          "name": "Nota",
+          "x": 140,
+          "y": 1136,
+          "text": "Plano, histórico e anotações no prontuário de cada paciente.",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 320,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Plano, histórico e anotações "
+            },
+            {
+              "text": "no prontuário de cada paciente.",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fma02",
+      "name": "02 Plano terapêutico",
+      "background": "linear-gradient(180deg, {violet.50} 0%, {violet.100} 100%)",
+      "layers": [
+        {
+          "id": "ma023",
+          "type": "image",
+          "name": "Textura · Pontos violeta",
+          "src": "assets/posts/textures/pontos-violeta.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.18,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "ma024",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 74,
+          "text": "Viva Mais para médicos · Acompanhamento",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Viva Mais para médicos · "
+            },
+            {
+              "text": "Acompanhamento",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "ma025",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 68,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "ma011",
+          "type": "rect",
+          "name": "Calendário · argola",
+          "x": 340,
+          "y": 318,
+          "w": 60,
+          "h": 140,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "radius": 30
+        },
+        {
+          "id": "ma012",
+          "type": "rect",
+          "name": "Calendário · argola",
+          "x": 680,
+          "y": 318,
+          "w": 60,
+          "h": 140,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "radius": 30
+        },
+        {
+          "id": "ma013",
+          "type": "rect",
+          "name": "Calendário · topo",
+          "x": 150,
+          "y": 400,
+          "w": 780,
+          "h": 196,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "corners": [
+            120,
+            120,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ma014",
+          "type": "rect",
+          "name": "Calendário · corpo",
+          "x": 150,
+          "y": 630,
+          "w": 780,
+          "h": 520,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "corners": [
+            0,
+            0,
+            120,
+            120
+          ]
+        },
+        {
+          "id": "ma015",
+          "type": "text",
+          "name": "Calendário · título",
+          "x": 250,
+          "y": 470,
+          "text": "Plano terapêutico",
+          "font": "display",
+          "size": 58,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 600,
+          "weight": 600,
+          "leading": 60,
+          "tracking": -0.035
+        },
+        {
+          "id": "ma016",
+          "type": "svg",
+          "name": "Check",
+          "x": 240,
+          "y": 716,
+          "w": 48,
+          "h": 48,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><mask id=\"ck\"><rect width=\"48\" height=\"48\" fill=\"white\"/><path d=\"M14.5 24.5l6.5 6.5 12.5-13\" fill=\"none\" stroke=\"black\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></mask><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"currentColor\" mask=\"url(#ck)\"/></svg>",
+          "anchor": "top",
+          "style": {
+            "color": "{violet.400}"
+          }
+        },
+        {
+          "id": "ma017",
+          "type": "text",
+          "name": "Item",
+          "x": 312,
+          "y": 712,
+          "text": "Hábitos que o app lembra",
+          "font": "body",
+          "size": 42,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 560,
+          "weight": 500,
+          "leading": 56,
+          "tracking": 0
+        },
+        {
+          "id": "ma018",
+          "type": "svg",
+          "name": "Check",
+          "x": 240,
+          "y": 820,
+          "w": 48,
+          "h": 48,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><mask id=\"ck\"><rect width=\"48\" height=\"48\" fill=\"white\"/><path d=\"M14.5 24.5l6.5 6.5 12.5-13\" fill=\"none\" stroke=\"black\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></mask><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"currentColor\" mask=\"url(#ck)\"/></svg>",
+          "anchor": "top",
+          "style": {
+            "color": "{violet.400}"
+          }
+        },
+        {
+          "id": "ma019",
+          "type": "text",
+          "name": "Item",
+          "x": 312,
+          "y": 816,
+          "text": "Pedidos de exame",
+          "font": "body",
+          "size": 42,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 560,
+          "weight": 500,
+          "leading": 56,
+          "tracking": 0
+        },
+        {
+          "id": "ma020",
+          "type": "svg",
+          "name": "Check",
+          "x": 240,
+          "y": 924,
+          "w": 48,
+          "h": 48,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><mask id=\"ck\"><rect width=\"48\" height=\"48\" fill=\"white\"/><path d=\"M14.5 24.5l6.5 6.5 12.5-13\" fill=\"none\" stroke=\"black\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></mask><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"currentColor\" mask=\"url(#ck)\"/></svg>",
+          "anchor": "top",
+          "style": {
+            "color": "{violet.400}"
+          }
+        },
+        {
+          "id": "ma021",
+          "type": "text",
+          "name": "Item",
+          "x": 312,
+          "y": 920,
+          "text": "Pedidos de dado",
+          "font": "body",
+          "size": 42,
+          "color": "{white}",
+          "anchor": "top",
+          "w": 560,
+          "weight": 500,
+          "leading": 56,
+          "tracking": 0
+        },
+        {
+          "id": "ma022",
+          "type": "text",
+          "name": "Item · nota",
+          "x": 312,
+          "y": 1032,
+          "text": "Definido na consulta, atualizado nas próximas.",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "w": 520,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Definido na consulta, atualizado nas próximas."
+            }
+          ]
+        },
+        {
+          "id": "ma026",
+          "type": "text",
+          "name": "Legenda",
+          "x": 150,
+          "y": 1196,
+          "text": "Um plano por paciente, criado a partir da consulta.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.900}",
+          "anchor": "bottom",
+          "w": 780,
+          "leading": 40,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Um plano por paciente, "
+            },
+            {
+              "text": "criado a partir da consulta.",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fma03",
+      "name": "03 Pergunta",
+      "background": "{violet.700}",
+      "layers": [
+        {
+          "id": "ma027",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "ma028",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 96,
+          "text": "E depois\nda consulta,\nquem lembra\no paciente\ndo que ficou\ncombinado?",
+          "font": "display",
+          "size": 150,
+          "color": "{violet.300}",
+          "anchor": "center",
+          "w": 960,
+          "weight": 600,
+          "leading": 158,
+          "tracking": -0.04
+        },
+        {
+          "id": "ma029",
+          "type": "logo",
+          "name": "Rodapé · marca",
+          "variant": "wordmarkWhite",
+          "x": 80,
+          "y": 1252,
+          "h": 30,
+          "anchor": "bottom"
+        },
+        {
+          "id": "ma030",
+          "type": "logo",
+          "name": "Rodapé · símbolo",
+          "variant": "symbolWhite",
+          "x": 966,
+          "y": 1244,
+          "h": 44,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "fma04",
+      "name": "04 Histórico",
+      "background": "{violet.800}",
+      "layers": [
+        {
+          "id": "ma031",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 470,
+          "w": 1080,
+          "h": 880,
+          "src": "assets/posts/photos/medica-mao-celular-consultorio.jpg",
+          "fit": "cover",
+          "position": "50% 34%",
+          "anchor": "bottom",
+          "slot": "Foto"
+        },
+        {
+          "id": "ma032",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "doctor-history--default",
+          "photo": "ma031"
+        },
+        {
+          "id": "ma033",
+          "type": "rect",
+          "name": "Faixa 1",
+          "x": 0,
+          "y": 470,
+          "w": 640,
+          "h": 76,
+          "anchor": "bottom",
+          "background": "{violet.700}",
+          "corners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ma034",
+          "type": "rect",
+          "name": "Faixa 2",
+          "x": 0,
+          "y": 546,
+          "w": 640,
+          "h": 76,
+          "anchor": "bottom",
+          "background": "{violet.600}"
+        },
+        {
+          "id": "ma035",
+          "type": "rect",
+          "name": "Faixa 3",
+          "x": 0,
+          "y": 622,
+          "w": 640,
+          "h": 76,
+          "anchor": "bottom",
+          "background": "{violet.500}"
+        },
+        {
+          "id": "ma036",
+          "type": "rect",
+          "name": "Véu foto",
+          "x": 0,
+          "y": 698,
+          "w": 640,
+          "h": 652,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 90deg, {violet.900}/70 0%, {violet.900}/35 60%, {violet.900}/0 100%)"
+          }
+        },
+        {
+          "id": "ma037",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.2,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "ma038",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 74,
+          "text": "Viva Mais para médicos · Acompanhamento",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Viva Mais para médicos · "
+            },
+            {
+              "text": "Acompanhamento",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "ma039",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 68,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "ma040",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 168,
+          "text": "O app lembra. Os hábitos do plano viram lembretes no celular do paciente. E você vê o histórico que ele compartilha com você: ficha, exames e consultas passadas.",
+          "font": "body",
+          "size": 46,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "w": 900,
+          "leading": 60,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "O app lembra. ",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": "Os hábitos do plano viram lembretes no celular do paciente. E você vê o "
+            },
+            {
+              "text": "histórico que ele compartilha com você:",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " ficha, exames e consultas passadas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fma05",
+      "name": "05 Anotações",
+      "background": "linear-gradient(165deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "ma041",
+          "type": "image",
+          "name": "Textura · Contornos",
+          "src": "assets/posts/textures/contornos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.12,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "ma042",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.2,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "ma043",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 74,
+          "text": "Viva Mais para médicos · Acompanhamento",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "w": 700,
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Viva Mais para médicos · "
+            },
+            {
+              "text": "Acompanhamento",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "ma044",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 68,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "ma045",
+          "type": "svg",
+          "name": "Cadeado",
+          "x": 80,
+          "y": 330,
+          "w": 120,
+          "h": 120,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"5\"/><path d=\"M15.5 21v-6a8.5 8.5 0 0 1 17 0v6\"/><path d=\"M24 29.5v5\"/></svg>",
+          "anchor": "center",
+          "style": {
+            "color": "{violet.300}",
+            "background": "{violet.500}/20",
+            "borderRadius": "36px",
+            "padding": "26px"
+          }
+        },
+        {
+          "id": "ma046",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 510,
+          "text": "Suas anotações\nsão só suas.",
+          "font": "display",
+          "size": 118,
+          "color": "{white}",
+          "anchor": "center",
+          "w": 940,
+          "weight": 600,
+          "leading": 116,
+          "tracking": -0.035,
+          "runs": [
+            {
+              "text": "Suas anotações\n"
+            },
+            {
+              "text": "são só suas.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ma047",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 800,
+          "text": "As anotações privadas ficam no prontuário.\nO paciente nunca vê.",
+          "font": "body",
+          "size": 44,
+          "color": "{violet.200}",
+          "anchor": "center",
+          "w": 900,
+          "leading": 58,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "As anotações privadas ficam no prontuário.\n"
+            },
+            {
+              "text": "O paciente nunca vê.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ma048",
+          "type": "text",
+          "name": "Selo",
+          "x": 470,
+          "y": 1010,
+          "text": "Escreva do seu jeito, sem filtro.",
+          "font": "body",
+          "size": 32,
+          "color": "{white}",
+          "anchor": "center",
+          "leading": 40,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Escreva do seu jeito, "
+            },
+            {
+              "text": "sem filtro.",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "style": {
+            "backgroundImage": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+            "padding": "22px 30px",
+            "borderRadius": "16px",
+            "boxShadow": "0 24px 48px -18px {violet.950}/70",
+            "whiteSpace": "nowrap"
+          },
+          "rotate": -5
+        }
+      ]
+    },
+    {
+      "id": "fma06",
+      "name": "06 Prontuário",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "ma049",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/medico-prontuario-mesa.jpg",
+          "fit": "cover",
+          "position": "50% 30%",
+          "anchor": "top",
+          "slot": "Foto",
+          "fill": true
+        },
+        {
+          "id": "ma068",
+          "type": "rect",
+          "name": "Véu",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 45%, {violet.950}/35 100%)"
+          },
+          "fill": true
+        },
+        {
+          "id": "ma069",
+          "type": "rect",
+          "name": "Moldura",
+          "x": 50,
+          "y": 50,
+          "w": 980,
+          "h": 1250,
+          "anchor": "top",
+          "radius": 40,
+          "stroke": {
+            "color": "{violet.200}/80",
+            "width": 3
+          },
+          "fill": false
+        },
+        {
+          "id": "ma070",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 110,
+          "y": 108,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "ma071",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 930,
+          "y": 104,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "ma072",
+          "type": "rect",
+          "name": "Vidro",
+          "x": 98,
+          "y": 842,
+          "w": 442,
+          "h": 410,
+          "anchor": "bottom",
+          "background": "{white}/58",
+          "radius": 18,
+          "style": {
+            "boxShadow": "0 30px 60px -24px {violet.950}/40"
+          },
+          "backdropBlur": 26
+        },
+        {
+          "id": "ma073",
+          "type": "text",
+          "name": "Vidro · título",
+          "x": 136,
+          "y": 878,
+          "text": "No prontuário\nde cada paciente",
+          "font": "display",
+          "size": 42,
+          "color": "{violet.950}",
+          "anchor": "bottom",
+          "w": 380,
+          "weight": 500,
+          "leading": 44,
+          "tracking": -0.035
+        },
+        {
+          "id": "ma074",
+          "type": "text",
+          "name": "Vidro · sub",
+          "x": 136,
+          "y": 980,
+          "text": "Tudo num lugar só:",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.900}",
+          "anchor": "bottom",
+          "w": 380,
+          "leading": 30,
+          "tracking": 0
+        },
+        {
+          "id": "ma059",
+          "type": "rect",
+          "name": "Lista · divisória",
+          "x": 136,
+          "y": 1046,
+          "w": 370,
+          "h": 2,
+          "anchor": "bottom",
+          "background": "{violet.950}/14"
+        },
+        {
+          "id": "ma060",
+          "type": "rect",
+          "name": "Lista · ponto",
+          "x": 136,
+          "y": 1068,
+          "w": 26,
+          "h": 26,
+          "anchor": "bottom",
+          "background": "{white}",
+          "radius": 99,
+          "style": {
+            "boxShadow": "inset 0 0 0 7px {violet.500}"
+          }
+        },
+        {
+          "id": "ma061",
+          "type": "text",
+          "name": "Lista · item",
+          "x": 176,
+          "y": 1062,
+          "text": "Plano terapêutico",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.950}",
+          "anchor": "bottom",
+          "w": 350,
+          "weight": 500,
+          "leading": 40,
+          "tracking": 0
+        },
+        {
+          "id": "ma062",
+          "type": "rect",
+          "name": "Lista · divisória",
+          "x": 136,
+          "y": 1116,
+          "w": 370,
+          "h": 2,
+          "anchor": "bottom",
+          "background": "{violet.950}/14"
+        },
+        {
+          "id": "ma063",
+          "type": "rect",
+          "name": "Lista · ponto",
+          "x": 136,
+          "y": 1138,
+          "w": 26,
+          "h": 26,
+          "anchor": "bottom",
+          "background": "{white}",
+          "radius": 99,
+          "style": {
+            "boxShadow": "inset 0 0 0 7px {violet.500}"
+          }
+        },
+        {
+          "id": "ma064",
+          "type": "text",
+          "name": "Lista · item",
+          "x": 176,
+          "y": 1132,
+          "text": "Histórico compartilhado",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.950}",
+          "anchor": "bottom",
+          "w": 350,
+          "weight": 500,
+          "leading": 40,
+          "tracking": 0
+        },
+        {
+          "id": "ma065",
+          "type": "rect",
+          "name": "Lista · divisória",
+          "x": 136,
+          "y": 1186,
+          "w": 370,
+          "h": 2,
+          "anchor": "bottom",
+          "background": "{violet.950}/14"
+        },
+        {
+          "id": "ma066",
+          "type": "rect",
+          "name": "Lista · ponto",
+          "x": 136,
+          "y": 1208,
+          "w": 26,
+          "h": 26,
+          "anchor": "bottom",
+          "background": "{white}",
+          "radius": 99,
+          "style": {
+            "boxShadow": "inset 0 0 0 7px {violet.500}"
+          }
+        },
+        {
+          "id": "ma067",
+          "type": "text",
+          "name": "Lista · item",
+          "x": 176,
+          "y": 1202,
+          "text": "Anotações privadas",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.950}",
+          "anchor": "bottom",
+          "w": 350,
+          "weight": 500,
+          "leading": 40,
+          "tracking": 0
+        },
+        {
+          "id": "ma075",
+          "type": "image",
+          "name": "Videochamada",
+          "x": 552,
+          "y": 842,
+          "w": 430,
+          "h": 262,
+          "src": "assets/posts/photos/medico-chamada-paciente.jpg",
+          "fit": "cover",
+          "position": "50% 38%",
+          "anchor": "bottom",
+          "radius": 14
+        },
+        {
+          "id": "ma076",
+          "type": "svg",
+          "name": "Chamada · mic",
+          "x": 790,
+          "y": 1038,
+          "w": 50,
+          "h": 50,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"8\" width=\"12\" height=\"21\" rx=\"6\"/><path d=\"M12 23a12 12 0 0 0 24 0M24 35v6\"/></svg>",
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}",
+            "background": "{ink.950}/55",
+            "borderRadius": "999px",
+            "padding": "12px",
+            "backdropFilter": "blur(8px)"
+          }
+        },
+        {
+          "id": "ma077",
+          "type": "svg",
+          "name": "Chamada · câmera",
+          "x": 850,
+          "y": 1038,
+          "w": 50,
+          "h": 50,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"14\" width=\"26\" height=\"20\" rx=\"4\"/><path d=\"M32 21l10-6v18l-10-6z\"/></svg>",
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}",
+            "background": "{ink.950}/55",
+            "borderRadius": "999px",
+            "padding": "12px",
+            "backdropFilter": "blur(8px)"
+          }
+        },
+        {
+          "id": "ma078",
+          "type": "svg",
+          "name": "Chamada · encerrar",
+          "x": 910,
+          "y": 1038,
+          "w": 58,
+          "h": 50,
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M24 18c-7 0-13.4 2.3-17.3 6a3 3 0 0 0-.1 4.2l3.2 3.3a3 3 0 0 0 3.7.4l4-2.6a3 3 0 0 0 1.3-2.7l-.2-3a24 24 0 0 1 10.8 0l-.2 3a3 3 0 0 0 1.3 2.7l4 2.6a3 3 0 0 0 3.7-.4l3.2-3.3a3 3 0 0 0-.1-4.2C37.4 20.3 31 18 24 18z\"/></svg>",
+          "anchor": "bottom",
+          "style": {
+            "color": "{white}",
+            "background": "{violet.500}",
+            "borderRadius": "999px",
+            "padding": "10px 13px"
+          }
+        },
+        {
+          "id": "ma050",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 552,
+          "y": 1112,
+          "w": 430,
+          "h": 58,
+          "anchor": "bottom",
+          "background": "{violet.400}",
+          "radius": 12
+        },
+        {
+          "id": "ma051",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 568,
+          "y": 1125,
+          "text": "1",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "w": 32,
+          "weight": 700,
+          "leading": 32,
+          "tracking": 0,
+          "align": "center",
+          "style": {
+            "background": "{white}",
+            "borderRadius": "999px",
+            "width": "32px",
+            "height": "32px"
+          }
+        },
+        {
+          "id": "ma052",
+          "type": "text",
+          "name": "Passo · texto",
+          "x": 616,
+          "y": 1126,
+          "text": "Defina o plano na consulta",
+          "font": "body",
+          "size": 25,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 360,
+          "weight": 500,
+          "leading": 30,
+          "tracking": 0
+        },
+        {
+          "id": "ma053",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 552,
+          "y": 1174,
+          "w": 430,
+          "h": 58,
+          "anchor": "bottom",
+          "background": "{violet.500}",
+          "radius": 12
+        },
+        {
+          "id": "ma054",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 568,
+          "y": 1187,
+          "text": "2",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "w": 32,
+          "weight": 700,
+          "leading": 32,
+          "tracking": 0,
+          "align": "center",
+          "style": {
+            "background": "{white}",
+            "borderRadius": "999px",
+            "width": "32px",
+            "height": "32px"
+          }
+        },
+        {
+          "id": "ma055",
+          "type": "text",
+          "name": "Passo · texto",
+          "x": 616,
+          "y": 1188,
+          "text": "O app lembra o paciente",
+          "font": "body",
+          "size": 25,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 360,
+          "weight": 500,
+          "leading": 30,
+          "tracking": 0
+        },
+        {
+          "id": "ma056",
+          "type": "rect",
+          "name": "Passo · fundo",
+          "x": 552,
+          "y": 1236,
+          "w": 430,
+          "h": 58,
+          "anchor": "bottom",
+          "background": "{violet.600}",
+          "radius": 12
+        },
+        {
+          "id": "ma057",
+          "type": "text",
+          "name": "Passo · número",
+          "x": 568,
+          "y": 1249,
+          "text": "3",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.700}",
+          "anchor": "bottom",
+          "w": 32,
+          "weight": 700,
+          "leading": 32,
+          "tracking": 0,
+          "align": "center",
+          "style": {
+            "background": "{white}",
+            "borderRadius": "999px",
+            "width": "32px",
+            "height": "32px"
+          }
+        },
+        {
+          "id": "ma058",
+          "type": "text",
+          "name": "Passo · texto",
+          "x": 616,
+          "y": 1250,
+          "text": "Revise na próxima consulta",
+          "font": "body",
+          "size": 25,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 360,
+          "weight": 500,
+          "leading": 30,
+          "tracking": 0
+        }
+      ]
+    },
+    {
+      "id": "fma07",
+      "name": "07 CTA",
+      "background": "{violet.900}",
+      "layers": [
+        {
+          "id": "ma079",
+          "type": "rect",
+          "name": "Coluna 1",
+          "x": 520,
+          "y": 0,
+          "w": 100,
+          "h": 1350,
+          "anchor": "top",
+          "background": "{violet.700}",
+          "style": {
+            "height": "100%"
+          },
+          "fill": false
+        },
+        {
+          "id": "ma080",
+          "type": "rect",
+          "name": "Coluna 2",
+          "x": 620,
+          "y": 0,
+          "w": 100,
+          "h": 1350,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "fill": false
+        },
+        {
+          "id": "ma081",
+          "type": "rect",
+          "name": "Painel",
+          "x": 720,
+          "y": 0,
+          "w": 360,
+          "h": 1350,
+          "anchor": "top",
+          "background": "linear-gradient(180deg, {violet.50} 0%, {violet.100} 100%)",
+          "fill": false
+        },
+        {
+          "id": "ma082",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.22,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "ma083",
+          "type": "phone",
+          "name": "Celular",
+          "x": 600,
+          "y": 190,
+          "w": 450,
+          "screen": "doctor-patients--default",
+          "anchor": "center"
+        },
+        {
+          "id": "ma084",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 300,
+          "h": 64,
+          "anchor": "center"
+        },
+        {
+          "id": "ma085",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 410,
+          "text": "Atenda\npela\nViva Mais.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "center",
+          "w": 440,
+          "weight": 600,
+          "leading": 92,
+          "tracking": -0.035
+        },
+        {
+          "id": "ma086",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 720,
+          "text": "Baixe o app e faça seu credenciamento.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.200}",
+          "anchor": "center",
+          "w": 420,
+          "leading": 44,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Baixe o app e "
+            },
+            {
+              "text": "faça seu credenciamento.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ma087",
+          "type": "rect",
+          "name": "App · cartão",
+          "x": 80,
+          "y": 1040,
+          "w": 500,
+          "h": 150,
+          "anchor": "bottom",
+          "background": "{violet.950}",
+          "radius": 24,
+          "style": {
+            "boxShadow": "0 30px 60px -24px {ink.950}/60"
+          }
+        },
+        {
+          "id": "ma088",
+          "type": "logo",
+          "name": "Ícone do app",
+          "variant": "appIcon",
+          "x": 104,
+          "y": 1068,
+          "h": 94,
+          "anchor": "bottom"
+        },
+        {
+          "id": "ma089",
+          "type": "text",
+          "name": "App · nome",
+          "x": 218,
+          "y": 1074,
+          "text": "Viva Mais",
+          "font": "display",
+          "size": 32,
+          "color": "{white}",
+          "anchor": "bottom",
+          "w": 340,
+          "weight": 600,
+          "leading": 36,
+          "tracking": -0.035
+        },
+        {
+          "id": "ma090",
+          "type": "text",
+          "name": "App · sub",
+          "x": 218,
+          "y": 1114,
+          "text": "App Store e Google Play",
+          "font": "body",
+          "size": 22,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "w": 340,
+          "leading": 28,
+          "tracking": 0
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "story": {
+      "ma008": {
+        "x": 60,
+        "y": 1340
+      },
+      "ma009": {
+        "hidden": true
+      },
+      "ma010": {
+        "hidden": true
+      }
+    }
+  },
+  "updatedAt": "2026-12-03T03:00:00.000Z"
+}
