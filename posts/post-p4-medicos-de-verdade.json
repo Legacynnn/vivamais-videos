@@ -4,6 +4,7 @@
   "kind": "post",
   "format": "square",
   "style": "Gráfico",
+  "audience": "paciente",
   "topics": [
     "Médicos"
   ],

@@ -4,6 +4,7 @@
   "kind": "sequence",
   "format": "carousel",
   "style": "Gráfico",
+  "audience": "paciente",
   "topics": [
     "Plantão",
     "Médicos"

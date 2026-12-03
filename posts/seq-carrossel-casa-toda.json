@@ -4,6 +4,7 @@
   "kind": "sequence",
   "format": "carousel",
   "style": "Conteúdo",
+  "audience": "paciente",
   "topics": [
     "Saúde",
     "Documentos e receita",

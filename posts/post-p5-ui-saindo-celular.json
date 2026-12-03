@@ -4,6 +4,7 @@
   "kind": "post",
   "format": "feed",
   "style": "Foto com UI",
+  "audience": "paciente",
   "topics": [
     "Plantão"
   ],

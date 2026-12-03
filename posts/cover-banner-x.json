@@ -4,6 +4,7 @@
   "kind": "cover",
   "format": "x",
   "style": "Marca",
+  "audience": "paciente",
   "topics": [
     "Institucional"
   ],

@@ -4,6 +4,7 @@
   "kind": "sequence",
   "format": "panorama",
   "style": "Mockup de celular",
+  "audience": "paciente",
   "topics": [
     "Pergunte à Viva"
   ],

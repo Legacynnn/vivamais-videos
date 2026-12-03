@@ -1,0 +1,1052 @@
+{
+  "id": "post-n3-calendario-2027",
+  "name": "N3 · Calendário 2027",
+  "kind": "post",
+  "format": "feed",
+  "style": "Gráfico",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Datas"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f27080",
+      "name": "N3 · Calendário 2027",
+      "background": "{violet.800}",
+      "layers": [
+        {
+          "id": "n27078",
+          "type": "image",
+          "name": "Padrão cruzes",
+          "src": "assets/posts/patterns/cruzes.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "fit": "cover",
+          "opacity": 0.06
+        },
+        {
+          "id": "n27075",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#D6C3FB\"/></svg>",
+          "x": 70,
+          "y": 380,
+          "w": 46,
+          "h": 46,
+          "anchor": "center"
+        },
+        {
+          "id": "n27076",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#FFFFFF\"/></svg>",
+          "x": 980,
+          "y": 930,
+          "w": 60,
+          "h": 60,
+          "anchor": "center"
+        },
+        {
+          "id": "n27077",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#BC9CF7\"/></svg>",
+          "x": 940,
+          "y": 890,
+          "w": 24,
+          "h": 24,
+          "anchor": "center"
+        },
+        {
+          "id": "n27030",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 96,
+          "text": "A primeira mensalidade fica pro ano que vem.",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 86,
+          "tracking": -0.045,
+          "w": 900,
+          "runs": [
+            {
+              "text": "A primeira mensalidade fica "
+            },
+            {
+              "text": "pro ano que vem.",
+              "style": {
+                "color": "{violet.200}"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "n27031",
+          "type": "rect",
+          "name": "Calendário · cartão",
+          "x": 140,
+          "y": 360,
+          "w": 800,
+          "h": 626,
+          "background": "{white}",
+          "anchor": "center",
+          "radius": 40,
+          "style": {
+            "boxShadow": "0 50px 100px -40px #22084A80"
+          }
+        },
+        {
+          "id": "n27032",
+          "type": "text",
+          "name": "Calendário · mês",
+          "x": 188,
+          "y": 404,
+          "text": "Janeiro 2027",
+          "font": "display",
+          "size": 60,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 60,
+          "tracking": -0.045,
+          "runs": [
+            {
+              "text": "Janeiro "
+            },
+            {
+              "text": "2027",
+              "style": {
+                "color": "{violet.500}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n27033",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 188,
+          "y": 500,
+          "text": "D",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27034",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 289,
+          "y": 500,
+          "text": "S",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27035",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 389,
+          "y": 500,
+          "text": "T",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27036",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 490,
+          "y": 500,
+          "text": "Q",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27037",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 590,
+          "y": 500,
+          "text": "Q",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27038",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 691,
+          "y": 500,
+          "text": "S",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27039",
+          "type": "text",
+          "name": "Calendário · semana",
+          "x": 791,
+          "y": 500,
+          "text": "S",
+          "font": "body",
+          "size": 24,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 33,
+          "tracking": 0,
+          "w": 101,
+          "weight": 500,
+          "align": "center"
+        },
+        {
+          "id": "n27040",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 691,
+          "y": 560,
+          "text": "1",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27041",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 791,
+          "y": 560,
+          "text": "2",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27042",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 188,
+          "y": 626,
+          "text": "3",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27043",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 289,
+          "y": 626,
+          "text": "4",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27044",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 389,
+          "y": 626,
+          "text": "5",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27045",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 490,
+          "y": 626,
+          "text": "6",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27046",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 590,
+          "y": 626,
+          "text": "7",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27047",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 691,
+          "y": 626,
+          "text": "8",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27048",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 791,
+          "y": 626,
+          "text": "9",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27049",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 188,
+          "y": 692,
+          "text": "10",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27050",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 289,
+          "y": 692,
+          "text": "11",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27051",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 389,
+          "y": 692,
+          "text": "12",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27052",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 490,
+          "y": 692,
+          "text": "13",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27053",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 590,
+          "y": 692,
+          "text": "14",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27054",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 691,
+          "y": 692,
+          "text": "15",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27055",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 791,
+          "y": 692,
+          "text": "16",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27056",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 188,
+          "y": 758,
+          "text": "17",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27057",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 289,
+          "y": 758,
+          "text": "18",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27058",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 389,
+          "y": 758,
+          "text": "19",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27059",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 490,
+          "y": 758,
+          "text": "20",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27060",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 590,
+          "y": 758,
+          "text": "21",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27061",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 691,
+          "y": 758,
+          "text": "22",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27062",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 791,
+          "y": 758,
+          "text": "23",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27063",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 188,
+          "y": 824,
+          "text": "24",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27064",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 289,
+          "y": 824,
+          "text": "25",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27065",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 389,
+          "y": 824,
+          "text": "26",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27066",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 490,
+          "y": 824,
+          "text": "27",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27067",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 590,
+          "y": 824,
+          "text": "28",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27068",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 691,
+          "y": 824,
+          "text": "29",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.900}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27069",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 791,
+          "y": 824,
+          "text": "30",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27070",
+          "type": "text",
+          "name": "Calendário · dia",
+          "x": 188,
+          "y": 890,
+          "text": "31",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.400}",
+          "anchor": "center",
+          "leading": 44,
+          "tracking": 0,
+          "w": 101,
+          "align": "center"
+        },
+        {
+          "id": "n27071",
+          "type": "chip",
+          "name": "Selo",
+          "variant": "pill",
+          "title": "1ª mensalidade aqui",
+          "x": 640,
+          "y": 322,
+          "tone": "light",
+          "anchor": "center",
+          "rotate": 4
+        },
+        {
+          "id": "n27072",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 1050,
+          "text": "Viva Mais para sua empresa: contrate até 31/12.",
+          "font": "body",
+          "size": 30,
+          "color": "{white}/80",
+          "anchor": "bottom",
+          "leading": 42,
+          "tracking": 0,
+          "w": 900
+        },
+        {
+          "id": "n27073",
+          "type": "chip",
+          "name": "CTA",
+          "variant": "cta",
+          "title": "Chame no WhatsApp",
+          "x": 80,
+          "y": 1150,
+          "tone": "light",
+          "anchor": "bottom"
+        },
+        {
+          "id": "n27074",
+          "type": "text",
+          "name": "WhatsApp",
+          "x": 496,
+          "y": 1172,
+          "text": "(51) 99126-5285",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 44,
+          "tracking": -0.02
+        },
+        {
+          "id": "n27079",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "symbolWhite",
+          "x": 956,
+          "y": 1250,
+          "h": 44,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T00:40:53.491Z",
+  "overrides": {
+    "square": {
+      "n27031": {
+        "x": 140,
+        "y": 292,
+        "w": 800,
+        "h": 468
+      },
+      "n27032": {
+        "x": 188,
+        "y": 320
+      },
+      "n27033": {
+        "x": 188,
+        "y": 400,
+        "w": 101
+      },
+      "n27034": {
+        "x": 289,
+        "y": 400,
+        "w": 101
+      },
+      "n27035": {
+        "x": 389,
+        "y": 400,
+        "w": 101
+      },
+      "n27036": {
+        "x": 490,
+        "y": 400,
+        "w": 101
+      },
+      "n27037": {
+        "x": 590,
+        "y": 400,
+        "w": 101
+      },
+      "n27038": {
+        "x": 691,
+        "y": 400,
+        "w": 101
+      },
+      "n27039": {
+        "x": 791,
+        "y": 400,
+        "w": 101
+      },
+      "n27040": {
+        "x": 691,
+        "y": 444,
+        "w": 101
+      },
+      "n27041": {
+        "x": 791,
+        "y": 444,
+        "w": 101
+      },
+      "n27042": {
+        "x": 188,
+        "y": 494,
+        "w": 101
+      },
+      "n27043": {
+        "x": 289,
+        "y": 494,
+        "w": 101
+      },
+      "n27044": {
+        "x": 389,
+        "y": 494,
+        "w": 101
+      },
+      "n27045": {
+        "x": 490,
+        "y": 494,
+        "w": 101
+      },
+      "n27046": {
+        "x": 590,
+        "y": 494,
+        "w": 101
+      },
+      "n27047": {
+        "x": 691,
+        "y": 494,
+        "w": 101
+      },
+      "n27048": {
+        "x": 791,
+        "y": 494,
+        "w": 101
+      },
+      "n27049": {
+        "x": 188,
+        "y": 544,
+        "w": 101
+      },
+      "n27050": {
+        "x": 289,
+        "y": 544,
+        "w": 101
+      },
+      "n27051": {
+        "x": 389,
+        "y": 544,
+        "w": 101
+      },
+      "n27052": {
+        "x": 490,
+        "y": 544,
+        "w": 101
+      },
+      "n27053": {
+        "x": 590,
+        "y": 544,
+        "w": 101
+      },
+      "n27054": {
+        "x": 691,
+        "y": 544,
+        "w": 101
+      },
+      "n27055": {
+        "x": 791,
+        "y": 544,
+        "w": 101
+      },
+      "n27056": {
+        "x": 188,
+        "y": 594,
+        "w": 101
+      },
+      "n27057": {
+        "x": 289,
+        "y": 594,
+        "w": 101
+      },
+      "n27058": {
+        "x": 389,
+        "y": 594,
+        "w": 101
+      },
+      "n27059": {
+        "x": 490,
+        "y": 594,
+        "w": 101
+      },
+      "n27060": {
+        "x": 590,
+        "y": 594,
+        "w": 101
+      },
+      "n27061": {
+        "x": 691,
+        "y": 594,
+        "w": 101
+      },
+      "n27062": {
+        "x": 791,
+        "y": 594,
+        "w": 101
+      },
+      "n27063": {
+        "x": 188,
+        "y": 644,
+        "w": 101
+      },
+      "n27064": {
+        "x": 289,
+        "y": 644,
+        "w": 101
+      },
+      "n27065": {
+        "x": 389,
+        "y": 644,
+        "w": 101
+      },
+      "n27066": {
+        "x": 490,
+        "y": 644,
+        "w": 101
+      },
+      "n27067": {
+        "x": 590,
+        "y": 644,
+        "w": 101
+      },
+      "n27068": {
+        "x": 691,
+        "y": 644,
+        "w": 101
+      },
+      "n27069": {
+        "x": 791,
+        "y": 644,
+        "w": 101
+      },
+      "n27070": {
+        "x": 188,
+        "y": 694,
+        "w": 101
+      },
+      "n27071": {
+        "y": 262
+      },
+      "n27072": {
+        "y": 812
+      },
+      "n27073": {
+        "y": 880
+      },
+      "n27074": {
+        "y": 902
+      },
+      "n27075": {
+        "y": 300
+      },
+      "n27076": {
+        "y": 740
+      },
+      "n27077": {
+        "y": 700
+      }
+    },
+    "story": {
+      "n27072": {
+        "y": 1395
+      },
+      "n27073": {
+        "y": 1495
+      },
+      "n27074": {
+        "y": 1517
+      }
+    }
+  }
+}

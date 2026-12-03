@@ -4,6 +4,7 @@
   "kind": "post",
   "format": "feed",
   "style": "Conteúdo",
+  "audience": "paciente",
   "topics": [
     "Documentos e receita"
   ],

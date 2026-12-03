@@ -1,0 +1,215 @@
+{
+  "id": "post-n1-pague-em-2027",
+  "name": "N1 · Pague só em 2027",
+  "kind": "post",
+  "format": "feed",
+  "style": "Gráfico",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Datas"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f27013",
+      "name": "N1 · Pague só em 2027",
+      "background": "{violet.600}",
+      "layers": [
+        {
+          "id": "n27012",
+          "type": "image",
+          "name": "Padrão cruzes",
+          "src": "assets/posts/patterns/cruzes.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "fit": "cover",
+          "opacity": 0.07
+        },
+        {
+          "id": "n27002",
+          "type": "text",
+          "name": "2027 gigante",
+          "x": 44,
+          "y": 440,
+          "text": "2027",
+          "font": "display",
+          "size": 430,
+          "color": "{white}",
+          "anchor": "center",
+          "leading": 430,
+          "tracking": -0.06
+        },
+        {
+          "id": "n27008",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#FFFFFF\"/></svg>",
+          "x": 900,
+          "y": 520,
+          "w": 70,
+          "h": 70,
+          "anchor": "center"
+        },
+        {
+          "id": "n27009",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#D6C3FB\"/></svg>",
+          "x": 840,
+          "y": 470,
+          "w": 30,
+          "h": 30,
+          "anchor": "center"
+        },
+        {
+          "id": "n27010",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#D6C3FB\"/></svg>",
+          "x": 120,
+          "y": 905,
+          "w": 36,
+          "h": 36,
+          "anchor": "center"
+        },
+        {
+          "id": "n27011",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#FFFFFF\"/></svg>",
+          "x": 980,
+          "y": 860,
+          "w": 22,
+          "h": 22,
+          "anchor": "center"
+        },
+        {
+          "id": "n27006",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 100,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "n27007",
+          "type": "chip",
+          "name": "Selo",
+          "variant": "pill",
+          "title": "Viva Mais para empresas",
+          "x": 610,
+          "y": 92,
+          "tone": "light",
+          "anchor": "top"
+        },
+        {
+          "id": "n27001",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 236,
+          "text": "Contrate agora.\nPague só em",
+          "font": "display",
+          "size": 100,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 100,
+          "tracking": -0.045,
+          "w": 920,
+          "runs": [
+            {
+              "text": "Contrate agora.\n"
+            },
+            {
+              "text": "Pague só em",
+              "style": {
+                "color": "{violet.200}"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "n27003",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 990,
+          "text": "Feche o plano da sua empresa até 31 de dezembro e a 1ª mensalidade vence só em janeiro.",
+          "font": "body",
+          "size": 32,
+          "color": "{white}/80",
+          "anchor": "bottom",
+          "leading": 44,
+          "tracking": 0,
+          "w": 820
+        },
+        {
+          "id": "n27004",
+          "type": "chip",
+          "name": "CTA",
+          "variant": "cta",
+          "title": "Chame no WhatsApp",
+          "x": 80,
+          "y": 1138,
+          "tone": "light",
+          "anchor": "bottom"
+        },
+        {
+          "id": "n27005",
+          "type": "text",
+          "name": "WhatsApp",
+          "x": 496,
+          "y": 1160,
+          "text": "(51) 99126-5285",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 44,
+          "tracking": -0.02
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T00:40:53.490Z",
+  "overrides": {
+    "square": {
+      "n27002": {
+        "y": 400
+      },
+      "n27003": {
+        "hidden": true
+      },
+      "n27010": {
+        "hidden": true
+      },
+      "n27008": {
+        "y": 420
+      },
+      "n27009": {
+        "y": 375
+      }
+    },
+    "story": {
+      "n27003": {
+        "y": 1345
+      },
+      "n27004": {
+        "y": 1493
+      },
+      "n27005": {
+        "y": 1515
+      }
+    }
+  }
+}

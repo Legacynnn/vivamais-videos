@@ -4,6 +4,7 @@
   "kind": "sequence",
   "format": "carousel",
   "style": "Foto editorial",
+  "audience": "paciente",
   "topics": [
     "Datas",
     "Saúde"

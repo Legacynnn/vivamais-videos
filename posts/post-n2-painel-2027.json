@@ -1,0 +1,357 @@
+{
+  "id": "post-n2-painel-2027",
+  "name": "N2 · Painel, pague em 2027",
+  "kind": "post",
+  "format": "feed",
+  "style": "Mockup de celular",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Datas"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f27029",
+      "name": "N2 · Painel, pague em 2027",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "n27026",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#7E3BED\"/></svg>",
+          "x": 940,
+          "y": 330,
+          "w": 64,
+          "h": 64,
+          "anchor": "top"
+        },
+        {
+          "id": "n27027",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"#BC9CF7\"/></svg>",
+          "x": 890,
+          "y": 300,
+          "w": 28,
+          "h": 28,
+          "anchor": "top"
+        },
+        {
+          "id": "n27014",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 96,
+          "text": "Comece agora.\nPague só em 2027.",
+          "font": "display",
+          "size": 88,
+          "color": "{ink.900}",
+          "anchor": "top",
+          "leading": 88,
+          "tracking": -0.045,
+          "w": 920,
+          "runs": [
+            {
+              "text": "Comece agora.\n"
+            },
+            {
+              "text": "Pague só em 2027.",
+              "style": {
+                "color": "{violet.500}"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "n27015",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 300,
+          "text": "Saúde no benefício da equipe, com painel para o RH acompanhar tudo.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0,
+          "w": 720
+        },
+        {
+          "id": "n27016",
+          "type": "rect",
+          "name": "Navegador · moldura",
+          "x": 80,
+          "y": 440,
+          "w": 1060,
+          "h": 709,
+          "background": "{white}",
+          "anchor": "center",
+          "radius": 22,
+          "style": {
+            "boxShadow": "0 0 0 1px #17151E14, 0 60px 120px -30px #22084A73, 0 20px 40px -16px #0D0C1240"
+          }
+        },
+        {
+          "id": "n27017",
+          "type": "rect",
+          "name": "Navegador · barra",
+          "x": 80,
+          "y": 440,
+          "w": 1060,
+          "h": 47,
+          "background": "{ink.100}",
+          "anchor": "center",
+          "corners": [
+            22,
+            22,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "n27018",
+          "type": "rect",
+          "name": "Navegador · ponto",
+          "x": 100,
+          "y": 457,
+          "w": 12,
+          "h": 12,
+          "background": "{ink.300}",
+          "anchor": "center",
+          "radius": 99
+        },
+        {
+          "id": "n27019",
+          "type": "rect",
+          "name": "Navegador · ponto",
+          "x": 123,
+          "y": 457,
+          "w": 12,
+          "h": 12,
+          "background": "{ink.300}",
+          "anchor": "center",
+          "radius": 99
+        },
+        {
+          "id": "n27020",
+          "type": "rect",
+          "name": "Navegador · ponto",
+          "x": 146,
+          "y": 457,
+          "w": 12,
+          "h": 12,
+          "background": "{ink.300}",
+          "anchor": "center",
+          "radius": 99
+        },
+        {
+          "id": "n27021",
+          "type": "rect",
+          "name": "Navegador · endereço",
+          "x": 419,
+          "y": 449,
+          "w": 382,
+          "h": 28,
+          "background": "{white}",
+          "anchor": "center",
+          "radius": 8
+        },
+        {
+          "id": "n27022",
+          "type": "text",
+          "name": "Navegador · url",
+          "x": 419,
+          "y": 453,
+          "text": "app.vivamaisdoc.com.br",
+          "font": "body",
+          "size": 14,
+          "color": "{ink.500}",
+          "anchor": "center",
+          "leading": 20,
+          "tracking": 0,
+          "w": 382,
+          "align": "center"
+        },
+        {
+          "id": "n27023",
+          "type": "image",
+          "name": "Navegador · tela",
+          "src": "assets/posts/paper/09F1FHWDC4SE553847GREYSMZJ.png",
+          "screen": "painel-empresa--default",
+          "slot": "Tela desktop",
+          "x": 80,
+          "y": 487,
+          "w": 1060,
+          "h": 662,
+          "fit": "cover",
+          "position": "50% 0%",
+          "corners": [
+            0,
+            0,
+            22,
+            22
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "n27024",
+          "type": "chip",
+          "name": "Selo",
+          "variant": "date",
+          "title": "1ª mensalidade",
+          "x": 560,
+          "y": 1000,
+          "tone": "light",
+          "anchor": "center",
+          "subtitle": "só em janeiro de 2027",
+          "badge": "2027 JAN",
+          "rotate": -3,
+          "scale": 1.2
+        },
+        {
+          "id": "n27025",
+          "type": "text",
+          "name": "WhatsApp",
+          "x": 80,
+          "y": 1222,
+          "text": "Contrate até 31/12 · WhatsApp (51) 99126-5285",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.900}",
+          "anchor": "bottom",
+          "leading": 36,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrate até 31/12 · "
+            },
+            {
+              "text": "WhatsApp (51) 99126-5285",
+              "style": {
+                "color": "{violet.600}"
+              }
+            }
+          ],
+          "weight": 500
+        },
+        {
+          "id": "n27028",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "symbolColor",
+          "x": 956,
+          "y": 1250,
+          "h": 44,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T00:40:53.490Z",
+  "overrides": {
+    "square": {
+      "n27016": {
+        "x": 80,
+        "y": 300,
+        "w": 900,
+        "h": 602
+      },
+      "n27017": {
+        "x": 80,
+        "y": 300,
+        "w": 900,
+        "h": 40
+      },
+      "n27018": {
+        "x": 97,
+        "y": 315,
+        "w": 10,
+        "h": 10
+      },
+      "n27019": {
+        "x": 116,
+        "y": 315,
+        "w": 10,
+        "h": 10
+      },
+      "n27020": {
+        "x": 135,
+        "y": 315,
+        "w": 10,
+        "h": 10
+      },
+      "n27021": {
+        "x": 368,
+        "y": 308,
+        "w": 324,
+        "h": 24
+      },
+      "n27022": {
+        "x": 368,
+        "y": 312,
+        "w": 324
+      },
+      "n27023": {
+        "x": 80,
+        "y": 340,
+        "w": 900,
+        "h": 562
+      },
+      "n27015": {
+        "hidden": true
+      },
+      "n27024": {
+        "x": 600,
+        "y": 790
+      },
+      "n27026": {
+        "y": 250
+      },
+      "n27027": {
+        "y": 225
+      }
+    },
+    "story": {
+      "n27016": {
+        "y": 745
+      },
+      "n27017": {
+        "y": 745
+      },
+      "n27018": {
+        "y": 762
+      },
+      "n27019": {
+        "y": 762
+      },
+      "n27020": {
+        "y": 762
+      },
+      "n27021": {
+        "y": 754
+      },
+      "n27022": {
+        "y": 758
+      },
+      "n27023": {
+        "y": 792
+      },
+      "n27024": {
+        "y": 1305
+      },
+      "n27025": {
+        "y": 1577
+      },
+      "n27028": {
+        "y": 1605
+      }
+    }
+  }
+}

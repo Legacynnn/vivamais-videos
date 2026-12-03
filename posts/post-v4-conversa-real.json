@@ -4,6 +4,7 @@
   "kind": "post",
   "format": "story",
   "style": "Conteúdo",
+  "audience": "paciente",
   "topics": [
     "Pergunte à Viva"
   ],

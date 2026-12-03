@@ -1,0 +1,1523 @@
+{
+  "id": "seq-carrossel-empresas-2027",
+  "name": "Carrossel · Empresas, pague em 2027",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Gráfico",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Datas"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f27002",
+      "name": "01 Capa",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "c27001",
+          "type": "image",
+          "name": "Foto",
+          "slot": "Foto",
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/home-office.jpg",
+          "fit": "cover",
+          "position": "50% 40%"
+        },
+        {
+          "id": "c27003",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "client-home-company--default",
+          "photo": "c27001"
+        },
+        {
+          "id": "c27004",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 380,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/42 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "c27005",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 800,
+          "w": 1080,
+          "h": 550,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/0 0%, {ink.950}/62 100%)"
+          }
+        },
+        {
+          "id": "c27006",
+          "type": "text",
+          "name": "Palavra · contrata",
+          "x": 80,
+          "y": 104,
+          "text": "Contrata",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/40"
+          }
+        },
+        {
+          "id": "c27007",
+          "type": "text",
+          "name": "Palavra · agora",
+          "x": 742,
+          "y": 236,
+          "text": "agora,",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/40"
+          }
+        },
+        {
+          "id": "c27008",
+          "type": "text",
+          "name": "Palavra · paga",
+          "x": 90,
+          "y": 900,
+          "text": "paga",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "background": "{violet.500}",
+            "padding": "6px 26px 14px",
+            "borderRadius": "16px",
+            "boxShadow": "0 20px 40px -16px {violet.950}/60"
+          },
+          "rotate": -3
+        },
+        {
+          "id": "c27009",
+          "type": "text",
+          "name": "Palavra · 2027",
+          "x": 420,
+          "y": 1030,
+          "text": "só em 2027.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/40"
+          }
+        },
+        {
+          "id": "c27010",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        }
+      ]
+    },
+    {
+      "id": "f27019",
+      "name": "02 Oferta",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "c27013",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          },
+          "children": [
+            {
+              "id": "c27011",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "O orçamento de 2026 já fechou?",
+              "font": "display",
+              "size": 108,
+              "color": "{violet.200}",
+              "anchor": "top",
+              "leading": 112,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "O orçamento de 2026 "
+                },
+                {
+                  "text": "já fechou?",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600
+            },
+            {
+              "id": "c27012",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Sem problema. Contratando a Viva Mais até 31 de dezembro, sua empresa só paga a 1ª mensalidade em janeiro de 2027.",
+              "font": "body",
+              "size": 44,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Sem problema. Contratando a "
+                },
+                {
+                  "text": "Viva Mais",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": " até "
+                },
+                {
+                  "text": "31 de dezembro",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": ", sua empresa só paga a "
+                },
+                {
+                  "text": "1ª mensalidade em janeiro de 2027.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.300}"
+                  }
+                }
+              ],
+              "style": {
+                "maxWidth": "760px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c27014",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Contrata agora, paga só em 2027",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrata agora, "
+            },
+            {
+              "text": "paga só em 2027",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "c27015",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "c27016",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "c27017",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "c27018",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Saúde no benefício",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "f27021",
+      "name": "03 Foto",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "c27020",
+          "type": "image",
+          "name": "Foto",
+          "slot": "Foto",
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/uniforme-intervalo.jpg",
+          "fit": "cover",
+          "position": "50% 45%"
+        },
+        {
+          "id": "c27022",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "plantao-queue--position-1",
+          "photo": "c27020"
+        },
+        {
+          "id": "c27023",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1000,
+          "w": 1080,
+          "h": 350,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/0 0%, {ink.950}/62 100%)"
+          }
+        },
+        {
+          "id": "c27024",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "c27025",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "c27026",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Saúde no benefício",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "f27035",
+      "name": "04 Plantão",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "c27029",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          },
+          "children": [
+            {
+              "id": "c27028",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "Médico no celular 24 horas por dia, 7 dias por semana.",
+              "font": "display",
+              "size": 108,
+              "color": "{iris.950}/70",
+              "anchor": "top",
+              "leading": 112,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "Médico no celular "
+                },
+                {
+                  "text": "24 horas por dia",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                },
+                {
+                  "text": ", 7 dias por semana."
+                }
+              ],
+              "weight": 600
+            },
+            {
+              "id": "c27027",
+              "type": "text",
+              "name": "Selo",
+              "x": 0,
+              "y": 0,
+              "text": "Do escritório à operação, sem tirar ninguém do turno.",
+              "font": "body",
+              "size": 32,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 40,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Do escritório à operação, "
+                },
+                {
+                  "text": "sem tirar ninguém do turno.",
+                  "style": {
+                    "fontWeight": 600
+                  }
+                }
+              ],
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "20px 28px",
+                "borderRadius": "14px",
+                "marginTop": "-58px",
+                "marginLeft": "380px",
+                "maxWidth": "500px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60"
+              },
+              "rotate": -4
+            }
+          ]
+        },
+        {
+          "id": "c27030",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Contrata agora, paga só em 2027",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrata agora, "
+            },
+            {
+              "text": "paga só em 2027",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "c27031",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "c27032",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "c27033",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "c27034",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Saúde no benefício",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "f27044",
+      "name": "05 Documentos",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "c27038",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          },
+          "children": [
+            {
+              "id": "c27036",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "A receita sai da consulta direto pro app.",
+              "font": "display",
+              "size": 108,
+              "color": "{violet.200}",
+              "anchor": "top",
+              "leading": 112,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "A receita sai da consulta "
+                },
+                {
+                  "text": "direto pro app.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600
+            },
+            {
+              "id": "c27037",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Receitas e documentos ficam salvos no celular de cada pessoa, prontos pra levar à farmácia.",
+              "font": "body",
+              "size": 44,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Receitas e documentos ficam salvos no celular de cada pessoa, "
+                },
+                {
+                  "text": "prontos pra levar à farmácia.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                }
+              ],
+              "style": {
+                "maxWidth": "760px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c27039",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Contrata agora, paga só em 2027",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrata agora, "
+            },
+            {
+              "text": "paga só em 2027",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "c27040",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "c27041",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "c27042",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "c27043",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Saúde no benefício",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "f27054",
+      "name": "06 Painel",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "c27048",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          },
+          "children": [
+            {
+              "id": "c27046",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "E o RH acompanha tudo pelo painel.",
+              "font": "display",
+              "size": 108,
+              "color": "{iris.950}/70",
+              "anchor": "top",
+              "leading": 112,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "E o RH acompanha tudo "
+                },
+                {
+                  "text": "pelo painel.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600
+            },
+            {
+              "id": "c27045",
+              "type": "text",
+              "name": "Selo",
+              "x": 0,
+              "y": 0,
+              "text": "Dá pra importar a equipe direto da planilha.",
+              "font": "body",
+              "size": 32,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 40,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Dá pra "
+                },
+                {
+                  "text": "importar a equipe",
+                  "style": {
+                    "fontWeight": 600
+                  }
+                },
+                {
+                  "text": " direto da planilha."
+                }
+              ],
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "20px 28px",
+                "borderRadius": "14px",
+                "marginTop": "-52px",
+                "marginLeft": "330px",
+                "maxWidth": "500px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60"
+              },
+              "rotate": 3
+            },
+            {
+              "id": "c27047",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Colaboradores, dependentes e uso num lugar só, sem planilha paralela.",
+              "font": "body",
+              "size": 44,
+              "color": "{iris.900}",
+              "anchor": "top",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Colaboradores, dependentes e uso",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{iris.950}"
+                  }
+                },
+                {
+                  "text": " num lugar só, sem planilha paralela."
+                }
+              ],
+              "style": {
+                "maxWidth": "760px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c27049",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Contrata agora, paga só em 2027",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrata agora, "
+            },
+            {
+              "text": "paga só em 2027",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "c27050",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "c27051",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "c27052",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "c27053",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Saúde no benefício",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "f27064",
+      "name": "07 Como funciona",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "c27055",
+          "type": "image",
+          "name": "Foto da próxima",
+          "src": "assets/posts/photos/rua-analise.jpg",
+          "x": 1020,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "position": "50% 50%",
+          "anchor": "top"
+        },
+        {
+          "id": "c27058",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 120,
+          "y": 190,
+          "w": 860,
+          "h": 960,
+          "anchor": "center",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "48px"
+          },
+          "children": [
+            {
+              "id": "c27056",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "E como fica a cobrança?",
+              "font": "display",
+              "size": 108,
+              "color": "{violet.200}",
+              "anchor": "top",
+              "leading": 112,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "E como fica a "
+                },
+                {
+                  "text": "cobrança?",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600
+            },
+            {
+              "id": "c27057",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "1. Você fecha o plano até 31/12.\n2. A equipe já começa a usar.\n3. A 1ª mensalidade vence em janeiro.",
+              "font": "body",
+              "size": 44,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "1. ",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.300}"
+                  }
+                },
+                {
+                  "text": "Você fecha o plano até "
+                },
+                {
+                  "text": "31/12.\n",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": "2. ",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.300}"
+                  }
+                },
+                {
+                  "text": "A equipe "
+                },
+                {
+                  "text": "já começa a usar.\n",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": "3. ",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.300}"
+                  }
+                },
+                {
+                  "text": "A 1ª mensalidade vence "
+                },
+                {
+                  "text": "em janeiro.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                }
+              ],
+              "style": {
+                "maxWidth": "860px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c27059",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Contrata agora, paga só em 2027",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrata agora, "
+            },
+            {
+              "text": "paga só em 2027",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "c27060",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "c27061",
+          "type": "text",
+          "name": "Rodapé · marca",
+          "x": 80,
+          "y": 1250,
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "c27062",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 522,
+          "y": 1246,
+          "h": 36,
+          "anchor": "bottom"
+        },
+        {
+          "id": "c27063",
+          "type": "text",
+          "name": "Rodapé · assinatura",
+          "x": 600,
+          "y": 1250,
+          "text": "Saúde no benefício",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "bottom",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "f27066",
+      "name": "08 CTA",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "c27065",
+          "type": "image",
+          "name": "Foto",
+          "slot": "Foto",
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/photos/rua-analise.jpg",
+          "fit": "cover",
+          "position": "50% 62%"
+        },
+        {
+          "id": "c27067",
+          "type": "screen",
+          "name": "Tela no celular",
+          "slot": "Tela",
+          "x": 0,
+          "y": 0,
+          "screen": "my-plan--company",
+          "photo": "c27065"
+        },
+        {
+          "id": "c27068",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 320,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/60 0%, {ink.950}/0 100%)"
+          }
+        },
+        {
+          "id": "c27069",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 700,
+          "w": 1080,
+          "h": 650,
+          "anchor": "bottom",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {ink.950}/0 0%, {ink.950}/90 100%)"
+          }
+        },
+        {
+          "id": "c27070",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "Contrata agora, paga só em 2027",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Contrata agora, "
+            },
+            {
+              "text": "paga só em 2027",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "c27071",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "c27074",
+          "type": "group",
+          "name": "CTA",
+          "x": 80,
+          "y": 880,
+          "w": 920,
+          "h": 260,
+          "anchor": "bottom",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "flex-end",
+            "gap": "26px"
+          },
+          "children": [
+            {
+              "id": "c27072",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "Cuide da equipe agora.\nA conta fica pra 2027.",
+              "font": "display",
+              "size": 78,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 82,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "Cuide da equipe agora.\n"
+                },
+                {
+                  "text": "A conta fica pra 2027.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600
+            },
+            {
+              "id": "c27073",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Fale com o nosso time e garanta a condição até 31/12.",
+              "font": "body",
+              "size": 32,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 42,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Fale com o nosso time e garanta a condição até "
+                },
+                {
+                  "text": "31/12.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                }
+              ],
+              "style": {
+                "maxWidth": "920px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c27075",
+          "type": "svg",
+          "name": "Ícone WhatsApp",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39l2.6-7.4A15 15 0 1 1 17 37z\"/><path d=\"M19 17c0 7 5 12 12 12l2-3-4-2-2 2c-2-1-4-3-5-5l2-2-2-4z\"/></svg>",
+          "x": 80,
+          "y": 1176,
+          "w": 88,
+          "h": 88,
+          "anchor": "bottom",
+          "style": {
+            "background": "{violet.500}",
+            "borderRadius": "22px",
+            "padding": "18px",
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "c27076",
+          "type": "text",
+          "name": "WhatsApp · rótulo",
+          "x": 190,
+          "y": 1180,
+          "text": "Comercial Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "bottom",
+          "leading": 31,
+          "tracking": 0,
+          "w": 400
+        },
+        {
+          "id": "c27077",
+          "type": "text",
+          "name": "WhatsApp · número",
+          "x": 190,
+          "y": 1208,
+          "text": "(51) 99126-5285",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "bottom",
+          "leading": 47,
+          "tracking": -0.035,
+          "w": 420,
+          "weight": 600
+        },
+        {
+          "id": "c27078",
+          "type": "text",
+          "name": "WhatsApp · botão",
+          "x": 680,
+          "y": 1186,
+          "text": "Chamar no WhatsApp",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.950}",
+          "anchor": "bottom",
+          "leading": 36,
+          "tracking": 0,
+          "weight": 600,
+          "style": {
+            "background": "{white}",
+            "padding": "18px 30px",
+            "borderRadius": "999px"
+          }
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "square": {
+      "c27006": {
+        "x": 80,
+        "y": 96
+      },
+      "c27007": {
+        "x": 80,
+        "y": 196
+      },
+      "c27008": {
+        "x": 90,
+        "y": 640
+      },
+      "c27009": {
+        "x": 420,
+        "y": 770
+      },
+      "c27074": {
+        "x": 80,
+        "y": 694,
+        "w": 920,
+        "h": 232
+      },
+      "c27075": {
+        "x": 80,
+        "y": 950
+      },
+      "c27076": {
+        "x": 190,
+        "y": 954
+      },
+      "c27077": {
+        "x": 190,
+        "y": 982
+      },
+      "c27078": {
+        "x": 680,
+        "y": 960
+      }
+    },
+    "story": {
+      "c27006": {
+        "x": 80,
+        "y": 290
+      },
+      "c27007": {
+        "x": 742,
+        "y": 420
+      },
+      "c27010": {
+        "x": 970,
+        "y": 256
+      },
+      "c27014": {
+        "x": 80,
+        "y": 262
+      },
+      "c27015": {
+        "x": 970,
+        "y": 256
+      },
+      "c27030": {
+        "x": 80,
+        "y": 262
+      },
+      "c27031": {
+        "x": 970,
+        "y": 256
+      },
+      "c27039": {
+        "x": 80,
+        "y": 262
+      },
+      "c27040": {
+        "x": 970,
+        "y": 256
+      },
+      "c27049": {
+        "x": 80,
+        "y": 262
+      },
+      "c27050": {
+        "x": 970,
+        "y": 256
+      },
+      "c27059": {
+        "x": 80,
+        "y": 262
+      },
+      "c27060": {
+        "x": 970,
+        "y": 256
+      },
+      "c27070": {
+        "x": 80,
+        "y": 262
+      },
+      "c27071": {
+        "x": 970,
+        "y": 256
+      }
+    }
+  },
+  "updatedAt": "2026-12-03T01:37:20.506Z"
+}
