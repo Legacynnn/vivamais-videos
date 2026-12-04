@@ -5964,6 +5964,12 @@
       border-color: color-mix(in oklab, var(--card) 10%, transparent);
     }
   }
+  .vmw .border-card\/30 {
+    border-color: var(--card);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--card) 30%, transparent);
+    }
+  }
   .vmw .border-card\/40 {
     border-color: var(--card);
     @supports (color: color-mix(in lab, red, red)) {
@@ -11894,12 +11900,12 @@
     .vmw .hover\:bg-card:hover {
       background-color: var(--card);
     }
-    .vmw .hover\:bg-card\/25:hover {
+    .vmw .hover\:bg-card\/20:hover {
       background-color: var(--card);
     }
     @supports (color: color-mix(in lab, red, red)) {
-      .vmw .hover\:bg-card\/25:hover {
-        background-color: color-mix(in oklab, var(--card) 25%, transparent);
+      .vmw .hover\:bg-card\/20:hover {
+        background-color: color-mix(in oklab, var(--card) 20%, transparent);
       }
     }
     .vmw .hover\:bg-card\/60:hover {
