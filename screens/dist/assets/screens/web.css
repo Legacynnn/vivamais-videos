@@ -2644,6 +2644,9 @@
   .vmw .\!grid {
     display: grid !important;
   }
+  .vmw .\!hidden {
+    display: none !important;
+  }
   .vmw .\!inline {
     display: inline !important;
   }
@@ -3476,6 +3479,9 @@
   .vmw .min-h-\[90vh\] {
     min-height: 90vh;
   }
+  .vmw .min-h-\[104px\] {
+    min-height: 104px;
+  }
   .vmw .min-h-\[120px\] {
     min-height: 120px;
   }
@@ -3631,6 +3637,9 @@
   }
   .vmw .w-32 {
     width: calc(var(--spacing) * 32);
+  }
+  .vmw .w-36 {
+    width: calc(var(--spacing) * 36);
   }
   .vmw .w-40 {
     width: calc(var(--spacing) * 40);
@@ -6984,6 +6993,10 @@
     --tw-gradient-from: color-mix(in oklab, #12ffd7 20%, transparent);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .vmw .from-info {
+    --tw-gradient-from: var(--info);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .vmw .from-primary {
     --tw-gradient-from: var(--primary);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -8061,6 +8074,9 @@
   }
   .vmw .font-sans {
     font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .vmw .font-serif {
+    font-family: ui-serif, Georgia, serif;
   }
   .vmw .text-body {
     font-size: 1rem;
@@ -14182,6 +14198,9 @@
     }
     .vmw .sm\:flex {
       display: flex;
+    }
+    .vmw .sm\:hidden {
+      display: none;
     }
     .vmw .sm\:inline {
       display: inline;
