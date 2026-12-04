@@ -10,7 +10,7 @@
       "default"
     ],
     "sources": 15,
-    "changed": false
+    "changed": true
   },
   "ai-chat-duvida": {
     "audience": "paciente",
@@ -151,7 +151,7 @@
       "documents"
     ],
     "sources": 39,
-    "changed": false
+    "changed": true
   },
   "doctor-agenda": {
     "title": "Agenda",
@@ -298,7 +298,7 @@
     "states": [
       "default"
     ],
-    "sources": 3684,
+    "sources": 3768,
     "changed": true
   },
   "doctor-patients": {
@@ -411,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3663,
+    "sources": 3747,
     "changed": true
   },
   "kit-buttons": {
@@ -424,7 +424,7 @@
       "default"
     ],
     "sources": 10,
-    "changed": false
+    "changed": true
   },
   "kit-feedback": {
     "title": "Kit · Feedback",
@@ -436,7 +436,7 @@
       "default"
     ],
     "sources": 13,
-    "changed": false
+    "changed": true
   },
   "kit-fields": {
     "title": "Kit · Campos",
@@ -448,7 +448,7 @@
       "default"
     ],
     "sources": 7,
-    "changed": false
+    "changed": true
   },
   "kit-headers": {
     "title": "Kit · Cabeçalhos",
@@ -737,7 +737,7 @@
       "pessoa",
       "medicos"
     ],
-    "sources": 90,
+    "sources": 92,
     "changed": true
   },
   "alertas-saude": {
@@ -750,7 +750,7 @@
     "states": [
       "default"
     ],
-    "sources": 62,
+    "sources": 64,
     "changed": true
   },
   "colaboradores": {
@@ -763,7 +763,7 @@
     "states": [
       "default"
     ],
-    "sources": 75,
+    "sources": 77,
     "changed": true
   },
   "creditos": {
@@ -778,7 +778,7 @@
       "configuracao",
       "faturas"
     ],
-    "sources": 97,
+    "sources": 99,
     "changed": true
   },
   "dependentes": {
@@ -804,7 +804,7 @@
     "states": [
       "default"
     ],
-    "sources": 98,
+    "sources": 100,
     "changed": true
   },
   "painel-empresa": {
@@ -817,7 +817,7 @@
     "states": [
       "default"
     ],
-    "sources": 93,
+    "sources": 95,
     "changed": true
   },
   "pesquisas-nr1": {
@@ -830,7 +830,7 @@
     "states": [
       "default"
     ],
-    "sources": 64,
+    "sources": 66,
     "changed": true
   },
   "relatorios": {
@@ -843,7 +843,7 @@
     "states": [
       "default"
     ],
-    "sources": 73,
+    "sources": 75,
     "changed": true
   }
 }
