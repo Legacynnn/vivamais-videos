@@ -10,7 +10,7 @@
       "default"
     ],
     "sources": 15,
-    "changed": false
+    "changed": true
   },
   "ai-chat-duvida": {
     "audience": "paciente",
@@ -22,7 +22,7 @@
     "states": [
       "answer"
     ],
-    "sources": 134,
+    "sources": 162,
     "changed": true
   },
   "ai-chat": {
@@ -38,7 +38,7 @@
       "summary",
       "cardio"
     ],
-    "sources": 134,
+    "sources": 162,
     "changed": true
   },
   "anamnese-fill": {
@@ -151,7 +151,7 @@
       "documents"
     ],
     "sources": 39,
-    "changed": false
+    "changed": true
   },
   "doctor-agenda": {
     "title": "Agenda",
@@ -178,7 +178,7 @@
       "empty",
       "answer"
     ],
-    "sources": 134,
+    "sources": 162,
     "changed": true
   },
   "doctor-assistente": {
@@ -220,7 +220,7 @@
       "agendada",
       "concluida"
     ],
-    "sources": 167,
+    "sources": 168,
     "changed": true
   },
   "doctor-consultation-completed": {
@@ -233,7 +233,7 @@
     "states": [
       "default"
     ],
-    "sources": 189,
+    "sources": 190,
     "changed": true
   },
   "doctor-dashboard": {
@@ -298,7 +298,7 @@
     "states": [
       "default"
     ],
-    "sources": 3630,
+    "sources": 123,
     "changed": true
   },
   "doctor-patients": {
@@ -382,7 +382,7 @@
     "states": [
       "default"
     ],
-    "sources": 77,
+    "sources": 78,
     "changed": true
   },
   "doctor-shift": {
@@ -398,7 +398,7 @@
       "in-progress",
       "empty"
     ],
-    "sources": 114,
+    "sources": 115,
     "changed": true
   },
   "health-profile": {
@@ -411,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3609,
+    "sources": 3769,
     "changed": true
   },
   "kit-buttons": {
@@ -424,7 +424,7 @@
       "default"
     ],
     "sources": 10,
-    "changed": false
+    "changed": true
   },
   "kit-feedback": {
     "title": "Kit · Feedback",
@@ -436,7 +436,7 @@
       "default"
     ],
     "sources": 13,
-    "changed": false
+    "changed": true
   },
   "kit-fields": {
     "title": "Kit · Campos",
@@ -448,7 +448,7 @@
       "default"
     ],
     "sources": 7,
-    "changed": false
+    "changed": true
   },
   "kit-headers": {
     "title": "Kit · Cabeçalhos",
@@ -542,7 +542,7 @@
       "reading",
       "calling"
     ],
-    "sources": 260,
+    "sources": 265,
     "changed": true
   },
   "plantao-checkout": {
@@ -596,7 +596,7 @@
     "states": [
       "position-2"
     ],
-    "sources": 260,
+    "sources": 265,
     "changed": true
   },
   "plantao-queue": {
@@ -611,7 +611,7 @@
       "position-3",
       "position-1"
     ],
-    "sources": 260,
+    "sources": 265,
     "changed": true
   },
   "plantao-success": {
@@ -737,7 +737,7 @@
       "pessoa",
       "medicos"
     ],
-    "sources": 90,
+    "sources": 92,
     "changed": true
   },
   "alertas-saude": {
@@ -750,7 +750,7 @@
     "states": [
       "default"
     ],
-    "sources": 62,
+    "sources": 64,
     "changed": true
   },
   "colaboradores": {
@@ -763,7 +763,7 @@
     "states": [
       "default"
     ],
-    "sources": 75,
+    "sources": 77,
     "changed": true
   },
   "creditos": {
@@ -778,7 +778,7 @@
       "configuracao",
       "faturas"
     ],
-    "sources": 97,
+    "sources": 99,
     "changed": true
   },
   "dependentes": {
@@ -804,7 +804,7 @@
     "states": [
       "default"
     ],
-    "sources": 98,
+    "sources": 100,
     "changed": true
   },
   "painel-empresa": {
@@ -817,7 +817,7 @@
     "states": [
       "default"
     ],
-    "sources": 93,
+    "sources": 95,
     "changed": true
   },
   "pesquisas-nr1": {
@@ -830,7 +830,7 @@
     "states": [
       "default"
     ],
-    "sources": 64,
+    "sources": 66,
     "changed": true
   },
   "relatorios": {
@@ -843,7 +843,7 @@
     "states": [
       "default"
     ],
-    "sources": 73,
+    "sources": 75,
     "changed": true
   },
   "doctor-web-home": {

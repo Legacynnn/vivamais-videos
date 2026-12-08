@@ -135,7 +135,7 @@
   --vm-registry-seal: #2C4A3E;
   --vm-background: #FAFAFE;
   --vm-foreground: var(--vm-ink-900);
-  --vm-foreground-subtle: var(--vm-ink-400);
+  --vm-foreground-subtle: #868396;
   --vm-foreground-body: var(--vm-ink-600);
   --vm-card: #FFFFFF;
   --vm-card-foreground: var(--vm-ink-900);
@@ -143,7 +143,7 @@
   --vm-tint: #F3EDFF;
   --vm-muted: var(--vm-ink-100);
   --vm-tile: #F6F5F9;
-  --vm-muted-foreground: var(--vm-ink-500);
+  --vm-muted-foreground: #6A6777;
   --vm-border: var(--vm-ink-200);
   --vm-border-strong: var(--vm-ink-300);
   --vm-primary: var(--vm-violet-500);
