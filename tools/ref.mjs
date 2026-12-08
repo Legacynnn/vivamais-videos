@@ -13,12 +13,29 @@ if (videos.length) {
   const { describeRef } = await import("../remotion/scripts/comments.mjs");
   for (const v of videos) console.log(describeRef(v));
 }
-const input = raw.replace(VIDEO, "");
+const CLIP = /vm:clip\/[a-z0-9][a-z0-9-]*/g;
+const clips = raw.match(CLIP) ?? [];
+for (const c of clips) {
+  const id = c.slice(8);
+  const file = join(ROOT, "remotion/clips", `${id}.json`);
+  if (!existsSync(file)) {
+    console.error(`${c}: clipe não encontrado (remotion/clips/${id}.json)`);
+    continue;
+  }
+  const doc = JSON.parse(readFileSync(file, "utf8"));
+  const stale = !existsSync(join(ROOT, "assets/clips", `${id}.mp4`)) || doc.rendered?.key !== `${doc.entry}:${doc.from}:${doc.to}`;
+  console.log(c);
+  console.log(`  clipe   ${doc.title} → remotion/clips/${id}.json`);
+  console.log(`  trecho  ${doc.entry} f${doc.from}–${doc.to}${doc.audience ? ` · ${doc.audience}` : ""}${doc.group ? ` · ${doc.group}` : ""}`);
+  if (doc.tags?.length) console.log(`  tags    ${doc.tags.join(", ")}`);
+  console.log(`  mídia   assets/clips/${id}.mp4, assets/clips/${id}.jpg${stale ? " (desatualizada ou sem render)" : ""}`);
+}
+const input = raw.replace(VIDEO, "").replace(CLIP, "");
 const refs = [...input.matchAll(REF)];
 
-if (!refs.length && videos.length) process.exit(0);
+if (!refs.length && (videos.length || clips.length)) process.exit(0);
 if (!refs.length) {
-  console.error("usage: pnpm run ref vm:<doc>/<frame>[/<layer>] | vm:video/<id>[@frame|#comment] [--json]");
+  console.error("usage: pnpm run ref vm:<doc>/<frame>[/<layer>] | vm:video/<id>[@frame|#comment] | vm:clip/<id> [--json]");
   process.exit(1);
 }
 

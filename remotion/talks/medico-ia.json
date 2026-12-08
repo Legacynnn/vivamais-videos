@@ -1,0 +1,263 @@
+{
+  "id": "medico-ia",
+  "title": "IA no consultório",
+  "fps": 30,
+  "sources": [
+    {
+      "id": "gancho",
+      "label": "IMG_1643 · gancho e CTA",
+      "file": "~/Downloads/IMG_1643.MOV",
+      "w": 3840,
+      "h": 2160,
+      "srcFps": 60,
+      "duration": 72.705
+    },
+    {
+      "id": "corpo-a",
+      "label": "IMG_1644 · corpo, takes 1",
+      "file": "~/Downloads/IMG_1644.MOV",
+      "w": 3840,
+      "h": 2160,
+      "srcFps": 60,
+      "duration": 340.712
+    },
+    {
+      "id": "corpo-b",
+      "label": "IMG_1645 · corpo, takes 2",
+      "file": "~/Downloads/IMG_1645.MOV",
+      "w": 3840,
+      "h": 2160,
+      "srcFps": 60,
+      "duration": 233.037
+    }
+  ],
+  "cuts": [
+    {
+      "id": "vertical",
+      "title": "9:16",
+      "format": "9:16",
+      "captions": true,
+      "ground": "mesh",
+      "clips": [
+        {
+          "id": "gancho",
+          "src": "gancho",
+          "in": 33.55,
+          "out": 36.92,
+          "layout": "full",
+          "note": "Gancho: digitando → olha"
+        },
+        {
+          "id": "quem-escreve",
+          "src": "gancho",
+          "in": 37.12,
+          "out": 38.82,
+          "layout": "full",
+          "enter": "punch",
+          "note": "Agora quem escreve é a IA"
+        },
+        {
+          "id": "teleconsulta",
+          "src": "corpo-b",
+          "in": 23.26,
+          "out": 25.32,
+          "layout": "split",
+          "app": {
+            "beat": "chamada"
+          },
+          "enter": "zoom",
+          "note": "Presencial ou teleconsulta"
+        },
+        {
+          "id": "transcreve",
+          "src": "corpo-b",
+          "in": 25.32,
+          "out": 27.06,
+          "layout": "split",
+          "app": {
+            "beat": "transcricao"
+          },
+          "note": "IA transcreve"
+        },
+        {
+          "id": "campos",
+          "src": "corpo-b",
+          "in": 27.06,
+          "out": 30.76,
+          "layout": "split",
+          "app": {
+            "beat": "prontuario"
+          },
+          "note": "Preenche nos meus campos"
+        },
+        {
+          "id": "receita",
+          "src": "corpo-b",
+          "in": 188.36,
+          "out": 193.02,
+          "layout": "split",
+          "app": {
+            "beat": "receita"
+          },
+          "note": "Losartana → receita",
+          "enter": "blur"
+        },
+        {
+          "id": "documentos",
+          "src": "corpo-b",
+          "in": 195.86,
+          "out": 198.78,
+          "layout": "pip",
+          "app": {
+            "beat": "documentos"
+          },
+          "note": "Qualquer documento",
+          "enter": "zoom"
+        },
+        {
+          "id": "resumo",
+          "src": "corpo-a",
+          "in": 259.9,
+          "out": 266.72,
+          "layout": "split",
+          "app": {
+            "beat": "resumo"
+          },
+          "note": "Resume do meu jeito",
+          "enter": "whip"
+        },
+        {
+          "id": "cta",
+          "src": "gancho",
+          "in": 48.62,
+          "out": 53.3,
+          "layout": "app",
+          "enter": "zoom",
+          "note": "Final: só voz + tela de finalização",
+          "app": {
+            "beat": "final"
+          },
+          "caption": {
+            "off": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "horizontal",
+      "title": "16:9",
+      "format": "16:9",
+      "captions": true,
+      "ground": "mesh",
+      "clips": [
+        {
+          "id": "gancho",
+          "src": "gancho",
+          "in": 33.55,
+          "out": 36.92,
+          "layout": "full",
+          "note": "Gancho: digitando → olha"
+        },
+        {
+          "id": "quem-escreve",
+          "src": "gancho",
+          "in": 37.12,
+          "out": 38.82,
+          "layout": "full",
+          "enter": "punch",
+          "note": "Agora quem escreve é a IA"
+        },
+        {
+          "id": "teleconsulta",
+          "src": "corpo-b",
+          "in": 23.26,
+          "out": 25.32,
+          "layout": "split",
+          "app": {
+            "beat": "chamada"
+          },
+          "enter": "zoom",
+          "note": "Presencial ou teleconsulta"
+        },
+        {
+          "id": "transcreve",
+          "src": "corpo-b",
+          "in": 25.32,
+          "out": 27.06,
+          "layout": "split",
+          "app": {
+            "beat": "transcricao"
+          },
+          "note": "IA transcreve"
+        },
+        {
+          "id": "campos",
+          "src": "corpo-b",
+          "in": 27.06,
+          "out": 30.76,
+          "layout": "split",
+          "app": {
+            "beat": "prontuario"
+          },
+          "note": "Preenche nos meus campos"
+        },
+        {
+          "id": "receita",
+          "src": "corpo-b",
+          "in": 188.36,
+          "out": 193.02,
+          "layout": "split",
+          "app": {
+            "beat": "receita"
+          },
+          "note": "Losartana → receita",
+          "enter": "blur"
+        },
+        {
+          "id": "documentos",
+          "src": "corpo-b",
+          "in": 195.86,
+          "out": 198.78,
+          "layout": "pip",
+          "app": {
+            "beat": "documentos"
+          },
+          "note": "Qualquer documento",
+          "enter": "zoom"
+        },
+        {
+          "id": "resumo",
+          "src": "corpo-a",
+          "in": 259.9,
+          "out": 266.72,
+          "layout": "split",
+          "app": {
+            "beat": "resumo"
+          },
+          "note": "Resume do meu jeito",
+          "enter": "whip"
+        },
+        {
+          "id": "cta",
+          "src": "gancho",
+          "in": 48.62,
+          "out": 53.3,
+          "layout": "app",
+          "enter": "zoom",
+          "note": "Final: só voz + tela de finalização",
+          "app": {
+            "beat": "final"
+          },
+          "caption": {
+            "off": true
+          }
+        }
+      ]
+    }
+  ],
+  "fixes": {
+    "EA": "IA",
+    "Lozartana": "losartana",
+    "parece": "aparece"
+  }
+}

@@ -1,0 +1,255 @@
+[
+  {
+    "id": "fundo-aurora-violeta",
+    "name": "Aurora violeta",
+    "effect": "stack",
+    "params": {},
+    "stack": [
+      {
+        "id": "a1",
+        "effect": "meshGradient",
+        "params": {
+          "frame": 9000,
+          "colors": [
+            "{violet.950}",
+            "{violet.800}",
+            "{violet.500}",
+            "{iris.400}"
+          ],
+          "distortion": 0.9,
+          "swirl": 0.3
+        }
+      },
+      {
+        "id": "a2",
+        "effect": "glow",
+        "params": {
+          "color": "{iris.300}",
+          "x": 85,
+          "y": 8,
+          "size": 60,
+          "softness": 75
+        },
+        "blend": "screen",
+        "opacity": 0.7
+      },
+      {
+        "id": "a3",
+        "effect": "vignette",
+        "params": {
+          "amount": 0.6
+        }
+      },
+      {
+        "id": "a4",
+        "effect": "grain",
+        "params": {
+          "amount": 0.45
+        },
+        "blend": "overlay"
+      }
+    ]
+  },
+  {
+    "id": "fundo-dither-noturno",
+    "name": "Dither noturno",
+    "effect": "stack",
+    "params": {},
+    "stack": [
+      {
+        "id": "b1",
+        "effect": "solid",
+        "params": {
+          "color": "{violet.950}"
+        }
+      },
+      {
+        "id": "b2",
+        "effect": "dithering",
+        "params": {
+          "shape": "warp",
+          "type": "4x4",
+          "size": 2.5,
+          "colorBack": "{violet.950}",
+          "colorFront": "{violet.500}",
+          "frame": 4000
+        },
+        "blend": "screen"
+      },
+      {
+        "id": "b3",
+        "effect": "glow",
+        "params": {
+          "color": "{violet.400}",
+          "x": 20,
+          "y": 100,
+          "size": 80,
+          "softness": 80
+        },
+        "blend": "screen",
+        "opacity": 0.5
+      },
+      {
+        "id": "b4",
+        "effect": "grain",
+        "params": {
+          "amount": 0.3
+        },
+        "blend": "overlay"
+      }
+    ]
+  },
+  {
+    "id": "fundo-simbolo-em-grade",
+    "name": "Símbolo em grade",
+    "effect": "stack",
+    "params": {},
+    "stack": [
+      {
+        "id": "c1",
+        "effect": "staticRadialGradient",
+        "params": {}
+      },
+      {
+        "id": "c2",
+        "effect": "logoPattern",
+        "params": {
+          "size": 64,
+          "gap": 120,
+          "rotation": -14,
+          "stagger": true
+        },
+        "opacity": 0.07
+      },
+      {
+        "id": "c3",
+        "effect": "vignette",
+        "params": {
+          "amount": 0.55
+        }
+      },
+      {
+        "id": "c4",
+        "effect": "grain",
+        "params": {
+          "amount": 0.35
+        },
+        "blend": "overlay"
+      }
+    ]
+  },
+  {
+    "id": "fundo-halo-claro",
+    "name": "Halo claro",
+    "effect": "stack",
+    "params": {},
+    "stack": [
+      {
+        "id": "d1",
+        "effect": "solid",
+        "params": {
+          "color": "{violet.50}"
+        }
+      },
+      {
+        "id": "d2",
+        "effect": "glow",
+        "params": {
+          "color": "{violet.300}",
+          "x": 90,
+          "y": 0,
+          "size": 70,
+          "softness": 70
+        },
+        "opacity": 0.8
+      },
+      {
+        "id": "d3",
+        "effect": "glow",
+        "params": {
+          "color": "{iris.200}",
+          "x": 0,
+          "y": 100,
+          "size": 60,
+          "softness": 70
+        },
+        "opacity": 0.8
+      },
+      {
+        "id": "d4",
+        "effect": "grain",
+        "params": {
+          "amount": 0.25
+        },
+        "blend": "multiply",
+        "opacity": 0.5
+      }
+    ]
+  },
+  {
+    "id": "fundo-noite-calma",
+    "name": "Noite calma",
+    "effect": "stack",
+    "params": {},
+    "stack": [
+      {
+        "id": "n1",
+        "effect": "solid",
+        "params": {
+          "color": "{violet.950}"
+        }
+      },
+      {
+        "id": "n2",
+        "effect": "meshGradient",
+        "params": {
+          "frame": 12000,
+          "colors": [
+            "{violet.950}",
+            "{violet.900}",
+            "{violet.800}",
+            "{violet.950}"
+          ],
+          "distortion": 0.6,
+          "swirl": 0.2
+        },
+        "opacity": 0.9
+      },
+      {
+        "id": "n3",
+        "effect": "dithering",
+        "params": {
+          "shape": "warp",
+          "type": "4x4",
+          "size": 2,
+          "colorBack": "{violet.950}",
+          "colorFront": "{violet.600}",
+          "frame": 4000
+        },
+        "blend": "screen",
+        "opacity": 0.22
+      },
+      {
+        "id": "n4",
+        "effect": "glow",
+        "params": {
+          "color": "{violet.500}",
+          "x": 95,
+          "y": 5,
+          "size": 70,
+          "softness": 80
+        },
+        "blend": "screen",
+        "opacity": 0.55
+      },
+      {
+        "id": "n5",
+        "effect": "grain",
+        "params": {
+          "amount": 0.35
+        },
+        "blend": "overlay"
+      }
+    ]
+  }
+]

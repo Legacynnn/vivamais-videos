@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
@@ -13,6 +13,7 @@ const serveUrl = await bundle({
   entryPoint: join(pkg, "src/index.ts"),
   webpackOverride: (config) => ({ ...config, resolve: { ...config.resolve, alias: { ...(config.resolve?.alias ?? {}), "@": join(pkg, "src") } } }),
 });
+process.once("exit", () => rmSync(serveUrl, { recursive: true, force: true }));
 const comps = await getCompositions(serveUrl, { inputProps: {} });
 
 for (const c of comps) {

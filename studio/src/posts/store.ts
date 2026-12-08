@@ -12,9 +12,9 @@ export const api = {
   list: () => request<PostDoc[]>(""),
   save: (doc: PostDoc) => request<{ ok: true }>(`/${doc.id}`, { method: "PUT", body: JSON.stringify(doc) }),
   remove: (id: string) => request<{ ok: true }>(`/${id}`, { method: "DELETE" }),
-  export: (id: string, format: string) => request<{ files: string[] }>(`/${id}/export?format=${encodeURIComponent(format)}`, { method: "POST" }),
+  export: (id: string, format: string) => request<{ files: string[]; warnings: string[] }>(`/${id}/export?format=${encodeURIComponent(format)}`, { method: "POST" }),
   exportLayers: (id: string, format: string, frame: string, layers: string[]) =>
-    request<{ files: string[] }>(`/${id}/export?format=${encodeURIComponent(format)}&frame=${encodeURIComponent(frame)}&layers=${encodeURIComponent(layers.join(","))}`, { method: "POST" }),
+    request<{ files: string[]; warnings: string[] }>(`/${id}/export?format=${encodeURIComponent(format)}&frame=${encodeURIComponent(frame)}&layers=${encodeURIComponent(layers.join(","))}`, { method: "POST" }),
 };
 
 type DirHandle = {

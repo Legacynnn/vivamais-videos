@@ -1,2 +1,2 @@
-export * from "motion/react";
+export * from "framer-motion";
 export const useReducedMotion = () => true;

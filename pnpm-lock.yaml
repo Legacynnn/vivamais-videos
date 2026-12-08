@@ -141,6 +141,12 @@ importers:
       '@outpacelabs/avatars':
         specifier: ^0.6.0
         version: 0.6.0(react@19.2.0)
+      '@paper-design/shaders':
+        specifier: 0.0.84
+        version: 0.0.84
+      '@paper-design/shaders-react':
+        specifier: 0.0.84
+        version: 0.0.84(@types/react@19.3.0)(react@19.2.0)
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -975,8 +981,20 @@ packages:
       '@types/react':
         optional: true
 
+  '@paper-design/shaders-react@0.0.84':
+    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   '@paper-design/shaders@0.0.82':
     resolution: {integrity: sha512-eCxYQrrCxRVc4KG8sLSQecsq8Ymstbaq/FqZjq/fhOa6UiR1ZZfdMO5IJpHmwL0GYmfzvZVQ4l8ZOLux0uLVdg==}
+
+  '@paper-design/shaders@0.0.84':
+    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@parcel/watcher-android-arm64@2.5.1':
     resolution: {integrity: sha512-KF8+j9nNbUN8vzOFDpRMsaKBHZ/mcjEjMToVMJOhTozkDonQFFrRcfdLWn6yWKCmJKmdVxSgHiYvTCef4/qcBA==}
@@ -5202,7 +5220,16 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
 
+  '@paper-design/shaders-react@0.0.84(@types/react@19.3.0)(react@19.2.0)':
+    dependencies:
+      '@paper-design/shaders': 0.0.84
+      react: 19.2.0
+    optionalDependencies:
+      '@types/react': 19.3.0
+
   '@paper-design/shaders@0.0.82': {}
+
+  '@paper-design/shaders@0.0.84': {}
 
   '@parcel/watcher-android-arm64@2.5.1':
     optional: true

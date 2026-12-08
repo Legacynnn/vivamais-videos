@@ -1,0 +1,4107 @@
+{
+  "id": "deck-medicos-beneficios",
+  "name": "Viva Mais para médicos",
+  "kind": "deck",
+  "format": "slide",
+  "base": {
+    "width": 1920,
+    "height": 1080
+  },
+  "audience": "medico",
+  "frames": [
+    {
+      "id": "fcwnh",
+      "name": "Capa",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l1lmc",
+          "type": "effect",
+          "name": "Fundo · Aurora violeta",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l29ww",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 80,
+          "h": 40
+        },
+        {
+          "id": "l37t8",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Viva Mais para médicos",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 300,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l40a8",
+          "type": "text",
+          "name": "Título",
+          "text": "Seu consultório\ninteiro, num\nlugar só.",
+          "font": "display",
+          "size": 104,
+          "color": "{white}",
+          "x": 96,
+          "y": 350,
+          "w": 820,
+          "leading": 106,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l5f2c",
+          "type": "text",
+          "name": "Texto",
+          "text": "Agenda, prontuário com IA, receita assinada e pacientes. Você cuida das pessoas; a plataforma cuida do resto.",
+          "font": "body",
+          "size": 30,
+          "color": "{white}/78",
+          "x": 96,
+          "y": 740,
+          "w": 720,
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "l6a1p",
+          "type": "group",
+          "name": "Janela · doctor-web-home--default",
+          "x": 980,
+          "y": 190,
+          "w": 1240,
+          "h": 810,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 17,
+            "background": "#FFFFFF",
+            "boxShadow": "0 50px 110px -30px rgb(20 6 50 / 0.6), 0 16px 40px -16px rgb(20 6 50 / 0.4)"
+          },
+          "children": [
+            {
+              "id": "l7ipu",
+              "type": "rect",
+              "name": "Barra",
+              "background": "#EEEDF3",
+              "x": 0,
+              "y": 0,
+              "w": 1240,
+              "h": 35,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0
+              }
+            },
+            {
+              "id": "l81nz",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FF5F57",
+              "x": 0,
+              "y": 0,
+              "w": 12.6,
+              "h": 12.6,
+              "radius": 35,
+              "style": {
+                "position": "absolute",
+                "left": 17.5,
+                "top": 11.200000000000001
+              }
+            },
+            {
+              "id": "l945z",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FEBC2E",
+              "x": 0,
+              "y": 0,
+              "w": 12.6,
+              "h": 12.6,
+              "radius": 35,
+              "style": {
+                "position": "absolute",
+                "left": 36.75,
+                "top": 11.200000000000001
+              }
+            },
+            {
+              "id": "lavyh",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#28C840",
+              "x": 0,
+              "y": 0,
+              "w": 12.6,
+              "h": 12.6,
+              "radius": 35,
+              "style": {
+                "position": "absolute",
+                "left": 56,
+                "top": 11.200000000000001
+              }
+            },
+            {
+              "id": "lbka6",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-home--default",
+              "x": 0,
+              "y": 0,
+              "w": 1240,
+              "h": 775,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f11i4l",
+      "name": "Pilares",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "ld3tk",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "leczd",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "lfbn0",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "O que você ganha",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "lg81k",
+          "type": "text",
+          "name": "Título",
+          "text": "Tudo o que um consultório pede.",
+          "font": "display",
+          "size": 72,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 1300,
+          "leading": 73,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "lh7q3",
+          "type": "effect",
+          "name": "Fundo · Agenda",
+          "effect": "meshGradient",
+          "params": {
+            "frame": 9000
+          },
+          "x": 96,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "liv0v",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 35%, {violet.950}/85 100%)",
+          "x": 96,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "lj5hj",
+          "type": "text",
+          "name": "Número",
+          "text": "01",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 132,
+          "y": 456,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.1,
+          "weight": 600
+        },
+        {
+          "id": "lkvbl",
+          "type": "text",
+          "name": "Título",
+          "text": "Agenda",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "x": 132,
+          "y": 790,
+          "w": 350,
+          "leading": 45,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "llsos",
+          "type": "text",
+          "name": "Texto",
+          "text": "Semana organizada, online ou presencial, sem planilha.",
+          "font": "body",
+          "size": 21,
+          "color": "{white}/80",
+          "x": 132,
+          "y": 900,
+          "w": 350,
+          "leading": 29,
+          "tracking": 0
+        },
+        {
+          "id": "lmhiw",
+          "type": "effect",
+          "name": "Fundo · Prontuário\ncom IA",
+          "effect": "swirl",
+          "params": {
+            "frame": 5000
+          },
+          "x": 538,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "lnoyw",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 35%, {violet.950}/85 100%)",
+          "x": 538,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "lo70x",
+          "type": "text",
+          "name": "Número",
+          "text": "02",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 574,
+          "y": 456,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.1,
+          "weight": 600
+        },
+        {
+          "id": "lpilx",
+          "type": "text",
+          "name": "Título",
+          "text": "Prontuário\ncom IA",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "x": 574,
+          "y": 790,
+          "w": 350,
+          "leading": 45,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "lq40r",
+          "type": "text",
+          "name": "Texto",
+          "text": "A IA ouve a consulta e sugere. Você revisa e aplica.",
+          "font": "body",
+          "size": 21,
+          "color": "{white}/80",
+          "x": 574,
+          "y": 900,
+          "w": 350,
+          "leading": 29,
+          "tracking": 0
+        },
+        {
+          "id": "lrmc1",
+          "type": "effect",
+          "name": "Fundo · Documentos\nassinados",
+          "effect": "grainGradient",
+          "params": {
+            "frame": 2000
+          },
+          "x": 980,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "lsdw6",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 35%, {violet.950}/85 100%)",
+          "x": 980,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "ltmc7",
+          "type": "text",
+          "name": "Número",
+          "text": "03",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 1016,
+          "y": 456,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.1,
+          "weight": 600
+        },
+        {
+          "id": "luvrg",
+          "type": "text",
+          "name": "Título",
+          "text": "Documentos\nassinados",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "x": 1016,
+          "y": 790,
+          "w": 350,
+          "leading": 45,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "lvj8m",
+          "type": "text",
+          "name": "Texto",
+          "text": "Receita, atestado e exames com certificado digital.",
+          "font": "body",
+          "size": 21,
+          "color": "{white}/80",
+          "x": 1016,
+          "y": 900,
+          "w": 350,
+          "leading": 29,
+          "tracking": 0
+        },
+        {
+          "id": "lwzsw",
+          "type": "effect",
+          "name": "Fundo · Pacientes",
+          "effect": "warp",
+          "params": {
+            "frame": 7000
+          },
+          "x": 1422,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "lxq9p",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 35%, {violet.950}/85 100%)",
+          "x": 1422,
+          "y": 420,
+          "w": 418,
+          "h": 560,
+          "radius": 32
+        },
+        {
+          "id": "ly8bx",
+          "type": "text",
+          "name": "Número",
+          "text": "04",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 1458,
+          "y": 456,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.1,
+          "weight": 600
+        },
+        {
+          "id": "lzlxg",
+          "type": "text",
+          "name": "Título",
+          "text": "Pacientes",
+          "font": "display",
+          "size": 44,
+          "color": "{white}",
+          "x": 1458,
+          "y": 790,
+          "w": 350,
+          "leading": 45,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l10pdv",
+          "type": "text",
+          "name": "Texto",
+          "text": "Histórico, documentos e exames de cada um, à mão.",
+          "font": "body",
+          "size": 21,
+          "color": "{white}/80",
+          "x": 1458,
+          "y": 900,
+          "w": 350,
+          "leading": 29,
+          "tracking": 0
+        }
+      ]
+    },
+    {
+      "id": "f1oe0j",
+      "name": "Agenda",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "l12ivg",
+          "type": "effect",
+          "name": "Fundo · Halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l191s8",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l1akl7",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Agenda",
+          "font": "body",
+          "size": 20,
+          "color": "{primary}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l1bhup",
+          "type": "text",
+          "name": "Título",
+          "text": "Sua semana,\nsem planilha.",
+          "font": "display",
+          "size": 64,
+          "color": "{foreground}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l1c4ak",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l1dj0f",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l1egnz",
+          "type": "text",
+          "name": "Arraste para marcar",
+          "text": "Arraste para marcar",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l1fs1z",
+          "type": "text",
+          "name": "Arraste para marcar · detalhe",
+          "text": "Escolha um horário livre e crie a consulta na hora.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l1gdm2",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l1hz9r",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l1ih6t",
+          "type": "text",
+          "name": "Horários de atendimento",
+          "text": "Horários de atendimento",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l1jtv5",
+          "type": "text",
+          "name": "Horários de atendimento · detalhe",
+          "text": "Defina dias e faixas; o resto fica fora da agenda.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l1k293",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l1lf1h",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l1msap",
+          "type": "text",
+          "name": "Online ou presencial",
+          "text": "Online ou presencial",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l1nb9y",
+          "type": "text",
+          "name": "Online ou presencial · detalhe",
+          "text": "Sala de vídeo ou somente chat.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l13gud",
+          "type": "group",
+          "name": "Janela · doctor-web-agenda--semana",
+          "x": 780,
+          "y": 150,
+          "w": 1220,
+          "h": 797,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 17,
+            "background": "#FFFFFF",
+            "boxShadow": "0 50px 110px -30px rgb(20 6 50 / 0.6), 0 16px 40px -16px rgb(20 6 50 / 0.4)"
+          },
+          "children": [
+            {
+              "id": "l14i17",
+              "type": "rect",
+              "name": "Barra",
+              "background": "#EEEDF3",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 34,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0
+              }
+            },
+            {
+              "id": "l15sa2",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FF5F57",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 17,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l166gg",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FEBC2E",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 35.7,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l176r0",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#28C840",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 54.400000000000006,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l18ahn",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-agenda--semana",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 763,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 34
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f29mje",
+      "name": "Pré-consulta",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l1pwb9",
+          "type": "effect",
+          "name": "Fundo · Aurora violeta",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l1ug26",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l1vk6d",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Pré-consulta",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l1wg1z",
+          "type": "text",
+          "name": "Título",
+          "text": "Entre em cada\nconsulta preparado.",
+          "font": "display",
+          "size": 64,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l1xmqb",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l1yckh",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l1zrrc",
+          "type": "text",
+          "name": "Resumo da IA",
+          "text": "Resumo da IA",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l20bsk",
+          "type": "text",
+          "name": "Resumo da IA · detalhe",
+          "text": "A anamnese do paciente em poucas linhas.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l21qwr",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l22byj",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l233ej",
+          "type": "text",
+          "name": "Plano da consulta",
+          "text": "Plano da consulta",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l24qh6",
+          "type": "text",
+          "name": "Plano da consulta · detalhe",
+          "text": "O que perguntar e a que atentar, por prioridade.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l2581x",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l26cxv",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l27408",
+          "type": "text",
+          "name": "Ficha, exames e histórico",
+          "text": "Ficha, exames e histórico",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l28kcd",
+          "type": "text",
+          "name": "Ficha, exames e histórico · detalhe",
+          "text": "Tudo do paciente antes de entrar na sala.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l1q96t",
+          "type": "group",
+          "name": "Plano da consulta",
+          "x": 1260,
+          "y": 150,
+          "w": 560,
+          "h": 740,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 24,
+            "boxShadow": "0 40px 90px -30px rgb(20 6 50 / 0.55), 0 12px 30px -12px rgb(20 6 50 / 0.35)",
+            "background": "#F3F4FA"
+          },
+          "children": [
+            {
+              "id": "l1r3xf",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-prepare--default",
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 900,
+              "style": {
+                "position": "absolute",
+                "left": -860,
+                "top": -140
+              }
+            }
+          ]
+        },
+        {
+          "id": "l1sdyp",
+          "type": "group",
+          "name": "Resumo da IA",
+          "x": 780,
+          "y": 300,
+          "w": 600,
+          "h": 396,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 24,
+            "boxShadow": "0 40px 90px -30px rgb(20 6 50 / 0.55), 0 12px 30px -12px rgb(20 6 50 / 0.35)",
+            "background": "#F3F4FA"
+          },
+          "children": [
+            {
+              "id": "l1t27p",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-prepare--default",
+              "x": 0,
+              "y": 0,
+              "w": 1213,
+              "h": 758,
+              "style": {
+                "position": "absolute",
+                "left": -99,
+                "top": -160
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f2ujgs",
+      "name": "Sala da consulta",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l2apfl",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l2fojn",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l2gpsz",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Na consulta",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l2hiuw",
+          "type": "text",
+          "name": "Título",
+          "text": "A IA ouve.\nVocê decide.",
+          "font": "display",
+          "size": 64,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l2iw9f",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l2j3jb",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l2kmxl",
+          "type": "text",
+          "name": "Prontuário enquanto conversa",
+          "text": "Prontuário enquanto conversa",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l2lnpe",
+          "type": "text",
+          "name": "Prontuário enquanto conversa · detalhe",
+          "text": "Evolução, CID e receita no mesmo lugar.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l2m0cx",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l2ne2w",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l2onrh",
+          "type": "text",
+          "name": "IA da consulta",
+          "text": "IA da consulta",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l2pusj",
+          "type": "text",
+          "name": "IA da consulta · detalhe",
+          "text": "Sugere o que falta perguntar e o CID. O paciente não vê.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l2qf78",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l2rvyf",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l2sit2",
+          "type": "text",
+          "name": "Ver como fica, aplicar",
+          "text": "Ver como fica, aplicar",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l2trjg",
+          "type": "text",
+          "name": "Ver como fica, aplicar · detalhe",
+          "text": "Nada entra no prontuário sem você aprovar.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l2b867",
+          "type": "group",
+          "name": "Sala com prontuário",
+          "x": 760,
+          "y": 140,
+          "w": 1240,
+          "h": 749,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 24,
+            "boxShadow": "0 40px 90px -30px rgb(20 6 50 / 0.55), 0 12px 30px -12px rgb(20 6 50 / 0.35)",
+            "background": "#F3F4FA"
+          },
+          "children": [
+            {
+              "id": "l2c5hb",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-room--prontuario",
+              "x": 0,
+              "y": 0,
+              "w": 1240,
+              "h": 775,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": -26
+              }
+            }
+          ]
+        },
+        {
+          "id": "l2duy4",
+          "type": "group",
+          "name": "IA da consulta",
+          "x": 1440,
+          "y": 360,
+          "w": 400,
+          "h": 810,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 24,
+            "boxShadow": "0 40px 90px -30px rgb(20 6 50 / 0.55), 0 12px 30px -12px rgb(20 6 50 / 0.35)",
+            "background": "#F3F4FA"
+          },
+          "children": [
+            {
+              "id": "l2esvk",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-room--ia",
+              "x": 0,
+              "y": 0,
+              "w": 1405,
+              "h": 878,
+              "style": {
+                "position": "absolute",
+                "left": -646,
+                "top": -59
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f3h6g9",
+      "name": "Documentos",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "l2vwvk",
+          "type": "effect",
+          "name": "Fundo · Halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l2yqs3",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l2z53d",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Receita e documentos",
+          "font": "body",
+          "size": 20,
+          "color": "{primary}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l30fx6",
+          "type": "text",
+          "name": "Título",
+          "text": "Receita, atestado e\nexames assinados.",
+          "font": "display",
+          "size": 64,
+          "color": "{foreground}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l317jp",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l3217o",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l331hv",
+          "type": "text",
+          "name": "Classe da receita automática",
+          "text": "Classe da receita automática",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l34wme",
+          "type": "text",
+          "name": "Classe da receita automática · detalhe",
+          "text": "Pelo medicamento, sem você escolher.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l35m48",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 626,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l364j2",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 631,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l37rbs",
+          "type": "text",
+          "name": "Controle especial pelo SNCR",
+          "text": "Controle especial pelo SNCR",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 624,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l385tm",
+          "type": "text",
+          "name": "Controle especial pelo SNCR · detalhe",
+          "text": "Numeração da Anvisa direto na receita.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 666,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l39l15",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 730,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l3a9yl",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 735,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l3btxl",
+          "type": "text",
+          "name": "Certificado A1 ou A3 em nuvem",
+          "text": "Certificado A1 ou A3 em nuvem",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 728,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l3ct4v",
+          "type": "text",
+          "name": "Certificado A1 ou A3 em nuvem · detalhe",
+          "text": "Assina tudo de uma vez ao finalizar.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 770,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l3d1jp",
+          "type": "rect",
+          "name": "Número 4",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 834,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l3ew4o",
+          "type": "text",
+          "name": "Nº 4",
+          "text": "4",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 839,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l3fc6u",
+          "type": "text",
+          "name": "Chega no app do paciente",
+          "text": "Chega no app do paciente",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 832,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l3g8cu",
+          "type": "text",
+          "name": "Chega no app do paciente · detalhe",
+          "text": "Assinado, com aviso no celular.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 874,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l2w4l4",
+          "type": "group",
+          "name": "Finalizar consulta",
+          "x": 800,
+          "y": 130,
+          "w": 1040,
+          "h": 832,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 24,
+            "boxShadow": "0 40px 90px -30px rgb(20 6 50 / 0.55), 0 12px 30px -12px rgb(20 6 50 / 0.35)",
+            "background": "#F3F4FA"
+          },
+          "children": [
+            {
+              "id": "l2xwda",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-finalize--revisar",
+              "x": 0,
+              "y": 0,
+              "w": 1426,
+              "h": 891,
+              "style": {
+                "position": "absolute",
+                "left": -193,
+                "top": -30
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f44f3y",
+      "name": "Pós-consulta",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l3i4ri",
+          "type": "effect",
+          "name": "Fundo · Aurora violeta",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l3p3fb",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l3qo2s",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Depois da consulta",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l3rwac",
+          "type": "text",
+          "name": "Título",
+          "text": "Quando a consulta\nacaba, está tudo pronto.",
+          "font": "display",
+          "size": 64,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l3s41u",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l3t5ch",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l3u0at",
+          "type": "text",
+          "name": "Resumo pela transcrição",
+          "text": "Resumo pela transcrição",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l3v62l",
+          "type": "text",
+          "name": "Resumo pela transcrição · detalhe",
+          "text": "Queixa, achados, conduta e retorno organizados.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l3wyx1",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l3xd00",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l3y0ua",
+          "type": "text",
+          "name": "Documentos confirmados",
+          "text": "Documentos confirmados",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l3zlpc",
+          "type": "text",
+          "name": "Documentos confirmados · detalhe",
+          "text": "Você vê o que foi assinado e o que o paciente recebeu.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l40t2c",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l417xs",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l42zax",
+          "type": "text",
+          "name": "Reconsulta",
+          "text": "Reconsulta",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l437d9",
+          "type": "text",
+          "name": "Reconsulta · detalhe",
+          "text": "Retorno sem custo para o paciente, até 90 dias.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l3jfd0",
+          "type": "group",
+          "name": "Janela · doctor-web-close--documentos",
+          "x": 780,
+          "y": 150,
+          "w": 1220,
+          "h": 797,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 17,
+            "background": "#FFFFFF",
+            "boxShadow": "0 50px 110px -30px rgb(20 6 50 / 0.6), 0 16px 40px -16px rgb(20 6 50 / 0.4)"
+          },
+          "children": [
+            {
+              "id": "l3k8cs",
+              "type": "rect",
+              "name": "Barra",
+              "background": "#EEEDF3",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 34,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0
+              }
+            },
+            {
+              "id": "l3l7f4",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FF5F57",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 17,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l3mue0",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FEBC2E",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 35.7,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l3n06b",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#28C840",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 54.400000000000006,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l3o8r9",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-close--documentos",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 763,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 34
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f4s88q",
+      "name": "Super IA",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l45hew",
+          "type": "effect",
+          "name": "Fundo · Símbolo em grade",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "c1",
+              "effect": "staticRadialGradient",
+              "params": {}
+            },
+            {
+              "id": "c2",
+              "effect": "logoPattern",
+              "params": {
+                "size": 64,
+                "gap": 120,
+                "rotation": -14,
+                "stagger": true
+              },
+              "opacity": 0.07
+            },
+            {
+              "id": "c3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.55
+              }
+            },
+            {
+              "id": "c4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l4cf4v",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l4dswg",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Super Inteligência",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l4eoay",
+          "type": "text",
+          "name": "Título",
+          "text": "Uma IA clínica\nao seu lado.",
+          "font": "display",
+          "size": 64,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l4fpl0",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l4g0ov",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l4hiid",
+          "type": "text",
+          "name": "Interações, conduta e dose",
+          "text": "Interações, conduta e dose",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l4i3cg",
+          "type": "text",
+          "name": "Interações, conduta e dose · detalhe",
+          "text": "Pergunte como perguntaria a um colega.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l4jmk6",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l4ko7x",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l4lu0h",
+          "type": "text",
+          "name": "Sobre um paciente seu",
+          "text": "Sobre um paciente seu",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l4mfsu",
+          "type": "text",
+          "name": "Sobre um paciente seu · detalhe",
+          "text": "A conversa já conhece o histórico dele.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l4ndsw",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l4ohr2",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l4p4zq",
+          "type": "text",
+          "name": "Respostas com fontes",
+          "text": "Respostas com fontes",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l4qkeh",
+          "type": "text",
+          "name": "Respostas com fontes · detalhe",
+          "text": "Diretrizes e artigos citados na resposta.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l4r9hy",
+          "type": "text",
+          "name": "Nota",
+          "text": "A IA apoia. Diagnóstico e prescrição são sempre do médico.",
+          "font": "body",
+          "size": 18,
+          "color": "{white}/65",
+          "x": 96,
+          "y": 980,
+          "w": 640,
+          "leading": 25,
+          "tracking": 0
+        },
+        {
+          "id": "l46foh",
+          "type": "group",
+          "name": "Janela · doctor-web-ai--conversa",
+          "x": 780,
+          "y": 150,
+          "w": 1220,
+          "h": 797,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 17,
+            "background": "#FFFFFF",
+            "boxShadow": "0 50px 110px -30px rgb(20 6 50 / 0.6), 0 16px 40px -16px rgb(20 6 50 / 0.4)"
+          },
+          "children": [
+            {
+              "id": "l47rrd",
+              "type": "rect",
+              "name": "Barra",
+              "background": "#EEEDF3",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 34,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0
+              }
+            },
+            {
+              "id": "l48js1",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FF5F57",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 17,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l49imv",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FEBC2E",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 35.7,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l4anjq",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#28C840",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 54.400000000000006,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l4bow9",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-ai--conversa",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 763,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 34
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5f60u",
+      "name": "Pacientes",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "l4t8r1",
+          "type": "effect",
+          "name": "Fundo · Halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l50403",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l51obc",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Pacientes",
+          "font": "body",
+          "size": 20,
+          "color": "{primary}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l52nu9",
+          "type": "text",
+          "name": "Título",
+          "text": "Cada paciente,\ncom a história toda.",
+          "font": "display",
+          "size": 64,
+          "color": "{foreground}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l53ymh",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l542em",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l55j1u",
+          "type": "text",
+          "name": "Sua lista de pacientes",
+          "text": "Sua lista de pacientes",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l56njr",
+          "type": "text",
+          "name": "Sua lista de pacientes · detalhe",
+          "text": "Os da Viva Mais e os seus próprios.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l57tyr",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l58t9p",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l59yyb",
+          "type": "text",
+          "name": "Histórico com você",
+          "text": "Histórico com você",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l5ak07",
+          "type": "text",
+          "name": "Histórico com você · detalhe",
+          "text": "Consultas, faltas e reconsultas.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l5blvx",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l5cwpg",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l5d3nb",
+          "type": "text",
+          "name": "Ficha, exames e documentos",
+          "text": "Ficha, exames e documentos",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l5eagl",
+          "type": "text",
+          "name": "Ficha, exames e documentos · detalhe",
+          "text": "Com o que o paciente compartilha.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l4u9lr",
+          "type": "group",
+          "name": "Janela · doctor-web-patient--resumo",
+          "x": 780,
+          "y": 150,
+          "w": 1220,
+          "h": 797,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 17,
+            "background": "#FFFFFF",
+            "boxShadow": "0 50px 110px -30px rgb(20 6 50 / 0.6), 0 16px 40px -16px rgb(20 6 50 / 0.4)"
+          },
+          "children": [
+            {
+              "id": "l4vjzh",
+              "type": "rect",
+              "name": "Barra",
+              "background": "#EEEDF3",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 34,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 0
+              }
+            },
+            {
+              "id": "l4w8q8",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FF5F57",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 17,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l4xolq",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#FEBC2E",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 35.7,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l4y4h0",
+              "type": "rect",
+              "name": "Botão",
+              "background": "#28C840",
+              "x": 0,
+              "y": 0,
+              "w": 12.24,
+              "h": 12.24,
+              "radius": 34,
+              "style": {
+                "position": "absolute",
+                "left": 54.400000000000006,
+                "top": 10.88
+              }
+            },
+            {
+              "id": "l4z6nf",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-patient--resumo",
+              "x": 0,
+              "y": 0,
+              "w": 1220,
+              "h": 763,
+              "style": {
+                "position": "absolute",
+                "left": 0,
+                "top": 34
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5urkq",
+      "name": "Mais formas de atender",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l5gv4e",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l5hkij",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l5i2ii",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Além da agenda",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l5j90i",
+          "type": "text",
+          "name": "Título",
+          "text": "Atenda também\nfora da agenda.",
+          "font": "display",
+          "size": 64,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 760,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l5kpq8",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l5l250",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l5miuq",
+          "type": "text",
+          "name": "Plantão",
+          "text": "Plantão",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 520,
+          "w": 572,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l5n9cc",
+          "type": "text",
+          "name": "Plantão · detalhe",
+          "text": "Entre quando quiser e atenda quem está na fila.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 562,
+          "w": 572,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l5o4l0",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.500}",
+          "x": 96,
+          "y": 640,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l5pbf7",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 645,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l5qh16",
+          "type": "text",
+          "name": "Renovação de receita",
+          "text": "Renovação de receita",
+          "font": "body",
+          "size": 30,
+          "color": "{white}",
+          "x": 164,
+          "y": 638,
+          "w": 572,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l5r8gc",
+          "type": "text",
+          "name": "Renovação de receita · detalhe",
+          "text": "Pacientes de consultas recentes pedem; você aprova ou recusa.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/65",
+          "x": 164,
+          "y": 680,
+          "w": 572,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l5suf3",
+          "type": "phone",
+          "name": "Celular · doctor-shift--queue",
+          "screen": "doctor-shift--queue",
+          "x": 860,
+          "y": 150,
+          "w": 380
+        },
+        {
+          "id": "l5tje7",
+          "type": "phone",
+          "name": "Celular · doctor-renewals--default",
+          "screen": "doctor-renewals--default",
+          "x": 1300,
+          "y": 230,
+          "w": 380
+        }
+      ]
+    },
+    {
+      "id": "f6do1i",
+      "name": "Financeiro",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "l5v5xt",
+          "type": "effect",
+          "name": "Fundo · Halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l5yd1b",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l5znrg",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Financeiro",
+          "font": "body",
+          "size": 20,
+          "color": "{primary}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l6072o",
+          "type": "text",
+          "name": "Título",
+          "text": "Seus repasses,\nclaros.",
+          "font": "display",
+          "size": 64,
+          "color": "{foreground}",
+          "x": 96,
+          "y": 240,
+          "w": 660,
+          "leading": 65,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l61gal",
+          "type": "rect",
+          "name": "Número 1",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 522,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l62nuv",
+          "type": "text",
+          "name": "Nº 1",
+          "text": "1",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 527,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l638y3",
+          "type": "text",
+          "name": "Disponível e a liberar",
+          "text": "Disponível e a liberar",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 520,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l64mdc",
+          "type": "text",
+          "name": "Disponível e a liberar · detalhe",
+          "text": "Quanto já pode sacar e quando o resto libera.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 562,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l65l5y",
+          "type": "rect",
+          "name": "Número 2",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 646,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l664b0",
+          "type": "text",
+          "name": "Nº 2",
+          "text": "2",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 651,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l678qz",
+          "type": "text",
+          "name": "Transferência quando quiser",
+          "text": "Transferência quando quiser",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 644,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l68718",
+          "type": "text",
+          "name": "Transferência quando quiser · detalhe",
+          "text": "Solicite direto do painel.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 686,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l69vm8",
+          "type": "rect",
+          "name": "Número 3",
+          "background": "{violet.600}",
+          "x": 96,
+          "y": 770,
+          "w": 44,
+          "h": 44,
+          "radius": 22
+        },
+        {
+          "id": "l6azdk",
+          "type": "text",
+          "name": "Nº 3",
+          "text": "3",
+          "font": "body",
+          "size": 22,
+          "color": "{white}",
+          "x": 96,
+          "y": 775,
+          "w": 44,
+          "leading": 31,
+          "tracking": 0,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "l6bn5g",
+          "type": "text",
+          "name": "Cada consulta no extrato",
+          "text": "Cada consulta no extrato",
+          "font": "body",
+          "size": 30,
+          "color": "{foreground}",
+          "x": 164,
+          "y": 768,
+          "w": 552,
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "l6cts9",
+          "type": "text",
+          "name": "Cada consulta no extrato · detalhe",
+          "text": "Paciente, forma de pagamento e status.",
+          "font": "body",
+          "size": 22,
+          "color": "{foreground-body}",
+          "x": 164,
+          "y": 810,
+          "w": 552,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l5wvoe",
+          "type": "group",
+          "name": "Financeiro",
+          "x": 780,
+          "y": 260,
+          "w": 1100,
+          "h": 496,
+          "style": {
+            "overflow": "hidden",
+            "borderRadius": 24,
+            "boxShadow": "0 40px 90px -30px rgb(20 6 50 / 0.55), 0 12px 30px -12px rgb(20 6 50 / 0.35)",
+            "background": "#F3F4FA"
+          },
+          "children": [
+            {
+              "id": "l5x6mk",
+              "type": "image",
+              "name": "Tela",
+              "src": "",
+              "screen": "doctor-web-finance--remuneracoes",
+              "x": 0,
+              "y": 0,
+              "w": 1191,
+              "h": 744,
+              "style": {
+                "position": "absolute",
+                "left": -83,
+                "top": -55
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f6xx7o",
+      "name": "Como começar",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l6ec5v",
+          "type": "effect",
+          "name": "Fundo · Aurora violeta",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l6fx5k",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 72,
+          "h": 34
+        },
+        {
+          "id": "l6gdih",
+          "type": "text",
+          "name": "Sobretítulo",
+          "text": "Como começar",
+          "font": "body",
+          "size": 20,
+          "color": "{violet.300}",
+          "x": 96,
+          "y": 196,
+          "w": 1200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l6h3lj",
+          "type": "text",
+          "name": "Título",
+          "text": "Comece hoje. Libere mais\na cada etapa.",
+          "font": "display",
+          "size": 72,
+          "color": "{white}",
+          "x": 96,
+          "y": 240,
+          "w": 1500,
+          "leading": 73,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l6in5a",
+          "type": "effect",
+          "name": "Fundo · Cadastrado",
+          "effect": "meshGradient",
+          "params": {
+            "frame": 4000
+          },
+          "x": 96,
+          "y": 470,
+          "w": 540,
+          "h": 480,
+          "radius": 36
+        },
+        {
+          "id": "l6j5ql",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 30%, {violet.950}/85 100%)",
+          "x": 96,
+          "y": 470,
+          "w": 540,
+          "h": 480,
+          "radius": 36
+        },
+        {
+          "id": "l6kpbz",
+          "type": "text",
+          "name": "Etapa",
+          "text": "Nível 1",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 136,
+          "y": 510,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l6l71y",
+          "type": "text",
+          "name": "Título",
+          "text": "Cadastrado",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "x": 136,
+          "y": 760,
+          "w": 460,
+          "leading": 53,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l6mi0t",
+          "type": "text",
+          "name": "Texto",
+          "text": "Explore a plataforma, use a IA com limite diário e faça consultas guiadas.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/80",
+          "x": 136,
+          "y": 830,
+          "w": 460,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l6nutu",
+          "type": "effect",
+          "name": "Fundo · Verificado",
+          "effect": "grainGradient",
+          "params": {},
+          "x": 684,
+          "y": 470,
+          "w": 540,
+          "h": 480,
+          "radius": 36
+        },
+        {
+          "id": "l6ogzb",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 30%, {violet.950}/85 100%)",
+          "x": 684,
+          "y": 470,
+          "w": 540,
+          "h": 480,
+          "radius": 36
+        },
+        {
+          "id": "l6p6pz",
+          "type": "text",
+          "name": "Etapa",
+          "text": "Nível 2",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 724,
+          "y": 510,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l6q4wy",
+          "type": "text",
+          "name": "Título",
+          "text": "Verificado",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "x": 724,
+          "y": 760,
+          "w": 460,
+          "leading": 53,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l6ritv",
+          "type": "text",
+          "name": "Texto",
+          "text": "Registro conferido ou certificado ICP válido: atenda seus próprios pacientes e faça consultas de teste.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/80",
+          "x": 724,
+          "y": 830,
+          "w": 460,
+          "leading": 31,
+          "tracking": 0
+        },
+        {
+          "id": "l6shrq",
+          "type": "effect",
+          "name": "Fundo · Aprovado",
+          "effect": "dithering",
+          "params": {
+            "shape": "warp",
+            "size": 2,
+            "frame": 3000
+          },
+          "x": 1272,
+          "y": 470,
+          "w": 540,
+          "h": 480,
+          "radius": 36
+        },
+        {
+          "id": "l6tqkl",
+          "type": "rect",
+          "name": "Véu",
+          "background": "linear-gradient(180deg, transparent 30%, {violet.950}/85 100%)",
+          "x": 1272,
+          "y": 470,
+          "w": 540,
+          "h": 480,
+          "radius": 36
+        },
+        {
+          "id": "l6uu08",
+          "type": "text",
+          "name": "Etapa",
+          "text": "Nível 3",
+          "font": "body",
+          "size": 20,
+          "color": "{white}/80",
+          "x": 1312,
+          "y": 510,
+          "w": 200,
+          "leading": 28,
+          "tracking": 0.14,
+          "weight": 600,
+          "upper": true
+        },
+        {
+          "id": "l6vpsd",
+          "type": "text",
+          "name": "Título",
+          "text": "Aprovado",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "x": 1312,
+          "y": 760,
+          "w": 460,
+          "leading": 53,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l6waz8",
+          "type": "text",
+          "name": "Texto",
+          "text": "Depois da revisão da equipe: consultas pagas, perfil na busca e plantão.",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/80",
+          "x": 1312,
+          "y": 830,
+          "w": 460,
+          "leading": 31,
+          "tracking": 0
+        }
+      ]
+    },
+    {
+      "id": "f72ixa",
+      "name": "Encerramento",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "l6yyf0",
+          "type": "effect",
+          "name": "Fundo · Aurora violeta",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "fill": true
+        },
+        {
+          "id": "l6z26h",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 96,
+          "y": 80,
+          "h": 40
+        },
+        {
+          "id": "l70n0i",
+          "type": "text",
+          "name": "Título",
+          "text": "Atenda pela\nViva Mais.",
+          "font": "display",
+          "size": 150,
+          "color": "{white}",
+          "x": 96,
+          "y": 330,
+          "w": 1200,
+          "leading": 153,
+          "tracking": -0.04,
+          "weight": 500
+        },
+        {
+          "id": "l71575",
+          "type": "text",
+          "name": "Texto",
+          "text": "Cadastre-se e teste grátis agora. Registro e certificado vêm depois.",
+          "font": "body",
+          "size": 34,
+          "color": "{white}/78",
+          "x": 96,
+          "y": 700,
+          "w": 900,
+          "leading": 48,
+          "tracking": 0
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-08T15:00:23.876Z"
+}

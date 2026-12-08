@@ -1,0 +1,20 @@
+{
+  "id": "flow-medico-agenda",
+  "title": "Agenda do dia do médico",
+  "entry": "flow-medico-agenda",
+  "from": 0,
+  "to": 141,
+  "audience": "medico",
+  "group": "Início",
+  "tags": [
+    "agenda",
+    "consultas",
+    "dia"
+  ],
+  "createdAt": "2026-12-07T22:46:24.000Z",
+  "author": "Claude",
+  "rendered": {
+    "at": "2026-12-07T22:52:28.511Z",
+    "key": "flow-medico-agenda:0:141"
+  }
+}

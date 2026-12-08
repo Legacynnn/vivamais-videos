@@ -1,0 +1,343 @@
+{
+  "id": "post-d8-agenda",
+  "name": "D8 · Agenda do médico",
+  "kind": "post",
+  "format": "feed",
+  "style": "Mockup de celular",
+  "audience": "medico",
+  "topics": [
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "d8f",
+      "name": "D8 · Agenda do médico",
+      "background": "{violet.600}",
+      "layers": [
+        {
+          "id": "d8a",
+          "type": "rect",
+          "name": "Arco grande",
+          "x": 600,
+          "y": -560,
+          "w": 1300,
+          "h": 1300,
+          "radius": 650,
+          "background": "{violet.500}"
+        },
+        {
+          "id": "d8b",
+          "type": "rect",
+          "name": "Arco canto",
+          "x": -380,
+          "y": 1000,
+          "w": 760,
+          "h": 760,
+          "radius": 380,
+          "background": "{violet.700}"
+        },
+        {
+          "id": "d8t",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 110,
+          "text": "Sua agenda\nem calendário\nou lista.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 92,
+          "tracking": -0.04,
+          "slot": "Título",
+          "w": 700,
+          "runs": [
+            {
+              "text": "Sua agenda\nem "
+            },
+            {
+              "text": "calendário\nou lista.",
+              "style": {
+                "fontWeight": 700,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d8s",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 410,
+          "text": "Veja as consultas do dia e do mês.",
+          "font": "body",
+          "size": 32,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 620,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "d8c0",
+          "type": "rect",
+          "name": "Cartão Calendário",
+          "x": 80,
+          "y": 560,
+          "w": 500,
+          "h": 148,
+          "radius": 22,
+          "background": "{white}/10",
+          "stroke": {
+            "color": "{white}/28",
+            "width": 2
+          },
+          "anchor": "top"
+        },
+        {
+          "id": "d8i0",
+          "type": "svg",
+          "name": "Ícone",
+          "x": 112,
+          "y": 612,
+          "w": 44,
+          "h": 44,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          },
+          "markup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"
+        },
+        {
+          "id": "d8h0",
+          "type": "text",
+          "name": "Cartão título Calendário",
+          "x": 180,
+          "y": 586,
+          "text": "Calendário",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.04
+        },
+        {
+          "id": "d8d0",
+          "type": "text",
+          "name": "Cartão texto Calendário",
+          "x": 180,
+          "y": 634,
+          "text": "Dias com consulta de relance",
+          "font": "body",
+          "size": 24,
+          "color": "{white}/80",
+          "anchor": "top",
+          "leading": 30,
+          "tracking": 0,
+          "w": 370
+        },
+        {
+          "id": "d8c1",
+          "type": "rect",
+          "name": "Cartão Lista",
+          "x": 80,
+          "y": 736,
+          "w": 500,
+          "h": 148,
+          "radius": 22,
+          "background": "{white}/10",
+          "stroke": {
+            "color": "{white}/28",
+            "width": 2
+          },
+          "anchor": "top"
+        },
+        {
+          "id": "d8i1",
+          "type": "svg",
+          "name": "Ícone",
+          "x": 112,
+          "y": 788,
+          "w": 44,
+          "h": 44,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          },
+          "markup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/></svg>"
+        },
+        {
+          "id": "d8h1",
+          "type": "text",
+          "name": "Cartão título Lista",
+          "x": 180,
+          "y": 762,
+          "text": "Lista",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.04
+        },
+        {
+          "id": "d8d1",
+          "type": "text",
+          "name": "Cartão texto Lista",
+          "x": 180,
+          "y": 810,
+          "text": "As consultas em ordem, uma abaixo da outra",
+          "font": "body",
+          "size": 24,
+          "color": "{white}/80",
+          "anchor": "top",
+          "leading": 30,
+          "tracking": 0,
+          "w": 370
+        },
+        {
+          "id": "d8c2",
+          "type": "rect",
+          "name": "Cartão Hoje",
+          "x": 80,
+          "y": 912,
+          "w": 500,
+          "h": 148,
+          "radius": 22,
+          "background": "{white}/10",
+          "stroke": {
+            "color": "{white}/28",
+            "width": 2
+          },
+          "anchor": "top"
+        },
+        {
+          "id": "d8i2",
+          "type": "svg",
+          "name": "Ícone",
+          "x": 112,
+          "y": 964,
+          "w": 44,
+          "h": 44,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          },
+          "markup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>"
+        },
+        {
+          "id": "d8h2",
+          "type": "text",
+          "name": "Cartão título Hoje",
+          "x": 180,
+          "y": 938,
+          "text": "Hoje",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.04
+        },
+        {
+          "id": "d8d2",
+          "type": "text",
+          "name": "Cartão texto Hoje",
+          "x": 180,
+          "y": 986,
+          "text": "Quem você atende, e quando",
+          "font": "body",
+          "size": 24,
+          "color": "{white}/80",
+          "anchor": "top",
+          "leading": 30,
+          "tracking": 0,
+          "w": 370
+        },
+        {
+          "id": "d8p2",
+          "type": "phone",
+          "name": "Celular · lista",
+          "screen": "doctor-agenda--list",
+          "x": 780,
+          "y": 480,
+          "w": 310,
+          "rotate": 7
+        },
+        {
+          "id": "d8p1",
+          "type": "phone",
+          "name": "Celular · calendário",
+          "screen": "doctor-agenda--calendar",
+          "x": 620,
+          "y": 640,
+          "w": 350,
+          "rotate": -4
+        },
+        {
+          "id": "d8l",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 1230,
+          "h": 44,
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "square": {
+      "d8l": {
+        "x": 80
+      },
+      "d8c0": {
+        "x": 80
+      },
+      "d8i0": {
+        "x": 112
+      },
+      "d8h0": {
+        "x": 180
+      },
+      "d8d0": {
+        "x": 180
+      },
+      "d8c1": {
+        "x": 80
+      },
+      "d8i1": {
+        "x": 112
+      },
+      "d8h1": {
+        "x": 180
+      },
+      "d8d1": {
+        "x": 180
+      },
+      "d8c2": {
+        "x": 80
+      },
+      "d8i2": {
+        "x": 112
+      },
+      "d8h2": {
+        "x": 180
+      },
+      "d8d2": {
+        "x": 180
+      }
+    },
+    "story": {}
+  },
+  "source": "ref:mwtbjiz1-d6fdd2",
+  "updatedAt": "2026-12-05T21:57:57.140Z"
+}

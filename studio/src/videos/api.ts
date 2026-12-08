@@ -23,10 +23,31 @@ export type Job = {
   log: string[];
   output: string;
   createdAt: number;
-  spec: { id: string; preset?: string; kind?: "still" | "video"; frame?: number; range?: [number, number] };
+  spec: { id: string; preset?: string; kind?: "still" | "video"; frame?: number; range?: [number, number]; preview?: { id: string } };
 };
 
 export type Render = { path: string; name: string; size: number; at: number; kind: "video" | "still" };
+
+export type Audience = "paciente" | "medico" | "empresa";
+
+export type ClipDoc = {
+  id: string;
+  title: string;
+  entry: string;
+  from: number;
+  to: number;
+  audience?: Audience;
+  group?: string;
+  tags: string[];
+  notes?: string;
+  createdAt: string;
+  author: string;
+  rendered?: { at: string; key: string };
+};
+
+export type Clip = ClipDoc & { media: { mp4: string | null; poster: string | null; gif: string | null }; stale: boolean; rendering: boolean };
+
+export type ClipInput = { title: string; entry: string; from: number; to: number; audience?: Audience | null; group?: string | null; tags?: string[]; notes?: string | null };
 
 const json = async <T,>(res: Response): Promise<T> => {
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? res.statusText);
@@ -47,6 +68,47 @@ export const api = {
   reveal: (path: string) => fetch("/api/video/reveal", { method: "POST", body: JSON.stringify({ path }) }),
   fileUrl: (path: string, download = false) => `/api/video/file?path=${encodeURIComponent(path)}${download ? "&download" : ""}`,
 };
+
+export const previewsApi = {
+  list: () => fetch("/api/video/previews").then((r) => json<Record<string, { mtime: number }>>(r)),
+  render: (ids: string[]) => fetch("/api/video/previews/render", { method: "POST", body: JSON.stringify({ ids }) }).then((r) => json<Job[]>(r)),
+  mp4: (id: string, mtime: number) => `/api/video/previews/media/${encodeURIComponent(id)}.mp4?v=${mtime}`,
+  poster: (id: string, mtime: number) => `/api/video/previews/media/${encodeURIComponent(id)}.jpg?v=${mtime}`,
+  source: (path: string) => fetch(`/api/video/source?path=${encodeURIComponent(path)}`).then((r) => json<{ path: string; text: string }>(r)),
+};
+
+export const clipsApi = {
+  list: () => fetch("/api/clips").then((r) => json<Clip[]>(r)),
+  create: (body: ClipInput) => fetch("/api/clips", { method: "POST", body: JSON.stringify(body) }).then((r) => json<Clip>(r)),
+  patch: (id: string, body: Partial<ClipInput>) => fetch(`/api/clips/${id}`, { method: "PATCH", body: JSON.stringify(body) }).then((r) => json<Clip>(r)),
+  remove: (id: string) => fetch(`/api/clips/${id}`, { method: "DELETE" }).then((r) => json(r)),
+  render: (id: string) => fetch(`/api/clips/${id}/render`, { method: "POST" }).then((r) => json(r)),
+  renderStale: () => fetch("/api/clips/render-stale", { method: "POST" }).then((r) => json<Job[]>(r)),
+  gif: (id: string) => fetch(`/api/clips/${id}/gif`, { method: "POST" }).then((r) => json<{ gif: string }>(r)),
+};
+
+export function useClips() {
+  const [clips, setClips] = React.useState<Clip[]>([]);
+  const reload = React.useCallback(() => {
+    clipsApi.list().then(setClips).catch(() => {});
+  }, []);
+  const busy = clips.some((c) => c.rendering);
+  React.useEffect(() => {
+    reload();
+    const t = window.setInterval(reload, busy ? 1500 : 6000);
+    return () => window.clearInterval(t);
+  }, [reload, busy]);
+  return { clips, reload };
+}
+
+export function usePreviews() {
+  const [previews, setPreviews] = React.useState<Record<string, { mtime: number }>>({});
+  const reload = React.useCallback(() => {
+    previewsApi.list().then(setPreviews).catch(() => {});
+  }, []);
+  React.useEffect(reload, [reload]);
+  return { previews, reload };
+}
 
 export function useComments(id: string | null) {
   const [comments, setComments] = React.useState<Comment[]>([]);

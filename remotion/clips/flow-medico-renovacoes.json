@@ -1,0 +1,20 @@
+{
+  "id": "flow-medico-renovacoes",
+  "title": "Renovação de receita",
+  "entry": "flow-medico-renovacoes",
+  "from": 0,
+  "to": 117,
+  "audience": "medico",
+  "group": "Pacientes",
+  "tags": [
+    "receita",
+    "renovação",
+    "prescrição"
+  ],
+  "createdAt": "2026-12-07T22:46:24.000Z",
+  "author": "Claude",
+  "rendered": {
+    "at": "2026-12-07T22:51:30.824Z",
+    "key": "flow-medico-renovacoes:0:117"
+  }
+}

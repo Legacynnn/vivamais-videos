@@ -1,3 +1,4 @@
+import { execFileSync, spawn } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,7 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 export const postsDir = join(root, "posts");
 export const exportDir = join(postsDir, "export");
 
-const MIME = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
+const MIME = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".mp4": "video/mp4", ".gif": "image/gif" };
 const SAFE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
 function docPath(id) {
@@ -105,7 +106,7 @@ export async function exportPost(id, origin, format, frameId, layerIds) {
       const file = join(out, `${slug(names.length > 2 ? `${names[0]}-e-mais-${names.length - 1}` : names.join("-")) || "camada"}.png`);
       const shot = await page.screenshot({ clip, omitBackground: true });
       writeFileSync(file, downsample(Buffer.from(shot), SUPERSAMPLE));
-      return [resolve(file).slice(root.length)];
+      return { files: [resolve(file).slice(root.length)], warnings: [] };
     }
 
     const frames = await page.$$eval("[data-frame]", (els) =>
@@ -116,6 +117,7 @@ export async function exportPost(id, origin, format, frameId, layerIds) {
     );
 
     const files = [];
+    const warnings = [];
     let n = 1;
     for (const [i, box] of frames.entries()) {
       const width = Math.round(box.width / box.slices);
@@ -130,17 +132,75 @@ export async function exportPost(id, origin, format, frameId, layerIds) {
         const shot = await page.screenshot({ clip: { x: 0, y: 0, width, height } });
         writeFileSync(file, downsample(Buffer.from(shot), SUPERSAMPLE));
         files.push(resolve(file).slice(root.length));
+        if (box.slices === 1 && (await page.evaluate("(window.__postClips ?? []).length"))) {
+          try {
+            files.push(...(await exportVideo(page, file.slice(0, -4), width, height)));
+          } catch (error) {
+            warnings.push(`vídeo: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        }
       }
     }
-    return files;
+    return { files, warnings };
   } finally {
     await browser.close();
   }
 }
 
 const SUPERSAMPLE = 2;
+const FPS = 30;
+const MAX_SECONDS = 15;
 
-function downsample(buffer, k) {
+function hasFfmpeg() {
+  try {
+    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function runFfmpeg(args, input) {
+  return new Promise((done, fail) => {
+    const child = spawn("ffmpeg", ["-y", "-loglevel", "error", ...args], { stdio: ["pipe", "ignore", "pipe"] });
+    let log = "";
+    child.stdin.on("error", () => undefined);
+    child.stderr.on("data", (chunk) => (log += chunk));
+    child.on("error", fail);
+    child.on("close", (code) => (code === 0 ? done() : fail(new Error(log.trim().split("\n").pop() || `ffmpeg saiu com ${code}`))));
+    if (input) input(child.stdin).catch((error) => {
+      child.kill();
+      fail(error);
+    });
+    else child.stdin.end();
+  });
+}
+
+async function exportVideo(page, base, width, height) {
+  if (!hasFfmpeg()) throw new Error("ffmpeg não encontrado; instale com brew install ffmpeg para exportar MP4 e GIF");
+  const clips = await page.evaluate("window.__postClips");
+  const seconds = Math.min(MAX_SECONDS, Math.max(...clips.map((c) => c.duration)));
+  const total = Math.max(1, Math.round(seconds * FPS));
+  await page.setViewport({ width, height, deviceScaleFactor: 1 });
+  await page.evaluate("window.__postSeek(0)");
+  const mp4 = `${base}.mp4`;
+  await runFfmpeg(
+    ["-f", "image2pipe", "-framerate", String(FPS), "-c:v", "png", "-i", "-", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-movflags", "+faststart", mp4],
+    async (stdin) => {
+      for (let i = 0; i < total; i++) {
+        await page.evaluate((t) => window.__postSeek(t), i / FPS);
+        const shot = await page.screenshot({ clip: { x: 0, y: 0, width, height }, optimizeForSpeed: true });
+        if (!stdin.write(shot)) await new Promise((drain) => stdin.once("drain", drain));
+      }
+      stdin.end();
+    },
+  );
+  const gif = `${base}.gif`;
+  await runFfmpeg(["-i", mp4, "-vf", "fps=15,scale='min(720,iw)':-2:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse", "-loop", "0", gif]);
+  return [resolve(mp4).slice(root.length), resolve(gif).slice(root.length)];
+}
+
+export function downsample(buffer, k) {
   const src = PNG.sync.read(buffer);
   const w = Math.floor(src.width / k);
   const h = Math.floor(src.height / k);
@@ -189,6 +249,13 @@ export function postsApi() {
         res.setHeader("Content-Type", MIME[extname(file)] ?? "application/octet-stream");
         createReadStream(file).pipe(res);
       });
+      server.middlewares.use("/repo-presentations", (req, res, next) => {
+        const base = join(root, "presentations");
+        const file = normalize(join(base, decodeURIComponent((req.url ?? "/").split("?")[0])));
+        if (!file.startsWith(join(base, "assets")) || !existsSync(file) || !statSync(file).isFile()) return next();
+        res.setHeader("Content-Type", MIME[extname(file)] ?? "application/octet-stream");
+        createReadStream(file).pipe(res);
+      });
       server.middlewares.use("/repo-export", (req, res, next) => {
         const file = normalize(join(exportDir, decodeURIComponent((req.url ?? "/").split("?")[0])));
         if (!file.startsWith(exportDir) || !existsSync(file) || !statSync(file).isFile()) return next();
@@ -210,7 +277,7 @@ export function postsApi() {
           if (id && action === "export" && req.method === "POST") {
             const origin = (server.resolvedUrls?.local[0] ?? `http://localhost:${server.config.server.port}/`).replace(/\/$/, "");
             const layers = params.get("layers")?.split(",").filter(Boolean);
-            return send(200, { files: await exportPost(id, origin, params.get("format"), params.get("frame"), layers?.length ? layers : undefined) });
+            return send(200, await exportPost(id, origin, params.get("format"), params.get("frame"), layers?.length ? layers : undefined));
           }
           if (id && req.method === "GET") return send(200, readPost(id));
           if (id && req.method === "PUT") {

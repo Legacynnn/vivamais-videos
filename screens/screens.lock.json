@@ -250,5 +250,93 @@
   "relatorios": {
     "hash": "e841354a9c4c08e9103f543fa1f5433099d694c8",
     "commit": "decd0bb9bf07ead02b89cac128a7f60681c28f18"
+  },
+  "doctor-web-home": {
+    "hash": "049c91869c3590e950feda39be6d9ef2d510a601",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-prepare": {
+    "hash": "dc775a47515e4acc154e245a1039bb6f556289e1",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-patients": {
+    "hash": "895f5b34b2e0e13599ccb14c7ef7502685f38f56",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-agenda": {
+    "hash": "aedcfe1b5c414bd56d95566f3283fd63a72fdbd1",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-consultations": {
+    "hash": "a7d7856a62ea42823fd313e51fc544dac9fb378c",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-finance": {
+    "hash": "049c91869c3590e950feda39be6d9ef2d510a601",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-models": {
+    "hash": "ad9ba2d36011c79ebe71dbbc56d6b486c1f69361",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-oncall": {
+    "hash": "b242052ff1705b5ef4866d93786424227673785b",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-model": {
+    "hash": "18ce3daf3595954fa6eae421734e375fc9798927",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-anamnese-models": {
+    "hash": "cd609eabb4d0f96f10f39413cc005424d3f46485",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-anamnese-model": {
+    "hash": "169d14902a34e363b8bacbe3988799a5168ffb0c",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-skills": {
+    "hash": "d254eb88bd6029898b20303297d8ea3d5593dc55",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-availability": {
+    "hash": "aedcfe1b5c414bd56d95566f3283fd63a72fdbd1",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-close": {
+    "hash": "dc775a47515e4acc154e245a1039bb6f556289e1",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-patient": {
+    "hash": "44c25fd9d3cbd2658ef1a03144122c575ba29676",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-ai": {
+    "hash": "f131dcdec5e79f85f367c40a7d93c4b4965e5041",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-profile": {
+    "hash": "847f267ac9b583a2cda5bd0116db9922f29c0728",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-credenciamento": {
+    "hash": "19e4aee5d52dfad96a5bacaa2a35776d97b3ecad",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-record": {
+    "hash": "3eed0d121ee7e53540052fe510c094ec92cc2126",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-signup": {
+    "hash": "685b2c787676acd81e18a3a3be4f61475d82408c",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-room": {
+    "hash": "f399debd48201304834c403f89b9dc699214f6da",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "doctor-web-finalize": {
+    "hash": "f399debd48201304834c403f89b9dc699214f6da",
+    "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
   }
 }

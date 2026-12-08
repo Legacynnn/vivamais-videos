@@ -1,0 +1,213 @@
+{
+  "id": "post-d7-renovacao-sem-consulta",
+  "name": "D7 · Renovação sem consulta",
+  "kind": "post",
+  "format": "feed",
+  "style": "Mockup de celular",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Documentos e receita"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "d7f",
+      "name": "D7 · Renovação sem consulta",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "d7tx",
+          "type": "image",
+          "name": "Padrão cruzes",
+          "src": "assets/posts/patterns/cruzes.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "fit": "cover",
+          "opacity": 0.05,
+          "locked": true
+        },
+        {
+          "id": "d7h",
+          "type": "text",
+          "name": "Cabeçalho",
+          "x": 80,
+          "y": 62,
+          "text": "Renovação de receita",
+          "font": "body",
+          "size": 24,
+          "color": "{white}/60",
+          "anchor": "top",
+          "leading": 33,
+          "tracking": 0,
+          "w": 600
+        },
+        {
+          "id": "d7hs",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 972,
+          "y": 56,
+          "h": 36,
+          "anchor": "top"
+        },
+        {
+          "id": "d7t",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 190,
+          "text": "O paciente\npede. Você\ndecide.",
+          "font": "display",
+          "size": 124,
+          "color": "{white}/90",
+          "anchor": "top",
+          "leading": 120,
+          "tracking": -0.04,
+          "slot": "Título",
+          "w": 920,
+          "runs": [
+            {
+              "text": "O paciente\npede. Você\n"
+            },
+            {
+              "text": "decide.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d7s",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 640,
+          "text": "Aprove ou recuse a renovação pelo app, sem marcar nova consulta.",
+          "font": "body",
+          "size": 34,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "w": 470,
+          "slot": "Subtítulo",
+          "runs": [
+            {
+              "text": "Aprove ou recuse a renovação pelo app, "
+            },
+            {
+              "text": "sem marcar nova consulta.",
+              "style": {
+                "fontWeight": 700,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d7k",
+          "type": "group",
+          "name": "Selo",
+          "x": 80,
+          "y": 930,
+          "anchor": "top",
+          "rotate": -5,
+          "style": {
+            "display": "flex",
+            "padding": "20px 30px",
+            "width": "max-content",
+            "maxWidth": "520px"
+          },
+          "children": [
+            {
+              "id": "d7ka",
+              "type": "rect",
+              "name": "Selo fundo",
+              "x": 0,
+              "y": 0,
+              "background": "linear-gradient(100deg, {violet.500} 0%, {iris.400} 100%)",
+              "radius": 16,
+              "style": {
+                "position": "absolute",
+                "inset": 0
+              }
+            },
+            {
+              "id": "d7kb",
+              "type": "text",
+              "name": "Selo texto",
+              "x": 0,
+              "y": 0,
+              "text": "Sem nova consulta",
+              "font": "display",
+              "size": 34,
+              "weight": 500,
+              "color": "{white}",
+              "leading": 40,
+              "tracking": -0.02,
+              "style": {
+                "position": "relative"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d7p",
+          "type": "phone",
+          "name": "Celular · renovações",
+          "screen": "doctor-renewals--default",
+          "x": 650,
+          "y": 850,
+          "w": 380,
+          "rotate": 5
+        },
+        {
+          "id": "d7f1",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "wordmarkWhite",
+          "x": 80,
+          "y": 1262,
+          "h": 30,
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "story": {
+      "d7k": {
+        "x": 80
+      },
+      "d7f1": {
+        "x": 80,
+        "y": 1780
+      }
+    },
+    "square": {
+      "d7k": {
+        "x": 80
+      },
+      "d7f1": {
+        "x": 80,
+        "y": 1005
+      }
+    }
+  },
+  "source": "ref:mwslzhsq-17c404",
+  "updatedAt": "2026-12-05T21:57:57.140Z"
+}

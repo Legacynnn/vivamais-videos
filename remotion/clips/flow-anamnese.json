@@ -1,0 +1,20 @@
+{
+  "id": "flow-anamnese",
+  "title": "Anamnese antes da consulta",
+  "entry": "flow-anamnese",
+  "from": 0,
+  "to": 203,
+  "audience": "paciente",
+  "group": "Consulta",
+  "tags": [
+    "anamnese",
+    "sintomas",
+    "pré-consulta"
+  ],
+  "createdAt": "2026-12-07T22:46:24.000Z",
+  "author": "Claude",
+  "rendered": {
+    "at": "2026-12-07T22:55:08.238Z",
+    "key": "flow-anamnese:0:203"
+  }
+}

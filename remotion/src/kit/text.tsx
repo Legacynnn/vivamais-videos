@@ -4,7 +4,7 @@ import { ACCENT_GRADIENT, COLOR, DUR, EASE, FONT, FORMATS, ramp, type FormatId }
 
 const formatOf = (w: number, h: number): FormatId => (w > h ? '16:9' : w / h > 0.7 ? '4:5' : '9:16');
 
-const GRADIENT_TEXT: CSSProperties = {
+export const GRADIENT_TEXT: CSSProperties = {
   backgroundImage: ACCENT_GRADIENT,
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',

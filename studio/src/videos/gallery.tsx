@@ -121,7 +121,7 @@ function Section({ title, note, entries, info, big, onOpen }: { title: string; n
   );
 }
 
-export function Gallery({ catalog, onCatalog, onOpen }: { catalog: CatalogEntry[]; onCatalog: (c: CatalogEntry[]) => void; onOpen: (id: string) => void }) {
+export function Gallery({ catalog, onCatalog, onOpen }: { catalog: CatalogEntry[]; onCatalog: (c: CatalogEntry[]) => void; onOpen: (id: string, range?: [number, number]) => void }) {
   const probe = React.useRef<HTMLIFrameElement>(null);
 
   React.useEffect(() => {
@@ -132,9 +132,9 @@ export function Gallery({ catalog, onCatalog, onOpen }: { catalog: CatalogEntry[
     return () => window.removeEventListener("message", on);
   }, [onCatalog]);
 
+  const talks = catalog.filter((e) => e.talk);
   const videos = catalog.filter((e) => e.folder === "Vídeos");
   const pilots = catalog.filter((e) => e.folder === "Pilotos");
-  const kit = catalog.filter((e) => e.folder.startsWith("Kit"));
   const info = useInfo(catalog);
 
   return (
@@ -146,13 +146,17 @@ export function Gallery({ catalog, onCatalog, onOpen }: { catalog: CatalogEntry[
             <FilmSlate size={20} /> Vídeos
           </h1>
           <p className={cn("text-[13px]", muted)}>
-            Tudo que já foi feito em Remotion. Passe o mouse para ver o último render; clique para abrir no editor, comentar e renderizar.
+            Tudo que já foi feito em Remotion. Passe o mouse para ver o último render; clique para abrir no editor, comentar e renderizar.{" "}
+            <a href="#/kit" className="text-[color:var(--foreground)] underline underline-offset-2 hover:text-[#c4b5fd]">
+              Clipes, transições e componentes ficam em Kit
+            </a>
+            .
           </p>
         </header>
         {!catalog.length ? <p className={cn("text-[13px]", faint)}>Carregando…</p> : null}
+        <Section title="Médico real" note="médico gravado + animações do app; edite trechos, layout e legendas no editor" entries={talks} info={info} big onOpen={onOpen} />
         <Section title="Prontos" note="vídeos entregues e em revisão" entries={videos} info={info} big onOpen={onOpen} />
         <Section title="Pilotos" note="testes que levaram ao Remotion" entries={pilots} info={info} big={false} onOpen={onOpen} />
-        <Section title="Kit" note="peças padrão para montar vídeos novos (regras em remotion/STYLE.md)" entries={kit} info={info} big={false} onOpen={onOpen} />
       </div>
     </div>
   );

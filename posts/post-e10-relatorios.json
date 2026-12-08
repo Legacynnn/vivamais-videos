@@ -1,0 +1,131 @@
+{
+  "id": "post-e10-relatorios",
+  "name": "E10 · Relatórios no painel",
+  "kind": "post",
+  "format": "feed",
+  "style": "Conteúdo",
+  "audience": "empresa",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "topics": [
+    "Empresas"
+  ],
+  "source": "ref:mwtbjhig-a3aad0",
+  "frames": [
+    {
+      "id": "e10f",
+      "name": "E10 · Relatórios no painel",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "e10b",
+          "type": "rect",
+          "name": "Cartão violeta",
+          "x": 40,
+          "y": 60,
+          "w": 430,
+          "h": 740,
+          "background": "{violet.500}",
+          "corners": [
+            56,
+            0,
+            0,
+            56
+          ],
+          "anchor": "top"
+        },
+        {
+          "id": "e10a",
+          "type": "image",
+          "name": "Tela relatórios",
+          "src": "assets/posts/paper/09F1FHWDC4SE553847GREYSMZJ.png",
+          "screen": "relatorios--default",
+          "slot": "Tela desktop",
+          "x": 190,
+          "y": 110,
+          "w": 890,
+          "h": 556,
+          "fit": "cover",
+          "position": "0% 0%",
+          "corners": [
+            32,
+            0,
+            0,
+            32
+          ],
+          "anchor": "top"
+        },
+        {
+          "id": "e10c",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8v32h32\"/><path d=\"M16 32V24\"/><path d=\"M24 32V16\"/><path d=\"M32 32V21\"/><path d=\"M40 32V12\"/></svg>",
+          "x": 80,
+          "y": 700,
+          "w": 70,
+          "h": 70,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.200}"
+          }
+        },
+        {
+          "id": "e10d",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 850,
+          "w": 900,
+          "text": "RELATÓRIOS QUE MOSTRAM COMO A EQUIPE USA A SAÚDE.",
+          "font": "display",
+          "size": 78,
+          "color": "{ink.900}",
+          "anchor": "top",
+          "leading": 80,
+          "tracking": -0.035,
+          "slot": "Título"
+        },
+        {
+          "id": "e10e",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 1100,
+          "w": 720,
+          "text": "Uso, adesão e especialidades mais procuradas, no painel da empresa.",
+          "runs": [
+            {
+              "text": "Uso, adesão e especialidades mais procuradas, "
+            },
+            {
+              "text": "no painel da empresa.",
+              "style": {
+                "fontWeight": 700,
+                "color": "{violet.600}"
+              }
+            }
+          ],
+          "font": "body",
+          "size": 32,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 42,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "e10f1",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "symbolColor",
+          "x": 1000,
+          "y": 1290,
+          "h": 56,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:59:01.185Z"
+}

@@ -54,6 +54,7 @@ try {
     webpackOverride: (config) => ({ ...config, resolve: { ...config.resolve, alias: { ...(config.resolve?.alias ?? {}), "@": join(pkg, "src") } } }),
     publicDir: join(pkg, "public"),
   });
+  process.once("exit", () => rmSync(serveUrl, { recursive: true, force: true }));
   const composition = await selectComposition({ serveUrl, id: comp, inputProps });
   mkdirSync(resolve(out), { recursive: true });
   for (const frame of frames) {

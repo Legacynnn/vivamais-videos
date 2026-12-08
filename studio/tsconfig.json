@@ -27,6 +27,9 @@
       ],
       "@monorepo/*": [
         "../.monorepo/packages/*"
+      ],
+      "@vm-talk/*": [
+        "../remotion/src/talk/*"
       ]
     }
   },

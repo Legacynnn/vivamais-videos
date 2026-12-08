@@ -1,7 +1,9 @@
 import * as React from "react";
 import { Player, type PlayerRef } from "@remotion/player";
-import { REGISTRY, findEntry, type Loaded } from "@vm-remotion/registry";
-import type { FromFrame, Options, Pin, ToFrame } from "@/videos/protocol";
+import { REGISTRY, findEntry, talkMeta, type Entry, type Loaded } from "@vm-remotion/registry";
+import { BEATS } from "@vm-remotion/beats";
+import type { TalkDoc } from "@vm-talk/schema";
+import type { CatalogEntry, FromFrame, Options, Pin, ToFrame } from "@/videos/protocol";
 
 const post = (m: FromFrame) => window.parent.postMessage(m, window.location.origin);
 
@@ -109,14 +111,49 @@ export function VideoFrame() {
   const [error, setError] = React.useState<string | null>(null);
   const [opts, setOpts] = React.useState<Options>(DEFAULT);
   const [frame, setFrame] = React.useState(0);
+  const [doc, setDoc] = React.useState<TalkDoc | null>(null);
+  const [liveDuration, setLiveDuration] = React.useState<number | null>(null);
   const size = useSize();
+  const entryRef = React.useRef<Entry | undefined>(entry);
+  entryRef.current = entry;
+  const docRef = React.useRef<TalkDoc | null>(null);
+
+  const postMeta = React.useCallback((e: Entry, l: Loaded, live: TalkDoc | null) => {
+    const m = live && e.talk ? talkMeta(live, e.talk.cut) : { durationInFrames: l.durationInFrames, markers: l.markers ?? [] };
+    if (live && e.talk) setLiveDuration(m.durationInFrames);
+    post({ type: "v:meta", meta: { id: e.id, durationInFrames: m.durationInFrames, fps: e.fps, width: e.width, height: e.height, markers: m.markers } });
+    return m.durationInFrames;
+  }, []);
 
   React.useEffect(() => {
     post({
       type: "v:catalog",
-      entries: REGISTRY.map(({ id, title, folder, fps, width, height, description, usage }) => ({ id, title, folder, fps, width, height, description, usage })),
+      entries: REGISTRY.map((e: Entry & Pick<CatalogEntry, "tags" | "audience" | "group" | "source">) => ({
+        id: e.id,
+        title: e.title,
+        folder: e.folder,
+        fps: e.fps,
+        width: e.width,
+        height: e.height,
+        description: e.description,
+        usage: e.usage,
+        talk: e.talk,
+        tags: e.tags,
+        audience: e.audience,
+        group: e.group,
+        source: e.source,
+      })),
     });
   }, []);
+
+  React.useEffect(() => {
+    if (id && !entry) post({ type: "v:error", message: `Composição "${id}" não existe no registry.` });
+  }, [id, entry]);
+
+  React.useEffect(() => {
+    if (!entry?.talk) return;
+    post({ type: "v:beats", beats: BEATS.map(({ id, label, hint, group, opts }) => ({ id, label, hint, group, opts })) });
+  }, [entry]);
 
   React.useEffect(() => {
     if (!entry) return;
@@ -124,17 +161,23 @@ export function VideoFrame() {
       .load()
       .then((l) => {
         setLoaded(l);
-        post({
-          type: "v:meta",
-          meta: { id: entry.id, durationInFrames: l.durationInFrames, fps: entry.fps, width: entry.width, height: entry.height, markers: l.markers ?? [] },
-        });
+        postMeta(entry, l, docRef.current);
       })
       .catch((e: unknown) => {
         const message = e instanceof Error ? `${e.message}\n${e.stack ?? ""}` : String(e);
         setError(message);
         post({ type: "v:error", message });
       });
-  }, [entry]);
+  }, [entry, postMeta]);
+
+  React.useEffect(() => {
+    if (!loaded || !doc) return;
+    const e = entryRef.current;
+    if (!e?.talk) return;
+    const total = postMeta(e, loaded, doc);
+    const p = player.current;
+    if (p && p.getCurrentFrame() > total - 1) p.seekTo(total - 1);
+  }, [doc, loaded, postMeta]);
 
   React.useEffect(() => {
     const onMessage = (event: MessageEvent<ToFrame>) => {
@@ -142,6 +185,10 @@ export function VideoFrame() {
       const m = event.data;
       const p = player.current;
       if (m?.type === "v:opts") setOpts(m.opts);
+      if (m?.type === "v:doc" && entryRef.current?.talk) {
+        docRef.current = m.doc;
+        setDoc(m.doc);
+      }
       if (!p) return;
       if (m?.type === "v:seek") p.seekTo(m.frame);
       if (m?.type === "v:cmd") {
@@ -151,6 +198,11 @@ export function VideoFrame() {
       }
     };
     const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        post({ type: "v:key", key: e.key, code: e.code, shift: e.shiftKey, meta: true, alt: e.altKey });
+        return;
+      }
       if (e.metaKey || e.ctrlKey) return;
       e.preventDefault();
       post({ type: "v:key", key: e.key, code: e.code, shift: e.shiftKey, meta: e.metaKey || e.ctrlKey, alt: e.altKey });
@@ -197,6 +249,7 @@ export function VideoFrame() {
     else player.current?.unmute();
   }, [opts.muted, loaded]);
 
+  const inputProps = React.useMemo(() => (doc ? { doc } : {}), [doc]);
   const lazy = React.useMemo(() => (loaded ? () => Promise.resolve({ default: loaded.component }) : null), [loaded]);
 
   if (!id) return null;
@@ -207,7 +260,8 @@ export function VideoFrame() {
   const scale = Math.min((size.w - PAD * 2) / entry.width, (size.h - PAD * 2) / entry.height);
   const w = entry.width * scale;
   const h = entry.height * scale;
-  const last = loaded.durationInFrames - 1;
+  const durationInFrames = entry.talk && liveDuration !== null ? liveDuration : loaded.durationInFrames;
+  const last = durationInFrames - 1;
   const inFrame = opts.inFrame !== null ? Math.min(opts.inFrame, last) : undefined;
   const outFrame = opts.outFrame !== null ? Math.min(opts.outFrame, last) : undefined;
 
@@ -217,12 +271,12 @@ export function VideoFrame() {
         <Player
           ref={player}
           lazyComponent={lazy}
-          durationInFrames={loaded.durationInFrames}
+          durationInFrames={durationInFrames}
           fps={entry.fps}
           compositionWidth={entry.width}
           compositionHeight={entry.height}
           style={{ width: w, height: h }}
-          inputProps={{}}
+          inputProps={inputProps}
           loop={opts.loop}
           inFrame={inFrame !== undefined && outFrame !== undefined && inFrame >= outFrame ? undefined : inFrame}
           outFrame={inFrame !== undefined && outFrame !== undefined && inFrame >= outFrame ? undefined : outFrame}

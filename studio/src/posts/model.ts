@@ -1,3 +1,6 @@
+import type { Adjust } from "@/toolkit/adjust";
+import type { EffectParams, StackItem } from "@/toolkit/effects";
+
 export type Style = Record<string, string | number>;
 
 export type Anchor = "top" | "center" | "bottom";
@@ -46,6 +49,7 @@ export type ImageLayer = LayerBase & {
   shadow?: boolean;
   choices?: string[];
   screen?: string;
+  adjust?: Adjust;
 };
 
 export type TextRun = { text: string; style?: Style };
@@ -64,7 +68,9 @@ export type TextLayer = LayerBase & {
   upper?: boolean;
 };
 
-export type PhoneLayer = LayerBase & { type: "phone"; screen: string; image?: string; frame?: "dark" | "none" };
+export type PhoneLayer = LayerBase & { type: "phone"; screen: string; image?: string; frame?: "dark" | "none"; clip?: string };
+
+export type ClipLayer = LayerBase & { type: "clip"; clip: string; fit?: "cover" | "contain"; position?: string; radius?: number; corners?: Corners };
 
 export type ChipVariant = "pill" | "date" | "person" | "stat" | "bubble" | "cta";
 
@@ -93,17 +99,19 @@ export type LogoLayer = LayerBase & { type: "logo"; variant: LogoVariant };
 
 export type SvgLayer = LayerBase & { type: "svg"; markup: string };
 
+export type EffectLayer = LayerBase & { type: "effect"; effect: string; params: EffectParams; stack?: StackItem[]; radius?: number; corners?: Corners; preset?: string };
+
 export type GroupLayer = LayerBase & { type: "group"; children: Layer[] };
 
 export type ScreenLayer = LayerBase & { type: "screen"; screen: string; photo: string };
 
-export type Layer = RectLayer | ImageLayer | TextLayer | PhoneLayer | ChipLayer | LogoLayer | SvgLayer | GroupLayer | ScreenLayer;
+export type Layer = RectLayer | ImageLayer | TextLayer | PhoneLayer | ClipLayer | ChipLayer | LogoLayer | SvgLayer | GroupLayer | ScreenLayer | EffectLayer;
 
 export type LayerType = Layer["type"];
 
 export type Frame = { id: string; name: string; background: string; layers: Layer[] };
 
-export type Kind = "post" | "sequence" | "cover";
+export type Kind = "post" | "sequence" | "cover" | "deck";
 
 export type Override = Partial<Pick<LayerBase, "x" | "y" | "w" | "h" | "rotate" | "hidden" | "scale">>;
 
@@ -141,6 +149,12 @@ export function walk(layers: Layer[], fn: (layer: Layer, depth: number) => void,
     fn(layer, depth);
     if (layer.type === "group") walk(layer.children, fn, depth + 1);
   }
+}
+
+export function usesClips(doc: PostDoc): boolean {
+  let found = false;
+  for (const frame of doc.frames) walk(frame.layers, (l) => void (found ||= l.type === "clip" || (l.type === "phone" && l.clip !== undefined)));
+  return found;
 }
 
 export function findLayer(layers: Layer[], id: string): Layer | undefined {

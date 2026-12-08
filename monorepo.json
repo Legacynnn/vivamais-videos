@@ -10,6 +10,7 @@
     "/packages/brand/",
     "/packages/tsconfig/",
     "/packages/sdk/src/",
+    "/packages/medical-record/",
     "/apps/mobile/src/",
     "/apps/mobile/assets/",
     "/apps/mobile/tailwind.config.js",

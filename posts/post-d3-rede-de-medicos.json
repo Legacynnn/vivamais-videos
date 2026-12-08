@@ -1,0 +1,322 @@
+{
+  "id": "post-d3-rede-de-medicos",
+  "name": "D3 · Rede de médicos",
+  "kind": "post",
+  "format": "feed",
+  "style": "Gráfico",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Institucional"
+  ],
+  "source": "ref:mwslzhsk-592869",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fedicos",
+      "name": "D3 · Rede de médicos",
+      "background": "{violet.600}",
+      "layers": [
+        {
+          "id": "d009",
+          "type": "svg",
+          "name": "Linhas",
+          "markup": "<svg viewBox=\"0 0 1080 1350\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"540\" y1=\"720\" x2=\"540\" y2=\"175\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"175\" y2=\"340\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"930\" y2=\"330\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"80\" y2=\"700\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"990\" y2=\"790\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"90\" y2=\"980\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"210\" y2=\"1190\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"540\" y2=\"1120\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"850\" y2=\"1170\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"720\" x2=\"1000\" y2=\"1060\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          },
+          "opacity": 0.22
+        },
+        {
+          "id": "d020",
+          "type": "svg",
+          "name": "Linhas · quadrado",
+          "markup": "<svg viewBox=\"0 0 1080 1080\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"540\" y1=\"575\" x2=\"542\" y2=\"125\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"300\" y2=\"238\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"802\" y2=\"228\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"80\" y2=\"548\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"990\" y2=\"640\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"90\" y2=\"812\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"332\" y2=\"968\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"552\" y2=\"920\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"757\" y2=\"955\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"540\" y1=\"575\" x2=\"857\" y2=\"880\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          },
+          "opacity": 0.22,
+          "hidden": true
+        },
+        {
+          "id": "d010",
+          "type": "image",
+          "name": "Retrato 1",
+          "src": "assets/posts/crops/medico-rosto-g1-1.jpg",
+          "x": 430,
+          "y": 65,
+          "w": 220,
+          "h": 220,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 110,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d011",
+          "type": "image",
+          "name": "Retrato 2",
+          "src": "assets/posts/crops/medico-rosto-g1-2.jpg",
+          "x": 90,
+          "y": 255,
+          "w": 170,
+          "h": 170,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 85,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d012",
+          "type": "image",
+          "name": "Retrato 3",
+          "src": "assets/posts/crops/medico-rosto-g2-2.jpg",
+          "x": 855,
+          "y": 255,
+          "w": 150,
+          "h": 150,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 75,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d013",
+          "type": "image",
+          "name": "Retrato 4",
+          "src": "assets/posts/crops/medico-rosto-g1-3.jpg",
+          "x": 30,
+          "y": 650,
+          "w": 100,
+          "h": 100,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 50,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d014",
+          "type": "image",
+          "name": "Retrato 5",
+          "src": "assets/posts/crops/medico-rosto-g1-4.jpg",
+          "x": 935,
+          "y": 735,
+          "w": 110,
+          "h": 110,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 55,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d015",
+          "type": "image",
+          "name": "Retrato 6",
+          "src": "assets/posts/crops/medico-rosto-g2-3.jpg",
+          "x": 52,
+          "y": 942,
+          "w": 76,
+          "h": 76,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 38,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d016",
+          "type": "image",
+          "name": "Retrato 7",
+          "src": "assets/posts/crops/medico-rosto-g1-5.jpg",
+          "x": 115,
+          "y": 1095,
+          "w": 190,
+          "h": 190,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 95,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d017",
+          "type": "image",
+          "name": "Retrato 8",
+          "src": "assets/posts/crops/medico-rosto-g2-1.jpg",
+          "x": 495,
+          "y": 1075,
+          "w": 90,
+          "h": 90,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 45,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d018",
+          "type": "image",
+          "name": "Retrato 9",
+          "src": "assets/posts/crops/medico-rosto-g1-6.jpg",
+          "x": 750,
+          "y": 1070,
+          "w": 200,
+          "h": 200,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 100,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d019",
+          "type": "image",
+          "name": "Retrato 10",
+          "src": "assets/posts/crops/medico-rosto-g2-6.jpg",
+          "x": 965,
+          "y": 1025,
+          "w": 70,
+          "h": 70,
+          "fit": "cover",
+          "anchor": "top",
+          "radius": 35,
+          "stroke": {
+            "color": "{white}",
+            "width": 6
+          }
+        },
+        {
+          "id": "d021",
+          "type": "chip",
+          "name": "Selo",
+          "variant": "pill",
+          "title": "VIVA MAIS PARA MÉDICOS",
+          "x": 360,
+          "y": 470,
+          "tone": "dark",
+          "anchor": "top"
+        },
+        {
+          "id": "d022",
+          "type": "text",
+          "name": "Título",
+          "x": 100,
+          "y": 560,
+          "text": "Uma rede de médicos\nque atende de\nonde estiver",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 88,
+          "tracking": -0.04,
+          "w": 880,
+          "align": "center",
+          "weight": 600,
+          "slot": "Título"
+        },
+        {
+          "id": "d023",
+          "type": "text",
+          "name": "Texto",
+          "x": 110,
+          "y": 850,
+          "text": "Consultas, plantão e receita digital no mesmo app.",
+          "font": "body",
+          "size": 34,
+          "color": "{white}/90",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": 0,
+          "w": 860,
+          "align": "center",
+          "runs": [
+            {
+              "text": "Consultas, "
+            },
+            {
+              "text": "plantão",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " e "
+            },
+            {
+              "text": "receita digital",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " no mesmo app."
+            }
+          ]
+        },
+        {
+          "id": "d024",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 440,
+          "y": 1262,
+          "h": 44,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:56:14.754Z",
+  "overrides": {
+    "square": {
+      "d009": {
+        "hidden": true
+      },
+      "d020": {
+        "hidden": false,
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 1080
+      }
+    }
+  }
+}

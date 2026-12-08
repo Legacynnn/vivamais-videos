@@ -1,0 +1,180 @@
+{
+  "id": "post-e2-cartaz-pronto-socorro",
+  "name": "E2 · Cartaz pronto-socorro",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto editorial",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Plantão"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "forro",
+      "name": "E2 · Cartaz pronto-socorro",
+      "background": "{tile}",
+      "layers": [
+        {
+          "id": "p1",
+          "type": "image",
+          "name": "Parede",
+          "src": "assets/posts/photos/parede-quadro-vazio.jpg",
+          "x": 0,
+          "y": -46,
+          "w": 1080,
+          "h": 1441,
+          "fit": "cover",
+          "slot": "Foto 1"
+        },
+        {
+          "id": "p2",
+          "type": "rect",
+          "name": "Cartaz",
+          "x": 176,
+          "y": 224,
+          "w": 739,
+          "h": 1062,
+          "background": "{violet.600}",
+          "blend": "multiply"
+        },
+        {
+          "id": "p3",
+          "type": "text",
+          "name": "Título",
+          "x": 226,
+          "y": 290,
+          "w": 670,
+          "text": "NÃO ADIANTA BATER META SE A EQUIPE PERDE A MANHÃ NA FILA DO PRONTO-SOCORRO.",
+          "runs": [
+            {
+              "text": "NÃO ADIANTA BATER META SE A EQUIPE PERDE A MANHÃ NA FILA DO "
+            },
+            {
+              "text": "PRONTO-SOCORRO.",
+              "style": {
+                "color": "{violet.200}"
+              }
+            }
+          ],
+          "font": "display",
+          "size": 98,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 96,
+          "tracking": -0.035,
+          "slot": "Título"
+        },
+        {
+          "id": "p4",
+          "type": "text",
+          "name": "Sub",
+          "x": 226,
+          "y": 1130,
+          "w": 640,
+          "text": "Plantão 24h com médico no celular.",
+          "font": "body",
+          "size": 28,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 34,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "p5",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 176,
+          "y": 96,
+          "h": 38,
+          "anchor": "top"
+        },
+        {
+          "id": "p6",
+          "type": "text",
+          "name": "Selo",
+          "x": 535,
+          "y": 104,
+          "w": 380,
+          "text": "Viva Mais para empresas",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}/70",
+          "align": "right",
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "source": "ref:mwtbjh76-276507",
+  "updatedAt": "2026-12-05T21:50:41.000Z",
+  "overrides": {
+    "story": {
+      "p1": {
+        "x": -179,
+        "y": 0,
+        "w": 1438,
+        "h": 1920
+      },
+      "p2": {
+        "x": 55,
+        "y": 360,
+        "w": 985,
+        "h": 1414
+      },
+      "p3": {
+        "x": 110,
+        "y": 440,
+        "w": 800
+      },
+      "p4": {
+        "x": 110,
+        "y": 1644,
+        "w": 875
+      },
+      "p5": {
+        "x": 55,
+        "y": 170
+      },
+      "p6": {
+        "x": 660,
+        "y": 178
+      }
+    },
+    "square": {
+      "p1": {
+        "x": 0,
+        "y": -80,
+        "w": 1080,
+        "h": 1441
+      },
+      "p2": {
+        "x": 176,
+        "y": 190,
+        "w": 739,
+        "h": 1061
+      },
+      "p3": {
+        "x": 226,
+        "y": 266
+      },
+      "p4": {
+        "x": 226,
+        "y": 960
+      },
+      "p5": {
+        "x": 176,
+        "y": 70
+      },
+      "p6": {
+        "x": 535,
+        "y": 78
+      }
+    }
+  }
+}

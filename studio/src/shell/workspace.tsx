@@ -16,7 +16,9 @@ export function Workspace({
   toolbar,
   onBackgroundPointerDown,
   leftPanel,
+  inset,
 }: {
+  inset?: [number, number];
   leftPanel?: React.ReactNode;
   onBackgroundPointerDown?: () => void;
   artboard: Artboard;
@@ -27,7 +29,7 @@ export function Workspace({
   toolbar?: React.ReactNode;
 }) {
   const container = React.useRef<HTMLDivElement>(null);
-  const { viewport, fit, step } = useViewport(container, artboard, fitMode, artboard.label);
+  const { viewport, fit, step } = useViewport(container, artboard, fitMode, artboard.label, inset);
   const { zoom, x, y } = viewport;
 
   return (

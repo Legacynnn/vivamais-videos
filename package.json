@@ -19,6 +19,7 @@
     "tv": "node tools/tv-bundle.mjs",
     "deck:export": "node presentations/tools/export.mjs",
     "deck:pptx": "node presentations/tools/export-pptx.mjs",
+    "deck:importar": "node studio/scripts/deck-import.mjs",
     "flyer:export": "node presentations/tools/flyer.mjs",
     "list": "node tools/list.mjs",
     "render": "node tools/render.mjs",
@@ -27,7 +28,8 @@
     "remotion": "pnpm --dir remotion dev",
     "remotion:render": "pnpm --dir remotion render",
     "video:comentarios": "node remotion/scripts/comments.mjs",
-    "video:capas": "node remotion/scripts/posters.mjs"
+    "video:capas": "node remotion/scripts/posters.mjs",
+    "talk:media": "node tools/talk-media.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^7.0.5",

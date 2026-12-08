@@ -1,0 +1,206 @@
+{
+  "id": "post-e11-viva-para-equipe",
+  "name": "E11 · Viva para a equipe",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto com UI",
+  "audience": "empresa",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "topics": [
+    "Empresas",
+    "Pergunte à Viva",
+    "Saúde"
+  ],
+  "source": "ref:mwslzhsn-adf755",
+  "frames": [
+    {
+      "id": "e11f",
+      "name": "E11 · Viva para a equipe",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "e11a",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/noite-busca.jpg",
+          "slot": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 860,
+          "fit": "cover",
+          "position": "50% 50%",
+          "anchor": "top"
+        },
+        {
+          "id": "e11b",
+          "type": "rect",
+          "name": "Véu lateral",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 860,
+          "background": "linear-gradient(90deg, {ink.950}/80 0%, {ink.950}/30 55%, {ink.950}/0 80%)",
+          "anchor": "top"
+        },
+        {
+          "id": "e11c",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 460,
+          "w": 1080,
+          "h": 400,
+          "background": "linear-gradient(180deg, {ink.950}/0 0%, {ink.950} 100%)",
+          "anchor": "top"
+        },
+        {
+          "id": "e11d",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 80,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "e11e",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "w": 520,
+          "text": "Sua equipe tem a\nquem perguntar\na qualquer hora?",
+          "runs": [
+            {
+              "text": "Sua equipe tem a\nquem perguntar\n"
+            },
+            {
+              "text": "a qualquer hora?",
+              "style": {
+                "color": "{violet.200}"
+              }
+            }
+          ],
+          "font": "display",
+          "size": 62,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 64,
+          "tracking": -0.04,
+          "slot": "Título"
+        },
+        {
+          "id": "e11g",
+          "type": "chip",
+          "name": "Pergunta 1",
+          "variant": "bubble",
+          "title": "Posso tomar esse\nremédio com café?",
+          "x": 70,
+          "y": 700,
+          "tone": "light",
+          "anchor": "top",
+          "scale": 1.1
+        },
+        {
+          "id": "e11h",
+          "type": "chip",
+          "name": "Pergunta 2",
+          "variant": "bubble",
+          "title": "Essa tosse já\nmerece médico?",
+          "x": 150,
+          "y": 840,
+          "tone": "light",
+          "anchor": "top",
+          "scale": 1.1
+        },
+        {
+          "id": "e11i",
+          "type": "chip",
+          "name": "Resposta",
+          "variant": "bubble",
+          "subtitle": "Viva",
+          "title": "Eu oriento. Se precisar,\nchamo o plantão.",
+          "x": 70,
+          "y": 985,
+          "tone": "violet",
+          "anchor": "top",
+          "scale": 1.1
+        },
+        {
+          "id": "e11j",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 1205,
+          "w": 480,
+          "text": "A Viva tira dúvidas da equipe e encaminha pro médico. Nunca diagnostica.",
+          "font": "body",
+          "size": 25,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 32,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "e11k",
+          "type": "phone",
+          "name": "Celular · Viva",
+          "screen": "ai-chat-duvida--answer",
+          "slot": "Tela",
+          "x": 690,
+          "y": 620,
+          "w": 340,
+          "anchor": "top",
+          "rotate": 4
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:59:01.185Z",
+  "overrides": {
+    "square": {
+      "e11a": {
+        "h": 1080
+      },
+      "e11b": {
+        "h": 1080
+      },
+      "e11c": {
+        "y": 700,
+        "h": 380
+      },
+      "e11d": {
+        "x": 80,
+        "y": 70
+      },
+      "e11e": {
+        "x": 80,
+        "y": 140
+      },
+      "e11g": {
+        "x": 70,
+        "y": 520
+      },
+      "e11h": {
+        "x": 150,
+        "y": 655
+      },
+      "e11i": {
+        "x": 70,
+        "y": 790
+      },
+      "e11j": {
+        "hidden": true
+      },
+      "e11k": {
+        "x": 690,
+        "y": 520
+      }
+    }
+  }
+}

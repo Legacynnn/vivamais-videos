@@ -4,7 +4,9 @@ import { cn } from "@/ui/lib/utils";
 import { FORMATS, FORMAT_BY_ID, frameSize } from "./formats";
 import { DOC_AUDIENCES, FALLBACK_STYLE, FORMAT_FILTERS, STYLES, TOPICS, audienceOfDoc, canJoin, formatGroup, groupByStyle, joinDocs, styleOf, type DocAudience, type FormatFilter } from "./catalog";
 import { PostsEditor } from "./editor";
-import { slugify, type PostDoc } from "./model";
+import { slugify, usesClips, type PostDoc } from "./model";
+import { ClipsProvider } from "./clips-context";
+import { useClips } from "../videos/api";
 import { blankFrames } from "./presets";
 import { FrameView } from "./render";
 import { usePosts } from "./store";
@@ -125,6 +127,11 @@ function PieceCard({ doc, index, picked, onClick }: { doc: PostDoc; index: numbe
             {doc.frames.length} telas
           </span>
         ) : null}
+        {usesClips(doc) ? (
+          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[color:color-mix(in_oklab,var(--background)_75%,transparent)] px-2 py-0.5 font-mono text-[10.5px] text-[color:color-mix(in_oklab,var(--foreground)_80%,transparent)] backdrop-blur">
+            vídeo
+          </span>
+        ) : null}
         {picked ? <span className="absolute top-2.5 left-2.5 size-2.5 rounded-full bg-[color:var(--accent)]" /> : null}
       </div>
       <div className="flex min-w-0 flex-col gap-0.5 px-1">
@@ -188,6 +195,7 @@ const matches = (d: PostDoc, q: string) => `${d.name} ${d.id} ${styleOf(d)} ${(d
 export function LibraryPage() {
   const store = usePosts();
   const { docs, put } = store;
+  const { clips } = useClips();
   const [openId, setOpenId] = React.useState(() => readPref("open", ""));
   const [aud, setAud] = React.useState(() => readPref("audience", "") as DocAudience | "");
   const [folder, setFolder] = React.useState(() => readPref("folder", ""));
@@ -204,7 +212,7 @@ export function LibraryPage() {
   }, [aud, folder]);
   React.useEffect(() => writePref("format", formatFilter), [formatFilter]);
 
-  const every = React.useMemo(() => docs ?? [], [docs]);
+  const every = React.useMemo(() => (docs ?? []).filter((d) => d.kind !== "deck"), [docs]);
   const open = every.find((d) => d.id === openId);
   const audLabel = DOC_AUDIENCES.find((a) => a.id === aud)?.label ?? "";
   const all = React.useMemo(() => (aud ? every.filter((d) => audienceOfDoc(d) === aud) : every), [every, aud]);
@@ -287,6 +295,7 @@ export function LibraryPage() {
   const grid = "grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-x-5 gap-y-8";
 
   return (
+    <ClipsProvider clips={clips} mode="poster">
     <div className="vm-lib absolute inset-0 overflow-y-auto">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-8 py-10 pr-10 pl-[264px]">
         <header className="flex flex-wrap items-end justify-between gap-4">
@@ -426,5 +435,6 @@ export function LibraryPage() {
         </div>
       ) : null}
     </div>
+    </ClipsProvider>
   );
 }

@@ -1,0 +1,170 @@
+{
+  "id": "post-d9-seus-pacientes",
+  "name": "D9 · Seus pacientes",
+  "kind": "post",
+  "format": "feed",
+  "style": "Mockup de celular",
+  "audience": "medico",
+  "topics": [
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "d9f",
+      "name": "D9 · Seus pacientes",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "d9r",
+          "type": "rect",
+          "name": "Metade violeta",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 680,
+          "background": "{violet.600}"
+        },
+        {
+          "id": "d9t",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 110,
+          "text": "Cada paciente\nnum lugar só.",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 88,
+          "tracking": -0.04,
+          "slot": "Título",
+          "w": 560,
+          "runs": [
+            {
+              "text": "Cada paciente\n"
+            },
+            {
+              "text": "num lugar só.",
+              "style": {
+                "color": "{violet.200}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d9s",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 340,
+          "text": "Resumo, consultas, saúde e documentos de cada um, sem abrir várias telas.",
+          "font": "body",
+          "size": 30,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 41,
+          "tracking": 0,
+          "w": 500,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "d9l",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 560,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "d9u",
+          "type": "text",
+          "name": "Título baixo",
+          "x": 80,
+          "y": 760,
+          "text": "Tudo à mão\nna consulta.",
+          "font": "display",
+          "size": 72,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "leading": 76,
+          "tracking": -0.04,
+          "w": 520
+        },
+        {
+          "id": "d9v",
+          "type": "text",
+          "name": "Texto baixo",
+          "x": 80,
+          "y": 930,
+          "text": "Próxima consulta, histórico e documentos a um toque.",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": 0,
+          "w": 460
+        },
+        {
+          "id": "d9c",
+          "type": "chip",
+          "name": "Cartão médica",
+          "variant": "person",
+          "title": "Médica Viva Mais",
+          "subtitle": "CRM conferido",
+          "badge": "assets/posts/photos/medica-perfil.jpg",
+          "x": 80,
+          "y": 1110,
+          "tone": "light",
+          "anchor": "top",
+          "dropShadow": {
+            "x": 0,
+            "y": 14,
+            "blur": 36,
+            "color": "{violet.950}/18"
+          }
+        },
+        {
+          "id": "d9p",
+          "type": "phone",
+          "name": "Celular · paciente",
+          "screen": "doctor-patient-detail--default",
+          "x": 650,
+          "y": 500,
+          "w": 360
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "square": {
+      "d9t": {
+        "x": 80
+      },
+      "d9s": {
+        "x": 80
+      },
+      "d9l": {
+        "x": 80
+      },
+      "d9u": {
+        "x": 80
+      },
+      "d9v": {
+        "x": 80
+      },
+      "d9c": {
+        "x": 80
+      }
+    },
+    "story": {}
+  },
+  "source": "ref:mwslzhsm-69c9d4",
+  "updatedAt": "2026-12-05T21:57:57.141Z"
+}

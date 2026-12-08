@@ -1,10 +1,13 @@
 import * as React from "react";
 import { fonts, logos, scales } from "@/brand";
-import type { ChipLayer, Frame, ImageLayer, Layer, PhoneLayer, ScreenLayer } from "./model";
+import type { ChipLayer, EffectLayer, Frame, ImageLayer, Layer, PhoneLayer, ScreenLayer } from "./model";
 import { assetUrl, isDesktopScreen, screenUrl } from "./library";
 import { cssColor, isPaint } from "./tokens";
+import { ClipVideo } from "./clips-context";
 import { PhotoScreen, photoHasScreen, quadBounds } from "./photo-screen";
 import { autoSized, frameLayout, legacyPlace, setMeasured, type Placement } from "./reflow";
+import { EffectView } from "@/toolkit/effect-view";
+import { AdjustOverlays, DuotoneDefs, adjustFilter, hasAdjust, useDuoId } from "@/toolkit/adjust";
 
 const INK = scales.ink["900"];
 const BODY = scales.ink["600"];
@@ -180,7 +183,9 @@ function Phone({ layer }: { layer: PhoneLayer }) {
         }}
       >
         <div className="size-full overflow-hidden rounded-[54px]" style={{ background: scales.ink["50"] }}>
-          {src ? (
+          {layer.clip !== undefined ? (
+            <ClipVideo id={layer.clip} className="size-full object-cover object-top" />
+          ) : src ? (
             <img src={src} alt="" draggable={false} className="size-full object-cover object-top" />
           ) : (
             <div className="flex size-full items-center justify-center p-10 text-center text-[22px]" style={{ color: BODY, fontFamily: TEXT }}>
@@ -273,7 +278,10 @@ function LayerContent({ layer }: { layer: Layer }) {
           />
         </>
       );
+    case "effect":
+      return <EffectLayerView layer={layer} />;
     case "image": {
+      if (hasAdjust(layer.adjust)) return <AdjustedImage layer={layer} />;
       const img = (
         <img
           src={(layer.screen && isDesktopScreen(layer.screen) ? screenUrl(layer.screen) : undefined) ?? assetUrl(layer.src)}
@@ -316,6 +324,14 @@ function LayerContent({ layer }: { layer: Layer }) {
       );
     case "phone":
       return <Phone layer={layer} />;
+    case "clip":
+      return (
+        <ClipVideo
+          id={layer.clip}
+          className="block size-full"
+          style={{ objectFit: layer.fit ?? "cover", objectPosition: layer.position ?? "50% 50%", borderRadius: cornerRadius(layer) }}
+        />
+      );
     case "chip":
       return <Chip layer={layer} />;
     case "logo":
@@ -333,6 +349,43 @@ function LayerContent({ layer }: { layer: Layer }) {
         </>
       );
   }
+}
+
+export const LiveEffects = React.createContext(false);
+
+function EffectLayerView({ layer }: { layer: EffectLayer }) {
+  const live = React.useContext(LiveEffects);
+  return <EffectView effect={layer.effect} params={layer.params} stack={layer.stack} radius={cornerRadius(layer)} animate={live && !!layer.params.live} />;
+}
+
+function AdjustedImage({ layer }: { layer: ImageLayer }) {
+  const duoId = useDuoId();
+  const adjust = layer.adjust!;
+  const radius = cornerRadius(layer);
+  const blur = layer.blur ? `blur(${layer.blur}px)` : "";
+  const filter = [adjustFilter(adjust, duoId), blur].filter(Boolean).join(" ") || undefined;
+  const img = (
+    <img
+      src={(layer.screen && isDesktopScreen(layer.screen) ? screenUrl(layer.screen) : undefined) ?? assetUrl(layer.src)}
+      alt=""
+      draggable={false}
+      className="block size-full"
+      style={{
+        objectFit: layer.fit ?? "cover",
+        objectPosition: layer.position ?? "50% 50%",
+        borderRadius: radius,
+        filter,
+        scale: layer.blur ? String(1 + (layer.blur * 4) / Math.max(200, Math.min(layer.w ?? 1080, layer.h ?? 1350))) : undefined,
+      }}
+    />
+  );
+  return (
+    <div className="relative size-full overflow-hidden" style={{ borderRadius: radius, boxShadow: layer.shadow ? "0 40px 80px -24px rgb(13 12 18 / 0.6)" : undefined }}>
+      {adjust.duotone ? <DuotoneDefs id={duoId} colors={adjust.duotone} /> : null}
+      {layer.screen && photoHasScreen(layer.src) ? <ScreenedImage layer={layer}>{img}</ScreenedImage> : img}
+      <AdjustOverlays adjust={adjust} radius={radius} />
+    </div>
+  );
 }
 
 function textPaint(color: string): React.CSSProperties {
@@ -400,7 +453,7 @@ function layerFilter(layer: Layer): React.CSSProperties {
   if (k && !k.hidden && k.width > 0) {
     out.outline = `${k.width}px solid ${cssColor(k.color)}`;
     out.outlineOffset = -k.width;
-    const r = layer.type === "rect" || layer.type === "image" ? cornerRadius(layer) : undefined;
+    const r = layer.type === "rect" || layer.type === "effect" || layer.type === "image" || layer.type === "clip" ? cornerRadius(layer) : undefined;
     if (r) out.borderRadius = r;
   }
   return out;
@@ -408,7 +461,7 @@ function layerFilter(layer: Layer): React.CSSProperties {
 
 function NestedLayer({ layer }: { layer: Layer }) {
   if (layer.hidden) return null;
-  const sized = layer.type === "image" || layer.type === "svg" || layer.type === "rect" || layer.type === "logo";
+  const sized = layer.type === "image" || layer.type === "clip" || layer.type === "svg" || layer.type === "rect" || layer.type === "effect" || layer.type === "logo";
   return (
     <div
       data-child={layer.id}

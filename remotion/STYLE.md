@@ -49,6 +49,31 @@ Formats: `9:16` 1080x1920 (phone k 1.3 at (540, 950); headline y 236; keep conte
 
 Scene length is `seriesLength(frames, T)`; transition windows for Studio markers come from `transitionWindows`.
 
+## Text treatments (`Kit · Textos`, `src/kit/motion/`)
+
+Import from `@/kit`. Each takes `from`/`to` frames and a `y`; headline rules above still apply (one on screen at a time).
+
+| Component | Use |
+| --- | --- |
+| `Headline`, `Caption` | default title with gradient accent word, one line |
+| `WordRise` | phrase that opens a step, word by word with blur |
+| `LineMask` | act or chapter opener, line rises from a mask |
+| `TwoLineTitle` | opening or closing only: context line plus gradient line and rule |
+| `Typewriter` | Super IA prompt in a white card with typed text |
+| `CountUp` | price counting up (illustrative values in the demo) |
+| `Pill` | eyebrow above a title, `soft` or `solid` |
+| `QuoteCard` | short patient or doctor quote with portrait from `public/people` |
+| `LowerThird` | doctor name, specialty and CRM in 16:9 |
+| `Checklist` | consultation deliverables ticked one by one |
+| `BigStat` | one big number with label, real data only |
+| `WordSwap` | one word of a fixed phrase swapped (specialties) |
+| `EndCard` | ad closing: lockup from `brand/logos`, gradient headline (allowed in closings), CTA; never on product films |
+| `CaptionWords` | spoken-word caption pill, active word violet |
+
+## More transitions (`Kit · Transições`)
+
+The four approved ones above are the only ones for shipped videos. `lensZoom`, `pressWarpDive`, `lightBurn`, `hotSlab` are in `TRANSITIONS` as experimental, tinted violet; `SceneSeries` takes `options` to pass `point`, `from`, `to`. `lightBurn` darkens the frame and conflicts with the no-dim rule, so test before use.
+
 ## Registering a video
 
 Add an `Entry` in `src/registry.ts` (not in the kit registry) and list scenes, transitions and headlines as `markers` (`cena`, `transicao`, `texto`).
@@ -56,3 +81,37 @@ Add an `Entry` in `src/registry.ts` (not in the kit registry) and list scenes, t
 ## Banned
 
 remocn `fog-rise`, `ui-callout`, `cta-collapse-mark` (broken vertical, hard-coded text); crossfading two different UIs; hard cuts; free 3x zooms; tilt; wobble; glow rings; dim overlays; icon tiles; green; weight 700 headlines; two-line headlines; invented UI; logo overlay on product films; `src/gen/site.cjs` / `site.css` in kit code (heavy global Tailwind).
+
+## Médico real (talk videos)
+
+A real doctor on camera, cut from raw takes, with the app beside him. Not code: one JSON doc per project in `remotion/talks/<id>.json`, edited in the Studio (Motion › Vídeos, folder `Médico real`). Composition `src/talk/Talk.tsx`; each cut of the doc is a registry entry `<doc>--<cut>`.
+
+- Media: originals stay outside git (`sources[].file`, e.g. `~/Downloads/IMG_1643.MOV`). `pnpm run talk:media <id>` makes the 4K 30 fps master (render) and 720p proxy (Studio) in `public/talks/<id>/` (gitignored), plus `talks/<id>/<src>.words.json` (whisper word timings) and `.peaks.json` (waveform), and regenerates `src/talk/docs.gen.ts`. Whisper times can be ~0.3 s off; set cut points by ear/waveform.
+- Clips play back to back; audio is always the doctor's take. One cut per format (user's pick): `9:16` and `16:9` have their own clip lists.
+- Layouts per clip: `full` (doctor), `split` (9:16: app top, doctor bottom; 16:9: doctor left, app right), `app` (app only, voice continues), `pip` (app full, doctor in a corner window). A layout change morphs the panels over 16 frames; split a clip at a word to change layout mid-sentence.
+- Cuts between takes: `auto` alternates a 1.14 punch-in so jump cuts read as intentional; `blur`, `zoom`, `whip` are short effects around the cut that never overlap audio.
+- App panel content = beats (`src/talk/beats.tsx`, `src/talk/app-beats/`): real app ports (prontuário Room, LiveSheet, Finish, Dossier…), driven by frames since the beat started. Consecutive clips with the same beat continue it; a new beat swaps old out (12 f) then new in (18 f). Never draw UI. Pace: calm, not rushed. Every beat event that matches a spoken word fires on that word via `c.cue('palavra', fallback)` (word timings of the run, 3 f lead); fixed frames only as fallback. Entrances ease out over ~16 f, no pop bounce on UI floats.
+- Captions: word by word from the take's transcript (`fixes` in the doc corrects whisper words; per-clip text override), white pill, active word violet; in 9:16 split they sit on the seam.
+
+## Componentes
+
+Studio folder `Kit · Componentes`, files in `src/kit/components/`, all from `@/kit`. Cards are white on the `tile`/`white`/`mesh` ground, radius 32, no border, violet only. Every piece takes `from` (frame it enters) so it sits in any scene. Prices and counts in demos are examples.
+
+| Component | Use |
+| --- | --- |
+| `UiCallout` | label with stem pointing at a detail of a real screen |
+| `BentoBuild` | feature grid assembling card by card (max 5, one can span 2) |
+| `CtaMark` | closing: chips gather into the Viva Mais symbol, then title and button |
+| `AgentRun` | Super IA steps running (spinner to check) with a result line each |
+| `TypeField` | text typed into a field, caret, button that arms and is pressed |
+| `ScreenTour` | phone stepping through real screens with step label and dots |
+| `Stage`, `Spotlight` | device rising onto a floor; solid outline around a whole area with caption |
+| `Toast` | notification dropping from the top (consulta confirmada, receita pronta) |
+| `ChatExchange` | user bubble, thinking dots, Super IA answer word by word |
+| `StatChip`, `Badge` | counting number card; trust badge |
+| `DoctorCard` | portrait, name, CRM, specialty, rating, next slot (`DOCTOR_RAFAEL`) |
+| `ChecklistCard` | progress bar and items ticking one by one |
+| `PlanCard` | plan name, big price, perks, button |
+| `DatePick` | day strip and time slots picked in sequence |
+
+Skipped: remocn `shader-mesh-gradient` (gradient ground breaks solid over gradient; use `Scene ground="mesh"`).

@@ -24,7 +24,7 @@ const manifestFiles = import.meta.glob("../../../screens/dist/manifest.json", { 
 const ASSETS = Object.fromEntries(Object.entries(assetFiles).map(([key, url]) => [key.replace("../../../", ""), url]));
 
 export function assetUrl(path: string): string {
-  return ASSETS[path] ?? (path.startsWith("assets/") ? `/repo-${path}` : path);
+  return ASSETS[path] ?? (path.startsWith("assets/") || path.startsWith("presentations/") ? `/repo-${path}` : path);
 }
 
 export type LibraryItem = { value: string; label: string; src: string; group?: string };

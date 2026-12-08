@@ -1,5 +1,8 @@
 import type { ComponentType } from 'react';
 import { KIT_ENTRIES } from './kit/registry';
+import { FLOW_ENTRIES } from './flows/entries';
+import { TALK_ENTRIES } from './talk/entries';
+import { BEAT_ENTRIES } from './talk/beat-entries';
 
 export type MarkerKind = 'cena' | 'transicao' | 'texto';
 
@@ -20,6 +23,11 @@ export type Entry = {
   height: number;
   description?: string;
   usage?: string;
+  talk?: { doc: string; cut: string };
+  tags?: string[];
+  audience?: 'paciente' | 'medico' | 'empresa';
+  group?: string;
+  source?: string;
   load: () => Promise<Loaded>;
 };
 
@@ -127,8 +135,10 @@ const VIDEOS: Entry[] = [
   },
 ];
 
-export const REGISTRY: Entry[] = [...VIDEOS, ...KIT_ENTRIES];
+export const REGISTRY: Entry[] = [...TALK_ENTRIES, ...VIDEOS, ...FLOW_ENTRIES, ...KIT_ENTRIES, ...BEAT_ENTRIES];
 
 export function findEntry(id: string): Entry | undefined {
   return REGISTRY.find((e) => e.id === id);
 }
+
+export { talkMeta, talkEntryId, TALK_FOLDER } from './talk/entries';

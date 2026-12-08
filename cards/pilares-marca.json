@@ -1,0 +1,52 @@
+{
+  "id": "pilares-marca",
+  "name": "Por que a Viva Mais",
+  "pattern": "pilares",
+  "theme": "escuro",
+  "eyebrow": "Viva Mais",
+  "title": "Saúde de verdade,\nno seu tempo.",
+  "subtitle": "",
+  "logo": true,
+  "audience": "paciente",
+  "cards": [
+    {
+      "id": "c1",
+      "title": "Plantão 24h\nao vivo",
+      "text": "Médico disponível de dia, de noite e no fim de semana.",
+      "visual": {
+        "kind": "effect",
+        "effect": "meshGradient",
+        "params": {
+          "frame": 3000
+        }
+      },
+      "eyebrow": "Agora"
+    },
+    {
+      "id": "c2",
+      "title": "Médicos com\nCRM e RQE",
+      "text": "Registro e especialidade conferidos, no perfil de cada um.",
+      "visual": {
+        "kind": "effect",
+        "effect": "grainGradient",
+        "params": {}
+      },
+      "eyebrow": "Confiança"
+    },
+    {
+      "id": "c3",
+      "title": "Receita digital\nassinada",
+      "text": "Receitas, atestados e pedidos chegam no app, assinados.",
+      "visual": {
+        "kind": "effect",
+        "effect": "dithering",
+        "params": {
+          "shape": "warp",
+          "size": 2
+        }
+      },
+      "eyebrow": "Na mão"
+    }
+  ],
+  "updatedAt": "2026-12-08T12:00:00.000Z"
+}

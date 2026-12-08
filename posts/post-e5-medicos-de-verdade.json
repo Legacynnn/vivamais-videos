@@ -1,0 +1,206 @@
+{
+  "id": "post-e5-medicos-de-verdade",
+  "name": "E5 · Médicos de verdade",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto editorial",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Médicos"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f5-",
+      "name": "E5 · Médicos de verdade",
+      "background": "{violet.900}",
+      "layers": [
+        {
+          "id": "p1",
+          "type": "image",
+          "name": "Foto",
+          "slot": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1440,
+          "src": "assets/posts/photos/colaboradora-videochamada-casa.jpg",
+          "fit": "cover"
+        },
+        {
+          "id": "p2",
+          "type": "rect",
+          "name": "Véu",
+          "x": 0,
+          "y": 0,
+          "fill": true,
+          "background": "{violet.900}/65"
+        },
+        {
+          "id": "p2b",
+          "type": "rect",
+          "name": "Topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 320,
+          "style": {
+            "backgroundImage": "linear-gradient(180deg, {violet.900} 0%, {violet.900}/0 100%)"
+          }
+        },
+        {
+          "id": "p3",
+          "type": "rect",
+          "name": "Canto",
+          "x": 500,
+          "y": 1000,
+          "w": 900,
+          "h": 900,
+          "radius": 450,
+          "background": "{violet.600}"
+        },
+        {
+          "id": "p4",
+          "type": "svg",
+          "name": "Arco",
+          "markup": "<svg viewBox=\"0 0 1000 1000\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"500\" cy=\"500\" r=\"498\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+          "x": 430,
+          "y": 930,
+          "w": 1040,
+          "h": 1040,
+          "style": {
+            "color": "{white}/35"
+          }
+        },
+        {
+          "id": "p5",
+          "type": "text",
+          "name": "Kicker",
+          "x": 80,
+          "y": 110,
+          "anchor": "top",
+          "text": "Qualificação\nde verdade.",
+          "font": "display",
+          "size": 60,
+          "color": "{violet.200}",
+          "leading": 64,
+          "tracking": -0.03,
+          "w": 700
+        },
+        {
+          "id": "p6",
+          "type": "text",
+          "name": "Título",
+          "slot": "Título",
+          "x": 80,
+          "y": 300,
+          "anchor": "top",
+          "text": "Sua equipe fala com médicos de registro conferido.",
+          "runs": [
+            {
+              "text": "Sua equipe fala com médicos de "
+            },
+            {
+              "text": "registro conferido.",
+              "style": {
+                "color": "{violet.200}"
+              }
+            }
+          ],
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "leading": 86,
+          "tracking": -0.045,
+          "w": 620
+        },
+        {
+          "id": "p7",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 700,
+          "anchor": "top",
+          "text": "Plantão 24h e consultas pelo celular, com médicos aprovados pela equipe Viva Mais.",
+          "runs": [
+            {
+              "text": "Plantão 24h",
+              "style": {
+                "fontWeight": 700,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " e consultas pelo celular, com médicos "
+            },
+            {
+              "text": "aprovados pela equipe Viva Mais.",
+              "style": {
+                "fontWeight": 700,
+                "color": "{white}"
+              }
+            }
+          ],
+          "font": "body",
+          "size": 32,
+          "color": "{white}/85",
+          "leading": 44,
+          "tracking": 0,
+          "w": 560
+        },
+        {
+          "id": "p8",
+          "type": "svg",
+          "name": "Selo circular",
+          "markup": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><defs><path id=\"vmstamp\" d=\"M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0\"/></defs><text font-family=\"DM Sans, sans-serif\" font-size=\"15\" font-weight=\"700\" letter-spacing=\"2.4\" fill=\"currentColor\"><textPath href=\"#vmstamp\">VIVA MAIS · PARA EMPRESAS · </textPath></text></svg>",
+          "x": 830,
+          "y": 90,
+          "w": 190,
+          "h": 190,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "p9",
+          "type": "logo",
+          "name": "Símbolo selo",
+          "variant": "symbolWhite",
+          "x": 898,
+          "y": 157,
+          "h": 56,
+          "anchor": "top"
+        },
+        {
+          "id": "p10",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 1210,
+          "h": 44,
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:52:13.765602Z",
+  "source": "ref:mwtbjgg1-19f7e8",
+  "overrides": {
+    "story": {
+      "p10": {
+        "y": 1800
+      }
+    },
+    "square": {
+      "p7": {
+        "y": 690
+      }
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "post-d11-seu-perfil",
+  "name": "D11 · Seu perfil",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto com UI",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Institucional"
+  ],
+  "source": "ref:mwsev6j6-b83e15",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "frfil",
+      "name": "D11 · Seu perfil",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "c001",
+          "type": "image",
+          "name": "Foto",
+          "slot": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 800,
+          "src": "assets/posts/photos/medica-retrato.jpg",
+          "fit": "cover",
+          "position": "50% 8%",
+          "anchor": "top"
+        },
+        {
+          "id": "c002",
+          "type": "rect",
+          "name": "Véu",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 800,
+          "background": "linear-gradient(180deg, {violet.950}/0 30%, {violet.950}/85 100%)",
+          "anchor": "top"
+        },
+        {
+          "id": "c003",
+          "type": "rect",
+          "name": "Painel",
+          "x": 0,
+          "y": 780,
+          "w": 1080,
+          "h": 570,
+          "background": "{violet.700}",
+          "anchor": "top",
+          "corners": [
+            48,
+            48,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "c004",
+          "type": "rect",
+          "name": "Vidro",
+          "x": 84,
+          "y": 106,
+          "w": 912,
+          "h": 634,
+          "radius": 28,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px rgb(255 255 255 / 0.5)"
+          },
+          "backdropBlur": 30,
+          "blurOutside": true,
+          "anchor": "top"
+        },
+        {
+          "id": "c005",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 140,
+          "y": 150,
+          "h": 52,
+          "anchor": "top"
+        },
+        {
+          "id": "c006",
+          "type": "text",
+          "name": "Título",
+          "x": 140,
+          "y": 560,
+          "text": "Seu perfil é a sua\nvitrine no app",
+          "font": "display",
+          "size": 68,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 74,
+          "tracking": -0.04,
+          "w": 820,
+          "weight": 600,
+          "slot": "Título"
+        },
+        {
+          "id": "c007",
+          "type": "phone",
+          "name": "Celular · perfil do médico",
+          "screen": "doctor-perfil--default",
+          "x": 670,
+          "y": 740,
+          "w": 260,
+          "anchor": "top"
+        },
+        {
+          "id": "d01",
+          "type": "rect",
+          "name": "Ponto",
+          "x": 100,
+          "y": 864,
+          "w": 16,
+          "h": 16,
+          "background": "{violet.300}",
+          "radius": 8,
+          "anchor": "top"
+        },
+        {
+          "id": "d02",
+          "type": "text",
+          "name": "Item · Especialidades",
+          "x": 136,
+          "y": 850,
+          "text": "Especialidades",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "w": 520,
+          "weight": 600
+        },
+        {
+          "id": "d11",
+          "type": "rect",
+          "name": "Ponto",
+          "x": 100,
+          "y": 948,
+          "w": 16,
+          "h": 16,
+          "background": "{violet.300}",
+          "radius": 8,
+          "anchor": "top"
+        },
+        {
+          "id": "d12",
+          "type": "text",
+          "name": "Item · Formação",
+          "x": 136,
+          "y": 934,
+          "text": "Formação",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "w": 520,
+          "weight": 600
+        },
+        {
+          "id": "d21",
+          "type": "rect",
+          "name": "Ponto",
+          "x": 100,
+          "y": 1032,
+          "w": 16,
+          "h": 16,
+          "background": "{violet.300}",
+          "radius": 8,
+          "anchor": "top"
+        },
+        {
+          "id": "d22",
+          "type": "text",
+          "name": "Item · Como o paciente te acha",
+          "x": 136,
+          "y": 1018,
+          "text": "Como o paciente te acha",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "w": 520,
+          "weight": 600
+        },
+        {
+          "id": "c008",
+          "type": "text",
+          "name": "Texto",
+          "x": 100,
+          "y": 1112,
+          "text": "A listagem vem com a aprovação da equipe.",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 38,
+          "tracking": 0,
+          "w": 480
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:57:18.000Z",
+  "overrides": {
+    "story": {
+      "c004": {
+        "y": 106,
+        "h": 880
+      }
+    },
+    "square": {
+      "c001": {
+        "h": 580
+      },
+      "c002": {
+        "h": 580
+      },
+      "c003": {
+        "y": 580,
+        "h": 500
+      },
+      "c004": {
+        "y": 60,
+        "h": 520
+      },
+      "c005": {
+        "y": 100
+      },
+      "c006": {
+        "y": 410
+      },
+      "c007": {
+        "y": 610,
+        "scale": 0.7
+      },
+      "c008": {
+        "y": 900
+      },
+      "d01": {
+        "y": 664
+      },
+      "d02": {
+        "y": 650
+      },
+      "d11": {
+        "y": 738
+      },
+      "d12": {
+        "y": 724
+      },
+      "d21": {
+        "y": 812
+      },
+      "d22": {
+        "y": 798
+      }
+    }
+  }
+}

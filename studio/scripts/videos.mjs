@@ -1,6 +1,6 @@
 import { execFileSync, spawn } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, extname, join, normalize, relative } from "node:path";
+import { basename, extname, join, normalize, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -9,6 +9,7 @@ const src = join(pkg, "src");
 const gen = join(src, "gen");
 const pub = join(pkg, "public");
 const out = join(pkg, "out");
+const previewsDir = join(pkg, "previews");
 const commentsDir = join(pkg, "comments");
 const jobScript = join(pkg, "scripts/render-job.mjs");
 const studioSrc = join(root, "studio/src/");
@@ -32,15 +33,18 @@ const MIME = {
   ".vtt": "text/vtt",
 };
 
+const PREVIEW_FILE = /^([\w.-]+)\.(mp4|jpg)$/;
+const SOURCE_EXT = new Set([".ts", ".tsx"]);
+
 const OUTPUT_EXT = new Set([".mp4", ".mov", ".webm", ".png", ".gif"]);
 
-function send(res, status, body) {
+export function send(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(body));
 }
 
-function readBody(req) {
+export function readBody(req) {
   return new Promise((resolve) => {
     let data = "";
     req.on("data", (c) => (data += c));
@@ -54,7 +58,7 @@ function readBody(req) {
   });
 }
 
-function streamFile(req, res, file) {
+export function streamFile(req, res, file) {
   const size = statSync(file).size;
   res.setHeader("Content-Type", MIME[extname(file).toLowerCase()] ?? "application/octet-stream");
   res.setHeader("Accept-Ranges", "bytes");
@@ -78,7 +82,7 @@ function inside(base, rel) {
   return file.startsWith(base) && existsSync(file) && statSync(file).isFile() ? file : null;
 }
 
-const safeId = (id) => (/^[\w.-]+$/.test(id ?? "") ? id : null);
+export const safeId = (id) => (/^[\w.-]+$/.test(id ?? "") ? id : null);
 
 let author = null;
 function gitAuthor() {
@@ -142,7 +146,7 @@ function posterOf(id) {
   return files.sort((x, y) => statSync(y).mtimeMs - statSync(x).mtimeMs)[0] ?? null;
 }
 
-const jobs = [];
+export const jobs = [];
 let running = null;
 
 function stamp() {
@@ -185,17 +189,17 @@ function pump() {
   });
 }
 
-const publicJob = ({ child, ...rest }) => rest;
+export const publicJob = ({ child, ...rest }) => rest;
 
-function enqueue(spec) {
+export function enqueue(spec) {
   const id = safeId(spec.id);
   if (!id) return null;
   const ext = spec.kind === "still" ? "png" : spec.codec === "prores" ? "mov" : spec.codec === "vp9" ? "webm" : "mp4";
   const range = spec.range ? `-f${spec.range[0]}-${spec.range[1]}` : spec.kind === "still" ? `-f${spec.frame}` : "";
   const name = `${id}-${spec.preset ?? "custom"}${range}-${stamp()}.${ext}`;
-  const output = join(out, id, spec.kind === "still" ? "stills" : "", name);
+  const output = spec.output ?? join(out, id, spec.kind === "still" ? "stills" : "", name);
   const job = {
-    jid: `j${Date.now().toString(36)}`,
+    jid: `j${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
     status: "fila",
     stage: "Na fila",
     progress: 0,
@@ -205,7 +209,7 @@ function enqueue(spec) {
     spec: { ...spec, id, output },
   };
   jobs.unshift(job);
-  if (jobs.length > 30) jobs.splice(30).forEach((j) => j.child?.kill("SIGINT"));
+  for (let i = jobs.length - 1; jobs.length > 30 && i >= 0; i--) if (jobs[i].status !== "fila" && jobs[i].status !== "rodando") jobs.splice(i, 1);
   pump();
   return job;
 }
@@ -231,6 +235,29 @@ function genToEsm(code, file) {
     `export default module.exports;`,
     list.length ? `export const { ${list.join(", ")} } = module.exports;` : "",
   ].join("\n");
+}
+
+function listPreviews() {
+  const rows = {};
+  if (!existsSync(previewsDir)) return rows;
+  for (const f of readdirSync(previewsDir)) {
+    const m = /^([\w.-]+)\.mp4$/.exec(f);
+    if (m && !f.endsWith(".tmp.mp4") && existsSync(join(previewsDir, `${m[1]}.jpg`))) rows[m[1]] = { mtime: Math.round(statSync(join(previewsDir, f)).mtimeMs) };
+  }
+  return rows;
+}
+
+const previewing = (id) => jobs.some((j) => j.spec.preview?.id === id && (j.status === "fila" || j.status === "rodando"));
+
+function enqueuePreview(id) {
+  if (previewing(id)) return null;
+  return enqueue({ id, kind: "video", preset: "preview", codec: "h264", crf: 18, output: join(out, "previews", `${id}.render.mp4`), preview: { id } });
+}
+
+function readSource(path) {
+  const file = normalize(join(root, String(path ?? "")));
+  if (!file.startsWith(src + sep) || !SOURCE_EXT.has(extname(file)) || !existsSync(file) || !statSync(file).isFile() || statSync(file).size > 400000) return null;
+  return readFileSync(file, "utf8");
 }
 
 export function videosApi() {
@@ -313,6 +340,27 @@ export function videosApi() {
           const file = id ? posterOf(id) : null;
           if (!file) return send(res, 404, { error: "sem capa" });
           return streamFile(req, res, file);
+        }
+
+        if (parts[0] === "previews") {
+          if (parts.length === 1 && req.method === "GET") return send(res, 200, listPreviews());
+          if (parts[1] === "media" && parts.length === 3 && req.method === "GET") {
+            const m = PREVIEW_FILE.exec(decodeURIComponent(parts[2]));
+            const file = m ? inside(previewsDir, `${m[1]}.${m[2]}`) : null;
+            if (!file) return send(res, 404, { error: "arquivo não encontrado" });
+            return streamFile(req, res, file);
+          }
+          if (parts[1] === "render" && parts.length === 2 && req.method === "POST") {
+            const body = await readBody(req);
+            const ids = [...new Set((Array.isArray(body.ids) ? body.ids : []).map(safeId).filter(Boolean))];
+            return send(res, 202, ids.map(enqueuePreview).filter(Boolean).map(publicJob));
+          }
+        }
+
+        if (parts[0] === "source" && req.method === "GET") {
+          const text = readSource(url.searchParams.get("path"));
+          if (text === null) return send(res, 404, { error: "arquivo não encontrado" });
+          return send(res, 200, { path: url.searchParams.get("path"), text });
         }
 
         if (parts[0] === "file" && req.method === "GET") {

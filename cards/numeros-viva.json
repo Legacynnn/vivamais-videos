@@ -1,0 +1,45 @@
+{
+  "id": "numeros-viva",
+  "name": "Viva Mais em números",
+  "pattern": "numeros",
+  "theme": "claro",
+  "eyebrow": "Em números",
+  "title": "Simples assim.",
+  "subtitle": "",
+  "logo": true,
+  "audience": "paciente",
+  "cards": [
+    {
+      "id": "c1",
+      "title": "Plantão ao vivo",
+      "text": "Todo dia, a qualquer hora.",
+      "visual": {
+        "kind": "number",
+        "value": "24h"
+      },
+      "eyebrow": ""
+    },
+    {
+      "id": "c2",
+      "title": "Sala de espera",
+      "text": "Você espera em casa e acompanha a fila no app.",
+      "visual": {
+        "kind": "number",
+        "value": "0"
+      },
+      "tone": "destaque",
+      "eyebrow": ""
+    },
+    {
+      "id": "c3",
+      "title": "App pra tudo",
+      "text": "Consulta, receita e histórico no mesmo lugar.",
+      "visual": {
+        "kind": "number",
+        "value": "1"
+      },
+      "eyebrow": ""
+    }
+  ],
+  "updatedAt": "2026-12-08T12:00:00.000Z"
+}

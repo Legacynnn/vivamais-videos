@@ -1,0 +1,21 @@
+{
+  "id": "flow-buscar-especialista",
+  "title": "Buscar especialista",
+  "entry": "flow-buscar-especialista",
+  "from": 0,
+  "to": 203,
+  "audience": "paciente",
+  "group": "Buscar e agendar",
+  "tags": [
+    "busca",
+    "especialidade",
+    "filtros",
+    "médicos"
+  ],
+  "createdAt": "2026-12-07T22:46:24.000Z",
+  "author": "Claude",
+  "rendered": {
+    "at": "2026-12-07T22:52:53.662Z",
+    "key": "flow-buscar-especialista:0:203"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "post-d10-resumo-do-plantao",
+  "name": "D10 · Resumo do plantão",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto com UI",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Plantão"
+  ],
+  "source": "ref:mwslzhso-ed60fe",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fntao",
+      "name": "D10 · Resumo do plantão",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "a001",
+          "type": "image",
+          "name": "Foto",
+          "slot": "Foto",
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "src": "assets/posts/photos/medico-plantao-notebook.jpg",
+          "fit": "cover",
+          "position": "50% 20%"
+        },
+        {
+          "id": "a002",
+          "type": "rect",
+          "name": "Véu",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "background": "linear-gradient(180deg, {violet.950}/75 0%, {violet.950}/92 100%)",
+          "anchor": "top",
+          "fill": true
+        },
+        {
+          "id": "a003",
+          "type": "rect",
+          "name": "Vidro",
+          "x": 84,
+          "y": 106,
+          "w": 912,
+          "h": 1226,
+          "radius": 28,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px rgb(255 255 255 / 0.5)"
+          },
+          "backdropBlur": 30,
+          "blurOutside": true,
+          "anchor": "top"
+        },
+        {
+          "id": "a004",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 140,
+          "y": 160,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "a005",
+          "type": "text",
+          "name": "Título",
+          "x": 140,
+          "y": 270,
+          "text": "Plantão encerrado.\nO resumo já chegou.",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 92,
+          "tracking": -0.04,
+          "w": 820,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Plantão encerrado.\n"
+            },
+            {
+              "text": "O resumo já chegou.",
+              "style": {
+                "backgroundColor": "{violet.200}",
+                "color": "{violet.950}",
+                "padding": "0 14px",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone",
+                "borderRadius": "10px"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "a006",
+          "type": "text",
+          "name": "Texto",
+          "x": 140,
+          "y": 500,
+          "text": "Duração, atendimentos e ganhos estimados do turno, sem anotar nada.",
+          "font": "body",
+          "size": 32,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 760
+        },
+        {
+          "id": "b01",
+          "type": "rect",
+          "name": "Faixa · Online",
+          "x": 140,
+          "y": 660,
+          "w": 430,
+          "h": 98,
+          "background": "{violet.200}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "b02",
+          "type": "text",
+          "name": "Rótulo · Online",
+          "x": 176,
+          "y": 688,
+          "text": "Online",
+          "font": "display",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "weight": 600
+        },
+        {
+          "id": "b11",
+          "type": "rect",
+          "name": "Faixa · Fila",
+          "x": 140,
+          "y": 772,
+          "w": 430,
+          "h": 98,
+          "background": "{violet.300}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "b12",
+          "type": "text",
+          "name": "Rótulo · Fila",
+          "x": 176,
+          "y": 800,
+          "text": "Fila",
+          "font": "display",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "weight": 600
+        },
+        {
+          "id": "b21",
+          "type": "rect",
+          "name": "Faixa · Atendimento",
+          "x": 140,
+          "y": 884,
+          "w": 430,
+          "h": 98,
+          "background": "{violet.500}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "b22",
+          "type": "text",
+          "name": "Rótulo · Atendimento",
+          "x": 176,
+          "y": 912,
+          "text": "Atendimento",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "weight": 600
+        },
+        {
+          "id": "b31",
+          "type": "rect",
+          "name": "Faixa · Resumo",
+          "x": 140,
+          "y": 996,
+          "w": 430,
+          "h": 98,
+          "background": "{violet.700}",
+          "anchor": "top",
+          "radius": 28
+        },
+        {
+          "id": "b32",
+          "type": "text",
+          "name": "Rótulo · Resumo",
+          "x": 176,
+          "y": 1024,
+          "text": "Resumo",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 43,
+          "tracking": -0.02,
+          "weight": 600
+        },
+        {
+          "id": "a007",
+          "type": "phone",
+          "name": "Celular · resumo do plantão",
+          "screen": "doctor-shift-summary--default",
+          "x": 640,
+          "y": 640,
+          "w": 300,
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:57:18.000Z",
+  "overrides": {
+    "square": {
+      "a007": {
+        "y": 540,
+        "scale": 0.75
+      }
+    }
+  }
+}

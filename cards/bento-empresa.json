@@ -1,0 +1,58 @@
+{
+  "id": "bento-empresa",
+  "name": "Painel da empresa",
+  "pattern": "bento",
+  "theme": "claro",
+  "eyebrow": "Para empresas",
+  "title": "A saúde da equipe\nnum painel só.",
+  "subtitle": "",
+  "logo": true,
+  "audience": "empresa",
+  "cards": [
+    {
+      "id": "c1",
+      "title": "Painel da empresa",
+      "text": "Vidas, créditos, planos e financeiro, tudo no mesmo lugar.",
+      "visual": {
+        "kind": "effect",
+        "effect": "meshGradient",
+        "params": {
+          "frame": 8000
+        }
+      },
+      "tone": "destaque",
+      "eyebrow": "Painel"
+    },
+    {
+      "id": "c2",
+      "title": "Vidas e créditos",
+      "text": "Inclua colaboradores e dependentes.",
+      "visual": {
+        "kind": "icon",
+        "icon": "UsersThree"
+      },
+      "eyebrow": "Gestão"
+    },
+    {
+      "id": "c3",
+      "title": "Pesquisas NR-1",
+      "text": "Riscos psicossociais medidos no painel.",
+      "visual": {
+        "kind": "icon",
+        "icon": "ChartLineUp"
+      },
+      "eyebrow": "NR-1"
+    },
+    {
+      "id": "c4",
+      "title": "Alertas do médico",
+      "text": "O médico avisa a empresa quando o caso pede.",
+      "visual": {
+        "kind": "icon",
+        "icon": "ShieldCheck"
+      },
+      "eyebrow": "Cuidado"
+    }
+  ],
+  "updatedAt": "2026-12-08T12:00:00.000Z"
+}

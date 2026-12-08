@@ -388,5 +388,62 @@
     "superia": {
       "label": "Abrir Super IA"
     }
-  }
+  },
+  "ai-chat-duvida--answer": {},
+  "plantao-hub--video": {
+    "entrar": {
+      "label": "Continuar com vídeo"
+    }
+  },
+  "plantao-anamnese--symptom": {
+    "dor": {
+      "label": "Dor de cabeça"
+    },
+    "next": {
+      "label": "Continuar"
+    }
+  },
+  "plantao-checkout--default": {
+    "pagar": {
+      "label": "Pagar*"
+    }
+  },
+  "plantao-queue--position-3": {},
+  "doctor-dashboard--default": {
+    "renovacoes": {
+      "label": "3 pedidos de renovação*"
+    },
+    "agenda": {
+      "label": "Ver agenda"
+    },
+    "plantao": {
+      "label": "Entrar no plantão"
+    }
+  },
+  "doctor-agenda--list": {
+    "helena": {
+      "label": "Consulta com Helena Souza às 01:05*"
+    }
+  },
+  "doctor-client-details--agendada": {},
+  "doctor-patients--default": {
+    "helena": {
+      "label": "Helena Souza, 37*"
+    }
+  },
+  "doctor-patient-detail--default": {},
+  "doctor-renewals--default": {},
+  "doctor-assistente--default": {
+    "nova": {
+      "label": "Nova conversa"
+    }
+  },
+  "doctor-ai-chat--empty": {},
+  "doctor-ai-chat--answer": {},
+  "doctor-shift--queue": {
+    "atender": {
+      "label": "Atender Helena"
+    }
+  },
+  "doctor-shift-patient--default": {}
 }

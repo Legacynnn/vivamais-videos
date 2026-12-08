@@ -1,0 +1,20 @@
+{
+  "id": "flow-medico-plantao",
+  "title": "Atender no plantão",
+  "entry": "flow-medico-plantao",
+  "from": 0,
+  "to": 115,
+  "audience": "medico",
+  "group": "Plantão",
+  "tags": [
+    "plantão",
+    "fila",
+    "atendimento"
+  ],
+  "createdAt": "2026-12-07T22:46:24.000Z",
+  "author": "Claude",
+  "rendered": {
+    "at": "2026-12-07T22:51:59.975Z",
+    "key": "flow-medico-plantao:0:115"
+  }
+}

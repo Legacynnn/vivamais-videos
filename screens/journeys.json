@@ -107,6 +107,58 @@
       "flows": [
         "doctor-faturamento"
       ]
+    },
+    {
+      "label": "Web · Cadastro",
+      "flows": [
+        "doctor-web-signup",
+        "doctor-web-credenciamento"
+      ]
+    },
+    {
+      "label": "Web · Início e agenda",
+      "flows": [
+        "doctor-web-home",
+        "doctor-web-agenda",
+        "doctor-web-availability",
+        "doctor-web-profile"
+      ]
+    },
+    {
+      "label": "Web · Pacientes",
+      "flows": [
+        "doctor-web-patients",
+        "doctor-web-patient",
+        "doctor-web-record"
+      ]
+    },
+    {
+      "label": "Web · Consulta",
+      "flows": [
+        "doctor-web-consultations",
+        "doctor-web-prepare",
+        "doctor-web-room",
+        "doctor-web-finalize",
+        "doctor-web-close"
+      ]
+    },
+    {
+      "label": "Web · Biblioteca",
+      "flows": [
+        "doctor-web-models",
+        "doctor-web-model",
+        "doctor-web-anamnese-models",
+        "doctor-web-anamnese-model",
+        "doctor-web-skills"
+      ]
+    },
+    {
+      "label": "Web · Plantão, IA e financeiro",
+      "flows": [
+        "doctor-web-oncall",
+        "doctor-web-ai",
+        "doctor-web-finance"
+      ]
     }
   ],
   "empresa": [

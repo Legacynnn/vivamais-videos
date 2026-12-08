@@ -5,11 +5,13 @@ import {
   Cards,
   DeviceMobile,
   FilmSlate,
+  MagicWand,
   BookmarksSimple,
   Palette,
   PresentationChart,
   Shapes,
   SquaresFour,
+  Stack,
 } from "@phosphor-icons/react";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle, TooltipProvider } from "@/ui";
 import { NavPanel, type NavGroup } from "@/shell/nav-panel";
@@ -17,10 +19,20 @@ import { MobileKitPage, WebKitPage } from "@/pages/kit";
 import { LibraryPage } from "@/posts/library-page";
 import { ReferencesPage } from "@/references/page";
 import { TokensPage } from "@/pages/tokens";
+import { KitPage } from "@/videos/kit";
 import { VideosPage } from "@/videos/page";
+import { ToolkitPage } from "@/toolkit/page";
+import { CardsPage } from "@/cards/page";
+import { DecksPage } from "@/decks/page";
 
 const GROUPS: NavGroup[] = [
-  { label: "Marca", items: [{ id: "showcase", label: "Showcase", icon: <Shapes /> }] },
+  {
+    label: "Marca",
+    items: [
+      { id: "showcase", label: "Showcase", icon: <Shapes /> },
+      { id: "toolkit", label: "Toolkit", icon: <MagicWand />, ready: true },
+    ],
+  },
   {
     label: "Design system",
     items: [
@@ -33,12 +45,18 @@ const GROUPS: NavGroup[] = [
     label: "Peças",
     items: [
       { id: "library", label: "Biblioteca", icon: <SquaresFour />, ready: true },
-      { id: "cards", label: "Brand cards", icon: <Cards /> },
-      { id: "deck", label: "Pitch deck", icon: <PresentationChart /> },
+      { id: "cards", label: "Brand cards", icon: <Cards />, ready: true },
+      { id: "deck", label: "Pitch deck", icon: <PresentationChart />, ready: true },
     ],
   },
   { label: "Inspiração", items: [{ id: "references", label: "Referências", icon: <BookmarksSimple />, ready: true }] },
-  { label: "Motion", items: [{ id: "videos", label: "Vídeos", icon: <FilmSlate />, ready: true }] },
+  {
+    label: "Motion",
+    items: [
+      { id: "videos", label: "Vídeos", icon: <FilmSlate />, ready: true },
+      { id: "kit", label: "Kit", icon: <Stack />, ready: true },
+    ],
+  },
 ];
 
 const PAGES: Record<string, () => React.JSX.Element> = {
@@ -48,6 +66,10 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   library: LibraryPage,
   references: ReferencesPage,
   videos: VideosPage,
+  kit: KitPage,
+  toolkit: ToolkitPage,
+  cards: CardsPage,
+  deck: DecksPage,
 };
 
 function readHash(): string {

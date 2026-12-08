@@ -97,7 +97,7 @@ function scaled(item: Item, s: number, ax: number, top: number, bandTop: number,
   const x = Math.round(ax + (l.x - ax) * s);
   if (s === 1) return { x, y, w: l.w, h: l.h, rotate: l.rotate, hidden: l.hidden };
   if (l.adapt === "keep") return { x: Math.round(ax + (l.x - ax) * s + (item.right - item.left) * (s - 1) * (ax <= item.left ? 0 : ax >= item.right ? 1 : 0.5)), y, w: l.w, h: l.h, rotate: l.rotate, hidden: l.hidden };
-  const full = (l.type === "rect" || l.type === "image") && item.left <= EDGE && item.right >= width - EDGE;
+  const full = (l.type === "rect" || l.type === "effect" || l.type === "image") && item.left <= EDGE && item.right >= width - EDGE;
   if (full) return { x: l.x, y, w: l.w, h: l.h === undefined ? undefined : Math.round(l.h * s), rotate: l.rotate, hidden: l.hidden };
   const css = l.type === "text" || l.type === "chip" || l.type === "group";
   if (css) return { x, y, w: l.w, h: l.h, rotate: l.rotate, hidden: l.hidden, scale: (l.scale ?? 1) * s };
@@ -202,7 +202,7 @@ export function layoutFrame(layers: Layer[], frame: Size, base: Size): Map<strin
   const gaps = bands.slice(1).map((b, i) => b.top - bands[i].bottom);
   const heights = bands.map((b) => b.bottom - b.top);
   const scales = bands.map(() => 1);
-  const panels = tail && grow ? tail.items.filter((i) => (i.layer.type === "rect" || i.layer.type === "image") && i.bottom >= base.height - EDGE && i.right - i.left >= frame.width * 0.8) : [];
+  const panels = tail && grow ? tail.items.filter((i) => (i.layer.type === "rect" || i.layer.type === "effect" || i.layer.type === "image") && i.bottom >= base.height - EDGE && i.right - i.left >= frame.width * 0.8) : [];
   const stretch = panels.length ? Math.max(0, (end - start - (heights.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0))) * 0.5) : 0;
   const room = end - start - stretch;
   const used = () => heights.reduce((s, h, i) => s + h * scales[i], 0) + gaps.reduce((s, g) => s + g, 0);

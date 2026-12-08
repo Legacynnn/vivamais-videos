@@ -1,0 +1,180 @@
+{
+  "id": "post-d5-cartaz-papelada",
+  "name": "D5 · Cartaz papelada",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto editorial",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Documentos e receita"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "flada",
+      "name": "D5 · Cartaz papelada",
+      "background": "{tile}",
+      "layers": [
+        {
+          "id": "p1",
+          "type": "image",
+          "name": "Parede",
+          "src": "assets/posts/photos/parede-quadro-vazio.jpg",
+          "x": 0,
+          "y": -46,
+          "w": 1080,
+          "h": 1441,
+          "fit": "cover",
+          "slot": "Foto 1"
+        },
+        {
+          "id": "p2",
+          "type": "rect",
+          "name": "Cartaz",
+          "x": 176,
+          "y": 224,
+          "w": 739,
+          "h": 1062,
+          "background": "{violet.900}",
+          "blend": "multiply"
+        },
+        {
+          "id": "p3",
+          "type": "text",
+          "name": "Título",
+          "x": 226,
+          "y": 300,
+          "w": 640,
+          "text": "VOCÊ ESTUDOU ANOS PRA CUIDAR DE GENTE. NÃO PRA PREENCHER PAPEL.",
+          "runs": [
+            {
+              "text": "VOCÊ ESTUDOU ANOS PRA CUIDAR DE GENTE. NÃO PRA PREENCHER "
+            },
+            {
+              "text": "PAPEL.",
+              "style": {
+                "color": "{violet.300}"
+              }
+            }
+          ],
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 86,
+          "tracking": -0.03,
+          "slot": "Título"
+        },
+        {
+          "id": "p4",
+          "type": "text",
+          "name": "Sub",
+          "x": 226,
+          "y": 1130,
+          "w": 640,
+          "text": "Receita, atestado e pedido de exame no app.",
+          "font": "body",
+          "size": 28,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 34,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "p5",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 176,
+          "y": 96,
+          "h": 38,
+          "anchor": "top"
+        },
+        {
+          "id": "p6",
+          "type": "text",
+          "name": "Selo",
+          "x": 535,
+          "y": 104,
+          "w": 380,
+          "text": "Viva Mais para médicos",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}/70",
+          "align": "right",
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "source": "ref:mwtbjh76-276507",
+  "updatedAt": "2026-12-05T21:50:41.000Z",
+  "overrides": {
+    "story": {
+      "p1": {
+        "x": -179,
+        "y": 0,
+        "w": 1438,
+        "h": 1920
+      },
+      "p2": {
+        "x": 55,
+        "y": 360,
+        "w": 985,
+        "h": 1414
+      },
+      "p3": {
+        "x": 110,
+        "y": 440,
+        "w": 800
+      },
+      "p4": {
+        "x": 110,
+        "y": 1644,
+        "w": 875
+      },
+      "p5": {
+        "x": 55,
+        "y": 170
+      },
+      "p6": {
+        "x": 660,
+        "y": 178
+      }
+    },
+    "square": {
+      "p1": {
+        "x": 0,
+        "y": -80,
+        "w": 1080,
+        "h": 1441
+      },
+      "p2": {
+        "x": 176,
+        "y": 190,
+        "w": 739,
+        "h": 1061
+      },
+      "p3": {
+        "x": 226,
+        "y": 266
+      },
+      "p4": {
+        "x": 226,
+        "y": 960
+      },
+      "p5": {
+        "x": 176,
+        "y": 70
+      },
+      "p6": {
+        "x": 535,
+        "y": 78
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "post-d2-plantao-quando-quiser",
+  "name": "D2 · Plantão quando quiser",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto com UI",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Plantão"
+  ],
+  "source": "ref:mwslzhsl-72265b",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fquiser",
+      "name": "D2 · Plantão quando quiser",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "d001",
+          "type": "svg",
+          "name": "Arcos",
+          "markup": "<svg viewBox=\"0 0 1080 1350\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><circle cx=\"-420\" cy=\"900\" r=\"560\"/><circle cx=\"1400\" cy=\"1500\" r=\"560\"/><circle cx=\"1420\" cy=\"470\" r=\"330\"/></svg>",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.400}"
+          }
+        },
+        {
+          "id": "d002",
+          "type": "text",
+          "name": "Título",
+          "x": 60,
+          "y": 130,
+          "text": "Você entra no plantão\nquando quiser",
+          "font": "display",
+          "size": 92,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 96,
+          "tracking": -0.035,
+          "w": 960,
+          "align": "center",
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Você entra no plantão\n"
+            },
+            {
+              "text": "quando quiser",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.600} 0%, {violet.500} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "d003",
+          "type": "rect",
+          "name": "Fio",
+          "x": 510,
+          "y": 356,
+          "w": 60,
+          "h": 6,
+          "background": "{violet.500}",
+          "anchor": "top",
+          "radius": 3
+        },
+        {
+          "id": "d004",
+          "type": "text",
+          "name": "Texto",
+          "x": 90,
+          "y": 396,
+          "text": "Fique online, receba pacientes da fila e atenda por vídeo ou chat.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": 0,
+          "w": 900,
+          "align": "center",
+          "runs": [
+            {
+              "text": "Fique online, receba pacientes da fila e "
+            },
+            {
+              "text": "atenda por vídeo ou chat.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{ink.900}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d005",
+          "type": "phone",
+          "name": "Celular · plantão em atendimento",
+          "screen": "doctor-shift--in-progress",
+          "x": 40,
+          "y": 640,
+          "w": 330,
+          "anchor": "bottom"
+        },
+        {
+          "id": "d006",
+          "type": "phone",
+          "name": "Celular · agenda",
+          "screen": "doctor-agenda--calendar",
+          "x": 710,
+          "y": 640,
+          "w": 330,
+          "anchor": "bottom"
+        },
+        {
+          "id": "d007",
+          "type": "image",
+          "name": "Foto · médico recortado",
+          "src": "assets/posts/photos/medico-retrato-recorte.webp",
+          "x": 170,
+          "y": 560,
+          "w": 740,
+          "h": 990,
+          "fit": "cover",
+          "anchor": "bottom",
+          "position": "50% 0%",
+          "style": {
+            "maskImage": "linear-gradient(180deg, {black} 0%, {black} 72%, transparent 92%)",
+            "WebkitMaskImage": "linear-gradient(180deg, {black} 0%, {black} 72%, transparent 92%)"
+          }
+        },
+        {
+          "id": "d008",
+          "type": "logo",
+          "name": "Selo",
+          "variant": "appIcon",
+          "x": 930,
+          "y": 1200,
+          "h": 90,
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:56:14.754Z",
+  "overrides": {
+    "story": {
+      "d001": {
+        "y": 100
+      },
+      "d004": {
+        "y": 560
+      }
+    },
+    "square": {
+      "d001": {
+        "y": 150
+      },
+      "d004": {
+        "y": 372
+      }
+    }
+  }
+}

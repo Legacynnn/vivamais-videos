@@ -1,0 +1,328 @@
+{
+  "id": "post-d1-historico-na-hora",
+  "name": "D1 · Histórico na hora",
+  "kind": "post",
+  "format": "feed",
+  "style": "Gráfico",
+  "audience": "medico",
+  "topics": [
+    "Médicos",
+    "Pergunte à Viva"
+  ],
+  "source": "ref:mwtbjil1-da8f51",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f1",
+      "name": "D1 · Histórico na hora",
+      "background": "radial-gradient(60% 40% at 85% 55%, {violet.600}/70 0%, transparent 70%), radial-gradient(70% 35% at 10% 8%, {violet.800}/80 0%, transparent 70%), linear-gradient(180deg, {violet.950} 0%, {ink.950} 100%)",
+      "layers": [
+        {
+          "id": "t1",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 90,
+          "w": 920,
+          "text": "Achar o histórico do paciente leva...",
+          "font": "display",
+          "size": 80,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 88,
+          "tracking": -0.045,
+          "align": "center",
+          "runs": [
+            {
+              "text": "Achar o "
+            },
+            {
+              "text": "histórico\ndo paciente ",
+              "style": {
+                "color": "{violet.300}"
+              }
+            },
+            {
+              "text": "leva..."
+            }
+          ],
+          "slot": "Título"
+        },
+        {
+          "id": "b1",
+          "type": "rect",
+          "name": "Barra · sem",
+          "x": 90,
+          "y": 400,
+          "w": 900,
+          "h": 92,
+          "anchor": "top",
+          "background": "{white}/8",
+          "radius": 28,
+          "stroke": {
+            "color": "{white}/25",
+            "width": 2
+          },
+          "backdropBlur": 16
+        },
+        {
+          "id": "b1t",
+          "type": "text",
+          "name": "Barra · sem texto",
+          "x": 130,
+          "y": 424,
+          "w": 820,
+          "text": "Sem assistente: abrir, rolar, procurar",
+          "font": "body",
+          "size": 34,
+          "color": "{white}/85",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Sem assistente:",
+              "style": {
+                "color": "{white}/70"
+              }
+            },
+            {
+              "text": " abrir, rolar, procurar",
+              "style": {
+                "color": "{white}",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "rect",
+          "name": "Barra · com",
+          "x": 90,
+          "y": 530,
+          "w": 900,
+          "h": 92,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 28,
+          "dropShadow": {
+            "x": 0,
+            "y": 10,
+            "blur": 50,
+            "color": "{violet.400}/80"
+          }
+        },
+        {
+          "id": "b2t",
+          "type": "text",
+          "name": "Barra · com texto",
+          "x": 130,
+          "y": 554,
+          "w": 720,
+          "text": "Com a Super Inteligência: é só perguntar",
+          "font": "display",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": -0.02,
+          "weight": 500,
+          "runs": [
+            {
+              "text": "Com a Super Inteligência:",
+              "style": {
+                "color": "{violet.100}",
+                "fontWeight": 400
+              }
+            },
+            {
+              "text": " é só perguntar",
+              "style": {
+                "color": "{white}",
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "id": "spk1",
+          "type": "svg",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"currentColor\"/></svg>",
+          "x": 930,
+          "y": 590,
+          "w": 56,
+          "h": 56,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "lg",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 90,
+          "y": 676,
+          "h": 54,
+          "anchor": "top"
+        },
+        {
+          "id": "of",
+          "type": "rect",
+          "name": "Oferta · caixa",
+          "x": 450,
+          "y": 662,
+          "w": 540,
+          "h": 100,
+          "anchor": "top",
+          "background": "{white}/6",
+          "radius": 24,
+          "stroke": {
+            "color": "{violet.300}/50",
+            "width": 2
+          }
+        },
+        {
+          "id": "oft",
+          "type": "text",
+          "name": "Oferta",
+          "x": 470,
+          "y": 676,
+          "w": 500,
+          "text": "A IA ajuda a achar e resumir.\nQuem decide é você.",
+          "font": "body",
+          "size": 27,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "align": "center",
+          "runs": [
+            {
+              "text": "A IA ajuda a achar e resumir.\n"
+            },
+            {
+              "text": "Quem decide é você.",
+              "style": {
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "type": "rect",
+          "name": "Cartão branco",
+          "x": 140,
+          "y": 820,
+          "w": 800,
+          "h": 700,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 64,
+          "dropShadow": {
+            "x": 0,
+            "y": -10,
+            "blur": 60,
+            "color": "{violet.500}/40"
+          }
+        },
+        {
+          "id": "ph",
+          "type": "phone",
+          "name": "Celular · resposta",
+          "slot": "Tela",
+          "x": 240,
+          "y": 850,
+          "w": 600,
+          "screen": "doctor-assistente--default",
+          "frame": "none",
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T21:51:14.585Z",
+  "overrides": {
+    "square": {
+      "t1": {
+        "y": 60
+      },
+      "b1": {
+        "y": 270
+      },
+      "b1t": {
+        "y": 294
+      },
+      "b2": {
+        "y": 400
+      },
+      "b2t": {
+        "y": 424
+      },
+      "spk1": {
+        "y": 460
+      },
+      "lg": {
+        "y": 540
+      },
+      "of": {
+        "y": 526
+      },
+      "oft": {
+        "y": 540
+      },
+      "card": {
+        "y": 650,
+        "h": 1000
+      },
+      "ph": {
+        "y": 680
+      }
+    },
+    "story": {
+      "t1": {
+        "y": 260
+      },
+      "b1": {
+        "y": 560
+      },
+      "b1t": {
+        "y": 584
+      },
+      "b2": {
+        "y": 690
+      },
+      "b2t": {
+        "y": 714
+      },
+      "spk1": {
+        "y": 750
+      },
+      "lg": {
+        "y": 850
+      },
+      "of": {
+        "y": 836
+      },
+      "oft": {
+        "y": 850
+      },
+      "card": {
+        "x": 140,
+        "y": 1060,
+        "h": 900
+      },
+      "ph": {
+        "x": 240,
+        "y": 1090
+      }
+    }
+  }
+}

@@ -8,6 +8,10 @@ const STEPS = [1, 2, 5, 10, 15, 30, 60, 90, 150, 300, 600, 900, 1800, 3600];
 const LABEL_W = 84;
 const ROW = 24;
 
+export type TrackCtx = { ppf: number; x: (f: number) => number; frameAt: (clientX: number) => number };
+
+export type Track = { key: string; label: React.ReactNode; height: number; render: (t: TrackCtx) => React.ReactNode };
+
 const ROWS: { kind: MarkerKind; label: string; tone: string }[] = [
   { kind: "cena", label: "Cenas", tone: "bg-[color:color-mix(in_oklab,var(--foreground)_10%,transparent)] text-[color:color-mix(in_oklab,var(--foreground)_80%,transparent)]" },
   { kind: "transicao", label: "Transições", tone: "bg-[color:color-mix(in_oklab,#a78bfa_38%,transparent)] text-white" },
@@ -27,6 +31,8 @@ export function Timeline({
   onSeek,
   onRange,
   onComment,
+  tracks,
+  legend,
 }: {
   duration: number;
   fps: number;
@@ -40,6 +46,8 @@ export function Timeline({
   onSeek: (frame: number) => void;
   onRange: (from: number, to: number) => void;
   onComment: (id: string) => void;
+  tracks?: Track[];
+  legend?: React.ReactNode;
 }) {
   const scroller = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(800);
@@ -139,8 +147,12 @@ export function Timeline({
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-7 shrink-0 items-center gap-3 px-3 font-mono text-[10.5px] text-[color:color-mix(in_oklab,var(--foreground)_50%,transparent)]">
-        <span>⌘ + rolar para zoom</span>
-        <span>duplo clique num bloco = in/out</span>
+        {legend ?? (
+          <>
+            <span>⌘ + rolar para zoom</span>
+            <span>duplo clique num bloco = in/out</span>
+          </>
+        )}
         <span className="ml-auto flex items-center gap-1.5">
           <button type="button" className="cursor-pointer px-1 hover:text-[color:var(--foreground)]" onClick={() => setZoom((z) => Math.max(1, z / 1.6))}>
             −
@@ -158,11 +170,17 @@ export function Timeline({
         <div className="relative" style={{ width: LABEL_W + total + 16, height: "100%" }}>
           <div className="sticky left-0 z-20 float-left h-full bg-[color:var(--background)]" style={{ width: LABEL_W }}>
             <div className="h-[26px]" />
-            {rows.map((r) => (
-              <div key={r.kind} className="flex items-center px-3 text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]" style={{ height: ROW + 4 }}>
-                {r.label}
-              </div>
-            ))}
+            {tracks
+              ? tracks.map((t) => (
+                  <div key={t.key} className="flex items-center px-3 text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]" style={{ height: t.height }}>
+                    {t.label}
+                  </div>
+                ))
+              : rows.map((r) => (
+                  <div key={r.kind} className="flex items-center px-3 text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]" style={{ height: ROW + 4 }}>
+                    {r.label}
+                  </div>
+                ))}
             <div className="flex items-center px-3 text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]" style={{ height: ROW + 4 }}>
               Comentários
             </div>
@@ -173,7 +191,13 @@ export function Timeline({
               {ruler}
             </div>
 
-            {rows.map((r) => (
+            {tracks?.map((t) => (
+              <div key={t.key} className="relative" style={{ height: t.height }} {...scrub}>
+                {t.render({ ppf, x, frameAt })}
+              </div>
+            ))}
+
+            {(tracks ? [] : rows).map((r) => (
               <div key={r.kind} className="relative" style={{ height: ROW + 4 }} {...scrub}>
                 {markers
                   .filter((m) => m.kind === r.kind)

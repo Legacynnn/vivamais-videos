@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -29,10 +29,24 @@ const serveUrl = await bundle({
   }),
   onProgress: (p) => report({ stage: "Empacotando", progress: p / 100 }),
 });
+process.once("exit", () => rmSync(serveUrl, { recursive: true, force: true }));
 
 const composition = await selectComposition({ serveUrl, id: spec.id, inputProps: {} });
 mkdirSync(dirname(spec.output), { recursive: true });
 const chromiumOptions = { gl: "angle" };
+
+function previewScale(width, height) {
+  const base = Math.min(1, 960 / Math.max(width, height));
+  for (let k = 0; k < 300; k++) {
+    const s = base - k * 0.002;
+    const w = width * s;
+    const h = height * s;
+    if (Math.abs(w - Math.round(w)) < 1e-6 && Math.abs(h - Math.round(h)) < 1e-6 && Math.round(w) % 2 === 0 && Math.round(h) % 2 === 0) return s;
+  }
+  return base;
+}
+
+const renderScale = spec.preview ? previewScale(composition.width, composition.height) : (spec.scale ?? 1);
 
 if (spec.kind === "still") {
   report({ stage: "Renderizando frame", progress: 0.5 });
@@ -46,7 +60,8 @@ if (spec.kind === "still") {
     chromiumOptions,
   });
 } else {
-  const [from, to] = spec.range ?? [0, composition.durationInFrames - 1];
+  const last = composition.durationInFrames - 1;
+  const [from, to] = spec.range ? [Math.min(Math.max(0, spec.range[0]), last), Math.min(Math.max(0, spec.range[1]), last)] : [0, last];
   const total = to - from + 1;
   const { cancel: cancelFn, cancelSignal } = makeCancelSignal();
   cancel = cancelFn;
@@ -56,8 +71,9 @@ if (spec.kind === "still") {
     codec: spec.codec ?? "h264",
     outputLocation: spec.output,
     inputProps: {},
-    scale: spec.scale ?? 1,
+    scale: renderScale,
     frameRange: spec.range ? [from, to] : null,
+    ...(spec.clip || spec.preview ? { muted: true } : {}),
     imageFormat: spec.codec === "prores" ? "png" : "jpeg",
     jpegQuality: spec.jpegQuality ?? 90,
     ...(spec.codec === "prores" ? { proResProfile: spec.proResProfile ?? "hq" } : { crf: spec.crf }),
@@ -72,6 +88,40 @@ if (spec.kind === "still") {
         progress,
       }),
   });
+}
+
+if (spec.clip) {
+  report({ stage: "Codificando clipe", progress: 1 });
+  const root = join(pkg, "..");
+  const mp4 = join(root, "assets/clips", `${spec.clip.id}.mp4`);
+  const poster = join(root, "assets/clips", `${spec.clip.id}.jpg`);
+  mkdirSync(dirname(mp4), { recursive: true });
+  const scale = "scale='if(gt(iw,ih),min(1920,trunc(iw/2)*2),-2)':'if(gt(iw,ih),-2,min(1920,trunc(ih/2)*2))'";
+  const tmp = `${mp4}.tmp.mp4`;
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", spec.output, "-an", "-vf", scale, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", tmp], { stdio: "inherit" });
+  renameSync(tmp, mp4);
+  const middle = (((spec.range?.[1] ?? 0) - (spec.range?.[0] ?? 0) + 1) / 2 / composition.fps).toFixed(3);
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", middle, "-i", mp4, "-frames:v", "1", "-q:v", "3", poster], { stdio: "inherit" });
+  rmSync(spec.output, { force: true });
+  const docFile = join(root, "remotion/clips", `${spec.clip.id}.json`);
+  if (existsSync(docFile)) {
+    const doc = JSON.parse(readFileSync(docFile, "utf8"));
+    writeFileSync(docFile, `${JSON.stringify({ ...doc, rendered: { at: new Date().toISOString(), key: spec.clip.key } }, null, 2)}\n`);
+  }
+}
+
+if (spec.preview) {
+  report({ stage: "Codificando preview", progress: 1 });
+  const dir = join(pkg, "previews");
+  const mp4 = join(dir, `${spec.preview.id}.mp4`);
+  const poster = join(dir, `${spec.preview.id}.jpg`);
+  mkdirSync(dir, { recursive: true });
+  const tmp = `${mp4}.tmp.mp4`;
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", spec.output, "-an", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "28", "-preset", "slow", "-movflags", "+faststart", tmp], { stdio: "inherit" });
+  renameSync(tmp, mp4);
+  const middle = (composition.durationInFrames / 2 / composition.fps).toFixed(3);
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", middle, "-i", mp4, "-frames:v", "1", "-q:v", "4", poster], { stdio: "inherit" });
+  rmSync(spec.output, { force: true });
 }
 
 console.log(`@@done ${JSON.stringify({ stage: "Pronto", progress: 1 })}`);

@@ -7,8 +7,13 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import { postsApi } from "./scripts/posts.mjs";
 import { referencesApi } from "./scripts/references.mjs";
+import { clipsApi } from "./scripts/clips.mjs";
+import { talksApi } from "./scripts/talks.mjs";
 import { teamApi } from "./scripts/team.mjs";
 import { videosApi } from "./scripts/videos.mjs";
+import { effectsApi } from "./scripts/effects.mjs";
+import { cardsApi } from "./scripts/cards.mjs";
+import { decksApi } from "./scripts/decks.mjs";
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const monorepo = here("../.monorepo/packages");
@@ -41,10 +46,12 @@ function screenAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [videosApi(), react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi()],
+  plugins: [videosApi(), react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi(), talksApi(), clipsApi(), effectsApi(), cardsApi(), decksApi()],
   resolve: {
     alias: [
       { find: "@vm-remotion/registry", replacement: here("../remotion/src/registry.ts") },
+      { find: "@vm-remotion/beats", replacement: here("../remotion/src/talk/beat-list.ts") },
+      { find: "@vm-talk/", replacement: `${here("../remotion/src/talk")}/` },
       { find: "@/", replacement: `${here("./src")}/` },
       { find: "@brand/", replacement: `${here("../brand")}/` },
       { find: "@monorepo/", replacement: `${monorepo}/` },
@@ -61,9 +68,9 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      input: { main: here("./index.html"), frame: here("./frame.html"), render: here("./render.html"), video: here("./video.html") },
+      input: { main: here("./index.html"), frame: here("./frame.html"), render: here("./render.html"), video: here("./video.html"), cards: here("./cards.html"), effects: here("./effects.html") },
     },
   },
-  optimizeDeps: { entries: ["index.html", "frame.html", "render.html", "video.html"] },
+  optimizeDeps: { entries: ["index.html", "frame.html", "render.html", "video.html", "cards.html", "effects.html"] },
   server: { port: 4610, fs: { allow: [here("..")] } },
 });

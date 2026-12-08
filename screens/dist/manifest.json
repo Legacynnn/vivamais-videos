@@ -845,5 +845,311 @@
     ],
     "sources": 73,
     "changed": true
+  },
+  "doctor-web-home": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Início do médico (web)",
+    "route": "doctor/home/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 3830,
+    "changed": false
+  },
+  "doctor-web-prepare": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Pré-consulta (web)",
+    "route": "doctor/consultations/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 3961,
+    "changed": false
+  },
+  "doctor-web-patients": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Pacientes (web)",
+    "route": "doctor/patients",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "lista",
+      "novo-paciente"
+    ],
+    "sources": 203,
+    "changed": false
+  },
+  "doctor-web-agenda": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Agenda do médico (web)",
+    "route": "doctor/agenda",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "semana",
+      "dia"
+    ],
+    "sources": 214,
+    "changed": false
+  },
+  "doctor-web-consultations": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Consultas encerradas (web)",
+    "route": "doctor/consultations",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 203,
+    "changed": false
+  },
+  "doctor-web-finance": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Financeiro do médico (web)",
+    "route": "doctor/home/[id]?tab=financeiro",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "remuneracoes",
+      "transferencias"
+    ],
+    "sources": 3830,
+    "changed": false
+  },
+  "doctor-web-models": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Biblioteca: modelos de prontuário (web)",
+    "route": "doctor/library",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 208,
+    "changed": false
+  },
+  "doctor-web-oncall": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Plantão do médico (web)",
+    "route": "doctor/home/[id]?tab=oncall",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "lobby",
+      "fila",
+      "em-atendimento"
+    ],
+    "sources": 199,
+    "changed": false
+  },
+  "doctor-web-model": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Biblioteca: editor de modelo (web)",
+    "route": "doctor/library/models/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 3853,
+    "changed": false
+  },
+  "doctor-web-anamnese-models": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Biblioteca: anamneses (web)",
+    "route": "doctor/library/anamnese",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 216,
+    "changed": false
+  },
+  "doctor-web-anamnese-model": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Biblioteca: editor de anamnese (web)",
+    "route": "doctor/library/anamnese/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 223,
+    "changed": false
+  },
+  "doctor-web-skills": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Biblioteca: skills de IA (web)",
+    "route": "doctor/library/skills",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 204,
+    "changed": false
+  },
+  "doctor-web-availability": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Horários de atendimento (web)",
+    "route": "doctor/agenda",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 214,
+    "changed": false
+  },
+  "doctor-web-close": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Pós-consulta (web)",
+    "route": "doctor/consultations/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "resumo",
+      "documentos"
+    ],
+    "sources": 3961,
+    "changed": false
+  },
+  "doctor-web-patient": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Paciente: prontuário e histórico (web)",
+    "route": "doctor/patients/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "resumo",
+      "historico",
+      "documentos"
+    ],
+    "sources": 239,
+    "changed": false
+  },
+  "doctor-web-ai": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Super Inteligência (web)",
+    "route": "doctor/ai",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "vazio",
+      "conversa"
+    ],
+    "sources": 3760,
+    "changed": false
+  },
+  "doctor-web-profile": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Meu perfil (web)",
+    "route": "doctor/profile",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default",
+      "dados"
+    ],
+    "sources": 3736,
+    "changed": false
+  },
+  "doctor-web-credenciamento": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Credenciamento do médico (web)",
+    "route": "doctor/credentialing",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "boas-vindas",
+      "inicio",
+      "em-andamento",
+      "em-analise",
+      "aprovado",
+      "registro-profissional",
+      "certificado-digital"
+    ],
+    "sources": 3720,
+    "changed": false
+  },
+  "doctor-web-record": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Prontuário sem consulta (web)",
+    "route": "doctor/records/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "evolucao",
+      "receita-exames"
+    ],
+    "sources": 3921,
+    "changed": false
+  },
+  "doctor-web-signup": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Cadastro do médico (web)",
+    "route": "signup/doctor",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "dados",
+      "senha"
+    ],
+    "sources": 70,
+    "changed": false
+  },
+  "doctor-web-room": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Sala da consulta (web)",
+    "route": "doctor/consultations/[id]/room",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "prontuario",
+      "ia"
+    ],
+    "sources": 4034,
+    "changed": false
+  },
+  "doctor-web-finalize": {
+    "audience": "medico",
+    "device": "desktop",
+    "title": "Finalizar consulta (web)",
+    "route": "doctor/consultations/[id]/room",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "revisar",
+      "revisao-ia"
+    ],
+    "sources": 4034,
+    "changed": false
   }
 }

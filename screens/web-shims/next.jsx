@@ -54,7 +54,7 @@ module.exports = {
     permanentRedirect: redirect,
     notFound: noop,
   }),
-  link: withFallback({ default: Link }),
+  link: withFallback({ default: Link, useLinkStatus: () => ({ pending: false }) }),
   image: withFallback({ default: Image }),
   dynamic: withFallback({ default: dynamic }),
   script: withFallback({ default: () => null }),

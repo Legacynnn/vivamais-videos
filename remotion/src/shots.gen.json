@@ -918,5 +918,226 @@
       "h": 94,
       "radius": 12
     }
+  },
+  "ai-chat-duvida--answer": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "plantao-hub--video": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "entrar": {
+      "x": 16,
+      "y": 616,
+      "w": 370,
+      "h": 48,
+      "radius": 9999
+    }
+  },
+  "plantao-anamnese--symptom": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "dor": {
+      "x": 32,
+      "y": 443,
+      "w": 120.546875,
+      "h": 40,
+      "radius": 999
+    },
+    "next": {
+      "x": 20,
+      "y": 792,
+      "w": 362,
+      "h": 48,
+      "radius": 9999
+    }
+  },
+  "plantao-checkout--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "pagar": {
+      "x": 20,
+      "y": 792,
+      "w": 362,
+      "h": 48,
+      "radius": 9999
+    }
+  },
+  "plantao-queue--position-3": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "doctor-dashboard--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "renovacoes": {
+      "x": 16,
+      "y": 461,
+      "w": 370,
+      "h": 60,
+      "radius": 20
+    },
+    "agenda": {
+      "x": 297.09375,
+      "y": 545,
+      "w": 68.90625,
+      "h": 24,
+      "radius": 0
+    },
+    "plantao": {
+      "x": 24,
+      "y": 363,
+      "w": 76,
+      "h": 78,
+      "radius": 12
+    }
+  },
+  "doctor-agenda--list": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "helena": {
+      "x": 16,
+      "y": 189,
+      "w": 370,
+      "h": 68,
+      "radius": 16
+    }
+  },
+  "doctor-client-details--agendada": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "doctor-patients--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "helena": {
+      "x": 24,
+      "y": 269,
+      "w": 354,
+      "h": 144,
+      "radius": 0
+    }
+  },
+  "doctor-patient-detail--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "doctor-renewals--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "doctor-assistente--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "nova": {
+      "x": 16,
+      "y": 734,
+      "w": 370,
+      "h": 48,
+      "radius": 9999
+    }
+  },
+  "doctor-ai-chat--empty": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "doctor-ai-chat--answer": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
+  },
+  "doctor-shift--queue": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "atender": {
+      "x": 16,
+      "y": 792,
+      "w": 370,
+      "h": 48,
+      "radius": 9999
+    }
+  },
+  "doctor-shift-patient--default": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    }
   }
 }

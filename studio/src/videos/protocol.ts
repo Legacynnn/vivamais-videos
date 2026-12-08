@@ -1,3 +1,5 @@
+import type { TalkDoc } from "@vm-talk/schema";
+
 export type MarkerKind = "cena" | "transicao" | "texto";
 
 export type Marker = { frame: number; to?: number; label: string; kind: MarkerKind };
@@ -11,7 +13,16 @@ export type CatalogEntry = {
   height: number;
   description?: string;
   usage?: string;
+  talk?: { doc: string; cut: string };
+  tags?: string[];
+  audience?: "paciente" | "medico" | "empresa";
+  group?: string;
+  source?: string;
 };
+
+export type BeatOpt = { key: string; label: string; kind: "text" | "screen" | "select"; options?: string[] };
+
+export type BeatInfo = { id: string; label: string; hint: string; group: string; opts?: BeatOpt[] };
 
 export type Meta = { id: string; durationInFrames: number; fps: number; width: number; height: number; markers: Marker[] };
 
@@ -33,11 +44,13 @@ export type Options = {
 export type ToFrame =
   | { type: "v:cmd"; cmd: "play" | "pause" | "toggle" }
   | { type: "v:seek"; frame: number }
-  | { type: "v:opts"; opts: Options };
+  | { type: "v:opts"; opts: Options }
+  | { type: "v:doc"; doc: TalkDoc };
 
 export type FromFrame =
   | { type: "v:catalog"; entries: CatalogEntry[] }
   | { type: "v:meta"; meta: Meta }
+  | { type: "v:beats"; beats: BeatInfo[] }
   | { type: "v:frame"; frame: number }
   | { type: "v:playing"; playing: boolean }
   | { type: "v:error"; message: string }

@@ -1,0 +1,20 @@
+{
+  "id": "flow-medico-pacientes",
+  "title": "Ficha do paciente",
+  "entry": "flow-medico-pacientes",
+  "from": 0,
+  "to": 115,
+  "audience": "medico",
+  "group": "Pacientes",
+  "tags": [
+    "pacientes",
+    "ficha",
+    "histórico"
+  ],
+  "createdAt": "2026-12-07T22:46:24.000Z",
+  "author": "Claude",
+  "rendered": {
+    "at": "2026-12-07T22:49:23.903Z",
+    "key": "flow-medico-pacientes:0:115"
+  }
+}

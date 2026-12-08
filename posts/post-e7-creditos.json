@@ -1,0 +1,155 @@
+{
+  "id": "post-e7-creditos",
+  "name": "E7 · Créditos da empresa",
+  "kind": "post",
+  "format": "feed",
+  "style": "Conteúdo",
+  "audience": "empresa",
+  "topics": [
+    "Empresas"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f00a",
+      "name": "E7 · Créditos da empresa",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "r001",
+          "type": "rect",
+          "anchor": "top",
+          "name": "Moldura",
+          "x": 80,
+          "y": 90,
+          "w": 920,
+          "h": 1080,
+          "radius": 56,
+          "stroke": {
+            "color": "{violet.400}",
+            "width": 3
+          }
+        },
+        {
+          "id": "r002",
+          "type": "rect",
+          "anchor": "top",
+          "name": "Moldura · vão",
+          "x": 70,
+          "y": 330,
+          "w": 20,
+          "h": 520,
+          "background": "{violet.950}"
+        },
+        {
+          "id": "s003",
+          "type": "svg",
+          "anchor": "top",
+          "name": "Ícone créditos",
+          "markup": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"26\" width=\"104\" height=\"82\" rx=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M22 26 L82 8 Q92 6 92 16 V26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"70\" y=\"56\" width=\"42\" height=\"28\" rx=\"14\" fill=\"currentColor\"/><circle cx=\"86\" cy=\"70\" r=\"5\" fill=\"#2B0B5C\"/></svg>",
+          "x": 140,
+          "y": 150,
+          "w": 150,
+          "h": 150,
+          "style": {
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "id": "s004",
+          "type": "svg",
+          "anchor": "top",
+          "name": "Brilho",
+          "markup": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 0C10.6 5.2 14.8 9.4 20 10C14.8 10.6 10.6 14.8 10 20C9.4 14.8 5.2 10.6 0 10C5.2 9.4 9.4 5.2 10 0Z\" fill=\"currentColor\"/></svg>",
+          "x": 300,
+          "y": 140,
+          "w": 44,
+          "h": 44,
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "t005",
+          "type": "text",
+          "anchor": "top",
+          "tracking": -0.04,
+          "name": "Título",
+          "slot": "Título",
+          "x": 140,
+          "y": 330,
+          "w": 800,
+          "text": "Um saldo para\na equipe toda.",
+          "font": "display",
+          "size": 66,
+          "leading": 68,
+          "color": "{violet.300}"
+        },
+        {
+          "id": "t006",
+          "type": "text",
+          "anchor": "top",
+          "tracking": 0,
+          "name": "Sub",
+          "x": 140,
+          "y": 500,
+          "w": 780,
+          "text": "Veja o consumo por vida, por especialidade e por setor, e acompanhe a projeção do ciclo.",
+          "font": "body",
+          "size": 32,
+          "leading": 44,
+          "color": "{white}/90"
+        },
+        {
+          "id": "i007",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Tela créditos",
+          "src": "assets/posts/paper/09F1FHWDC4SE553847GREYSMZJ.png",
+          "screen": "creditos--consumo",
+          "slot": "Tela desktop",
+          "x": 160,
+          "y": 650,
+          "w": 760,
+          "h": 475,
+          "radius": 20,
+          "position": "50% 0%",
+          "shadow": true
+        },
+        {
+          "id": "g008",
+          "type": "logo",
+          "anchor": "top",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 1214,
+          "h": 48
+        },
+        {
+          "id": "t009",
+          "type": "text",
+          "anchor": "top",
+          "tracking": 0,
+          "name": "Contato",
+          "x": 440,
+          "y": 1230,
+          "w": 560,
+          "text": "Fale com a gente · WhatsApp (51) 99126-5285",
+          "font": "body",
+          "size": 22,
+          "color": "{white}/80",
+          "leading": 30,
+          "align": "right",
+          "weight": 500
+        }
+      ]
+    }
+  ],
+  "source": "ref:mwtbjeex-80d003",
+  "updatedAt": "2026-12-05T21:59:15.120Z"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "post-e1-alem-do-basico",
+  "name": "E1 · Além do básico",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto editorial",
+  "audience": "empresa",
+  "topics": [
+    "Empresas",
+    "Saúde"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "source": "ref:mwtbjhig-a3aad0",
+  "updatedAt": "2026-12-05T21:50:41.000Z",
+  "frames": [
+    {
+      "id": "fe1000",
+      "name": "E1 · Além do básico",
+      "background": "{ink.950}",
+      "layers": [
+        {
+          "id": "q1",
+          "type": "image",
+          "name": "Foto",
+          "src": "assets/posts/photos/gestor-pensativo-escritorio.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "fit": "cover",
+          "slot": "Foto 1"
+        },
+        {
+          "id": "q2",
+          "type": "rect",
+          "name": "Véu",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "background": "linear-gradient(90deg, {ink.950}/85 0%, {ink.950}/55 45%, {ink.950}/0 75%)"
+        },
+        {
+          "id": "q3",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 100,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "q4",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 290,
+          "w": 640,
+          "text": "SUA EMPRESA JÁ CUIDA DA SAÚDE DA EQUIPE OU SÓ DO BÁSICO?",
+          "font": "display",
+          "size": 86,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 88,
+          "tracking": -0.03,
+          "slot": "Título"
+        },
+        {
+          "id": "q5",
+          "type": "text",
+          "name": "Sub",
+          "x": 80,
+          "y": 760,
+          "w": 520,
+          "text": "Pesquisa NR-1, plantão 24h e\nmédico no celular,\nnum painel só.",
+          "runs": [
+            {
+              "text": "Pesquisa NR-1, plantão 24h e\nmédico no celular,\n"
+            },
+            {
+              "text": "num painel só.",
+              "style": {
+                "fontWeight": 700
+              }
+            }
+          ],
+          "font": "body",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 44,
+          "slot": "Subtítulo"
+        },
+        {
+          "id": "q6",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M20 14l10 10-10 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 80,
+          "y": 1210,
+          "w": 52,
+          "h": 52,
+          "anchor": "bottom",
+          "style": {
+            "color": "{violet.200}"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -42,11 +42,12 @@ export const FORMATS: Format[] = [
   { id: "highlight", kind: "cover", label: "Destaques IG", width: 1080, height: 1920, frames: 8, circle: 1080, note: "Story com recorte circular no centro" },
   { id: "linkedin", kind: "cover", label: "Banner LinkedIn", width: 1584, height: 396, frames: 1, note: "Capa de perfil e página" },
   { id: "x", kind: "cover", label: "Banner X", width: 1500, height: 500, frames: 1, note: "Capa de perfil no X" },
+  { id: "slide", kind: "deck", label: "Slide 16:9", width: 1920, height: 1080, frames: 1, note: "Apresentação 1920×1080" },
 ];
 
 export const FORMAT_BY_ID = Object.fromEntries(FORMATS.map((f) => [f.id, f])) as Record<string, Format>;
 
-export const KIND_LABEL: Record<Kind, string> = { post: "Posts", sequence: "Sequências", cover: "Capas" };
+export const KIND_LABEL: Record<Kind, string> = { post: "Posts", sequence: "Sequências", cover: "Capas", deck: "Apresentações" };
 
 export function frameSize(format: Format, base: { width: number; height: number }) {
   if (format.slices) return { width: base.width, height: format.height };

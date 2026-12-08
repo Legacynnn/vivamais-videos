@@ -15,6 +15,7 @@ export function useViewport(
   artboard: { width: number; height: number },
   fitMode: "contain" | "width" = "contain",
   fitKey?: string,
+  inset: [number, number] = [360, 360],
 ) {
   const [viewport, setViewport] = React.useState<Viewport>({ zoom: 1, x: 0, y: 0 });
   const spaceDown = React.useRef(false);
@@ -35,9 +36,9 @@ export function useViewport(
       setViewport({ zoom, x: 0, y: 64 - height / 2 });
       return;
     }
-    const zoom = Math.max(clampZoom(Math.min((width - 720) / board.width, (height - 160) / board.height)), 0.1);
-    setViewport({ zoom, x: 0, y: (-board.height * zoom) / 2 });
-  }, [container, fitMode]);
+    const zoom = Math.max(clampZoom(Math.min((width - inset[0] - inset[1]) / board.width, (height - 160) / board.height)), 0.1);
+    setViewport({ zoom, x: (inset[0] - inset[1]) / 2, y: (-board.height * zoom) / 2 });
+  }, [container, fitMode, inset[0], inset[1]]);
 
   const heightKey = fitMode === "width" ? 0 : artboard.height;
   React.useLayoutEffect(fit, [fit, artboard.width, heightKey, fitKey]);

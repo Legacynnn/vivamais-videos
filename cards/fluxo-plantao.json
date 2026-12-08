@@ -1,0 +1,51 @@
+{
+  "id": "fluxo-plantao",
+  "name": "Plantão em 4 passos",
+  "pattern": "fluxo",
+  "theme": "escuro",
+  "eyebrow": "Plantão 24h",
+  "title": "Do sintoma ao médico,\nsem sair de casa.",
+  "subtitle": "",
+  "logo": true,
+  "audience": "paciente",
+  "cards": [
+    {
+      "id": "c1",
+      "title": "Escolha o plantão",
+      "text": "Vídeo ou chat, a qualquer hora.",
+      "visual": {
+        "kind": "screen",
+        "screen": "plantao-hub--video"
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Conte o que sente",
+      "text": "Umas perguntas rápidas antes da consulta.",
+      "visual": {
+        "kind": "screen",
+        "screen": "plantao-anamnese--symptom"
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Acompanhe a fila",
+      "text": "Você vê sua posição em tempo real.",
+      "visual": {
+        "kind": "screen",
+        "screen": "plantao-queue--position-3"
+      }
+    },
+    {
+      "id": "c4",
+      "title": "O médico chama",
+      "text": "A consulta começa no app.",
+      "visual": {
+        "kind": "screen",
+        "screen": "plantao-called--calling"
+      },
+      "tone": "destaque"
+    }
+  ],
+  "updatedAt": "2026-12-08T12:00:00.000Z"
+}

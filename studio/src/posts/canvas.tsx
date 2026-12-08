@@ -265,7 +265,7 @@ export function PostCanvas({
       onEdit(frame.id, layerId, field === "text" ? { text: value, runs: undefined } : { [field]: value });
 
   return (
-    <div className="flex items-start" style={{ gap: FRAME_GAP }}>
+    <div className={doc.kind === "deck" ? "flex flex-col items-start" : "flex items-start"} style={{ gap: FRAME_GAP }}>
       {doc.frames.map((frame) => {
         const frameSelected = selection?.frame === frame.id;
         return (
@@ -382,7 +382,7 @@ function rotateVec([x, y]: [number, number], deg: number): [number, number] {
 }
 
 function sidesAllowed(layer: Layer): "both" | "x" | "none" {
-  if (layer.type === "image" || layer.type === "rect" || layer.type === "svg" || layer.type === "group") return "both";
+  if (layer.type === "image" || layer.type === "clip" || layer.type === "rect" || layer.type === "effect" || layer.type === "svg" || layer.type === "group") return "both";
   if (layer.type === "text" || layer.type === "chip") return "x";
   return "none";
 }
@@ -393,7 +393,9 @@ function scalePatch(layer: Layer, placement: Placement, k: number): Partial<Laye
     case "text":
       return { size: Math.max(6, r(layer.size * k)), w: placement.w ? Math.round(placement.w * k) : undefined, leading: layer.leading ? r(layer.leading * k) : undefined };
     case "image":
+    case "clip":
     case "rect":
+    case "effect":
     case "svg":
       return { w: Math.round((placement.w ?? 0) * k), h: Math.round((placement.h ?? 0) * k) };
     case "phone":

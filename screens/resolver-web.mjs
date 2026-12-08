@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { requireCheckout, root } from "../tools/monorepo.mjs";
@@ -20,8 +20,9 @@ const packages = {
   "@vivamais/theme/palette": join(mono, "packages/theme/palette.cjs"),
   "@vivamais/tours": join(mono, "packages/tours/src/index.ts"),
   "@vivamais/ai-client": join(mono, "packages/ai-client/src/index.ts"),
+  "@vivamais/medical-record": join(mono, "packages/medical-record/src/index.ts"),
 };
-const stubbed = /^(next\/(font|headers|server|cache|og|script)(\/|$)|server-only$|react-cookie$|axios$|@vivamais\/(medical-record|guided|attribution)(\/|$)|@stream-io\/|@react-pdf\/|pdfjs-dist|jsrsasign|@ai-sdk\/|ai$|@paper-design\/)/;
+const stubbed = /^(next\/(font|headers|server|cache|og|script)(\/|$)|server-only$|react-cookie$|axios$|@vivamais\/(guided|attribution)(\/|$)|@stream-io\/|@react-pdf\/|pdfjs-dist|jsrsasign|@ai-sdk\/|ai$|@paper-design\/)/;
 const lookup = [join(here, "..", "studio"), root, join(root, "remotion")];
 
 export const extensions = [".tsx", ".ts", ".jsx", ".js", ".mjs", ".cjs", ".json"];
@@ -47,9 +48,18 @@ export const resolver = {
     api.onResolve({ filter: /^@\// }, (args) => {
       const path = args.path.slice(2);
       const mock = mockFor(path);
+      if (path === "api/api" && mock && !args.importer.startsWith(join(here, "web/mocks"))) return { path: "api/api", namespace: "vm-api" };
       if (mock && !args.importer.startsWith(join(here, "web/mocks"))) return { path: mock };
       if (path.startsWith("api/")) return { path: join(here, "web-shims/pkg-generic.cjs") };
       return api.resolve(`./${path}`, { resolveDir: appRoot, kind: args.kind });
+    });
+    api.onLoad({ filter: /.*/, namespace: "vm-api" }, () => {
+      const mock = mockFor("api/api");
+      const own = new Set([...readFileSync(mock, "utf8").matchAll(/export (?:async )?(?:function|const|let) (\w+)/g)].map((m) => m[1]));
+      const real = readFileSync(join(appRoot, "api/api.ts"), "utf8");
+      const names = [...new Set([...real.matchAll(/export (?:async )?(?:function\*? ?|const |let |class )(\w+)/g)].map((m) => m[1]))].filter((n) => !own.has(n));
+      const lines = [`import { stub as __stub } from ${JSON.stringify(mock)};`, `export * from ${JSON.stringify(mock)};`, ...names.map((n) => `export const ${n} = __stub(${JSON.stringify(n)});`)];
+      return { contents: lines.join("\n"), loader: "ts", resolveDir: here };
     });
     api.onResolve({ filter: /^@screens\// }, (args) => api.resolve(`./${args.path.slice(9)}`, { resolveDir: here, kind: args.kind }));
     api.onResolve({ filter: /^@vivamais\/web-ui\// }, (args) => {

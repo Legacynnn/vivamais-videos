@@ -5,10 +5,10 @@ import { ago, api, bytes, timecode, type Comment, type Job, type Render } from "
 import { PRESETS, SCALES } from "./presets";
 import type { CatalogEntry, Meta } from "./protocol";
 
-const muted = "text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]";
-const faint = "text-[color:color-mix(in_oklab,var(--foreground)_40%,transparent)]";
-const hairline = "border-[color:color-mix(in_oklab,var(--border)_10%,transparent)]";
-const field =
+export const muted = "text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]";
+export const faint = "text-[color:color-mix(in_oklab,var(--foreground)_40%,transparent)]";
+export const hairline = "border-[color:color-mix(in_oklab,var(--border)_10%,transparent)]";
+export const field =
   "w-full rounded-md border border-[color:color-mix(in_oklab,var(--border)_14%,transparent)] bg-[color:color-mix(in_oklab,var(--foreground)_4%,transparent)] px-2.5 py-2 text-[12.5px] leading-[18px] text-[color:var(--foreground)] outline-none placeholder:text-[color:color-mix(in_oklab,var(--foreground)_35%,transparent)] focus:border-[color:var(--link)]";
 
 export function Btn({
@@ -45,7 +45,7 @@ export function Btn({
   );
 }
 
-function Seg<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string; disabled?: boolean }[]; onChange: (v: T) => void }) {
+export function Seg<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string; disabled?: boolean }[]; onChange: (v: T) => void }) {
   return (
     <div className="flex rounded-md bg-[color:color-mix(in_oklab,var(--foreground)_6%,transparent)] p-0.5">
       {options.map((o) => (
@@ -67,6 +67,28 @@ function Seg<T extends string>({ value, options, onChange }: { value: T; options
 }
 
 const copy = (text: string) => navigator.clipboard?.writeText(text);
+
+function describeComment(c: Comment, n: number, fps: number, meta: Meta | null) {
+  const span = c.to !== undefined ? `${timecode(c.frame, fps)} → ${timecode(c.to, fps)} (frames ${c.frame}–${c.to})` : `${timecode(c.frame, fps)} (frame ${c.frame})`;
+  const point =
+    c.x !== undefined && c.y !== undefined
+      ? meta
+        ? ` · ponto ${Math.round(c.x * meta.width)}, ${Math.round(c.y * meta.height)} px (${Math.round(c.x * 100)}%, ${Math.round(c.y * 100)}%)`
+        : ` · ponto ${Math.round(c.x * 100)}%, ${Math.round(c.y * 100)}%`
+      : "";
+  return [`#${n} ${c.id} · ${span}${point}`, ...c.text.split("\n").map((l) => `  ${l}`), ...(c.replies ?? []).map((r) => `  ↳ ${r.author}: ${r.text}`)].join("\n");
+}
+
+function commentsPrompt(id: string, picked: { c: Comment; n: number }[], fps: number, meta: Meta | null) {
+  const size = meta ? ` · ${meta.width}×${meta.height} · ${meta.fps} fps · ${meta.durationInFrames} frames` : "";
+  return [
+    `Aplica ${picked.length === 1 ? "este comentário" : `estes ${picked.length} comentários`} do vídeo ${id} (vm:video/${id})${size}.`,
+    `Antes de mexer, rode pnpm run video:comentarios ${id} --stills para ver o arquivo-fonte e os frames.`,
+    "",
+    ...picked.map(({ c, n }) => describeComment(c, n, fps, meta)).flatMap((b) => [b, ""]),
+    `Mude só o que os comentários pedem. Depois de cada um: pnpm run video:comentarios ${id} feito <id> "o que mudou".`,
+  ].join("\n");
+}
 
 export function CommentsPanel({
   id,
@@ -95,12 +117,20 @@ export function CommentsPanel({
   onCancelDraft: () => void;
   onDraftHere: () => void;
 }) {
+  const [skip, setSkip] = React.useState<string[]>([]);
   const [filter, setFilter] = React.useState<"aberto" | "feito" | "todos">("aberto");
   const [text, setText] = React.useState("");
   const [useRange, setUseRange] = React.useState(false);
   const [reply, setReply] = React.useState<Record<string, string>>({});
   const list = comments.map((c, i) => ({ c, n: i + 1 })).filter(({ c }) => filter === "todos" || c.status === filter);
   const open = comments.filter((c) => c.status === "aberto").length;
+  const picked = comments.map((c, i) => ({ c, n: i + 1 })).filter(({ c }) => c.status === "aberto" && !skip.includes(c.id));
+  const [copied, setCopied] = React.useState<string | null>(null);
+  const copyPrompt = (key: string, items: { c: Comment; n: number }[]) => {
+    copy(commentsPrompt(id, items, fps, meta));
+    setCopied(key);
+    window.setTimeout(() => setCopied((k) => (k === key ? null : k)), 1600);
+  };
   const box = React.useRef<HTMLTextAreaElement>(null);
 
   React.useEffect(() => {
@@ -213,6 +243,16 @@ export function CommentsPanel({
               <span className={faint}>
                 {c.author} · {ago(Date.parse(c.createdAt))}
               </span>
+              {c.status === "aberto" ? (
+                <input
+                  type="checkbox"
+                  title="Incluir no texto copiado"
+                  checked={!skip.includes(c.id)}
+                  onClick={(e) => e.stopPropagation()}
+                  onChange={(e) => setSkip((s) => (e.target.checked ? s.filter((x) => x !== c.id) : [...s, c.id]))}
+                  className="ml-auto accent-[#7C3AED]"
+                />
+              ) : null}
             </div>
             <p className={cn("mt-1.5 text-[12.5px] leading-[18px] whitespace-pre-wrap text-[color:var(--foreground)]", c.status === "feito" && "opacity-60")}>{c.text}</p>
             {c.replies?.map((r, i) => (
@@ -246,8 +286,8 @@ export function CommentsPanel({
                   >
                     <Check /> {c.status === "feito" ? "Reabrir" : "Marcar feito"}
                   </Btn>
-                  <Btn title="Cole no Claude Code" onClick={() => copy(`vm:video/${id}#${c.id}`)}>
-                    <Copy /> Copiar ref
+                  <Btn title="Copia o comentário com frames e ponto para colar no Claude Code" onClick={() => copyPrompt(c.id, [{ c, n }])}>
+                    {copied === c.id ? <Check /> : <Copy />} {copied === c.id ? "Copiado" : "Copiar para o Claude"}
                   </Btn>
                   <Btn
                     onClick={async () => {
@@ -267,11 +307,11 @@ export function CommentsPanel({
       </div>
 
       {open ? (
-        <div className={cn("border-t p-3 text-[11.5px] leading-[16px]", hairline, muted)}>
-          Para aplicar, diga ao Claude Code: <span className="font-mono text-[color:var(--foreground)]">aplica os comentários do {id}</span>
-          <button type="button" className="ml-1.5 cursor-pointer align-middle hover:text-[color:var(--foreground)]" title="Copiar" onClick={() => copy(`aplica os comentários do ${id} (pnpm run video:comentarios ${id})`)}>
-            <Copy size={12} />
-          </button>
+        <div className={cn("flex flex-col gap-2 border-t p-3", hairline)}>
+          <Btn primary disabled={!picked.length} onClick={() => copyPrompt("all", picked)}>
+            {copied === "all" ? <Check /> : <Copy />} {copied === "all" ? "Copiado, cole no Claude Code" : `Copiar ${picked.length} para o Claude`}
+          </Btn>
+          <span className={cn("text-[11px] leading-[15px]", faint)}>Copia os comentários marcados com timecode, frames e ponto, prontos para colar no Claude Code.</span>
         </div>
       ) : null}
     </div>
@@ -459,7 +499,15 @@ const KEYS: [string, string][] = [
   ["Esc", "cancelar"],
 ];
 
-export function InfoPanel({ entry, meta, frame }: { entry: CatalogEntry; meta: Meta | null; frame: number }) {
+const TALK_KEYS: [string, string][] = [
+  ["S", "dividir o trecho no playhead"],
+  ["⌫", "apagar o trecho selecionado"],
+  ["⌥ ← →", "mover o trecho"],
+  ["⌘Z ⇧⌘Z", "desfazer / refazer"],
+  ["⌥ arrastar", "aparar colando na palavra"],
+];
+
+export function InfoPanel({ entry, meta, frame, onScenes }: { entry: CatalogEntry; meta: Meta | null; frame: number; onScenes?: () => void }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3">
       <div className="flex flex-col gap-1">
@@ -487,10 +535,17 @@ export function InfoPanel({ entry, meta, frame }: { entry: CatalogEntry; meta: M
             <Copy /> vm:video/{entry.id}@{frame}
           </Btn>
         </div>
+        {onScenes && meta?.markers.some((m) => m.kind === "cena") ? (
+          <div className="mt-1 flex">
+            <Btn onClick={onScenes} title="Uma entrada na biblioteca de clipes para cada marcador de cena">
+              Criar clipes das cenas ({meta.markers.filter((m) => m.kind === "cena").length})
+            </Btn>
+          </div>
+        ) : null}
       </div>
       <div className="flex flex-col gap-1">
         <span className={cn("text-[11px]", muted)}>Atalhos</span>
-        {KEYS.map(([k, v]) => (
+        {[...(entry.talk ? TALK_KEYS : []), ...KEYS].map(([k, v]) => (
           <div key={k} className="flex text-[11.5px] leading-[19px]">
             <span className="w-[86px] shrink-0 font-mono text-[color:var(--foreground)]">{k}</span>
             <span className={muted}>{v}</span>

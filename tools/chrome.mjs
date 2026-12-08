@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 export function findChrome() {
   if (process.env.CHROME) return process.env.CHROME;
@@ -24,5 +25,7 @@ export function findChrome() {
         if (existsSync(bin)) return bin;
     }
   }
+  const remotion = join(fileURLToPath(new URL("..", import.meta.url)), "node_modules/.remotion/chrome-headless-shell");
+  for (const bin of [join(remotion, "mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell"), join(remotion, "mac-x64/chrome-headless-shell-mac-x64/chrome-headless-shell")]) if (existsSync(bin)) return bin;
   throw new Error("Chrome not found. Set CHROME=/path/to/chrome");
 }

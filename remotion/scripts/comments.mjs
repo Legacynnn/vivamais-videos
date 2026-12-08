@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -65,18 +65,19 @@ export function describeRef(ref) {
   return out.join("\n");
 }
 
-async function stills(id, doc, list) {
+export async function renderStills(id, list, suffix = "") {
   const { bundle } = await import("@remotion/bundler");
   const { renderStill, selectComposition } = await import("@remotion/renderer");
   const serveUrl = await bundle({
     entryPoint: join(pkg, "src/index.ts"),
     webpackOverride: (config) => ({ ...config, resolve: { ...config.resolve, alias: { ...(config.resolve?.alias ?? {}), "@": join(pkg, "src") } } }),
   });
+  process.once("exit", () => rmSync(serveUrl, { recursive: true, force: true }));
   const composition = await selectComposition({ serveUrl, id, inputProps: {} });
   const outDir = join(pkg, "out", id, "comments");
   mkdirSync(outDir, { recursive: true });
   for (const c of list) {
-    const output = join(outDir, `${c.id}.png`);
+    const output = join(outDir, `${c.id}${suffix ? `-${suffix}` : ""}.png`);
     await renderStill({ composition, serveUrl, output, frame: Math.min(c.frame, composition.durationInFrames - 1), imageFormat: "png", chromiumOptions: { gl: "angle" } });
     c.still = relative(root, output);
   }
@@ -119,7 +120,7 @@ async function main() {
   const src = sourceOf(id);
   console.log(`${id}${src ? ` → ${src}` : ""}${doc.meta ? ` · ${doc.meta.width}×${doc.meta.height} ${doc.meta.fps}fps ${doc.meta.durationInFrames}f` : ""}`);
   if (!list.length) return console.log("Nenhum comentário aberto.");
-  if (flags.has("--stills")) await stills(id, doc, list.map((x) => x.c));
+  if (flags.has("--stills")) await renderStills(id, list.map((x) => x.c));
   console.log(list.map(({ c, n }) => describe(id, doc, c, n)).join("\n\n"));
   console.log(`\nResolver: pnpm run video:comentarios ${id} feito <id> "o que mudou"`);
 }

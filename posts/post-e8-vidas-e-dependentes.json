@@ -1,0 +1,281 @@
+{
+  "id": "post-e8-vidas-e-dependentes",
+  "name": "E8 · Vidas e dependentes",
+  "kind": "post",
+  "format": "feed",
+  "style": "Foto editorial",
+  "audience": "empresa",
+  "topics": [
+    "Empresas"
+  ],
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "f00j",
+      "name": "E8 · Vidas e dependentes",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "r001",
+          "type": "rect",
+          "anchor": "top",
+          "name": "Faixa",
+          "x": 0,
+          "y": 0,
+          "w": 110,
+          "h": 1350,
+          "background": "{violet.600}",
+          "corners": [
+            0,
+            56,
+            56,
+            0
+          ]
+        },
+        {
+          "id": "g002",
+          "type": "logo",
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 27,
+          "y": 640,
+          "h": 56
+        },
+        {
+          "id": "t003",
+          "type": "text",
+          "anchor": "top",
+          "tracking": -0.045,
+          "name": "Título",
+          "slot": "Título",
+          "x": 170,
+          "y": 90,
+          "w": 840,
+          "text": "Colaboradores e dependentes no mesmo painel.",
+          "font": "display",
+          "size": 76,
+          "leading": 78,
+          "color": "{ink.900}",
+          "runs": [
+            {
+              "text": "Colaboradores e dependentes "
+            },
+            {
+              "text": "no mesmo painel.",
+              "style": {
+                "color": "{violet.500}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t004",
+          "type": "text",
+          "anchor": "top",
+          "tracking": 0,
+          "name": "Sub",
+          "x": 170,
+          "y": 360,
+          "w": 800,
+          "text": "Grupos por plano e vagas organizados, com os dependentes ao lado de cada colaborador.",
+          "font": "body",
+          "size": 28,
+          "leading": 40,
+          "color": "{ink.600}"
+        },
+        {
+          "id": "i005",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Foto 1",
+          "src": "assets/posts/photos/../crops/rosto-uniforme-intervalo.jpg",
+          "x": 170,
+          "y": 470,
+          "w": 266,
+          "h": 400,
+          "radius": 36,
+          "position": "50% 50%",
+          "slot": "Foto"
+        },
+        {
+          "id": "i006",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Foto 2",
+          "src": "assets/posts/photos/avo-neta.jpg",
+          "x": 170,
+          "y": 890,
+          "w": 266,
+          "h": 240,
+          "radius": 36,
+          "position": "50% 40%"
+        },
+        {
+          "id": "i007",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Foto 3",
+          "src": "assets/posts/photos/retrato-02.jpg",
+          "x": 457,
+          "y": 470,
+          "w": 266,
+          "h": 240,
+          "radius": 36,
+          "position": "50% 30%"
+        },
+        {
+          "id": "i008",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Foto 4",
+          "src": "assets/posts/photos/retrato-04.jpg",
+          "x": 457,
+          "y": 730,
+          "w": 266,
+          "h": 400,
+          "radius": 36,
+          "position": "50% 20%"
+        },
+        {
+          "id": "i009",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Foto 5",
+          "src": "assets/posts/photos/retrato-01.jpg",
+          "x": 744,
+          "y": 470,
+          "w": 266,
+          "h": 400,
+          "radius": 36,
+          "position": "62% 30%"
+        },
+        {
+          "id": "i00a",
+          "type": "image",
+          "fit": "cover",
+          "anchor": "top",
+          "name": "Foto 6",
+          "src": "assets/posts/photos/retrato-03.jpg",
+          "x": 744,
+          "y": 890,
+          "w": 266,
+          "h": 240,
+          "radius": 36,
+          "position": "45% 45%"
+        },
+        {
+          "id": "c00b",
+          "type": "chip",
+          "anchor": "top",
+          "name": "Rótulo colaborador",
+          "variant": "pill",
+          "title": "colaborador",
+          "tone": "light",
+          "x": 184,
+          "y": 788
+        },
+        {
+          "id": "c00c",
+          "type": "chip",
+          "anchor": "top",
+          "name": "Rótulo dependente",
+          "variant": "pill",
+          "title": "dependente",
+          "tone": "light",
+          "x": 184,
+          "y": 1048
+        },
+        {
+          "id": "c00d",
+          "type": "chip",
+          "anchor": "top",
+          "name": "Rótulo colaboradora",
+          "variant": "pill",
+          "title": "colaboradora",
+          "tone": "light",
+          "x": 471,
+          "y": 628
+        },
+        {
+          "id": "c00e",
+          "type": "chip",
+          "anchor": "top",
+          "name": "Rótulo escritório",
+          "variant": "pill",
+          "title": "escritório",
+          "tone": "light",
+          "x": 471,
+          "y": 1048
+        },
+        {
+          "id": "c00f",
+          "type": "chip",
+          "anchor": "top",
+          "name": "Rótulo colaborador",
+          "variant": "pill",
+          "title": "turno da noite",
+          "tone": "light",
+          "x": 758,
+          "y": 788
+        },
+        {
+          "id": "c00g",
+          "type": "chip",
+          "anchor": "top",
+          "name": "Rótulo dependente",
+          "variant": "pill",
+          "title": "dependente",
+          "tone": "light",
+          "x": 758,
+          "y": 1048
+        },
+        {
+          "id": "g00h",
+          "type": "logo",
+          "anchor": "top",
+          "name": "Logo",
+          "variant": "lockupColor",
+          "x": 170,
+          "y": 1214,
+          "h": 48
+        },
+        {
+          "id": "t00i",
+          "type": "text",
+          "anchor": "top",
+          "tracking": 0,
+          "name": "Contato",
+          "x": 440,
+          "y": 1230,
+          "w": 570,
+          "text": "Fale com a gente · WhatsApp (51) 99126-5285",
+          "font": "body",
+          "size": 22,
+          "color": "{ink.900}",
+          "leading": 30,
+          "align": "right",
+          "weight": 500
+        }
+      ]
+    }
+  ],
+  "source": "ref:mwslzhsr-8e7303",
+  "updatedAt": "2026-12-05T21:59:15.120Z",
+  "overrides": {
+    "square": {
+      "g002": {
+        "x": 27,
+        "y": 512
+      }
+    }
+  }
+}

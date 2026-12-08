@@ -16,6 +16,7 @@ import {
   BezierCurve,
   Cards,
   DeviceMobile,
+  FilmStrip,
   FrameCorners,
   Image as ImageIcon,
   Shapes,
@@ -44,6 +45,7 @@ import {
   TextAlignRight,
   TextAUnderline,
   Trash,
+  Sparkle,
 } from "@phosphor-icons/react";
 import { ImagePicker, Select, Switch, TextInput, selectedImageOutlineClassName } from "@/ui";
 import { gradients, logos, scales } from "@/brand";
@@ -54,8 +56,13 @@ import { AddButton, ColorField, EffectRow, IconButton, IconGroup, MiniSelect, Re
 import { ScreenPicker } from "./screen-picker";
 import { photoHasScreen } from "./photo-screen";
 import { highlightIcons, isDesktopScreen, people, photoChoices, screens } from "./library";
-import type { BlendMode, ChipLayer, Corners, Layer, LogoVariant } from "./model";
+import type { BlendMode, ChipLayer, Corners, EffectLayer, Layer, LogoVariant, PhoneLayer } from "./model";
+import { ClipPicker, isFlowClip } from "./clip-picker";
+import { ClipsContext } from "./clips-context";
+import { EFFECTS, EFFECT_BY_ID, GROUPS } from "@/toolkit/effects";
+import { AdjustControls, EffectControls } from "@/toolkit/controls";
 import type { Placement } from "./render";
+import type { Clip } from "../videos/api";
 
 export const TYPE_LABEL: Record<Layer["type"], string> = {
   rect: "Forma",
@@ -67,6 +74,8 @@ export const TYPE_LABEL: Record<Layer["type"], string> = {
   svg: "Vetor",
   group: "Grupo",
   screen: "Tela na foto",
+  clip: "Clipe",
+  effect: "Efeito",
 };
 
 const CHIP_VARIANTS: { label: string; value: ChipLayer["variant"] }[] = [
@@ -78,7 +87,7 @@ const CHIP_VARIANTS: { label: string; value: ChipLayer["variant"] }[] = [
   { label: "Botão", value: "cta" },
 ];
 
-const LOGO_VARIANTS: { label: string; value: LogoVariant }[] = [
+export const LOGO_VARIANTS: { label: string; value: LogoVariant }[] = [
   { label: "Lockup branco", value: "lockupWhite" },
   { label: "Lockup violeta", value: "lockupViolet" },
   { label: "Lockup cor", value: "lockupColor" },
@@ -122,6 +131,8 @@ function LogoPicker({ value, onChange }: { value: LogoVariant; onChange: (v: Log
 
 const muted = "text-[color:color-mix(in_oklab,var(--foreground)_45%,transparent)]";
 
+const firstClip = (clips: Clip[]) => (clips.find((c) => isFlowClip(c) && c.media.mp4) ?? clips.find(isFlowClip) ?? clips[0])?.id;
+
 const TYPE_ICON: Record<Layer["type"], React.ReactNode> = {
   rect: <Square />,
   image: <ImageIcon />,
@@ -132,6 +143,8 @@ const TYPE_ICON: Record<Layer["type"], React.ReactNode> = {
   svg: <BezierCurve />,
   group: <FrameCorners />,
   screen: <DeviceMobile />,
+  clip: <FilmStrip />,
+  effect: <Sparkle />,
 };
 
 export function LayerRow({
@@ -216,6 +229,7 @@ export function LayerRow({
 
 export function ContentFields({ layer, onChange }: { layer: Layer; onChange: (patch: Partial<Layer>) => void }) {
   const label = layer.slot ?? layer.name;
+  const { list: clips } = React.useContext(ClipsContext);
   switch (layer.type) {
     case "text":
       return <TextAreaField name={label} value={layer.text} onValueChange={(text) => onChange({ text, runs: undefined })} />;
@@ -233,16 +247,21 @@ export function ContentFields({ layer, onChange }: { layer: Layer; onChange: (pa
       );
     }
     case "phone":
-      return layer.image && !layer.screen ? (
-        <Select
-          name={`${label} (app real)`}
-          value="paper"
-          onValueChange={(screen) => onChange({ screen: screen === "paper" ? "" : screen })}
-          options={[{ label: "Imagem do Paper (não sincroniza)", value: "paper" }, ...screens.map((s) => ({ label: s.label, value: s.value }))]}
-        />
-      ) : (
-        <ScreenPicker name={label} device="mobile" value={layer.screen} onChange={(screen) => onChange({ screen })} />
+      return (
+        <>
+          <IconGroup
+            value={layer.clip !== undefined ? "clip" : "image"}
+            options={[
+              { value: "image", label: "Tela: imagem", icon: <ImageIcon /> },
+              { value: "clip", label: "Tela: clipe", icon: <FilmStrip /> },
+            ]}
+            onChange={(kind) => onChange({ clip: kind === "clip" ? (layer.clip ?? firstClip(clips) ?? "") : undefined })}
+          />
+          {layer.clip !== undefined ? <ClipPicker name={label} value={layer.clip} prefer="flow" onChange={(clip) => onChange({ clip })} /> : <PhoneScreen layer={layer} label={label} onChange={onChange} />}
+        </>
       );
+    case "clip":
+      return <ClipPicker name={label} value={layer.clip} prefer="other" onChange={(clip) => onChange({ clip })} />;
     case "screen":
       return <ScreenPicker name={label} device="mobile" value={layer.screen} onChange={(screen) => onChange({ screen })} />;
     case "chip":
@@ -257,6 +276,19 @@ export function ContentFields({ layer, onChange }: { layer: Layer; onChange: (pa
     default:
       return null;
   }
+}
+
+function PhoneScreen({ layer, label, onChange }: { layer: PhoneLayer; label: string; onChange: (patch: Partial<Layer>) => void }) {
+  return layer.image && !layer.screen ? (
+    <Select
+      name={`${label} (app real)`}
+      value="paper"
+      onValueChange={(screen) => onChange({ screen: screen === "paper" ? "" : screen })}
+      options={[{ label: "Imagem do Paper (não sincroniza)", value: "paper" }, ...screens.map((s) => ({ label: s.label, value: s.value }))]}
+    />
+  ) : (
+    <ScreenPicker name={label} device="mobile" value={layer.screen} onChange={(screen) => onChange({ screen })} />
+  );
 }
 
 const BLEND_OPTIONS: { value: BlendMode | "normal"; label: string }[] = [
@@ -328,7 +360,7 @@ export function LayerDesign({
   actions: LayerActions;
 }) {
   const [ratio, setRatio] = React.useState(layer.type === "image");
-  const boxed = layer.type === "image" || layer.type === "rect" || layer.type === "svg";
+  const boxed = layer.type === "image" || layer.type === "clip" || layer.type === "rect" || layer.type === "effect" || layer.type === "svg";
   const scaled = layer.type === "chip" || layer.type === "group";
   const positioned = !nested && placement && !layer.fill && layer.type !== "screen";
   const box = () => measure(layer.id) ?? { w: placement?.w ?? 0, h: placement?.h ?? 0 };
@@ -355,7 +387,7 @@ export function LayerDesign({
   const stroke = layer.stroke;
   const shadow = layer.dropShadow;
   const hasImageShadow = layer.type === "image" && !!layer.shadow;
-  const canStroke = layer.type === "rect" || layer.type === "image";
+  const canStroke = layer.type === "rect" || layer.type === "effect" || layer.type === "image" || layer.type === "clip";
   const effectsMissing = [
     !shadow && !hasImageShadow ? "shadow" : null,
     !layer.blur ? "blur" : null,
@@ -500,7 +532,7 @@ export function LayerDesign({
       <Section title="Aparência">
         <Row>
           <NumberField name="Opacidade" label={<Drop />} min={0} max={100} unit="%" value={Math.round((layer.opacity ?? 1) * 100)} onValueChange={(v) => onChange({ opacity: v >= 100 ? undefined : v / 100 })} />
-          {layer.type === "rect" || layer.type === "image" ? (
+          {layer.type === "rect" || layer.type === "effect" || layer.type === "image" || layer.type === "clip" ? (
             layer.corners ? (
               <NumberField name="Raio" label={<CornersOut />} fill={false} min={0} max={1000} unit="px" value={undefined} placeholder="misto" onValueChange={(radius) => onChange({ corners: undefined, radius: radius || undefined })} />
             ) : (
@@ -510,7 +542,7 @@ export function LayerDesign({
             <MiniSelect label="Mistura" value={layer.blend ?? "normal"} options={BLEND_OPTIONS} onChange={(v) => onChange({ blend: v === "normal" ? undefined : v })} />
           )}
         </Row>
-        {layer.type === "rect" || layer.type === "image" ? (
+        {layer.type === "rect" || layer.type === "effect" || layer.type === "image" || layer.type === "clip" ? (
           <>
             <div className="flex items-center gap-1.5">
               <MiniSelect className="flex-1" label="Mistura" value={layer.blend ?? "normal"} options={BLEND_OPTIONS} onChange={(v) => onChange({ blend: v === "normal" ? undefined : v })} />
@@ -627,7 +659,7 @@ export function LayerDesign({
         </Section>
       ) : null}
 
-      {layer.type === "image" || layer.type === "phone" || layer.type === "screen" || layer.type === "chip" || layer.type === "logo" ? (
+      {layer.type === "image" || layer.type === "clip" || layer.type === "phone" || layer.type === "screen" || layer.type === "chip" || layer.type === "logo" ? (
         <Section title="Conteúdo">
           {layer.type === "chip" ? (
             <Row>
@@ -651,7 +683,7 @@ export function LayerDesign({
           {layer.type === "chip" && layer.variant === "person" ? (
             <ImagePicker name="Foto" items={people.map((p) => ({ alt: p.label, src: p.src, value: p.value }))} value={layer.badge} onValueChange={(badge) => onChange({ badge })} />
           ) : null}
-          {layer.type === "image" ? (
+          {layer.type === "image" || layer.type === "clip" ? (
             <Row>
               <MiniSelect
                 label="Encaixe"
@@ -665,6 +697,18 @@ export function LayerDesign({
               <TextField label="Enquadramento (x% y%)" mono value={layer.position ?? "50% 50%"} onCommit={(position) => onChange({ position })} />
             </Row>
           ) : null}
+        </Section>
+      ) : null}
+
+      {layer.type === "effect" ? <EffectSection layer={layer} onChange={onChange} /> : null}
+
+      {layer.type === "image" ? (
+        <Section
+          title="Ajustes da imagem"
+          muted={!layer.adjust}
+          action={layer.adjust ? <RemoveButton label="Remover ajustes" onClick={() => onChange({ adjust: undefined })} /> : <AddButton label="Ajustar imagem" onClick={() => onChange({ adjust: { saturate: 100 } })} />}
+        >
+          {layer.adjust ? <AdjustControls value={layer.adjust} onChange={(adjust) => onChange({ adjust: adjust ?? {} })} /> : null}
         </Section>
       ) : null}
 
@@ -710,6 +754,23 @@ export function LayerDesign({
         ) : null}
       </Section>
     </>
+  );
+}
+
+function EffectSection({ layer, onChange }: { layer: EffectLayer; onChange: (patch: Partial<Layer>) => void }) {
+  const def = EFFECT_BY_ID[layer.effect];
+  return (
+    <Section title="Efeito">
+      <MiniSelect
+        label="Efeito"
+        value={layer.effect}
+        options={EFFECTS.map((e) => ({ value: e.id, label: `${GROUPS.find((g) => g.id === e.group)?.label} · ${e.label}` }))}
+        onChange={(effect) => onChange({ effect, params: {}, name: EFFECT_BY_ID[effect].label, preset: undefined })}
+      />
+      {def ? <p className="text-[11px] leading-4 opacity-55">{def.note}</p> : null}
+      {def?.animated ? <Switch name="Animar no editor" checked={!!layer.params.live} onCheckedChange={(live) => onChange({ params: { ...layer.params, live: live || (undefined as never) } })} /> : null}
+      {def ? <EffectControls def={def} params={layer.params} onChange={(params) => onChange({ params, preset: undefined })} skip={["speed"]} /> : null}
+    </Section>
   );
 }
 
