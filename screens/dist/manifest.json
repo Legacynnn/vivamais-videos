@@ -22,7 +22,7 @@
     "states": [
       "answer"
     ],
-    "sources": 159,
+    "sources": 162,
     "changed": true
   },
   "ai-chat": {
@@ -38,7 +38,7 @@
       "summary",
       "cardio"
     ],
-    "sources": 159,
+    "sources": 162,
     "changed": true
   },
   "anamnese-fill": {
@@ -178,7 +178,7 @@
       "empty",
       "answer"
     ],
-    "sources": 159,
+    "sources": 162,
     "changed": true
   },
   "doctor-assistente": {
@@ -411,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3753,
+    "sources": 3769,
     "changed": true
   },
   "kit-buttons": {
@@ -542,7 +542,7 @@
       "reading",
       "calling"
     ],
-    "sources": 262,
+    "sources": 265,
     "changed": true
   },
   "plantao-checkout": {
@@ -596,7 +596,7 @@
     "states": [
       "position-2"
     ],
-    "sources": 262,
+    "sources": 265,
     "changed": true
   },
   "plantao-queue": {
@@ -611,7 +611,7 @@
       "position-3",
       "position-1"
     ],
-    "sources": 262,
+    "sources": 265,
     "changed": true
   },
   "plantao-success": {
