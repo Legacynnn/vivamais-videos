@@ -411,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3769,
+    "sources": 3802,
     "changed": true
   },
   "kit-buttons": {
@@ -856,8 +856,8 @@
     "states": [
       "default"
     ],
-    "sources": 3830,
-    "changed": false
+    "sources": 4034,
+    "changed": true
   },
   "doctor-web-prepare": {
     "audience": "medico",
@@ -869,8 +869,8 @@
     "states": [
       "default"
     ],
-    "sources": 3961,
-    "changed": false
+    "sources": 4161,
+    "changed": true
   },
   "doctor-web-patients": {
     "audience": "medico",
@@ -883,8 +883,8 @@
       "lista",
       "novo-paciente"
     ],
-    "sources": 203,
-    "changed": false
+    "sources": 205,
+    "changed": true
   },
   "doctor-web-agenda": {
     "audience": "medico",
@@ -897,8 +897,8 @@
       "semana",
       "dia"
     ],
-    "sources": 214,
-    "changed": false
+    "sources": 216,
+    "changed": true
   },
   "doctor-web-consultations": {
     "audience": "medico",
@@ -910,8 +910,8 @@
     "states": [
       "default"
     ],
-    "sources": 203,
-    "changed": false
+    "sources": 221,
+    "changed": true
   },
   "doctor-web-finance": {
     "audience": "medico",
@@ -924,8 +924,8 @@
       "remuneracoes",
       "transferencias"
     ],
-    "sources": 3830,
-    "changed": false
+    "sources": 4034,
+    "changed": true
   },
   "doctor-web-models": {
     "audience": "medico",
@@ -937,8 +937,8 @@
     "states": [
       "default"
     ],
-    "sources": 208,
-    "changed": false
+    "sources": 210,
+    "changed": true
   },
   "doctor-web-oncall": {
     "audience": "medico",
@@ -952,8 +952,8 @@
       "fila",
       "em-atendimento"
     ],
-    "sources": 199,
-    "changed": false
+    "sources": 201,
+    "changed": true
   },
   "doctor-web-model": {
     "audience": "medico",
@@ -965,8 +965,8 @@
     "states": [
       "default"
     ],
-    "sources": 3853,
-    "changed": false
+    "sources": 4048,
+    "changed": true
   },
   "doctor-web-anamnese-models": {
     "audience": "medico",
@@ -978,8 +978,8 @@
     "states": [
       "default"
     ],
-    "sources": 216,
-    "changed": false
+    "sources": 218,
+    "changed": true
   },
   "doctor-web-anamnese-model": {
     "audience": "medico",
@@ -991,8 +991,8 @@
     "states": [
       "default"
     ],
-    "sources": 223,
-    "changed": false
+    "sources": 225,
+    "changed": true
   },
   "doctor-web-skills": {
     "audience": "medico",
@@ -1004,8 +1004,8 @@
     "states": [
       "default"
     ],
-    "sources": 204,
-    "changed": false
+    "sources": 206,
+    "changed": true
   },
   "doctor-web-availability": {
     "audience": "medico",
@@ -1017,8 +1017,8 @@
     "states": [
       "default"
     ],
-    "sources": 214,
-    "changed": false
+    "sources": 216,
+    "changed": true
   },
   "doctor-web-close": {
     "audience": "medico",
@@ -1031,8 +1031,8 @@
       "resumo",
       "documentos"
     ],
-    "sources": 3961,
-    "changed": false
+    "sources": 4161,
+    "changed": true
   },
   "doctor-web-patient": {
     "audience": "medico",
@@ -1047,7 +1047,7 @@
       "documentos"
     ],
     "sources": 239,
-    "changed": false
+    "changed": true
   },
   "doctor-web-ai": {
     "audience": "medico",
@@ -1060,8 +1060,8 @@
       "vazio",
       "conversa"
     ],
-    "sources": 3760,
-    "changed": false
+    "sources": 3967,
+    "changed": true
   },
   "doctor-web-profile": {
     "audience": "medico",
@@ -1074,8 +1074,8 @@
       "default",
       "dados"
     ],
-    "sources": 3736,
-    "changed": false
+    "sources": 3944,
+    "changed": true
   },
   "doctor-web-credenciamento": {
     "audience": "medico",
@@ -1093,8 +1093,8 @@
       "registro-profissional",
       "certificado-digital"
     ],
-    "sources": 3720,
-    "changed": false
+    "sources": 217,
+    "changed": true
   },
   "doctor-web-record": {
     "audience": "medico",
@@ -1107,8 +1107,8 @@
       "evolucao",
       "receita-exames"
     ],
-    "sources": 3921,
-    "changed": false
+    "sources": 4115,
+    "changed": true
   },
   "doctor-web-signup": {
     "audience": "medico",
@@ -1122,7 +1122,7 @@
       "senha"
     ],
     "sources": 70,
-    "changed": false
+    "changed": true
   },
   "doctor-web-room": {
     "audience": "medico",
@@ -1135,8 +1135,8 @@
       "prontuario",
       "ia"
     ],
-    "sources": 4034,
-    "changed": false
+    "sources": 4234,
+    "changed": true
   },
   "doctor-web-finalize": {
     "audience": "medico",
@@ -1149,7 +1149,7 @@
       "revisar",
       "revisao-ia"
     ],
-    "sources": 4034,
-    "changed": false
+    "sources": 4234,
+    "changed": true
   }
 }
