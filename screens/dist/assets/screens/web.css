@@ -6033,9 +6033,6 @@
   .vmw .border-amber-200 {
     border-color: var(--color-amber-200);
   }
-  .vmw .border-blue {
-    border-color: var(--blue);
-  }
   .vmw .border-blue-800 {
     border-color: var(--color-blue-800);
   }
@@ -6123,9 +6120,6 @@
       border-color: color-mix(in oklab, currentcolor 30%, transparent) !important;
     }
   }
-  .vmw .border-cyan {
-    border-color: var(--cyan);
-  }
   .vmw .border-destructive {
     border-color: var(--destructive);
   }
@@ -6140,12 +6134,6 @@
   }
   .vmw .border-foreground {
     border-color: var(--foreground);
-  }
-  .vmw .border-foreground-subtle\/50 {
-    border-color: var(--foreground-subtle);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--foreground-subtle) 50%, transparent);
-    }
   }
   .vmw .border-foreground\/60 {
     border-color: var(--foreground);
@@ -6183,9 +6171,6 @@
   .vmw .border-neutral-950 {
     border-color: var(--color-neutral-950);
   }
-  .vmw .border-pink {
-    border-color: var(--pink);
-  }
   .vmw .border-primary {
     border-color: var(--primary);
   }
@@ -6218,9 +6203,6 @@
   }
   .vmw .border-slate-200 {
     border-color: var(--color-slate-200);
-  }
-  .vmw .border-success {
-    border-color: var(--success);
   }
   .vmw .border-success-strong {
     border-color: var(--success-strong);
@@ -6401,9 +6383,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
     }
-  }
-  .vmw .bg-blue {
-    background-color: var(--blue);
   }
   .vmw .bg-blue-100 {
     background-color: var(--color-blue-100);
@@ -6591,17 +6570,8 @@
   .vmw .bg-current {
     background-color: currentcolor;
   }
-  .vmw .bg-cyan {
-    background-color: var(--cyan);
-  }
   .vmw .bg-cyan-soft {
     background-color: var(--cyan-soft);
-  }
-  .vmw .bg-cyan-soft\/55 {
-    background-color: var(--cyan-soft);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--cyan-soft) 55%, transparent);
-    }
   }
   .vmw .bg-cyan-soft\/60 {
     background-color: var(--cyan-soft);
@@ -6747,17 +6717,8 @@
   .vmw .bg-neutral-950 {
     background-color: var(--color-neutral-950);
   }
-  .vmw .bg-pink {
-    background-color: var(--pink);
-  }
   .vmw .bg-pink-soft {
     background-color: var(--pink-soft);
-  }
-  .vmw .bg-pink-soft\/55 {
-    background-color: var(--pink-soft);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--pink-soft) 55%, transparent);
-    }
   }
   .vmw .bg-pink-soft\/60 {
     background-color: var(--pink-soft);
@@ -6929,12 +6890,6 @@
   }
   .vmw .bg-success-soft {
     background-color: var(--success-soft);
-  }
-  .vmw .bg-success-soft\/55 {
-    background-color: var(--success-soft);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--success-soft) 55%, transparent);
-    }
   }
   .vmw .bg-success-soft\/60 {
     background-color: var(--success-soft);
@@ -16472,10 +16427,6 @@
     content: var(--tw-content);
     color: var(--muted-foreground);
   }
-  .vmw .\[\&_\.ProseMirror_h2\+p\:has\(\>br\:only-child\)\:has\(\+h2\)\]\:before\:content-\[\'N\\xE3o_informado\'\] .ProseMirror h2 + p:has( > br:only-child):has( + h2)::before {
-    --tw-content: 'N\xE3o informado';
-    content: var(--tw-content);
-  }
   .vmw .\[\&_\.ProseMirror_h2\+p\:has\(\>br\:only-child\)\:has\(\+h2\)\]\:before\:content-\[\'Não_informado\'\] .ProseMirror h2 + p:has( > br:only-child):has( + h2)::before {
     --tw-content: 'Não informado';
     content: var(--tw-content);
@@ -16483,10 +16434,6 @@
   .vmw .\[\&_\.ProseMirror_h2\+p\:has\(\>br\:only-child\)\:last-child\]\:before\:text-muted-foreground .ProseMirror h2 + p:has( > br:only-child):last-child::before {
     content: var(--tw-content);
     color: var(--muted-foreground);
-  }
-  .vmw .\[\&_\.ProseMirror_h2\+p\:has\(\>br\:only-child\)\:last-child\]\:before\:content-\[\'N\\xE3o_informado\'\] .ProseMirror h2 + p:has( > br:only-child):last-child::before {
-    --tw-content: 'N\xE3o informado';
-    content: var(--tw-content);
   }
   .vmw .\[\&_\.ProseMirror_h2\+p\:has\(\>br\:only-child\)\:last-child\]\:before\:content-\[\'Não_informado\'\] .ProseMirror h2 + p:has( > br:only-child):last-child::before {
     --tw-content: 'Não informado';
@@ -16814,11 +16761,6 @@
   .vmw .\[\&_\[data-slot\]\:empty\]\:before\:text-muted-foreground [data-slot]:empty::before {
     content: var(--tw-content);
     color: var(--muted-foreground);
-  }
-  .vmw .\[\&_\[data-slot\]\:empty\]\:before\:content-\[\'N\\xE3o_informado\'\]\! [data-slot]:empty::before {
-    content: var(--tw-content);
-    --tw-content: 'N\xE3o informado' !important;
-    content: var(--tw-content) !important;
   }
   .vmw .\[\&_\[data-slot\]\:empty\]\:before\:content-\[\'Não_informado\'\]\! [data-slot]:empty::before {
     content: var(--tw-content);
