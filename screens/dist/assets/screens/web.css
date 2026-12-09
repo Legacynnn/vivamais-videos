@@ -3575,6 +3575,9 @@
   .vmw .min-h-\[420px\] {
     min-height: 420px;
   }
+  .vmw .min-h-\[440px\] {
+    min-height: 440px;
+  }
   .vmw .min-h-\[calc\(1\.5rem-2px\)\] {
     min-height: calc(1.5rem - 2px);
   }
@@ -3856,6 +3859,9 @@
   }
   .vmw .w-\[280px\] {
     width: 280px;
+  }
+  .vmw .w-\[296px\] {
+    width: 296px;
   }
   .vmw .w-\[300px\] {
     width: 300px;
