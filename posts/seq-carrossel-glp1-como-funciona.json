@@ -1,0 +1,2175 @@
+{
+  "id": "seq-carrossel-glp1-como-funciona",
+  "name": "Carrossel · GLP-1 · Como funciona",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Conteúdo",
+  "audience": "paciente",
+  "topics": [
+    "GLP-1"
+  ],
+  "source": "ref:mwslzhsl-72265b",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fgcf014",
+      "name": "01 Capa",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "gcf001",
+          "type": "effect",
+          "name": "Fundo · Halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "locked": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf002",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf003",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf004",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf005",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf006",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf007",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "1 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf008",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 200,
+          "text": "Emagrecer com GLP-1,\npasso a passo",
+          "font": "display",
+          "size": 92,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 100,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Emagrecer com GLP-1,\n"
+            },
+            {
+              "text": "passo a passo",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcf009",
+          "type": "text",
+          "name": "Subtítulo",
+          "x": 80,
+          "y": 440,
+          "text": "Do primeiro contato ao acompanhamento, com médico ao seu lado.",
+          "font": "body",
+          "size": 38,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 52,
+          "tracking": 0,
+          "w": 800
+        },
+        {
+          "id": "gcf010",
+          "type": "image",
+          "name": "Caneta 1",
+          "src": "assets/posts/glp1/pens/saxenda.webp",
+          "x": 330,
+          "y": 830,
+          "w": 300,
+          "h": 400,
+          "fit": "contain",
+          "anchor": "top",
+          "rotate": -16,
+          "blend": "multiply"
+        },
+        {
+          "id": "gcf011",
+          "type": "image",
+          "name": "Caneta 2",
+          "src": "assets/posts/glp1/pens/mounjaro.webp",
+          "x": 560,
+          "y": 780,
+          "w": 330,
+          "h": 440,
+          "fit": "contain",
+          "anchor": "top",
+          "rotate": 8,
+          "blend": "multiply"
+        },
+        {
+          "id": "gcf012",
+          "type": "image",
+          "name": "Caneta 3",
+          "src": "assets/posts/glp1/pens/ozempic.webp",
+          "x": 800,
+          "y": 850,
+          "w": 300,
+          "h": 400,
+          "fit": "contain",
+          "anchor": "top",
+          "rotate": 22,
+          "blend": "multiply"
+        },
+        {
+          "id": "gcf013",
+          "type": "text",
+          "name": "Arraste",
+          "x": 80,
+          "y": 1262,
+          "text": "arraste →",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "weight": 600
+        }
+      ]
+    },
+    {
+      "id": "fgcf037",
+      "name": "02 Passo 1",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "gcf027",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf028",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf029",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf030",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf031",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf032",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "2 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf033",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 110,
+          "text": "1",
+          "font": "display",
+          "size": 230,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 220,
+          "tracking": -0.05,
+          "weight": 700
+        },
+        {
+          "id": "gcf034",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 340,
+          "text": "Conte sobre você",
+          "font": "display",
+          "size": 84,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 92,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Conte sobre "
+            },
+            {
+              "text": "você",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcf035",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 450,
+          "text": "Algumas perguntas rápidas, direto no app.",
+          "font": "body",
+          "size": 38,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 52,
+          "tracking": 0,
+          "w": 860
+        },
+        {
+          "id": "gcf015",
+          "type": "rect",
+          "name": "Card 1 · fundo",
+          "x": 80,
+          "y": 600,
+          "w": 450,
+          "h": 220,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36
+        },
+        {
+          "id": "gcf016",
+          "type": "text",
+          "name": "Card 1 · título",
+          "x": 116,
+          "y": 630,
+          "text": "Seu peso",
+          "font": "display",
+          "size": 40,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 378,
+          "weight": 600
+        },
+        {
+          "id": "gcf017",
+          "type": "text",
+          "name": "Card 1 · texto",
+          "x": 116,
+          "y": 688,
+          "text": "e a sua altura",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 378
+        },
+        {
+          "id": "gcf018",
+          "type": "rect",
+          "name": "Card 2 · fundo",
+          "x": 550,
+          "y": 600,
+          "w": 450,
+          "h": 220,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36
+        },
+        {
+          "id": "gcf019",
+          "type": "text",
+          "name": "Card 2 · título",
+          "x": 586,
+          "y": 630,
+          "text": "Seu histórico",
+          "font": "display",
+          "size": 40,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 378,
+          "weight": 600
+        },
+        {
+          "id": "gcf020",
+          "type": "text",
+          "name": "Card 2 · texto",
+          "x": 586,
+          "y": 688,
+          "text": "de saúde e remédios",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 378
+        },
+        {
+          "id": "gcf021",
+          "type": "rect",
+          "name": "Card 3 · fundo",
+          "x": 80,
+          "y": 850,
+          "w": 450,
+          "h": 220,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36
+        },
+        {
+          "id": "gcf022",
+          "type": "text",
+          "name": "Card 3 · título",
+          "x": 116,
+          "y": 880,
+          "text": "Seu objetivo",
+          "font": "display",
+          "size": 40,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 378,
+          "weight": 600
+        },
+        {
+          "id": "gcf023",
+          "type": "text",
+          "name": "Card 3 · texto",
+          "x": 116,
+          "y": 938,
+          "text": "o que você quer mudar",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 378
+        },
+        {
+          "id": "gcf024",
+          "type": "rect",
+          "name": "Card 4 · fundo",
+          "x": 550,
+          "y": 850,
+          "w": 450,
+          "h": 220,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36
+        },
+        {
+          "id": "gcf025",
+          "type": "text",
+          "name": "Card 4 · título",
+          "x": 586,
+          "y": 880,
+          "text": "Suas dúvidas",
+          "font": "display",
+          "size": 40,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 378,
+          "weight": 600
+        },
+        {
+          "id": "gcf026",
+          "type": "text",
+          "name": "Card 4 · texto",
+          "x": 586,
+          "y": 938,
+          "text": "para levar à consulta",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 378
+        },
+        {
+          "id": "gcf036",
+          "type": "text",
+          "name": "Rodapé",
+          "x": 80,
+          "y": 1262,
+          "text": "É só o começo: quem decide se a caneta serve para você é o médico.",
+          "font": "body",
+          "size": 26,
+          "color": "{ink.500}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 920
+        }
+      ]
+    },
+    {
+      "id": "fgcf054",
+      "name": "03 Passo 2",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "gcf038",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf039",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf040",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf041",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf042",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf043",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "3 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf044",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 110,
+          "text": "2",
+          "font": "display",
+          "size": 230,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 220,
+          "tracking": 0,
+          "weight": 700
+        },
+        {
+          "id": "gcf045",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 340,
+          "text": "Consulta por vídeo, hoje",
+          "font": "display",
+          "size": 76,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Consulta por vídeo, "
+            },
+            {
+              "text": "hoje",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcf046",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 440,
+          "text": "O médico avalia se o GLP-1 faz sentido para você.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 520
+        },
+        {
+          "id": "gcf047",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "plantao-hub--video",
+          "x": 610,
+          "y": 620,
+          "w": 400,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf048",
+          "type": "rect",
+          "name": "Receita · fundo",
+          "x": 80,
+          "y": 600,
+          "w": 480,
+          "h": 170,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36
+        },
+        {
+          "id": "gcf049",
+          "type": "text",
+          "name": "Receita · título",
+          "x": 116,
+          "y": 630,
+          "text": "Receita no app",
+          "font": "display",
+          "size": 38,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 408,
+          "weight": 600
+        },
+        {
+          "id": "gcf050",
+          "type": "text",
+          "name": "Receita · texto",
+          "x": 116,
+          "y": 686,
+          "text": "só se indicada",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 408
+        },
+        {
+          "id": "gcf051",
+          "type": "rect",
+          "name": "Plano · fundo",
+          "x": 80,
+          "y": 800,
+          "w": 480,
+          "h": 170,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 36
+        },
+        {
+          "id": "gcf052",
+          "type": "text",
+          "name": "Plano · título",
+          "x": 116,
+          "y": 830,
+          "text": "Consulta e receita",
+          "font": "display",
+          "size": 38,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 408,
+          "weight": 600
+        },
+        {
+          "id": "gcf053",
+          "type": "text",
+          "name": "Plano · texto",
+          "x": 116,
+          "y": 886,
+          "text": "incluídas no plano",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 408
+        }
+      ]
+    },
+    {
+      "id": "fgcf075",
+      "name": "04 Passo 3",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "gcf055",
+          "type": "effect",
+          "name": "Fundo",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "locked": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf056",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf057",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf058",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf059",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf060",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf061",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "4 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf062",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 110,
+          "text": "3",
+          "font": "display",
+          "size": 230,
+          "color": "{violet.200}/70",
+          "anchor": "top",
+          "leading": 220,
+          "tracking": 0,
+          "weight": 700
+        },
+        {
+          "id": "gcf063",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 340,
+          "text": "Tudo no app",
+          "font": "display",
+          "size": 76,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Tudo "
+            },
+            {
+              "text": "no app",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcf064",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "consultation-record--documents",
+          "x": 70,
+          "y": 570,
+          "w": 400,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf065",
+          "type": "rect",
+          "name": "Dose · fundo",
+          "x": 520,
+          "y": 570,
+          "w": 480,
+          "h": 170,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 36
+        },
+        {
+          "id": "gcf066",
+          "type": "text",
+          "name": "Dose · título",
+          "x": 556,
+          "y": 600,
+          "text": "Sua dose",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 41,
+          "tracking": 0,
+          "w": 408,
+          "weight": 600
+        },
+        {
+          "id": "gcf067",
+          "type": "text",
+          "name": "Dose · texto",
+          "x": 556,
+          "y": 653,
+          "text": "sempre à mão",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 408
+        },
+        {
+          "id": "gcf068",
+          "type": "rect",
+          "name": "Peso · fundo",
+          "x": 520,
+          "y": 760,
+          "w": 480,
+          "h": 170,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 36
+        },
+        {
+          "id": "gcf069",
+          "type": "text",
+          "name": "Peso · título",
+          "x": 556,
+          "y": 790,
+          "text": "Seu peso",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 41,
+          "tracking": 0,
+          "w": 408,
+          "weight": 600
+        },
+        {
+          "id": "gcf070",
+          "type": "text",
+          "name": "Peso · texto",
+          "x": 556,
+          "y": 843,
+          "text": "semana a semana",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 408
+        },
+        {
+          "id": "gcf071",
+          "type": "rect",
+          "name": "Lembrete · fundo",
+          "x": 520,
+          "y": 950,
+          "w": 480,
+          "h": 170,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 36
+        },
+        {
+          "id": "gcf072",
+          "type": "text",
+          "name": "Lembrete · título",
+          "x": 556,
+          "y": 980,
+          "text": "Lembrete",
+          "font": "display",
+          "size": 36,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 41,
+          "tracking": 0,
+          "w": 408,
+          "weight": 600
+        },
+        {
+          "id": "gcf073",
+          "type": "text",
+          "name": "Lembrete · texto",
+          "x": 556,
+          "y": 1033,
+          "text": "de cada aplicação",
+          "font": "body",
+          "size": 28,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 408
+        },
+        {
+          "id": "gcf074",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 440,
+          "text": "Se precisar, o médico ajusta a dose.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 800
+        }
+      ]
+    },
+    {
+      "id": "fgcf097",
+      "name": "05 Passo 4",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gcf085",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "locked": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf086",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}/60"
+          },
+          "opacity": 0.5
+        },
+        {
+          "id": "gcf087",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}/60"
+          },
+          "opacity": 0.5
+        },
+        {
+          "id": "gcf088",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}/60"
+          },
+          "opacity": 0.5
+        },
+        {
+          "id": "gcf089",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf090",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf091",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "5 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf092",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 110,
+          "text": "4",
+          "font": "display",
+          "size": 230,
+          "color": "{white}/15",
+          "anchor": "top",
+          "leading": 220,
+          "tracking": 0,
+          "weight": 700
+        },
+        {
+          "id": "gcf093",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 340,
+          "text": "Equipe e IA com você",
+          "font": "display",
+          "size": 76,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 84,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Equipe e "
+            },
+            {
+              "text": "IA",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            },
+            {
+              "text": " com você"
+            }
+          ]
+        },
+        {
+          "id": "gcf094",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 440,
+          "text": "Profissionais conforme o plano, e a IA responde a qualquer hora.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 860
+        },
+        {
+          "id": "gcf076",
+          "type": "rect",
+          "name": "Nutricionista · fundo",
+          "x": 80,
+          "y": 600,
+          "w": 470,
+          "h": 170,
+          "anchor": "top",
+          "background": "{white}/10",
+          "radius": 28
+        },
+        {
+          "id": "gcf077",
+          "type": "text",
+          "name": "Nutricionista · título",
+          "x": 116,
+          "y": 630,
+          "text": "Nutricionista",
+          "font": "display",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": 0,
+          "w": 398,
+          "weight": 600
+        },
+        {
+          "id": "gcf078",
+          "type": "text",
+          "name": "Nutricionista · texto",
+          "x": 116,
+          "y": 681,
+          "text": "plano alimentar",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 398
+        },
+        {
+          "id": "gcf079",
+          "type": "rect",
+          "name": "Endocrinologista · fundo",
+          "x": 80,
+          "y": 790,
+          "w": 470,
+          "h": 170,
+          "anchor": "top",
+          "background": "{white}/10",
+          "radius": 28
+        },
+        {
+          "id": "gcf080",
+          "type": "text",
+          "name": "Endocrinologista · título",
+          "x": 116,
+          "y": 820,
+          "text": "Endocrinologista",
+          "font": "display",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": 0,
+          "w": 398,
+          "weight": 600
+        },
+        {
+          "id": "gcf081",
+          "type": "text",
+          "name": "Endocrinologista · texto",
+          "x": 116,
+          "y": 871,
+          "text": "ajuste hormonal",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 398
+        },
+        {
+          "id": "gcf082",
+          "type": "rect",
+          "name": "Personal · fundo",
+          "x": 80,
+          "y": 980,
+          "w": 470,
+          "h": 170,
+          "anchor": "top",
+          "background": "{white}/10",
+          "radius": 28
+        },
+        {
+          "id": "gcf083",
+          "type": "text",
+          "name": "Personal · título",
+          "x": 116,
+          "y": 1010,
+          "text": "Personal",
+          "font": "display",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": 0,
+          "w": 398,
+          "weight": 600
+        },
+        {
+          "id": "gcf084",
+          "type": "text",
+          "name": "Personal · texto",
+          "x": 116,
+          "y": 1061,
+          "text": "treino na rotina",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 398
+        },
+        {
+          "id": "gcf095",
+          "type": "phone",
+          "name": "Celular",
+          "slot": "Tela",
+          "screen": "ai-chat--answer",
+          "x": 620,
+          "y": 600,
+          "w": 400,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf096",
+          "type": "text",
+          "name": "Rodapé",
+          "x": 80,
+          "y": 1262,
+          "text": "A IA orienta, mas não substitui o médico.",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 920
+        }
+      ]
+    },
+    {
+      "id": "fgcf116",
+      "name": "06 Planos",
+      "background": "{white}",
+      "layers": [
+        {
+          "id": "gcf107",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf108",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf109",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf110",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf111",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf112",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "6 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf113",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Escolha o plano",
+          "font": "display",
+          "size": 84,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 92,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Escolha o "
+            },
+            {
+              "text": "plano",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcf114",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 290,
+          "text": "Cada plano soma um pouco mais.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 860
+        },
+        {
+          "id": "gcf098",
+          "type": "rect",
+          "name": "Essencial · fundo",
+          "x": 80,
+          "y": 400,
+          "w": 920,
+          "h": 250,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 40
+        },
+        {
+          "id": "gcf099",
+          "type": "text",
+          "name": "Essencial · título",
+          "x": 116,
+          "y": 430,
+          "text": "Essencial",
+          "font": "display",
+          "size": 52,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 60,
+          "tracking": 0,
+          "w": 848,
+          "weight": 600
+        },
+        {
+          "id": "gcf100",
+          "type": "text",
+          "name": "Essencial · texto",
+          "x": 116,
+          "y": 502,
+          "text": "Médico clínico sempre que precisar, receita digital se indicada, ajuste de dose pelo app.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 848
+        },
+        {
+          "id": "gcf101",
+          "type": "rect",
+          "name": "Completo · fundo",
+          "x": 80,
+          "y": 670,
+          "w": 920,
+          "h": 250,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 40
+        },
+        {
+          "id": "gcf102",
+          "type": "text",
+          "name": "Completo · título",
+          "x": 116,
+          "y": 700,
+          "text": "Completo",
+          "font": "display",
+          "size": 52,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 60,
+          "tracking": 0,
+          "w": 848,
+          "weight": 600
+        },
+        {
+          "id": "gcf103",
+          "type": "text",
+          "name": "Completo · texto",
+          "x": 116,
+          "y": 772,
+          "text": "Tudo do Essencial + nutricionista 2× por mês e plano alimentar para a caneta.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.800}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 848
+        },
+        {
+          "id": "gcf104",
+          "type": "rect",
+          "name": "Premium · fundo",
+          "x": 80,
+          "y": 940,
+          "w": 920,
+          "h": 250,
+          "anchor": "top",
+          "background": "{violet.700}",
+          "radius": 40
+        },
+        {
+          "id": "gcf105",
+          "type": "text",
+          "name": "Premium · título",
+          "x": 116,
+          "y": 970,
+          "text": "Premium",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 60,
+          "tracking": 0,
+          "w": 848,
+          "weight": 600
+        },
+        {
+          "id": "gcf106",
+          "type": "text",
+          "name": "Premium · texto",
+          "x": 116,
+          "y": 1042,
+          "text": "Tudo do Completo + endocrinologista 1× por mês e pedido e leitura de exames.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 848
+        },
+        {
+          "id": "gcf115",
+          "type": "text",
+          "name": "Rodapé",
+          "x": 80,
+          "y": 1262,
+          "text": "O medicamento não está incluso no plano.",
+          "font": "body",
+          "size": 26,
+          "color": "{ink.500}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 920
+        }
+      ]
+    },
+    {
+      "id": "fgcf132",
+      "name": "07 Fecho",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "gcf117",
+          "type": "effect",
+          "name": "Fundo",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "locked": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf118",
+          "type": "svg",
+          "name": "Arco 1",
+          "markup": "<svg viewBox=\"0 0 760 760\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"380.0\" cy=\"380.0\" r=\"378.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 620,
+          "y": -470,
+          "w": 760,
+          "h": 760,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf119",
+          "type": "svg",
+          "name": "Arco 2",
+          "markup": "<svg viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"320.0\" cy=\"320.0\" r=\"318.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": 780,
+          "y": 860,
+          "w": 640,
+          "h": 640,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf120",
+          "type": "svg",
+          "name": "Arco 3",
+          "markup": "<svg viewBox=\"0 0 420 420\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"210.0\" cy=\"210.0\" r=\"208.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+          "x": -240,
+          "y": 1060,
+          "w": 420,
+          "h": 420,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          },
+          "opacity": 0.7
+        },
+        {
+          "id": "gcf121",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 44,
+          "anchor": "top"
+        },
+        {
+          "id": "gcf122",
+          "type": "text",
+          "name": "Marca",
+          "x": 140,
+          "y": 70,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "gcf123",
+          "type": "text",
+          "name": "Página",
+          "x": 800,
+          "y": 70,
+          "text": "7 / 7",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 200,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "gcf124",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 230,
+          "text": "Comece com o médico ao seu lado",
+          "font": "display",
+          "size": 92,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Comece com o "
+            },
+            {
+              "text": "médico",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            },
+            {
+              "text": " ao seu lado"
+            }
+          ]
+        },
+        {
+          "id": "gcf125",
+          "type": "rect",
+          "name": "Garantia · fundo",
+          "x": 80,
+          "y": 520,
+          "w": 920,
+          "h": 190,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 36
+        },
+        {
+          "id": "gcf126",
+          "type": "text",
+          "name": "Garantia · título",
+          "x": 116,
+          "y": 550,
+          "text": "Garantia de 7 dias",
+          "font": "display",
+          "size": 50,
+          "color": "{ink.950}",
+          "anchor": "top",
+          "leading": 57,
+          "tracking": 0,
+          "w": 848,
+          "weight": 600
+        },
+        {
+          "id": "gcf127",
+          "type": "text",
+          "name": "Garantia · texto",
+          "x": 116,
+          "y": 619,
+          "text": "Cancele quando quiser, sem multa.",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 848
+        },
+        {
+          "id": "gcf128",
+          "type": "text",
+          "name": "Aviso",
+          "x": 80,
+          "y": 750,
+          "text": "Só recebe receita quem o médico indicar, com segurança.",
+          "font": "body",
+          "size": 34,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 860
+        },
+        {
+          "id": "gcf129",
+          "type": "rect",
+          "name": "CTA · fundo",
+          "x": 80,
+          "y": 930,
+          "w": 920,
+          "h": 120,
+          "anchor": "top",
+          "background": "{violet.700}",
+          "radius": 60
+        },
+        {
+          "id": "gcf130",
+          "type": "text",
+          "name": "CTA",
+          "x": 80,
+          "y": 965,
+          "text": "Fale com o médico hoje  →",
+          "font": "body",
+          "size": 44,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 53,
+          "tracking": 0,
+          "w": 920,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "gcf131",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupViolet",
+          "x": 80,
+          "y": 1120,
+          "h": 56,
+          "anchor": "top"
+        }
+      ]
+    }
+  ]
+}

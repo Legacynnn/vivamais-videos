@@ -27,4 +27,5 @@ function Page({ doc, format }: { doc: CardsDoc; format: string }) {
 
 const params = new URLSearchParams(window.location.search);
 const doc = (await fetch(`/api/cards/${encodeURIComponent(params.get("id") ?? "")}`).then((r) => r.json())) as CardsDoc;
+if (doc.canvas === "transparente") for (const el of [document.documentElement, document.body, document.getElementById("root")!]) el.style.setProperty("background", "transparent", "important");
 createRoot(document.getElementById("root")!).render(<Page doc={doc} format={params.get("format") ?? "slide"} />);

@@ -54,7 +54,7 @@ async function exportCards(id, origin, formats) {
       await page.goto(`${origin}/cards.html?id=${encodeURIComponent(id)}&format=${fmt}`, { waitUntil: "networkidle0" });
       await page.waitForFunction("window.__cardsReady === true", { timeout: 30000 });
       if (errors.length) throw new Error(errors.join("\n"));
-      const shot = await page.screenshot({ clip: { x: 0, y: 0, width, height } });
+      const shot = await page.screenshot({ clip: { x: 0, y: 0, width, height }, omitBackground: true });
       const target = join(out, `${fmt}.png`);
       writeFileSync(target, downsample(Buffer.from(shot), SUPERSAMPLE));
       files.push(resolve(target).slice(root.length));

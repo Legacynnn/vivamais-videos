@@ -67,60 +67,109 @@ function layout(format: CardFormat, n: number, pattern: Pattern): { cols: string
   };
 }
 
-export function CardScene({ doc, format }: { doc: CardsDoc; format: CardFormat }) {
+export type CardEdit = {
+  selected?: string;
+  onSelect: (id: string | undefined) => void;
+  onText: (id: string, field: "title" | "text" | "eyebrow" | "number", value: string) => void;
+};
+
+const EditContext = React.createContext<{ edit?: CardEdit; card?: string }>({});
+
+export function CardScene({ doc, format, edit }: { doc: CardsDoc; format: CardFormat; edit?: CardEdit }) {
   const k = Math.min(format.width, format.height) / 1080;
   const p = PALETTES[doc.theme];
   const story = format.height / format.width > 1.6;
   const wide = format.width > format.height;
-  const pad = { top: (story ? 230 : wide ? 80 : 72) * k, side: (wide ? 88 : 72) * k, bottom: (story ? 320 : wide ? 80 : 72) * k };
+  const transparent = doc.canvas === "transparente";
+  const pad = { top: (story ? 250 : wide ? 72 : 64) * k, side: (wide ? 72 : 64) * k, bottom: (story ? 340 : wide ? 72 : 64) * k };
   const grid = layout(format, doc.cards.length, doc.pattern);
   const gap = (doc.pattern === "fluxo" && grid.flow !== "grid" ? 44 : 20) * k;
   return (
     <div
       data-card-scene=""
       className="relative overflow-hidden"
-      style={{ width: format.width, height: format.height, background: c(p.bg), fontFamily: fonts.text, WebkitFontSmoothing: "antialiased" }}
+      style={{ width: format.width, height: format.height, background: transparent ? "transparent" : c(p.bg), fontFamily: fonts.text, WebkitFontSmoothing: "antialiased" }}
+      onPointerDown={edit ? (e) => e.target === e.currentTarget && edit.onSelect(undefined) : undefined}
     >
-      {doc.background ? (
-        <div className="absolute inset-0">
+      {doc.background && !transparent ? (
+        <div className="pointer-events-none absolute inset-0">
           <EffectView effect={doc.background.effect} params={doc.background.params} stack={doc.background.stack} />
         </div>
       ) : null}
-      <div className="relative flex h-full flex-col" style={{ padding: `${pad.top}px ${pad.side}px ${pad.bottom}px` }}>
-        <header className="flex shrink-0 flex-col" style={{ gap: 18 * k, marginBottom: (wide ? 52 : 48) * k }}>
-          {doc.logo ? <img src={p.logo} alt="" style={{ height: 34 * k, width: "auto", alignSelf: "flex-start", marginBottom: 30 * k }} /> : null}
-          {doc.eyebrow ? (
-            <span style={{ color: c(p.accent), fontSize: 19 * k, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase" }}>{doc.eyebrow}</span>
-          ) : null}
-          <h1 style={{ margin: 0, color: c(p.text), fontFamily: fonts.display, fontWeight: 500, fontSize: (wide ? 76 : 72) * k, lineHeight: 1.02, letterSpacing: "-0.045em", maxWidth: wide ? "72%" : "100%", whiteSpace: "pre-line" }}>
-            {doc.title}
-          </h1>
-          {doc.subtitle ? <p style={{ margin: 0, color: c(p.body), fontSize: 26 * k, lineHeight: 1.4, maxWidth: wide ? "56%" : "92%" }}>{doc.subtitle}</p> : null}
-        </header>
-        <div className="grid min-h-0 flex-1" style={{ gridTemplateColumns: grid.cols, gridTemplateRows: grid.rows, gap }}>
-          {doc.cards.map((card, i) => {
-            const slot = grid.slots[i] ?? { col: "auto", row: "auto" };
-            const arrow = doc.pattern === "fluxo" && grid.flow !== "grid" && i < doc.cards.length - 1 ? grid.flow : null;
-            return (
-              <div key={card.id} className="relative min-h-0 min-w-0" style={{ gridColumn: slot.col, gridRow: slot.row }}>
+      <div
+        className="relative grid h-full"
+        style={{ padding: `${pad.top}px ${pad.side}px ${pad.bottom}px`, gridTemplateColumns: grid.cols, gridTemplateRows: grid.rows, gap }}
+        onPointerDown={edit ? (e) => e.target === e.currentTarget && edit.onSelect(undefined) : undefined}
+      >
+        {doc.cards.map((card, i) => {
+          const slot = grid.slots[i] ?? { col: "auto", row: "auto" };
+          const arrow = doc.pattern === "fluxo" && grid.flow !== "grid" && i < doc.cards.length - 1 ? grid.flow : null;
+          const selected = edit?.selected === card.id;
+          return (
+            <div
+              key={card.id}
+              data-card={card.id}
+              className="relative min-h-0 min-w-0"
+              style={{ gridColumn: slot.col, gridRow: slot.row, cursor: edit && !selected ? "pointer" : undefined }}
+              onPointerDown={
+                edit
+                  ? (e) => {
+                      e.stopPropagation();
+                      if (!selected) edit.onSelect(card.id);
+                    }
+                  : undefined
+              }
+            >
+              <EditContext.Provider value={{ edit: selected ? edit : undefined, card: card.id }}>
                 <CardView card={card} index={i} pattern={doc.pattern} palette={p} k={k} horizontal={!!slot.horizontal} big={!!slot.big} />
-                {arrow ? <Connector dir={arrow} k={k} gap={gap} palette={p} /> : null}
-              </div>
-            );
-          })}
-        </div>
+              </EditContext.Provider>
+              {arrow ? <Connector dir={arrow} k={k} gap={gap} palette={p} transparent={transparent} /> : null}
+              {selected ? <div className="pointer-events-none absolute -inset-[6px] rounded-[42px] border-[3px] border-[#A78BFA]" style={{ borderRadius: 42 * k }} /> : null}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-function Connector({ dir, k, gap, palette }: { dir: "row" | "column"; k: number; gap: number; palette: Palette }) {
+function Editable({ value, field, as: Tag = "span", style, className }: { value: string; field: "title" | "text" | "eyebrow" | "number"; as?: "span" | "h3" | "p"; style?: React.CSSProperties; className?: string }) {
+  const { edit, card } = React.useContext(EditContext);
+  const ref = React.useRef<HTMLElement>(null);
+  if (!edit || !card) return <Tag className={className} style={style}>{value}</Tag>;
+  return (
+    <Tag
+      ref={ref as never}
+      className={className}
+      contentEditable="plaintext-only"
+      suppressContentEditableWarning
+      spellCheck={false}
+      style={{ ...style, outline: "none", cursor: "text", minWidth: 40 }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onKeyDown={(e) => {
+        e.stopPropagation();
+        if (e.key === "Escape" || (e.key === "Enter" && (e.metaKey || field !== "text"))) {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).blur();
+        }
+      }}
+      onBlur={(e) => {
+        const next = (e.currentTarget as HTMLElement).innerText.replace(/\n$/, "");
+        if (next !== value) edit.onText(card, field, next);
+      }}
+    >
+      {value}
+    </Tag>
+  );
+}
+
+function Connector({ dir, k, gap, palette, transparent }: { dir: "row" | "column"; k: number; gap: number; palette: Palette; transparent?: boolean }) {
   const size = 40 * k;
   const pos: React.CSSProperties = dir === "row" ? { right: -(gap + size) / 2, top: "34%" } : { bottom: -(gap + size) / 2, left: "50%", marginLeft: -size / 2 };
   return (
     <span
       className="absolute z-10 flex items-center justify-center rounded-full"
-      style={{ ...pos, width: size, height: size, background: c(palette.strong), color: c(palette.onStrong), boxShadow: `0 0 0 ${6 * k}px ${c(palette.bg)}` }}
+      style={{ ...pos, width: size, height: size, background: c(palette.strong), color: c(palette.onStrong), boxShadow: transparent ? undefined : `0 0 0 ${6 * k}px ${c(palette.bg)}` }}
     >
       {dir === "row" ? <ArrowRight size={20 * k} weight="bold" /> : <ArrowDown size={20 * k} weight="bold" />}
     </span>
@@ -148,7 +197,7 @@ function CardView({ card, index, pattern, palette: p, k, horizontal, big }: { ca
               className="self-start rounded-full"
               style={{ padding: `${8 * k}px ${16 * k}px`, fontSize: 17 * k, fontWeight: 500, color: c("{white}"), background: c("{white}/14"), backdropFilter: `blur(${12 * k}px)`, letterSpacing: "0.04em" }}
             >
-              {eyebrow}
+              <Editable value={eyebrow} field="eyebrow" />
             </span>
           ) : (
             <span />
@@ -170,7 +219,7 @@ function CardView({ card, index, pattern, palette: p, k, horizontal, big }: { ca
       {numberFirst ? (
         <div className="flex flex-col justify-between" style={{ padding: 22 * k }}>
           <span style={{ fontFamily: fonts.display, fontWeight: 500, fontSize: (big ? 220 : horizontal ? 130 : 200) * k, lineHeight: 0.9, letterSpacing: "-0.06em", color: c(strong ? p.onStrong : p.accent) }}>
-            {card.visual.kind === "number" ? card.visual.value : null}
+            {card.visual.kind === "number" ? <Editable value={card.visual.value} field="number" /> : null}
           </span>
           <TextBlock title={card.title} text={card.text} k={k} color={text} body={body} size={big ? 44 : 34} />
         </div>
@@ -184,14 +233,16 @@ function CardView({ card, index, pattern, palette: p, k, horizontal, big }: { ca
                   className="absolute rounded-full"
                   style={{ top: 18 * k, left: 18 * k, padding: `${7 * k}px ${14 * k}px`, fontSize: 17 * k, fontWeight: 600, letterSpacing: "0.04em", background: c(p.strong), color: c(p.onStrong) }}
                 >
-                  {eyebrow}
+                  <Editable value={eyebrow} field="eyebrow" />
                 </span>
               ) : null}
             </div>
           ) : null}
           <div className="flex min-w-0 flex-col justify-end" style={{ padding: `${(horizontal ? 22 : 14) * k}px ${22 * k}px ${22 * k}px` }}>
             {pattern !== "fluxo" && card.eyebrow ? (
-              <span style={{ fontSize: 16 * k, fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: c(strong ? "{white}/70" : p.accent), marginBottom: 12 * k }}>{card.eyebrow}</span>
+              <span style={{ fontSize: 16 * k, fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: c(strong ? "{white}/70" : p.accent), marginBottom: 12 * k }}>
+                <Editable value={card.eyebrow} field="eyebrow" />
+              </span>
             ) : null}
             <TextBlock title={card.title} text={card.text} k={k} color={text} body={body} size={big ? 46 : 32} />
           </div>
@@ -204,10 +255,16 @@ function CardView({ card, index, pattern, palette: p, k, horizontal, big }: { ca
 function TextBlock({ title, text, k, color, body, size }: { title: string; text: string; k: number; color: string; body: string; size: number }) {
   return (
     <div className="flex flex-col" style={{ gap: 10 * k }}>
-      <h3 style={{ margin: 0, fontFamily: fonts.display, fontWeight: 500, fontSize: size * k, lineHeight: 1.08, letterSpacing: "-0.035em", color: c(color), whiteSpace: "pre-line" }}>{title}</h3>
-      {text ? <p style={{ margin: 0, fontSize: Math.max(20, size * 0.62) * k, lineHeight: 1.4, color: c(body), whiteSpace: "pre-line" }}>{text}</p> : null}
+      <Editable as="h3" field="title" value={title} style={{ margin: 0, fontFamily: fonts.display, fontWeight: 500, fontSize: size * k, lineHeight: 1.08, letterSpacing: "-0.035em", color: c(color), whiteSpace: "pre-line" }} />
+      <TextLine text={text} style={{ margin: 0, fontSize: Math.max(20, size * 0.62) * k, lineHeight: 1.4, color: c(body), whiteSpace: "pre-line" }} />
     </div>
   );
+}
+
+function TextLine({ text, style }: { text: string; style: React.CSSProperties }) {
+  const { edit } = React.useContext(EditContext);
+  if (!text && !edit) return null;
+  return <Editable as="p" field="text" value={text} style={{ ...style, opacity: text ? 1 : 0.45 }} />;
 }
 
 function Visual({ visual, palette: p, k, strong }: { visual: CardVisual; palette: Palette; k: number; radius: number; strong: boolean }) {

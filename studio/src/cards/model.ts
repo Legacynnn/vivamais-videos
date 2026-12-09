@@ -32,6 +32,7 @@ export type CardsDoc = {
   title: string;
   subtitle: string;
   logo: boolean;
+  canvas?: "tema" | "transparente";
   background?: { effect: string; params: EffectParams; stack?: StackItem[] };
   cards: Card[];
   audience?: "paciente" | "medico" | "empresa";

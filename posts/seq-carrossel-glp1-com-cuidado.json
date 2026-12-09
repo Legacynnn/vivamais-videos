@@ -1,0 +1,3427 @@
+{
+  "id": "seq-carrossel-glp1-com-cuidado",
+  "name": "Carrossel · GLP-1 · Caneta é tratamento, não atalho",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Conteúdo",
+  "audience": "paciente",
+  "topics": [
+    "GLP-1"
+  ],
+  "source": "ref:mwslzhsp-7cd3eb",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "fgcc019",
+      "name": "01 Capa",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gcc001",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/glp1/people/final-walk.webp",
+          "fit": "cover",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto",
+          "position": "50% 30%"
+        },
+        {
+          "id": "gcc002",
+          "type": "rect",
+          "name": "Véu violeta",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/85 0%, {violet.950}/45 10%, {violet.950}/10 26%, {violet.950}/85 68%, {violet.950}/96 100%)"
+          }
+        },
+        {
+          "id": "gcc003",
+          "type": "rect",
+          "name": "Véu cor",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "background": "{violet.700}",
+          "style": {
+            "mixBlendMode": "soft-light",
+            "opacity": 0.55
+          }
+        },
+        {
+          "id": "gcc004",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "gcc005",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc006",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc007",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "1/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc008",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc009",
+          "type": "rect",
+          "name": "Ponto 1 · atual",
+          "x": 74,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.300}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc010",
+          "type": "rect",
+          "name": "Ponto 1 · miolo",
+          "x": 84,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc011",
+          "type": "rect",
+          "name": "Ponto 2",
+          "x": 230,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc012",
+          "type": "rect",
+          "name": "Ponto 3",
+          "x": 380,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc013",
+          "type": "rect",
+          "name": "Ponto 4",
+          "x": 530,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc014",
+          "type": "rect",
+          "name": "Ponto 5",
+          "x": 680,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc015",
+          "type": "rect",
+          "name": "Ponto 6",
+          "x": 830,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc016",
+          "type": "rect",
+          "name": "Ponto 7",
+          "x": 980,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc017",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 640,
+          "text": "Caneta é\ntratamento,\nnão atalho.",
+          "font": "display",
+          "size": 104,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 108,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Caneta é\ntratamento,\n"
+            },
+            {
+              "text": "não atalho.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.200} 50%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc018",
+          "type": "text",
+          "name": "Subtítulo",
+          "x": 80,
+          "y": 1000,
+          "text": "O que vale saber antes de começar, com médico ao seu lado.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 800,
+          "runs": [
+            {
+              "text": "O que vale saber antes de começar, "
+            },
+            {
+              "text": "com médico ao seu lado.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fgcc048",
+      "name": "02 Dose",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gcc020",
+          "type": "effect",
+          "name": "Fundo · noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc021",
+          "type": "image",
+          "name": "Textura · Pontos",
+          "src": "assets/posts/textures/pontos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.1,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "gcc022",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc023",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc024",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "2/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc025",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc026",
+          "type": "rect",
+          "name": "Linha de cuidado · feito",
+          "x": 90,
+          "y": 1264,
+          "w": 150,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc027",
+          "type": "rect",
+          "name": "Ponto 1",
+          "x": 80,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc028",
+          "type": "rect",
+          "name": "Ponto 2 · atual",
+          "x": 224,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.300}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc029",
+          "type": "rect",
+          "name": "Ponto 2 · miolo",
+          "x": 234,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc030",
+          "type": "rect",
+          "name": "Ponto 3",
+          "x": 380,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc031",
+          "type": "rect",
+          "name": "Ponto 4",
+          "x": 530,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc032",
+          "type": "rect",
+          "name": "Ponto 5",
+          "x": 680,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc033",
+          "type": "rect",
+          "name": "Ponto 6",
+          "x": 830,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc034",
+          "type": "rect",
+          "name": "Ponto 7",
+          "x": 980,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/25",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/25",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc035",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "A dose sobe\naos poucos.",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "A dose sobe\n"
+            },
+            {
+              "text": "aos poucos.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.200} 50%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc036",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 400,
+          "text": "Por isso a caneta precisa de médico acompanhando: ele decide quando subir.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "w": 860,
+          "runs": [
+            {
+              "text": "Por isso a caneta precisa de "
+            },
+            {
+              "text": "médico acompanhando",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": ": ele decide quando subir."
+            }
+          ]
+        },
+        {
+          "id": "gcc037",
+          "type": "rect",
+          "name": "Degrau 1",
+          "x": 80,
+          "y": 770,
+          "w": 100,
+          "h": 110,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 18,
+          "style": {
+            "borderRadius": "18px"
+          }
+        },
+        {
+          "id": "gcc038",
+          "type": "rect",
+          "name": "Degrau 2",
+          "x": 198,
+          "y": 690,
+          "w": 100,
+          "h": 190,
+          "anchor": "top",
+          "background": "{violet.400}",
+          "radius": 18,
+          "style": {
+            "borderRadius": "18px"
+          }
+        },
+        {
+          "id": "gcc039",
+          "type": "rect",
+          "name": "Degrau 3",
+          "x": 316,
+          "y": 610,
+          "w": 100,
+          "h": 270,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 18,
+          "style": {
+            "borderRadius": "18px"
+          }
+        },
+        {
+          "id": "gcc040",
+          "type": "rect",
+          "name": "Degrau 4",
+          "x": 434,
+          "y": 530,
+          "w": 100,
+          "h": 350,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 18,
+          "style": {
+            "borderRadius": "18px"
+          }
+        },
+        {
+          "id": "gcc041",
+          "type": "text",
+          "name": "Degraus · legenda",
+          "x": 80,
+          "y": 905,
+          "text": "Dose: sobe aos poucos →",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "w": 460,
+          "weight": 600
+        },
+        {
+          "id": "gcc042",
+          "type": "rect",
+          "name": "Cartão · receita",
+          "x": 560,
+          "y": 520,
+          "w": 440,
+          "h": 400,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32,
+          "style": {
+            "borderRadius": "32px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{ink.950}/40"
+          }
+        },
+        {
+          "id": "gcc043",
+          "type": "logo",
+          "name": "Cartão · símbolo",
+          "variant": "symbolColor",
+          "x": 600,
+          "y": 556,
+          "h": 52,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc044",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 600,
+          "y": 630,
+          "text": "Receita controlada",
+          "font": "display",
+          "size": 40,
+          "color": "{violet.900}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": -0.035,
+          "w": 360,
+          "weight": 600
+        },
+        {
+          "id": "gcc045",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 600,
+          "y": 740,
+          "text": "A farmácia retém a receita, como manda a lei.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 360,
+          "runs": [
+            {
+              "text": "A farmácia "
+            },
+            {
+              "text": "retém a receita",
+              "style": {
+                "fontWeight": 600,
+                "color": "{ink.900}"
+              }
+            },
+            {
+              "text": ", como manda a lei."
+            }
+          ]
+        },
+        {
+          "id": "gcc046",
+          "type": "rect",
+          "name": "Faixa",
+          "x": 80,
+          "y": 980,
+          "w": 920,
+          "h": 150,
+          "anchor": "top",
+          "background": "{white}/10",
+          "radius": 28,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px {white}/20",
+            "borderRadius": "28px"
+          }
+        },
+        {
+          "id": "gcc047",
+          "type": "text",
+          "name": "Faixa · texto",
+          "x": 116,
+          "y": 1006,
+          "text": "Sem pressa, sem improviso.\nO médico ajusta o plano a você.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 850,
+          "runs": [
+            {
+              "text": "Sem pressa, ",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": "sem improviso.\nO médico ajusta o plano a você."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fgcc081",
+      "name": "03 Quem não pode",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "gcc049",
+          "type": "effect",
+          "name": "Fundo · halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc050",
+          "type": "image",
+          "name": "Textura · Linhas",
+          "src": "assets/posts/textures/linhas.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.08,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "gcc051",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc052",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc053",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "3/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc054",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc055",
+          "type": "rect",
+          "name": "Linha de cuidado · feito",
+          "x": 90,
+          "y": 1264,
+          "w": 300,
+          "h": 4,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc056",
+          "type": "rect",
+          "name": "Ponto 1",
+          "x": 80,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc057",
+          "type": "rect",
+          "name": "Ponto 2",
+          "x": 230,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc058",
+          "type": "rect",
+          "name": "Ponto 3 · atual",
+          "x": 374,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.600}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc059",
+          "type": "rect",
+          "name": "Ponto 3 · miolo",
+          "x": 384,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc060",
+          "type": "rect",
+          "name": "Ponto 4",
+          "x": 530,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {violet.300}/50",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc061",
+          "type": "rect",
+          "name": "Ponto 5",
+          "x": 680,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {violet.300}/50",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc062",
+          "type": "rect",
+          "name": "Ponto 6",
+          "x": 830,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {violet.300}/50",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc063",
+          "type": "rect",
+          "name": "Ponto 7",
+          "x": 980,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {violet.300}/50",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc064",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Nem todo\nmundo pode usar.",
+          "font": "display",
+          "size": 92,
+          "color": "{violet.900}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Nem todo\nmundo "
+            },
+            {
+              "text": "pode usar.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc065",
+          "type": "rect",
+          "name": "Lista · cartão",
+          "x": 80,
+          "y": 440,
+          "w": 920,
+          "h": 610,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36,
+          "style": {
+            "borderRadius": "36px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 24,
+            "blur": 50,
+            "color": "{violet.900}/14"
+          }
+        },
+        {
+          "id": "gcc066",
+          "type": "rect",
+          "name": "Item 1 · ponto",
+          "x": 120,
+          "y": 500,
+          "w": 26,
+          "h": 26,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc067",
+          "type": "text",
+          "name": "Item 1",
+          "x": 170,
+          "y": 488,
+          "text": "Gestantes",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 780,
+          "weight": 500
+        },
+        {
+          "id": "gcc068",
+          "type": "rect",
+          "name": "Item 1 · divisor",
+          "x": 120,
+          "y": 558,
+          "w": 840,
+          "h": 2,
+          "anchor": "top",
+          "background": "{violet.100}"
+        },
+        {
+          "id": "gcc069",
+          "type": "rect",
+          "name": "Item 2 · ponto",
+          "x": 120,
+          "y": 600,
+          "w": 26,
+          "h": 26,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc070",
+          "type": "text",
+          "name": "Item 2",
+          "x": 170,
+          "y": 588,
+          "text": "Quem amamenta",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 780,
+          "weight": 500
+        },
+        {
+          "id": "gcc071",
+          "type": "rect",
+          "name": "Item 2 · divisor",
+          "x": 120,
+          "y": 658,
+          "w": 840,
+          "h": 2,
+          "anchor": "top",
+          "background": "{violet.100}"
+        },
+        {
+          "id": "gcc072",
+          "type": "rect",
+          "name": "Item 3 · ponto",
+          "x": 120,
+          "y": 700,
+          "w": 26,
+          "h": 26,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc073",
+          "type": "text",
+          "name": "Item 3",
+          "x": 170,
+          "y": 688,
+          "text": "Histórico de alguns tipos de câncer de tireoide",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 780,
+          "weight": 500
+        },
+        {
+          "id": "gcc074",
+          "type": "rect",
+          "name": "Item 3 · divisor",
+          "x": 120,
+          "y": 808,
+          "w": 840,
+          "h": 2,
+          "anchor": "top",
+          "background": "{violet.100}"
+        },
+        {
+          "id": "gcc075",
+          "type": "rect",
+          "name": "Item 4 · ponto",
+          "x": 120,
+          "y": 850,
+          "w": 26,
+          "h": 26,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc076",
+          "type": "text",
+          "name": "Item 4",
+          "x": 170,
+          "y": 838,
+          "text": "Histórico de pancreatite",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 780,
+          "weight": 500
+        },
+        {
+          "id": "gcc077",
+          "type": "rect",
+          "name": "Item 4 · divisor",
+          "x": 120,
+          "y": 908,
+          "w": 840,
+          "h": 2,
+          "anchor": "top",
+          "background": "{violet.100}"
+        },
+        {
+          "id": "gcc078",
+          "type": "rect",
+          "name": "Item 5 · ponto",
+          "x": 120,
+          "y": 950,
+          "w": 26,
+          "h": 26,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc079",
+          "type": "text",
+          "name": "Item 5",
+          "x": 170,
+          "y": 938,
+          "text": "Entre outros casos",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": 0,
+          "w": 780,
+          "weight": 500
+        },
+        {
+          "id": "gcc080",
+          "type": "text",
+          "name": "Nota",
+          "x": 80,
+          "y": 1110,
+          "text": "Por isso o médico olha o seu histórico antes de indicar.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.800}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 880,
+          "runs": [
+            {
+              "text": "Por isso o médico "
+            },
+            {
+              "text": "olha o seu histórico",
+              "style": {
+                "fontWeight": 600,
+                "color": "{violet.900}"
+              }
+            },
+            {
+              "text": " antes de indicar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fgcc110",
+      "name": "04 Efeitos",
+      "background": "{violet.900}",
+      "layers": [
+        {
+          "id": "gcc097",
+          "type": "effect",
+          "name": "Fundo · aurora",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc082",
+          "type": "image",
+          "name": "Textura · Contornos",
+          "src": "assets/posts/textures/contornos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.08,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "gcc083",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "gcc084",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc085",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc086",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "4/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc087",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}/30",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc088",
+          "type": "rect",
+          "name": "Linha de cuidado · feito",
+          "x": 90,
+          "y": 1264,
+          "w": 450,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc089",
+          "type": "rect",
+          "name": "Ponto 1",
+          "x": 80,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc090",
+          "type": "rect",
+          "name": "Ponto 2",
+          "x": 230,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc091",
+          "type": "rect",
+          "name": "Ponto 3",
+          "x": 380,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc092",
+          "type": "rect",
+          "name": "Ponto 4 · atual",
+          "x": 524,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.300}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc093",
+          "type": "rect",
+          "name": "Ponto 4 · miolo",
+          "x": 534,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc094",
+          "type": "rect",
+          "name": "Ponto 5",
+          "x": 680,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/30",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc095",
+          "type": "rect",
+          "name": "Ponto 6",
+          "x": 830,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/30",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc096",
+          "type": "rect",
+          "name": "Ponto 7",
+          "x": 980,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/30",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc098",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Efeitos\nmais comuns.",
+          "font": "display",
+          "size": 96,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 102,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Efeitos\nmais "
+            },
+            {
+              "text": "comuns.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {white} 0%, {violet.100} 50%, {iris.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc099",
+          "type": "text",
+          "name": "Subtítulo",
+          "x": 80,
+          "y": 430,
+          "text": "No começo, ou quando a dose sobe:",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 880
+        },
+        {
+          "id": "gcc100",
+          "type": "rect",
+          "name": "Pílula · Enjoo",
+          "x": 80,
+          "y": 500,
+          "w": 260,
+          "h": 76,
+          "anchor": "top",
+          "background": "{white}/14",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px {white}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc101",
+          "type": "text",
+          "name": "Pílula · Enjoo · texto",
+          "x": 116,
+          "y": 516,
+          "text": "Enjoo",
+          "font": "body",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 200,
+          "weight": 500
+        },
+        {
+          "id": "gcc102",
+          "type": "rect",
+          "name": "Pílula · Intestino solto ou preso",
+          "x": 80,
+          "y": 600,
+          "w": 640,
+          "h": 76,
+          "anchor": "top",
+          "background": "{white}/14",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px {white}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc103",
+          "type": "text",
+          "name": "Pílula · Intestino solto ou preso · texto",
+          "x": 116,
+          "y": 616,
+          "text": "Intestino solto ou preso",
+          "font": "body",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 580,
+          "weight": 500
+        },
+        {
+          "id": "gcc104",
+          "type": "rect",
+          "name": "Pílula · Menos apetite",
+          "x": 80,
+          "y": 700,
+          "w": 420,
+          "h": 76,
+          "anchor": "top",
+          "background": "{white}/14",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px {white}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc105",
+          "type": "text",
+          "name": "Pílula · Menos apetite · texto",
+          "x": 116,
+          "y": 716,
+          "text": "Menos apetite",
+          "font": "body",
+          "size": 36,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 44,
+          "tracking": 0,
+          "w": 360,
+          "weight": 500
+        },
+        {
+          "id": "gcc106",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 880,
+          "w": 920,
+          "h": 250,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 36,
+          "style": {
+            "borderRadius": "36px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{ink.950}/40"
+          }
+        },
+        {
+          "id": "gcc107",
+          "type": "logo",
+          "name": "Cartão · símbolo",
+          "variant": "symbolColor",
+          "x": 120,
+          "y": 916,
+          "h": 52,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc108",
+          "type": "text",
+          "name": "Cartão · título",
+          "x": 196,
+          "y": 920,
+          "text": "O médico ajusta o ritmo.",
+          "font": "display",
+          "size": 44,
+          "color": "{violet.900}",
+          "anchor": "top",
+          "leading": 48,
+          "tracking": -0.035,
+          "w": 760,
+          "weight": 600
+        },
+        {
+          "id": "gcc109",
+          "type": "text",
+          "name": "Cartão · texto",
+          "x": 120,
+          "y": 1010,
+          "text": "Se algo incomodar, é só avisar: a dose e o ritmo mudam para caber em você.",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0,
+          "w": 820,
+          "runs": [
+            {
+              "text": "Se algo incomodar, é só avisar: "
+            },
+            {
+              "text": "a dose e o ritmo mudam",
+              "style": {
+                "fontWeight": 600,
+                "color": "{ink.900}"
+              }
+            },
+            {
+              "text": " para caber em você."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fgcc134",
+      "name": "05 Peso volta",
+      "background": "{violet.700}",
+      "layers": [
+        {
+          "id": "gcc111",
+          "type": "rect",
+          "name": "Fundo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "fill": true,
+          "background": "{violet.700}"
+        },
+        {
+          "id": "gcc112",
+          "type": "rect",
+          "name": "Brilho",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "anchor": "top",
+          "style": {
+            "backgroundImage": "radial-gradient(70% 55% at 90% 5%, {violet.500} 0%, transparent 70%), radial-gradient(60% 50% at 0% 100%, {violet.900}/80 0%, transparent 70%)"
+          }
+        },
+        {
+          "id": "gcc113",
+          "type": "image",
+          "name": "Textura · Arcos",
+          "src": "assets/posts/textures/arcos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.12,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "gcc114",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "gcc115",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc116",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc117",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "5/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc118",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}/35",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc119",
+          "type": "rect",
+          "name": "Linha de cuidado · feito",
+          "x": 90,
+          "y": 1264,
+          "w": 600,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc120",
+          "type": "rect",
+          "name": "Ponto 1",
+          "x": 80,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc121",
+          "type": "rect",
+          "name": "Ponto 2",
+          "x": 230,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc122",
+          "type": "rect",
+          "name": "Ponto 3",
+          "x": 380,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc123",
+          "type": "rect",
+          "name": "Ponto 4",
+          "x": 530,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc124",
+          "type": "rect",
+          "name": "Ponto 5 · atual",
+          "x": 674,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.300}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc125",
+          "type": "rect",
+          "name": "Ponto 5 · miolo",
+          "x": 684,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc126",
+          "type": "rect",
+          "name": "Ponto 6",
+          "x": 830,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/35",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/35",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc127",
+          "type": "rect",
+          "name": "Ponto 7",
+          "x": 980,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}/35",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {white}/35",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc128",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "O peso pode\nvoltar se os\nhábitos não\nmudarem.",
+          "font": "display",
+          "size": 104,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 108,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "O peso pode\nvoltar "
+            },
+            {
+              "text": "se os\nhábitos não\nmudarem.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {white} 0%, {violet.100} 50%, {iris.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc129",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 640,
+          "text": "A caneta ajuda a comer menos. O que muda a rotina é o plano alimentar com nutricionista.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "w": 860,
+          "runs": [
+            {
+              "text": "A caneta ajuda a comer menos. "
+            },
+            {
+              "text": "O que muda a rotina",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " é o plano alimentar com nutricionista."
+            }
+          ]
+        },
+        {
+          "id": "gcc130",
+          "type": "rect",
+          "name": "Cartão",
+          "x": 80,
+          "y": 880,
+          "w": 920,
+          "h": 250,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 36,
+          "style": {
+            "borderRadius": "36px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{violet.950}/40"
+          }
+        },
+        {
+          "id": "gcc131",
+          "type": "text",
+          "name": "Cartão · rótulo",
+          "x": 120,
+          "y": 914,
+          "text": "Nutricionista",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.600}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "weight": 600
+        },
+        {
+          "id": "gcc132",
+          "type": "text",
+          "name": "Cartão · frase",
+          "x": 120,
+          "y": 956,
+          "text": "Perder gordura, não músculo.",
+          "font": "display",
+          "size": 62,
+          "color": "{violet.900}",
+          "anchor": "top",
+          "leading": 68,
+          "tracking": -0.035,
+          "w": 840,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Perder gordura, "
+            },
+            {
+              "text": "não músculo.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc133",
+          "type": "text",
+          "name": "Cartão · sub",
+          "x": 120,
+          "y": 1052,
+          "text": "Plano alimentar pensado para a caneta.",
+          "font": "body",
+          "size": 30,
+          "color": "{ink.700}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": 0,
+          "w": 840
+        }
+      ]
+    },
+    {
+      "id": "fgcc171",
+      "name": "06 Equipe",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "gcc135",
+          "type": "effect",
+          "name": "Fundo · halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc136",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc137",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc138",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "6/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc139",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc140",
+          "type": "rect",
+          "name": "Linha de cuidado · feito",
+          "x": 90,
+          "y": 1264,
+          "w": 750,
+          "h": 4,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc141",
+          "type": "rect",
+          "name": "Ponto 1",
+          "x": 80,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc142",
+          "type": "rect",
+          "name": "Ponto 2",
+          "x": 230,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc143",
+          "type": "rect",
+          "name": "Ponto 3",
+          "x": 380,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc144",
+          "type": "rect",
+          "name": "Ponto 4",
+          "x": 530,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc145",
+          "type": "rect",
+          "name": "Ponto 5",
+          "x": 680,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc146",
+          "type": "rect",
+          "name": "Ponto 6 · atual",
+          "x": 824,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.600}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc147",
+          "type": "rect",
+          "name": "Ponto 6 · miolo",
+          "x": 834,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc148",
+          "type": "rect",
+          "name": "Ponto 7",
+          "x": 980,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{violet.300}/50",
+          "radius": 999,
+          "style": {
+            "boxShadow": "inset 0 0 0 3px {violet.300}/50",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc149",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Uma equipe\ndo seu lado.",
+          "font": "display",
+          "size": 92,
+          "color": "{violet.900}",
+          "anchor": "top",
+          "leading": 98,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Uma equipe\n"
+            },
+            {
+              "text": "do seu lado.",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 50%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc150",
+          "type": "rect",
+          "name": "Linha de cuidado · eixo",
+          "x": 126,
+          "y": 510,
+          "w": 4,
+          "h": 582,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc151",
+          "type": "rect",
+          "name": "Cartão 1",
+          "x": 80,
+          "y": 450,
+          "w": 920,
+          "h": 170,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32,
+          "style": {
+            "borderRadius": "32px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 20,
+            "blur": 44,
+            "color": "{violet.900}/12"
+          }
+        },
+        {
+          "id": "gcc152",
+          "type": "rect",
+          "name": "Nó 1",
+          "x": 104,
+          "y": 509,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "background": "{violet.600}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.50}",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc153",
+          "type": "text",
+          "name": "Nó 1 · número",
+          "x": 104,
+          "y": 516,
+          "text": "1",
+          "font": "display",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": -0.035,
+          "w": 52,
+          "weight": 600,
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "gcc154",
+          "type": "text",
+          "name": "Cartão 1 · nome",
+          "x": 200,
+          "y": 482,
+          "text": "Médico",
+          "font": "display",
+          "size": 48,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": -0.035,
+          "w": 760,
+          "weight": 600
+        },
+        {
+          "id": "gcc155",
+          "type": "text",
+          "name": "Cartão 1 · papel",
+          "x": 200,
+          "y": 548,
+          "text": "Consulta e receita",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 760
+        },
+        {
+          "id": "gcc156",
+          "type": "rect",
+          "name": "Cartão 2",
+          "x": 80,
+          "y": 644,
+          "w": 920,
+          "h": 170,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32,
+          "style": {
+            "borderRadius": "32px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 20,
+            "blur": 44,
+            "color": "{violet.900}/12"
+          }
+        },
+        {
+          "id": "gcc157",
+          "type": "rect",
+          "name": "Nó 2",
+          "x": 104,
+          "y": 703,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.50}",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc158",
+          "type": "text",
+          "name": "Nó 2 · número",
+          "x": 104,
+          "y": 710,
+          "text": "2",
+          "font": "display",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": -0.035,
+          "w": 52,
+          "weight": 600,
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "gcc159",
+          "type": "text",
+          "name": "Cartão 2 · nome",
+          "x": 200,
+          "y": 676,
+          "text": "Nutricionista",
+          "font": "display",
+          "size": 48,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": -0.035,
+          "w": 760,
+          "weight": 600
+        },
+        {
+          "id": "gcc160",
+          "type": "text",
+          "name": "Cartão 2 · papel",
+          "x": 200,
+          "y": 742,
+          "text": "Plano alimentar",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 760
+        },
+        {
+          "id": "gcc161",
+          "type": "rect",
+          "name": "Cartão 3",
+          "x": 80,
+          "y": 838,
+          "w": 920,
+          "h": 170,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32,
+          "style": {
+            "borderRadius": "32px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 20,
+            "blur": 44,
+            "color": "{violet.900}/12"
+          }
+        },
+        {
+          "id": "gcc162",
+          "type": "rect",
+          "name": "Nó 3",
+          "x": 104,
+          "y": 897,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "background": "{iris.600}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.50}",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc163",
+          "type": "text",
+          "name": "Nó 3 · número",
+          "x": 104,
+          "y": 904,
+          "text": "3",
+          "font": "display",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": -0.035,
+          "w": 52,
+          "weight": 600,
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "gcc164",
+          "type": "text",
+          "name": "Cartão 3 · nome",
+          "x": 200,
+          "y": 870,
+          "text": "Endocrinologista",
+          "font": "display",
+          "size": 48,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": -0.035,
+          "w": 760,
+          "weight": 600
+        },
+        {
+          "id": "gcc165",
+          "type": "text",
+          "name": "Cartão 3 · papel",
+          "x": 200,
+          "y": 936,
+          "text": "Ajuste hormonal",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 760
+        },
+        {
+          "id": "gcc166",
+          "type": "rect",
+          "name": "Cartão 4",
+          "x": 80,
+          "y": 1032,
+          "w": 920,
+          "h": 170,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32,
+          "style": {
+            "borderRadius": "32px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 20,
+            "blur": 44,
+            "color": "{violet.900}/12"
+          }
+        },
+        {
+          "id": "gcc167",
+          "type": "rect",
+          "name": "Nó 4",
+          "x": 104,
+          "y": 1091,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "background": "{violet.800}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 8px {violet.50}",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc168",
+          "type": "text",
+          "name": "Nó 4 · número",
+          "x": 104,
+          "y": 1098,
+          "text": "4",
+          "font": "display",
+          "size": 30,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 39,
+          "tracking": -0.035,
+          "w": 52,
+          "weight": 600,
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "gcc169",
+          "type": "text",
+          "name": "Cartão 4 · nome",
+          "x": 200,
+          "y": 1064,
+          "text": "Personal",
+          "font": "display",
+          "size": 48,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": -0.035,
+          "w": 760,
+          "weight": 600
+        },
+        {
+          "id": "gcc170",
+          "type": "text",
+          "name": "Cartão 4 · papel",
+          "x": 200,
+          "y": 1130,
+          "text": "Treino na sua rotina",
+          "font": "body",
+          "size": 32,
+          "color": "{ink.600}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "w": 760
+        }
+      ]
+    },
+    {
+      "id": "fgcc195",
+      "name": "07 CTA",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gcc172",
+          "type": "effect",
+          "name": "Fundo · aurora",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc173",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.25,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "gcc174",
+          "type": "logo",
+          "name": "Cabeçalho · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc175",
+          "type": "text",
+          "name": "Cabeçalho · texto",
+          "x": 128,
+          "y": 68,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 500
+        },
+        {
+          "id": "gcc176",
+          "type": "text",
+          "name": "Cabeçalho · página",
+          "x": 800,
+          "y": 68,
+          "text": "7/7",
+          "font": "body",
+          "size": 24,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 31,
+          "tracking": 0,
+          "w": 200,
+          "style": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "gcc177",
+          "type": "rect",
+          "name": "Linha de cuidado · base",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}/35",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc178",
+          "type": "rect",
+          "name": "Linha de cuidado · feito",
+          "x": 90,
+          "y": 1264,
+          "w": 900,
+          "h": 4,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 2,
+          "style": {
+            "borderRadius": "2px"
+          }
+        },
+        {
+          "id": "gcc179",
+          "type": "rect",
+          "name": "Ponto 1",
+          "x": 80,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc180",
+          "type": "rect",
+          "name": "Ponto 2",
+          "x": 230,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc181",
+          "type": "rect",
+          "name": "Ponto 3",
+          "x": 380,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc182",
+          "type": "rect",
+          "name": "Ponto 4",
+          "x": 530,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc183",
+          "type": "rect",
+          "name": "Ponto 5",
+          "x": 680,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc184",
+          "type": "rect",
+          "name": "Ponto 6",
+          "x": 830,
+          "y": 1256,
+          "w": 20,
+          "h": 20,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc185",
+          "type": "rect",
+          "name": "Ponto 7 · atual",
+          "x": 974,
+          "y": 1250,
+          "w": 32,
+          "h": 32,
+          "anchor": "top",
+          "background": "{violet.300}",
+          "radius": 999,
+          "style": {
+            "boxShadow": "0 0 0 6px {violet.300}/30",
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc186",
+          "type": "rect",
+          "name": "Ponto 7 · miolo",
+          "x": 984,
+          "y": 1260,
+          "w": 12,
+          "h": 12,
+          "anchor": "top",
+          "background": "{white}",
+          "radius": 999,
+          "style": {
+            "borderRadius": "999px"
+          }
+        },
+        {
+          "id": "gcc187",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "text": "Consulta por\nvídeo hoje.",
+          "font": "display",
+          "size": 100,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 106,
+          "tracking": -0.035,
+          "w": 920,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Consulta por\nvídeo hoje."
+            }
+          ]
+        },
+        {
+          "id": "gcc188",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 420,
+          "text": "A receita só sai quando o tratamento\né indicado e seguro.",
+          "font": "body",
+          "size": 40,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 54,
+          "tracking": 0,
+          "w": 860,
+          "runs": [
+            {
+              "text": "A receita só sai "
+            },
+            {
+              "text": "quando o tratamento\né indicado e seguro.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gcc189",
+          "type": "text",
+          "name": "Apoio",
+          "x": 80,
+          "y": 600,
+          "text": "Responda algumas perguntas e entre na consulta com o médico, a qualquer hora.",
+          "font": "body",
+          "size": 34,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "w": 500,
+          "runs": [
+            {
+              "text": "Responda algumas perguntas e "
+            },
+            {
+              "text": "entre na consulta com o médico",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": ", a qualquer hora."
+            }
+          ]
+        },
+        {
+          "id": "gcc190",
+          "type": "phone",
+          "name": "Celular · plantão",
+          "slot": "Tela",
+          "x": 660,
+          "y": 540,
+          "w": 300,
+          "screen": "plantao-hub--video",
+          "anchor": "top",
+          "rotate": 4
+        },
+        {
+          "id": "gcc191",
+          "type": "rect",
+          "name": "CTA · cartão",
+          "x": 80,
+          "y": 900,
+          "w": 520,
+          "h": 190,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "radius": 32,
+          "style": {
+            "boxShadow": "inset 0 0 0 2px {white}/20",
+            "borderRadius": "32px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{violet.950}/50"
+          }
+        },
+        {
+          "id": "gcc192",
+          "type": "logo",
+          "name": "Ícone do app",
+          "variant": "appIcon",
+          "x": 116,
+          "y": 936,
+          "h": 118,
+          "anchor": "top"
+        },
+        {
+          "id": "gcc193",
+          "type": "text",
+          "name": "CTA · nome",
+          "x": 262,
+          "y": 948,
+          "text": "Viva Mais",
+          "font": "display",
+          "size": 46,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 52,
+          "tracking": -0.035,
+          "w": 320,
+          "weight": 600
+        },
+        {
+          "id": "gcc194",
+          "type": "text",
+          "name": "CTA · sub",
+          "x": 262,
+          "y": 1010,
+          "text": "Médico por vídeo, 24h",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "w": 330
+        }
+      ]
+    }
+  ]
+}

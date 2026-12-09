@@ -49,7 +49,6 @@ const GROUPS: NavGroup[] = [
       { id: "deck", label: "Pitch deck", icon: <PresentationChart />, ready: true },
     ],
   },
-  { label: "Inspiração", items: [{ id: "references", label: "Referências", icon: <BookmarksSimple />, ready: true }] },
   {
     label: "Motion",
     items: [
@@ -57,6 +56,7 @@ const GROUPS: NavGroup[] = [
       { id: "kit", label: "Kit", icon: <Stack />, ready: true },
     ],
   },
+  { label: "Inspiração", items: [{ id: "references", label: "Referências", icon: <BookmarksSimple />, ready: true }] },
 ];
 
 const PAGES: Record<string, () => React.JSX.Element> = {

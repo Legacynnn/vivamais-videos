@@ -1,0 +1,2064 @@
+{
+  "id": "seq-carrossel-glp1-sozinho-ou-acompanhado",
+  "name": "Carrossel · GLP-1 sozinho ou acompanhado",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Conteúdo",
+  "audience": "paciente",
+  "topics": [
+    "GLP-1"
+  ],
+  "source": "ref:mwtbjhig-a3aad0",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "gsof01",
+      "name": "01 Capa",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gso001",
+          "type": "effect",
+          "name": "Fundo · shader aurora",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "gso002",
+          "type": "image",
+          "name": "Caneta · Mounjaro",
+          "src": "assets/posts/glp1/pens/mounjaro.webp",
+          "x": 640,
+          "y": 760,
+          "w": 300,
+          "h": 400,
+          "fit": "contain",
+          "anchor": "top",
+          "radius": 44,
+          "rotate": 9,
+          "style": {
+            "background": "#ffffff",
+            "padding": "24px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{violet.950}/55"
+          }
+        },
+        {
+          "id": "gso005",
+          "type": "group",
+          "name": "Título",
+          "x": 80,
+          "y": 230,
+          "w": 920,
+          "h": 520,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "36px"
+          },
+          "children": [
+            {
+              "id": "gso003",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "Tratamento com GLP-1: por conta própria ou acompanhado?",
+              "font": "display",
+              "size": 100,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 104,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "Tratamento com GLP-1: por conta própria ou "
+                },
+                {
+                  "text": "acompanhado?",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 45%, {azure.300} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600,
+              "w": 900
+            },
+            {
+              "id": "gso004",
+              "type": "text",
+              "name": "Subtítulo",
+              "x": 0,
+              "y": 0,
+              "text": "Veja a diferença, linha por linha.",
+              "font": "body",
+              "size": 38,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 48,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Veja a diferença, "
+                },
+                {
+                  "text": "linha por linha.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                }
+              ],
+              "w": 700
+            }
+          ]
+        },
+        {
+          "id": "gso006",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso007",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso008",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "01 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        },
+        {
+          "id": "gso009",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M21 16l8 8-8 8\"/></svg>",
+          "x": 914,
+          "y": 1200,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gsof02",
+      "name": "02 Intro",
+      "background": "{tile}",
+      "layers": [
+        {
+          "id": "gso010",
+          "type": "rect",
+          "name": "Bloco violeta",
+          "x": 0,
+          "y": 760,
+          "w": 360,
+          "h": 590,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 56,
+          "corners": [
+            0,
+            56,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "gso011",
+          "type": "text",
+          "name": "Ícone",
+          "x": 100,
+          "y": 800,
+          "text": "?",
+          "font": "display",
+          "size": 420,
+          "color": "{violet.300}",
+          "anchor": "top",
+          "leading": 525,
+          "tracking": -0.035,
+          "weight": 600,
+          "w": 200
+        },
+        {
+          "id": "gso014",
+          "type": "group",
+          "name": "Texto",
+          "x": 80,
+          "y": 150,
+          "w": 920,
+          "h": 560,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "36px"
+          },
+          "children": [
+            {
+              "id": "gso012",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "A caneta é só uma parte do tratamento.",
+              "font": "display",
+              "size": 96,
+              "color": "{violet.950}",
+              "anchor": "top",
+              "leading": 100,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "A caneta é só uma parte "
+                },
+                {
+                  "text": "do tratamento.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600,
+              "w": 900
+            },
+            {
+              "id": "gso013",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "A dose sobe aos poucos e as dúvidas aparecem. Compare com e sem acompanhamento.",
+              "font": "body",
+              "size": 36,
+              "color": "{violet.950}/70",
+              "anchor": "top",
+              "leading": 46,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "A dose sobe aos poucos e as dúvidas aparecem. "
+                },
+                {
+                  "text": "Compare com e sem acompanhamento.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.950}"
+                  }
+                }
+              ],
+              "w": 620
+            }
+          ]
+        },
+        {
+          "id": "gso015",
+          "type": "phone",
+          "name": "Celular · dúvidas",
+          "slot": "Tela",
+          "x": 520,
+          "y": 740,
+          "w": 440,
+          "screen": "client-home--default",
+          "anchor": "top",
+          "rotate": 5
+        },
+        {
+          "id": "gso016",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso017",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso019",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "02 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        }
+      ]
+    },
+    {
+      "id": "gsof03",
+      "name": "03 Linhas 1-2",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "gso030",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "h": 1000,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "70px",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "id": "gso024",
+              "type": "group",
+              "name": "Linha · Retornos e ajuste de dose",
+              "x": 0,
+              "y": 0,
+              "w": 920,
+              "h": 380,
+              "anchor": "top",
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "26px",
+                "height": "auto"
+              },
+              "children": [
+                {
+                  "id": "gso022",
+                  "type": "text",
+                  "name": "Linha",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Retornos e ajuste de dose",
+                  "font": "display",
+                  "size": 76,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 80,
+                  "tracking": -0.035,
+                  "weight": 600,
+                  "w": 920
+                },
+                {
+                  "id": "gso023",
+                  "type": "group",
+                  "name": "Cartões",
+                  "x": 0,
+                  "y": 0,
+                  "w": 920,
+                  "h": 260,
+                  "anchor": "top",
+                  "style": {
+                    "display": "flex",
+                    "flexDirection": "row",
+                    "gap": "20px",
+                    "height": "auto"
+                  },
+                  "children": [
+                    {
+                      "id": "gso020",
+                      "type": "text",
+                      "name": "Com a Viva Mais",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Com a Viva Mais\nIncluso, sempre que precisar, pelo app",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{white}",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "COM A VIVA MAIS\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.200}"
+                          }
+                        },
+                        {
+                          "text": "Incluso, sempre que precisar, pelo app",
+                          "style": {
+                            "fontWeight": 600
+                          }
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{violet.600}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px",
+                        "boxShadow": "0 24px 48px -22px {violet.950}/60"
+                      }
+                    },
+                    {
+                      "id": "gso021",
+                      "type": "text",
+                      "name": "Por conta própria",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Por conta própria\nPago a cada retorno",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{violet.950}/80",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "POR CONTA PRÓPRIA\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.950}/50"
+                          }
+                        },
+                        {
+                          "text": "Pago a cada retorno"
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{tile}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gso029",
+              "type": "group",
+              "name": "Linha · Nutricionista",
+              "x": 0,
+              "y": 0,
+              "w": 920,
+              "h": 380,
+              "anchor": "top",
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "26px",
+                "height": "auto"
+              },
+              "children": [
+                {
+                  "id": "gso027",
+                  "type": "text",
+                  "name": "Linha",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Nutricionista",
+                  "font": "display",
+                  "size": 76,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 80,
+                  "tracking": -0.035,
+                  "weight": 600,
+                  "w": 920
+                },
+                {
+                  "id": "gso028",
+                  "type": "group",
+                  "name": "Cartões",
+                  "x": 0,
+                  "y": 0,
+                  "w": 920,
+                  "h": 260,
+                  "anchor": "top",
+                  "style": {
+                    "display": "flex",
+                    "flexDirection": "row",
+                    "gap": "20px",
+                    "height": "auto"
+                  },
+                  "children": [
+                    {
+                      "id": "gso025",
+                      "type": "text",
+                      "name": "Com a Viva Mais",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Com a Viva Mais\nIncluso no plano Completo",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{white}",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "COM A VIVA MAIS\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.200}"
+                          }
+                        },
+                        {
+                          "text": "Incluso no plano Completo",
+                          "style": {
+                            "fontWeight": 600
+                          }
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{violet.600}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px",
+                        "boxShadow": "0 24px 48px -22px {violet.950}/60"
+                      }
+                    },
+                    {
+                      "id": "gso026",
+                      "type": "text",
+                      "name": "Por conta própria",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Por conta própria\nPago por consulta",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{violet.950}/80",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "POR CONTA PRÓPRIA\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.950}/50"
+                          }
+                        },
+                        {
+                          "text": "Pago por consulta"
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{tile}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gso031",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso032",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso033",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "03 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        },
+        {
+          "id": "gso034",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M21 16l8 8-8 8\"/></svg>",
+          "x": 914,
+          "y": 1200,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.700}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gsof04",
+      "name": "04 Linhas 3-4",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "gso045",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "h": 1000,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "70px",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "id": "gso039",
+              "type": "group",
+              "name": "Linha · Endocrinologista",
+              "x": 0,
+              "y": 0,
+              "w": 920,
+              "h": 380,
+              "anchor": "top",
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "26px",
+                "height": "auto"
+              },
+              "children": [
+                {
+                  "id": "gso037",
+                  "type": "text",
+                  "name": "Linha",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Endocrinologista",
+                  "font": "display",
+                  "size": 76,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 80,
+                  "tracking": -0.035,
+                  "weight": 600,
+                  "w": 920
+                },
+                {
+                  "id": "gso038",
+                  "type": "group",
+                  "name": "Cartões",
+                  "x": 0,
+                  "y": 0,
+                  "w": 920,
+                  "h": 260,
+                  "anchor": "top",
+                  "style": {
+                    "display": "flex",
+                    "flexDirection": "row",
+                    "gap": "20px",
+                    "height": "auto"
+                  },
+                  "children": [
+                    {
+                      "id": "gso035",
+                      "type": "text",
+                      "name": "Com a Viva Mais",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Com a Viva Mais\nIncluso no plano Premium",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{white}",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "COM A VIVA MAIS\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.200}"
+                          }
+                        },
+                        {
+                          "text": "Incluso no plano Premium",
+                          "style": {
+                            "fontWeight": 600
+                          }
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{violet.600}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px",
+                        "boxShadow": "0 24px 48px -22px {violet.950}/60"
+                      }
+                    },
+                    {
+                      "id": "gso036",
+                      "type": "text",
+                      "name": "Por conta própria",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Por conta própria\nPago por consulta",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{violet.950}/80",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "POR CONTA PRÓPRIA\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.950}/50"
+                          }
+                        },
+                        {
+                          "text": "Pago por consulta"
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{tile}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gso044",
+              "type": "group",
+              "name": "Linha · IA 24h para dúvidas",
+              "x": 0,
+              "y": 0,
+              "w": 920,
+              "h": 380,
+              "anchor": "top",
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "26px",
+                "height": "auto"
+              },
+              "children": [
+                {
+                  "id": "gso042",
+                  "type": "text",
+                  "name": "Linha",
+                  "x": 0,
+                  "y": 0,
+                  "text": "IA 24h para dúvidas",
+                  "font": "display",
+                  "size": 76,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 80,
+                  "tracking": -0.035,
+                  "weight": 600,
+                  "w": 920
+                },
+                {
+                  "id": "gso043",
+                  "type": "group",
+                  "name": "Cartões",
+                  "x": 0,
+                  "y": 0,
+                  "w": 920,
+                  "h": 260,
+                  "anchor": "top",
+                  "style": {
+                    "display": "flex",
+                    "flexDirection": "row",
+                    "gap": "20px",
+                    "height": "auto"
+                  },
+                  "children": [
+                    {
+                      "id": "gso040",
+                      "type": "text",
+                      "name": "Com a Viva Mais",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Com a Viva Mais\nIncluso, a qualquer hora",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{white}",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "COM A VIVA MAIS\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.200}"
+                          }
+                        },
+                        {
+                          "text": "Incluso, a qualquer hora",
+                          "style": {
+                            "fontWeight": 600
+                          }
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{violet.600}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px",
+                        "boxShadow": "0 24px 48px -22px {violet.950}/60"
+                      }
+                    },
+                    {
+                      "id": "gso041",
+                      "type": "text",
+                      "name": "Por conta própria",
+                      "x": 0,
+                      "y": 0,
+                      "text": "Por conta própria\nA dúvida espera o próximo retorno",
+                      "font": "body",
+                      "size": 40,
+                      "color": "{violet.950}/80",
+                      "anchor": "top",
+                      "leading": 50,
+                      "tracking": 0,
+                      "runs": [
+                        {
+                          "text": "POR CONTA PRÓPRIA\n",
+                          "style": {
+                            "fontSize": "26px",
+                            "fontWeight": 600,
+                            "letterSpacing": "0.08em",
+                            "color": "{violet.950}/50"
+                          }
+                        },
+                        {
+                          "text": "A dúvida espera o próximo retorno"
+                        }
+                      ],
+                      "style": {
+                        "flex": "1",
+                        "background": "{tile}",
+                        "padding": "36px 36px 44px",
+                        "minHeight": "250px",
+                        "borderRadius": "28px"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gso046",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso047",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso048",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "04 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        },
+        {
+          "id": "gso049",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M21 16l8 8-8 8\"/></svg>",
+          "x": 914,
+          "y": 1200,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.700}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gsof05",
+      "name": "05 Até 30%",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gso050",
+          "type": "effect",
+          "name": "Fundo · noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "gso051",
+          "type": "image",
+          "name": "Caneta · Saxenda",
+          "src": "assets/posts/glp1/pens/saxenda.webp",
+          "x": 620,
+          "y": 700,
+          "w": 330,
+          "h": 440,
+          "fit": "contain",
+          "anchor": "top",
+          "radius": 44,
+          "rotate": 8,
+          "style": {
+            "background": "#ffffff",
+            "padding": "24px"
+          },
+          "dropShadow": {
+            "x": 0,
+            "y": 30,
+            "blur": 60,
+            "color": "{violet.950}/55"
+          }
+        },
+        {
+          "id": "gso055",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "h": 1000,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "20px",
+            "justifyContent": "flex-start"
+          },
+          "children": [
+            {
+              "id": "gso052",
+              "type": "text",
+              "name": "Rótulo",
+              "x": 0,
+              "y": 0,
+              "text": "Desconto na caneta",
+              "font": "body",
+              "size": 34,
+              "color": "{violet.200}",
+              "anchor": "top",
+              "leading": 42,
+              "tracking": 0,
+              "weight": 600
+            },
+            {
+              "id": "gso053",
+              "type": "text",
+              "name": "Número",
+              "x": 0,
+              "y": 0,
+              "text": "até 30%",
+              "font": "display",
+              "size": 250,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 240,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "até ",
+                  "style": {
+                    "fontSize": "110px",
+                    "color": "{violet.200}"
+                  }
+                },
+                {
+                  "text": "30%",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 45%, {azure.300} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600,
+              "w": 900
+            },
+            {
+              "id": "gso054",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "com cupom nas farmácias parceiras. Por conta própria, é preço cheio no balcão.",
+              "font": "body",
+              "size": 40,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 52,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "com cupom nas farmácias parceiras. "
+                },
+                {
+                  "text": "Por conta própria, é preço cheio no balcão.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                }
+              ],
+              "w": 560
+            }
+          ]
+        },
+        {
+          "id": "gso056",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso057",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso058",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "05 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        },
+        {
+          "id": "gso059",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M21 16l8 8-8 8\"/></svg>",
+          "x": 914,
+          "y": 1200,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.200}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gsof06",
+      "name": "06 Balcão",
+      "background": "{tile}",
+      "layers": [
+        {
+          "id": "gso060",
+          "type": "rect",
+          "name": "Bloco violeta",
+          "x": 40,
+          "y": 100,
+          "w": 315,
+          "h": 600,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 56,
+          "corners": [
+            56,
+            0,
+            0,
+            56
+          ]
+        },
+        {
+          "id": "gso061",
+          "type": "text",
+          "name": "Número",
+          "x": 60,
+          "y": 200,
+          "text": "%",
+          "font": "display",
+          "size": 300,
+          "color": "{violet.300}/70",
+          "anchor": "top",
+          "leading": 375,
+          "tracking": -0.035,
+          "weight": 600,
+          "w": 220
+        },
+        {
+          "id": "gso062",
+          "type": "image",
+          "name": "Foto · farmácia",
+          "src": "assets/posts/glp1/people/farmacia-receita.webp",
+          "x": 355,
+          "y": 0,
+          "w": 725,
+          "h": 800,
+          "fit": "cover",
+          "anchor": "top",
+          "corners": [
+            0,
+            0,
+            0,
+            64
+          ],
+          "position": "40% 50%",
+          "slot": "Foto"
+        },
+        {
+          "id": "gso065",
+          "type": "group",
+          "name": "Texto",
+          "x": 80,
+          "y": 850,
+          "w": 860,
+          "h": 330,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "24px"
+          },
+          "children": [
+            {
+              "id": "gso063",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "Mostrou a receita,\no desconto entra na hora.",
+              "font": "display",
+              "size": 74,
+              "color": "{violet.950}",
+              "anchor": "top",
+              "leading": 78,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "Mostrou a receita,\n"
+                },
+                {
+                  "text": "o desconto entra na hora.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600,
+              "w": 860
+            },
+            {
+              "id": "gso064",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Leve a receita digital do app e mostre no balcão.",
+              "font": "body",
+              "size": 38,
+              "color": "{violet.950}/75",
+              "anchor": "top",
+              "leading": 48,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Leve a receita digital do app e "
+                },
+                {
+                  "text": "mostre no balcão.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.950}"
+                  }
+                }
+              ],
+              "w": 700
+            }
+          ]
+        },
+        {
+          "id": "gso066",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "06 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        },
+        {
+          "id": "gso067",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M21 16l8 8-8 8\"/></svg>",
+          "x": 914,
+          "y": 1200,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.950}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gsof07",
+      "name": "07 Farmácias",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "gso077",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "h": 1000,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "44px",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "id": "gso074",
+              "type": "text",
+              "name": "Rótulo",
+              "x": 0,
+              "y": 0,
+              "text": "Farmácias parceiras",
+              "font": "body",
+              "size": 34,
+              "color": "{violet.700}",
+              "anchor": "top",
+              "leading": 42,
+              "tracking": 0,
+              "weight": 600
+            },
+            {
+              "id": "gso075",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "Cinco redes com desconto na caneta.",
+              "font": "display",
+              "size": 92,
+              "color": "{violet.950}",
+              "anchor": "top",
+              "leading": 96,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "Cinco redes "
+                },
+                {
+                  "text": "com desconto na caneta.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600,
+              "w": 940
+            },
+            {
+              "id": "gso073",
+              "type": "group",
+              "name": "Farmácias",
+              "x": 0,
+              "y": 0,
+              "w": 920,
+              "h": 300,
+              "anchor": "top",
+              "style": {
+                "display": "flex",
+                "flexDirection": "row",
+                "gap": "16px",
+                "flexWrap": "wrap",
+                "height": "auto"
+              },
+              "children": [
+                {
+                  "id": "gso068",
+                  "type": "text",
+                  "name": "Farmácia · Drogasil",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Drogasil",
+                  "font": "body",
+                  "size": 44,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 55,
+                  "tracking": 0,
+                  "weight": 600,
+                  "style": {
+                    "background": "{white}",
+                    "padding": "18px 34px",
+                    "borderRadius": "999px",
+                    "boxShadow": "0 14px 30px -18px {violet.950}/50"
+                  }
+                },
+                {
+                  "id": "gso069",
+                  "type": "text",
+                  "name": "Farmácia · RD Saúde",
+                  "x": 0,
+                  "y": 0,
+                  "text": "RD Saúde",
+                  "font": "body",
+                  "size": 44,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 55,
+                  "tracking": 0,
+                  "weight": 600,
+                  "style": {
+                    "background": "{white}",
+                    "padding": "18px 34px",
+                    "borderRadius": "999px",
+                    "boxShadow": "0 14px 30px -18px {violet.950}/50"
+                  }
+                },
+                {
+                  "id": "gso070",
+                  "type": "text",
+                  "name": "Farmácia · Pague Menos",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Pague Menos",
+                  "font": "body",
+                  "size": 44,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 55,
+                  "tracking": 0,
+                  "weight": 600,
+                  "style": {
+                    "background": "{white}",
+                    "padding": "18px 34px",
+                    "borderRadius": "999px",
+                    "boxShadow": "0 14px 30px -18px {violet.950}/50"
+                  }
+                },
+                {
+                  "id": "gso071",
+                  "type": "text",
+                  "name": "Farmácia · Panvel",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Panvel",
+                  "font": "body",
+                  "size": 44,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 55,
+                  "tracking": 0,
+                  "weight": 600,
+                  "style": {
+                    "background": "{white}",
+                    "padding": "18px 34px",
+                    "borderRadius": "999px",
+                    "boxShadow": "0 14px 30px -18px {violet.950}/50"
+                  }
+                },
+                {
+                  "id": "gso072",
+                  "type": "text",
+                  "name": "Farmácia · Drogaria São Paulo",
+                  "x": 0,
+                  "y": 0,
+                  "text": "Drogaria São Paulo",
+                  "font": "body",
+                  "size": 44,
+                  "color": "{violet.950}",
+                  "anchor": "top",
+                  "leading": 55,
+                  "tracking": 0,
+                  "weight": 600,
+                  "style": {
+                    "background": "{white}",
+                    "padding": "18px 34px",
+                    "borderRadius": "999px",
+                    "boxShadow": "0 14px 30px -18px {violet.950}/50"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gso076",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "A receita digital tem certificado ICP-Brasil e vale em qualquer farmácia. A farmácia retém a receita, como manda a lei.",
+              "font": "body",
+              "size": 36,
+              "color": "{violet.950}/75",
+              "anchor": "top",
+              "leading": 48,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "A receita digital tem "
+                },
+                {
+                  "text": "certificado ICP-Brasil",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.950}"
+                  }
+                },
+                {
+                  "text": " e vale em qualquer farmácia. "
+                },
+                {
+                  "text": "A farmácia retém a receita, como manda a lei.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{violet.950}"
+                  }
+                }
+              ],
+              "w": 880
+            }
+          ]
+        },
+        {
+          "id": "gso078",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso079",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso080",
+          "type": "text",
+          "name": "Contador",
+          "x": 80,
+          "y": 1226,
+          "text": "07 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200
+        },
+        {
+          "id": "gso081",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M21 16l8 8-8 8\"/></svg>",
+          "x": 914,
+          "y": 1200,
+          "w": 52,
+          "h": 52,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.700}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gsof08",
+      "name": "08 CTA",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gso082",
+          "type": "effect",
+          "name": "Fundo · shader aurora",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "fill": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "gso086",
+          "type": "group",
+          "name": "Conteúdo",
+          "x": 80,
+          "y": 300,
+          "w": 920,
+          "h": 800,
+          "anchor": "top",
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "40px",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "id": "gso083",
+              "type": "text",
+              "name": "Título",
+              "x": 0,
+              "y": 0,
+              "text": "O médico indica. Você decide o próximo passo.",
+              "font": "display",
+              "size": 88,
+              "color": "{white}",
+              "anchor": "top",
+              "leading": 92,
+              "tracking": -0.035,
+              "runs": [
+                {
+                  "text": "O médico indica. "
+                },
+                {
+                  "text": "Você decide o próximo passo.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 45%, {azure.300} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ],
+              "weight": 600,
+              "w": 900
+            },
+            {
+              "id": "gso084",
+              "type": "text",
+              "name": "Texto",
+              "x": 0,
+              "y": 0,
+              "text": "Consulta por vídeo hoje, receita digital se for indicada. O medicamento não está incluso no plano.",
+              "font": "body",
+              "size": 36,
+              "color": "{violet.100}",
+              "anchor": "top",
+              "leading": 46,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Consulta por vídeo hoje, receita digital se for indicada. "
+                },
+                {
+                  "text": "O medicamento não está incluso no plano.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                }
+              ],
+              "w": 820
+            },
+            {
+              "id": "gso085",
+              "type": "text",
+              "name": "Botão",
+              "x": 0,
+              "y": 0,
+              "text": "Comece pelo app Viva Mais",
+              "font": "body",
+              "size": 32,
+              "color": "{violet.950}",
+              "anchor": "top",
+              "leading": 40,
+              "tracking": 0,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "background": "{white}",
+                "padding": "22px 38px",
+                "borderRadius": "999px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gso087",
+          "type": "text",
+          "name": "Série",
+          "x": 80,
+          "y": 72,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "GLP-1 · "
+            },
+            {
+              "text": "Viva Mais",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 700
+        },
+        {
+          "id": "gso088",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "x": 970,
+          "y": 66,
+          "h": 40,
+          "anchor": "top"
+        },
+        {
+          "id": "gso089",
+          "type": "logo",
+          "name": "Símbolo",
+          "variant": "lockupWhite",
+          "x": 80,
+          "y": 1210,
+          "h": 52,
+          "anchor": "top"
+        },
+        {
+          "id": "gso090",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 1226,
+          "text": "08 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 32,
+          "tracking": 0,
+          "w": 200,
+          "align": "right"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-08T22:15:11.082428Z"
+}

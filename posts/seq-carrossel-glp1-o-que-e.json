@@ -1,0 +1,1939 @@
+{
+  "id": "seq-carrossel-glp1-o-que-e",
+  "name": "Carrossel · GLP-1 · O que é e como a caneta age",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Conteúdo",
+  "audience": "paciente",
+  "topics": [
+    "GLP-1"
+  ],
+  "source": "ref:mwslzhsn-adf755",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "goq012",
+      "name": "01 Capa",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "goq001",
+          "type": "image",
+          "name": "Foto",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/glp1/people/portrait-woman.webp",
+          "fit": "cover",
+          "anchor": "top",
+          "fill": true,
+          "slot": "Foto",
+          "position": "50% 20%"
+        },
+        {
+          "id": "goq002",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 520,
+          "w": 1080,
+          "h": 830,
+          "anchor": "top",
+          "background": "transparent",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/85 55%, {violet.950}/95 100%)"
+          }
+        },
+        {
+          "id": "goq003",
+          "type": "rect",
+          "name": "Véu topo",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 260,
+          "anchor": "top",
+          "background": "transparent",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/70 0%, {violet.950}/0 100%)"
+          }
+        },
+        {
+          "id": "goq004",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "goq005",
+          "type": "logo",
+          "name": "Legenda · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "goq006",
+          "type": "text",
+          "name": "Legenda",
+          "x": 128,
+          "y": 66,
+          "w": 600,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq007",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 66,
+          "w": 200,
+          "text": "1/6",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "goq008",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 700,
+          "w": 900,
+          "text": "Você sabe o que a caneta faz no seu corpo?",
+          "font": "display",
+          "size": 88,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 94,
+          "tracking": -0.035,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Você sabe o que a caneta faz no "
+            },
+            {
+              "text": "seu corpo?",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {violet.300} 45%, {iris.300} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ],
+          "style": {
+            "textShadow": "0 4px 28px {violet.950}/40"
+          }
+        },
+        {
+          "id": "goq009",
+          "type": "rect",
+          "name": "Barra",
+          "x": 80,
+          "y": 1190,
+          "w": 920,
+          "h": 100,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 16
+        },
+        {
+          "id": "goq010",
+          "type": "text",
+          "name": "Barra · texto",
+          "x": 112,
+          "y": 1210,
+          "w": 700,
+          "text": "Em 3 passos, sem complicação.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq011",
+          "type": "logo",
+          "name": "Barra · símbolo",
+          "variant": "symbolViolet",
+          "x": 930,
+          "y": 1216,
+          "h": 48,
+          "anchor": "top"
+        }
+      ]
+    },
+    {
+      "id": "goq035",
+      "name": "02 O corpo produz",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "goq013",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "goq014",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "goq015",
+          "type": "logo",
+          "name": "Legenda · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "goq016",
+          "type": "text",
+          "name": "Legenda",
+          "x": 128,
+          "y": 66,
+          "w": 600,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq017",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 66,
+          "w": 200,
+          "text": "2/6",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "goq018",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "text": "O seu corpo já produz o GLP-1",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "O seu corpo já produz o "
+            },
+            {
+              "text": "GLP-1",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {white} 0%, {violet.200} 45%, {iris.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "goq019",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 440,
+          "w": 900,
+          "text": "Depois que você come, ele avisa o cérebro que você está satisfeito.",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Depois que você come, ele "
+            },
+            {
+              "text": "avisa o cérebro",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " que você está satisfeito."
+            }
+          ]
+        },
+        {
+          "id": "goq020",
+          "type": "rect",
+          "name": "Nó 1",
+          "x": 80,
+          "y": 660,
+          "w": 920,
+          "h": 130,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 24
+        },
+        {
+          "id": "goq021",
+          "type": "rect",
+          "name": "Nó 1 · número",
+          "x": 110,
+          "y": 690,
+          "w": 70,
+          "h": 70,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 35
+        },
+        {
+          "id": "goq022",
+          "type": "text",
+          "name": "Nó 1 · n",
+          "x": 110,
+          "y": 702,
+          "w": 70,
+          "text": "1",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": -0.035,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "goq023",
+          "type": "text",
+          "name": "Nó 1 · texto",
+          "x": 210,
+          "y": 702,
+          "w": 760,
+          "text": "Você come",
+          "font": "display",
+          "size": 38,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq024",
+          "type": "svg",
+          "name": "Seta 1",
+          "markup": "<svg viewBox=\"0 0 40 70\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 2 V54 M6 42 L20 58 L34 42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 520,
+          "y": 798,
+          "w": 40,
+          "h": 56,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "goq025",
+          "type": "rect",
+          "name": "Nó 2",
+          "x": 80,
+          "y": 856,
+          "w": 920,
+          "h": 130,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 24
+        },
+        {
+          "id": "goq026",
+          "type": "rect",
+          "name": "Nó 2 · número",
+          "x": 110,
+          "y": 886,
+          "w": 70,
+          "h": 70,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "radius": 35
+        },
+        {
+          "id": "goq027",
+          "type": "text",
+          "name": "Nó 2 · n",
+          "x": 110,
+          "y": 898,
+          "w": 70,
+          "text": "2",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": -0.035,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "goq028",
+          "type": "text",
+          "name": "Nó 2 · texto",
+          "x": 210,
+          "y": 898,
+          "w": 760,
+          "text": "O corpo libera GLP-1",
+          "font": "display",
+          "size": 38,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq029",
+          "type": "svg",
+          "name": "Seta 2",
+          "markup": "<svg viewBox=\"0 0 40 70\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 2 V54 M6 42 L20 58 L34 42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 520,
+          "y": 994,
+          "w": 40,
+          "h": 56,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "goq030",
+          "type": "rect",
+          "name": "Nó 3",
+          "x": 80,
+          "y": 1052,
+          "w": 920,
+          "h": 130,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 24
+        },
+        {
+          "id": "goq031",
+          "type": "rect",
+          "name": "Nó 3 · número",
+          "x": 110,
+          "y": 1082,
+          "w": 70,
+          "h": 70,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 35
+        },
+        {
+          "id": "goq032",
+          "type": "text",
+          "name": "Nó 3 · n",
+          "x": 110,
+          "y": 1094,
+          "w": 70,
+          "text": "3",
+          "font": "display",
+          "size": 40,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": -0.035,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "goq033",
+          "type": "text",
+          "name": "Nó 3 · texto",
+          "x": 210,
+          "y": 1096,
+          "w": 760,
+          "text": "O cérebro recebe o aviso: já deu",
+          "font": "display",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq034",
+          "type": "text",
+          "name": "Arraste",
+          "x": 580,
+          "y": 1262,
+          "w": 420,
+          "text": "Arraste →",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "goq055",
+      "name": "03 A caneta imita",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "goq036",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "goq037",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "goq038",
+          "type": "logo",
+          "name": "Legenda · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "goq039",
+          "type": "text",
+          "name": "Legenda",
+          "x": 128,
+          "y": 66,
+          "w": 600,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq040",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 66,
+          "w": 200,
+          "text": "3/6",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "goq041",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "text": "A caneta imita esse hormônio",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "A caneta "
+            },
+            {
+              "text": "imita",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {white} 0%, {violet.200} 45%, {iris.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            },
+            {
+              "text": " esse hormônio"
+            }
+          ]
+        },
+        {
+          "id": "goq042",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 440,
+          "w": 900,
+          "text": "A fome diminui e a saciedade chega mais cedo.",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "fome diminui",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            },
+            {
+              "text": " e a "
+            },
+            {
+              "text": "saciedade chega mais cedo.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "goq043",
+          "type": "rect",
+          "name": "GLP-1 do corpo",
+          "x": 80,
+          "y": 620,
+          "w": 430,
+          "h": 330,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 28
+        },
+        {
+          "id": "goq044",
+          "type": "svg",
+          "name": "GLP-1 do corpo · forma",
+          "markup": "<svg viewBox=\"0 0 160 120\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><circle cx=\"40\" cy=\"60\" r=\"26\"/><circle cx=\"92\" cy=\"32\" r=\"20\"/><circle cx=\"104\" cy=\"88\" r=\"24\"/><circle cx=\"138\" cy=\"56\" r=\"12\"/></g></svg>",
+          "x": 175,
+          "y": 670,
+          "w": 240,
+          "h": 180,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.400}"
+          }
+        },
+        {
+          "id": "goq045",
+          "type": "text",
+          "name": "GLP-1 do corpo · texto",
+          "x": 80,
+          "y": 880,
+          "w": 430,
+          "text": "GLP-1 do corpo",
+          "font": "display",
+          "size": 34,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": -0.035,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "goq046",
+          "type": "rect",
+          "name": "GLP-1 da caneta",
+          "x": 570,
+          "y": 620,
+          "w": 430,
+          "h": 330,
+          "anchor": "top",
+          "background": "{violet.500}",
+          "radius": 28
+        },
+        {
+          "id": "goq047",
+          "type": "svg",
+          "name": "GLP-1 da caneta · forma",
+          "markup": "<svg viewBox=\"0 0 160 120\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><circle cx=\"40\" cy=\"60\" r=\"26\"/><circle cx=\"92\" cy=\"32\" r=\"20\"/><circle cx=\"104\" cy=\"88\" r=\"24\"/><circle cx=\"138\" cy=\"56\" r=\"12\"/></g></svg>",
+          "x": 665,
+          "y": 670,
+          "w": 240,
+          "h": 180,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "goq048",
+          "type": "text",
+          "name": "GLP-1 da caneta · texto",
+          "x": 570,
+          "y": 880,
+          "w": 430,
+          "text": "GLP-1 da caneta",
+          "font": "display",
+          "size": 34,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": -0.035,
+          "weight": 600,
+          "align": "center"
+        },
+        {
+          "id": "goq049",
+          "type": "rect",
+          "name": "Igual · fundo",
+          "x": 490,
+          "y": 740,
+          "w": 100,
+          "h": 100,
+          "anchor": "top",
+          "background": "{violet.950}",
+          "radius": 50
+        },
+        {
+          "id": "goq050",
+          "type": "svg",
+          "name": "Igual",
+          "markup": "<svg viewBox=\"0 0 56 44\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12 H52 M4 32 H52\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>",
+          "x": 512,
+          "y": 768,
+          "w": 56,
+          "h": 44,
+          "anchor": "top",
+          "style": {
+            "color": "{white}"
+          }
+        },
+        {
+          "id": "goq051",
+          "type": "svg",
+          "name": "Seta",
+          "markup": "<svg viewBox=\"0 0 40 70\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 2 V54 M6 42 L20 58 L34 42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+          "x": 520,
+          "y": 980,
+          "w": 40,
+          "h": 56,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.300}"
+          }
+        },
+        {
+          "id": "goq052",
+          "type": "rect",
+          "name": "Resultado",
+          "x": 80,
+          "y": 1050,
+          "w": 920,
+          "h": 150,
+          "anchor": "top",
+          "background": "{violet.800}",
+          "radius": 28
+        },
+        {
+          "id": "goq053",
+          "type": "text",
+          "name": "Resultado · texto",
+          "x": 120,
+          "y": 1102,
+          "w": 840,
+          "text": "O cérebro recebe o mesmo aviso de satisfeito.",
+          "font": "display",
+          "size": 38,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 46,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq054",
+          "type": "text",
+          "name": "Arraste",
+          "x": 580,
+          "y": 1262,
+          "w": 420,
+          "text": "Arraste →",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "goq070",
+      "name": "04 Por isso médico",
+      "background": "{violet.50}",
+      "layers": [
+        {
+          "id": "goq056",
+          "type": "effect",
+          "name": "Fundo · Halo claro",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.50}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "goq057",
+          "type": "logo",
+          "name": "Legenda · símbolo",
+          "variant": "symbolViolet",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "goq058",
+          "type": "text",
+          "name": "Legenda",
+          "x": 128,
+          "y": 66,
+          "w": 600,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq059",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 66,
+          "w": 200,
+          "text": "4/6",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "goq060",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "text": "Por isso precisa de médico",
+          "font": "display",
+          "size": 84,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Por isso precisa de "
+            },
+            {
+              "text": "médico",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {violet.700} 0%, {violet.600} 45%, {iris.500} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "goq061",
+          "type": "rect",
+          "name": "Card · A dose sobe aos poucos",
+          "x": 80,
+          "y": 410,
+          "w": 920,
+          "h": 350,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32
+        },
+        {
+          "id": "goq062",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 220 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"100\" width=\"44\" height=\"40\" rx=\"8\" fill=\"currentColor\" fill-opacity=\".3\"/><rect x=\"58\" y=\"72\" width=\"44\" height=\"68\" rx=\"8\" fill=\"currentColor\" fill-opacity=\".55\"/><rect x=\"116\" y=\"40\" width=\"44\" height=\"100\" rx=\"8\" fill=\"currentColor\" fill-opacity=\".8\"/><rect x=\"174\" y=\"0\" width=\"44\" height=\"140\" rx=\"8\" fill=\"currentColor\"/></svg>",
+          "x": 110,
+          "y": 515,
+          "w": 220,
+          "h": 140,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.600}"
+          }
+        },
+        {
+          "id": "goq063",
+          "type": "text",
+          "name": "Card · título",
+          "x": 360,
+          "y": 495,
+          "w": 600,
+          "text": "A dose sobe aos poucos",
+          "font": "display",
+          "size": 46,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 52,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq064",
+          "type": "text",
+          "name": "Card · texto",
+          "x": 360,
+          "y": 575,
+          "w": 590,
+          "text": "O médico ajusta o ritmo a cada retorno.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.800}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "goq065",
+          "type": "rect",
+          "name": "Card · Receita controlada",
+          "x": 80,
+          "y": 810,
+          "w": 920,
+          "h": 350,
+          "anchor": "top",
+          "background": "{tile}",
+          "radius": 32
+        },
+        {
+          "id": "goq066",
+          "type": "svg",
+          "name": "Ícone",
+          "markup": "<svg viewBox=\"0 0 140 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"10\" width=\"100\" height=\"120\" rx=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M42 50 H98 M42 74 H98 M42 98 H72\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>",
+          "x": 130,
+          "y": 905,
+          "w": 160,
+          "h": 160,
+          "anchor": "top",
+          "style": {
+            "color": "{violet.600}"
+          }
+        },
+        {
+          "id": "goq067",
+          "type": "text",
+          "name": "Card · título",
+          "x": 360,
+          "y": 895,
+          "w": 600,
+          "text": "Receita controlada",
+          "font": "display",
+          "size": 46,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 52,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq068",
+          "type": "text",
+          "name": "Card · texto",
+          "x": 360,
+          "y": 975,
+          "w": 590,
+          "text": "Fica retida na farmácia.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.800}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "goq069",
+          "type": "text",
+          "name": "Arraste",
+          "x": 580,
+          "y": 1262,
+          "w": 420,
+          "text": "Arraste →",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.700}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "goq092",
+      "name": "05 Na prática",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "goq071",
+          "type": "effect",
+          "name": "Fundo · Noite calma",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "goq072",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "goq073",
+          "type": "logo",
+          "name": "Legenda · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "goq074",
+          "type": "text",
+          "name": "Legenda",
+          "x": 128,
+          "y": 66,
+          "w": 600,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq075",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 66,
+          "w": 200,
+          "text": "5/6",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "goq076",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "text": "Na prática, o que muda",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Na "
+            },
+            {
+              "text": "prática,",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {white} 0%, {violet.200} 45%, {iris.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            },
+            {
+              "text": " o que muda"
+            }
+          ]
+        },
+        {
+          "id": "goq077",
+          "type": "rect",
+          "name": "Linha",
+          "x": 80,
+          "y": 340,
+          "w": 920,
+          "h": 3,
+          "anchor": "top",
+          "background": "{violet.700}"
+        },
+        {
+          "id": "goq078",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 376,
+          "w": 120,
+          "text": "01",
+          "font": "display",
+          "size": 64,
+          "color": "{violet.400}",
+          "anchor": "top",
+          "leading": 72,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq079",
+          "type": "text",
+          "name": "Item",
+          "x": 220,
+          "y": 370,
+          "w": 780,
+          "text": "Fome menor",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq080",
+          "type": "text",
+          "name": "Item · texto",
+          "x": 220,
+          "y": 440,
+          "w": 760,
+          "text": "Menos vontade de comer o tempo todo.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "goq081",
+          "type": "rect",
+          "name": "Linha",
+          "x": 80,
+          "y": 570,
+          "w": 920,
+          "h": 3,
+          "anchor": "top",
+          "background": "{violet.700}"
+        },
+        {
+          "id": "goq082",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 606,
+          "w": 120,
+          "text": "02",
+          "font": "display",
+          "size": 64,
+          "color": "{violet.400}",
+          "anchor": "top",
+          "leading": 72,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq083",
+          "type": "text",
+          "name": "Item",
+          "x": 220,
+          "y": 600,
+          "w": 780,
+          "text": "Saciedade mais cedo",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq084",
+          "type": "text",
+          "name": "Item · texto",
+          "x": 220,
+          "y": 670,
+          "w": 760,
+          "text": "Você se sente satisfeito com menos comida.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "goq085",
+          "type": "rect",
+          "name": "Linha",
+          "x": 80,
+          "y": 800,
+          "w": 920,
+          "h": 3,
+          "anchor": "top",
+          "background": "{violet.700}"
+        },
+        {
+          "id": "goq086",
+          "type": "text",
+          "name": "Número",
+          "x": 80,
+          "y": 836,
+          "w": 120,
+          "text": "03",
+          "font": "display",
+          "size": 64,
+          "color": "{violet.400}",
+          "anchor": "top",
+          "leading": 72,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq087",
+          "type": "text",
+          "name": "Item",
+          "x": 220,
+          "y": 830,
+          "w": 780,
+          "text": "Dose sobe aos poucos",
+          "font": "display",
+          "size": 52,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 58,
+          "tracking": -0.035,
+          "weight": 600
+        },
+        {
+          "id": "goq088",
+          "type": "text",
+          "name": "Item · texto",
+          "x": 220,
+          "y": 900,
+          "w": 760,
+          "text": "O corpo se adapta no ritmo que o médico indica.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0
+        },
+        {
+          "id": "goq089",
+          "type": "rect",
+          "name": "Aviso",
+          "x": 80,
+          "y": 1060,
+          "w": 920,
+          "h": 130,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 24
+        },
+        {
+          "id": "goq090",
+          "type": "text",
+          "name": "Aviso · texto",
+          "x": 112,
+          "y": 1080,
+          "w": 860,
+          "text": "Enjoo e intestino alterado são comuns, mais quando a dose sobe. O médico ajusta.",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 40,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Enjoo e intestino alterado",
+              "style": {
+                "fontWeight": 600
+              }
+            },
+            {
+              "text": " são comuns, mais quando a dose sobe. O médico ajusta."
+            }
+          ]
+        },
+        {
+          "id": "goq091",
+          "type": "text",
+          "name": "Arraste",
+          "x": 580,
+          "y": 1262,
+          "w": 420,
+          "text": "Arraste →",
+          "font": "body",
+          "size": 28,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 36,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "goq107",
+      "name": "06 Viva Mais",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "goq093",
+          "type": "effect",
+          "name": "Fundo · Aurora violeta",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fill": true,
+          "anchor": "top"
+        },
+        {
+          "id": "goq094",
+          "type": "image",
+          "name": "Textura · Grão",
+          "src": "assets/posts/textures/grao.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.3,
+          "locked": true,
+          "fill": true,
+          "blend": "overlay"
+        },
+        {
+          "id": "goq095",
+          "type": "image",
+          "name": "Textura · Contornos",
+          "src": "assets/posts/textures/contornos.svg",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "fit": "cover",
+          "opacity": 0.08,
+          "locked": true,
+          "fill": true
+        },
+        {
+          "id": "goq096",
+          "type": "logo",
+          "name": "Legenda · símbolo",
+          "variant": "symbolWhite",
+          "x": 80,
+          "y": 64,
+          "h": 34,
+          "anchor": "top"
+        },
+        {
+          "id": "goq097",
+          "type": "text",
+          "name": "Legenda",
+          "x": 128,
+          "y": 66,
+          "w": 600,
+          "text": "GLP-1 · Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq098",
+          "type": "text",
+          "name": "Contador",
+          "x": 800,
+          "y": 66,
+          "w": 200,
+          "text": "6/6",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.200}",
+          "anchor": "top",
+          "leading": 34,
+          "tracking": 0,
+          "weight": 600,
+          "align": "right"
+        },
+        {
+          "id": "goq099",
+          "type": "text",
+          "name": "Título",
+          "x": 80,
+          "y": 170,
+          "w": 920,
+          "text": "Na Viva Mais, consulta por vídeo hoje",
+          "font": "display",
+          "size": 84,
+          "color": "{white}",
+          "anchor": "top",
+          "leading": 90,
+          "tracking": -0.035,
+          "weight": 600,
+          "runs": [
+            {
+              "text": "Na Viva Mais, consulta por vídeo "
+            },
+            {
+              "text": "hoje",
+              "style": {
+                "backgroundImage": "linear-gradient(90deg, {white} 0%, {violet.200} 45%, {iris.200} 100%)",
+                "WebkitBackgroundClip": "text",
+                "backgroundClip": "text",
+                "color": "transparent",
+                "WebkitBoxDecorationBreak": "clone",
+                "boxDecorationBreak": "clone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "goq100",
+          "type": "text",
+          "name": "Texto",
+          "x": 80,
+          "y": 440,
+          "w": 900,
+          "text": "Se o médico indicar o GLP-1, a receita chega no app.",
+          "font": "body",
+          "size": 36,
+          "color": "{violet.100}",
+          "anchor": "top",
+          "leading": 47,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Se o médico indicar o GLP-1, a "
+            },
+            {
+              "text": "receita chega no app.",
+              "style": {
+                "fontWeight": 600,
+                "color": "{white}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "goq101",
+          "type": "phone",
+          "name": "Celular · plantão",
+          "slot": "Tela",
+          "x": 120,
+          "y": 660,
+          "w": 400,
+          "screen": "plantao-hub--video",
+          "anchor": "top",
+          "rotate": -5
+        },
+        {
+          "id": "goq102",
+          "type": "phone",
+          "name": "Celular · receita",
+          "slot": "Tela",
+          "x": 560,
+          "y": 620,
+          "w": 400,
+          "screen": "consultation-record--documents",
+          "anchor": "top",
+          "rotate": 4
+        },
+        {
+          "id": "goq103",
+          "type": "rect",
+          "name": "Véu base",
+          "x": 0,
+          "y": 1060,
+          "w": 1080,
+          "h": 290,
+          "anchor": "top",
+          "background": "transparent",
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/95 70%)"
+          }
+        },
+        {
+          "id": "goq104",
+          "type": "rect",
+          "name": "Selo",
+          "x": 80,
+          "y": 1200,
+          "w": 640,
+          "h": 86,
+          "anchor": "top",
+          "background": "{violet.100}",
+          "radius": 18
+        },
+        {
+          "id": "goq105",
+          "type": "text",
+          "name": "Selo · texto",
+          "x": 110,
+          "y": 1220,
+          "w": 590,
+          "text": "Quem decide é o médico.",
+          "font": "body",
+          "size": 32,
+          "color": "{violet.950}",
+          "anchor": "top",
+          "leading": 42,
+          "tracking": 0,
+          "weight": 600
+        },
+        {
+          "id": "goq106",
+          "type": "logo",
+          "name": "Logo",
+          "variant": "lockupWhite",
+          "x": 760,
+          "y": 1218,
+          "h": 50,
+          "anchor": "top"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-08T12:00:00.000Z"
+}

@@ -1,6 +1,7 @@
 import * as React from "react";
-import { ArrowDown, ArrowUp, Plus } from "@phosphor-icons/react";
-import { Actions, ImagePicker, Panel, PanelSection, Segmented, Switch, TextInput } from "@/ui";
+import { ArrowDown, ArrowLeft, ArrowUp, Plus } from "@phosphor-icons/react";
+import { Actions, ImagePicker, Panel, PanelSection, PanelSurface, Segmented, Switch, TextInput } from "@/ui";
+import { useFocusMode } from "@/shell/focus";
 import { cn } from "@/ui/lib/utils";
 import { Workspace } from "@/shell/workspace";
 import { slugify } from "@/posts/model";
@@ -13,7 +14,7 @@ import { EFFECTS, EFFECT_BY_ID } from "@/toolkit/effects";
 import { AdjustControls, EffectControls } from "@/toolkit/controls";
 import { usePresets } from "@/toolkit/presets";
 import { CARD_ICONS } from "./icons";
-import { CardScene } from "./scene";
+import { CardScene, type CardEdit } from "./scene";
 import { CARD_FORMATS, FORMAT_BY_ID, PATTERNS, VISUAL_KINDS, blankDoc, defaultVisual, newCard, type Card, type CardVisual, type CardsDoc, type Pattern } from "./model";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -60,39 +61,123 @@ function Thumb({ doc, width }: { doc: CardsDoc; width: number }) {
   );
 }
 
+function newId(docs: CardsDoc[] | null, pattern: Pattern) {
+  const label = PATTERNS.find((p) => p.id === pattern)!.label;
+  let id = slugify(`${label}-nova`);
+  let n = 2;
+  while (docs?.some((d) => d.id === id)) id = slugify(`${label}-nova-${n++}`);
+  return { id, label };
+}
+
 export function CardsPage() {
-  const { docs, put, remove } = useCards();
+  const store = useCards();
   const [currentId, setCurrentId] = React.useState(readHash);
+  const doc = store.docs?.find((d) => d.id === currentId);
+
+  const open = (id: string | undefined) => {
+    setCurrentId(id);
+    window.history.replaceState(null, "", id ? `#/cards/${id}` : "#/cards");
+  };
+
+  if (doc) return <CardsEditor key={doc.id} doc={doc} store={store} onClose={() => open(undefined)} />;
+  return <CardsHub store={store} onOpen={open} />;
+}
+
+function CardsHub({ store, onOpen }: { store: ReturnType<typeof useCards>; onOpen: (id: string) => void }) {
+  const { docs, put } = store;
+  const [pattern, setPattern] = React.useState<Pattern>("pilares");
+  function create() {
+    const { id, label } = newId(docs, pattern);
+    put({ ...blankDoc(id, `${label} nova`, pattern), canvas: "tema" }, true);
+    onOpen(id);
+  }
+  return (
+    <div className="absolute inset-0 overflow-y-auto">
+      <div className="mx-auto flex max-w-[1500px] flex-col gap-8 py-10 pr-10 pl-[264px]">
+        <header className="flex items-end justify-between gap-6">
+          <div>
+            <p className="text-[12px] opacity-55">Conjuntos de 3 ou 4 cards num padrão, para slides, posts e stories</p>
+            <h1 className="text-[34px] font-semibold tracking-[-0.03em]">Brand cards</h1>
+          </div>
+          <div className="flex items-center gap-2">
+            <MiniSelect className="w-[200px]" label="Padrão" value={pattern} options={PATTERNS.map((p) => ({ value: p.id, label: `Padrão: ${p.label}` }))} onChange={setPattern} />
+            <button
+              type="button"
+              onClick={create}
+              className="flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[color:var(--primary)] px-4 text-[14px] font-medium text-white hover:brightness-110 [&_svg]:size-4"
+            >
+              <Plus weight="bold" /> Nova cena
+            </button>
+          </div>
+        </header>
+        {docs === null ? <p className="opacity-55">Carregando…</p> : null}
+        <div className="grid grid-cols-[repeat(auto-fill,444px)] gap-6">
+          {docs?.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => onOpen(d.id)}
+              className="group flex cursor-pointer flex-col gap-3 rounded-2xl bg-[color:color-mix(in_oklab,var(--foreground)_4%,transparent)] p-3 text-left outline-none transition-colors hover:bg-[color:color-mix(in_oklab,var(--foreground)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-[color:var(--ring)]"
+            >
+              <Thumb doc={d} width={420} />
+              <span className="flex items-baseline justify-between gap-2 px-1">
+                <span className="truncate text-[14px] font-medium">{d.name}</span>
+                <span className="shrink-0 text-[11.5px] opacity-50">
+                  {PATTERNS.find((p) => p.id === d.pattern)?.label} · {d.cards.length} cards
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CardsEditor({ doc, store, onClose }: { doc: CardsDoc; store: ReturnType<typeof useCards>; onClose: () => void }) {
+  const { put, remove } = store;
+  useFocusMode();
   const [formatId, setFormatId] = React.useState("slide");
+  const [selected, setSelected] = React.useState<string | undefined>();
   const [status, setStatus] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
-  const [newPattern, setNewPattern] = React.useState<Pattern>("fluxo");
-
-  const doc = docs?.find((d) => d.id === currentId) ?? docs?.[0];
   const format = FORMAT_BY_ID[formatId];
+  const transparent = doc.canvas === "transparente";
 
-  function open(id: string) {
-    setCurrentId(id);
-    setStatus(null);
-    window.history.replaceState(null, "", `#/cards/${id}`);
-  }
+  const set = (patch: Partial<CardsDoc>) => put({ ...doc, ...patch });
+  const setCard = (id: string, patch: Partial<Card>) => set({ cards: doc.cards.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
+  const index = doc.cards.findIndex((c) => c.id === selected);
+  const card = index >= 0 ? doc.cards[index] : undefined;
 
-  function create() {
-    const label = PATTERNS.find((p) => p.id === newPattern)!.label;
-    let id = slugify(`${label}-nova`);
-    let n = 2;
-    while (docs?.some((d) => d.id === id)) id = slugify(`${label}-nova-${n++}`);
-    put(blankDoc(id, `${label} nova`, newPattern), true);
-    open(id);
-  }
+  const move = (d: number) => {
+    if (index < 0 || index + d < 0 || index + d >= doc.cards.length) return;
+    const cards = [...doc.cards];
+    const [c] = cards.splice(index, 1);
+    cards.splice(index + d, 0, c);
+    set({ cards });
+  };
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+      if (e.key === "Escape") setSelected(undefined);
+      if ((e.key === "Backspace" || e.key === "Delete") && selected && doc.cards.length > 1) {
+        set({ cards: doc.cards.filter((c) => c.id !== selected) });
+        setSelected(undefined);
+      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") move(-1);
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") move(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   async function exportNow(formats: string[]) {
-    if (!doc) return;
     setBusy(true);
     setStatus("Exportando…");
     try {
       const res = await request<{ files: string[] }>(`/${doc.id}/export?formats=${formats.join(",")}`, { method: "POST" });
-      setStatus(`${res.files.length} PNG em cards/export/${doc.id}/`);
+      setStatus(`${res.files.length} PNG${transparent ? " com fundo transparente" : ""} em cards/export/${doc.id}/`);
     } catch (e) {
       setStatus(e instanceof Error ? e.message : String(e));
     } finally {
@@ -100,137 +185,159 @@ export function CardsPage() {
     }
   }
 
-  const leftPanel = (
-    <div className="pointer-events-none absolute top-2.5 bottom-2.5 left-[240px] flex flex-col items-start">
-      <Panel title="Brand cards" className="pointer-events-auto max-h-full w-[264px]">
-        <div className="flex items-center gap-1 px-2 pt-1 pb-2">
-          <MiniSelect className="flex-1" label="Padrão da nova cena" value={newPattern} options={PATTERNS.map((p) => ({ value: p.id, label: `Nova · ${p.label}` }))} onChange={setNewPattern} />
-          <IconButton label="Criar cena" onClick={create}>
-            <Plus />
-          </IconButton>
-        </div>
-        <div className="flex min-h-0 flex-col gap-1 overflow-y-auto border-t border-[color:color-mix(in_oklab,var(--border)_8%,transparent)] p-2">
-          {docs === null ? <p className="p-2 text-[11px] opacity-55">Carregando…</p> : null}
-          {docs?.map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              onClick={() => open(d.id)}
-              className={cn(
-                "flex cursor-pointer flex-col gap-1.5 rounded-lg p-1.5 text-left outline-none transition-colors duration-100",
-                "hover:bg-[color:color-mix(in_oklab,var(--foreground)_6%,transparent)] focus-visible:ring-2 focus-visible:ring-[color:var(--ring)]",
-                d.id === doc?.id && "bg-[color:color-mix(in_oklab,var(--foreground)_9%,transparent)]",
-              )}
-            >
-              <Thumb doc={d} width={224} />
-              <span className="flex items-baseline justify-between gap-2 px-0.5">
-                <span className="truncate text-[12px] font-medium">{d.name}</span>
-                <span className="shrink-0 text-[10.5px] opacity-50">{PATTERNS.find((p) => p.id === d.pattern)?.label}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </Panel>
-    </div>
-  );
-
-  if (!doc) return <div className="absolute inset-0">{leftPanel}</div>;
-
-  const set = (patch: Partial<CardsDoc>) => put({ ...doc, ...patch });
-  const setCard = (i: number, patch: Partial<Card>) => set({ cards: doc.cards.map((c, j) => (j === i ? { ...c, ...patch } : c)) });
-  const move = (i: number, d: number) => {
-    const cards = [...doc.cards];
-    const [c] = cards.splice(i, 1);
-    cards.splice(i + d, 0, c);
-    set({ cards });
+  const edit: CardEdit = {
+    selected,
+    onSelect: setSelected,
+    onText: (id, field, value) => {
+      const c = doc.cards.find((x) => x.id === id);
+      if (!c) return;
+      if (field === "number") setCard(id, { visual: { kind: "number", value } });
+      else setCard(id, { [field]: value } as Partial<Card>);
+    },
   };
 
   const panel = (
-    <Panel title={doc.name} className="max-h-full w-[320px]">
+    <Panel title={card ? `Card ${index + 1} de ${doc.cards.length}` : doc.name} className="max-h-full w-[320px]">
       <div className="min-h-0 overflow-y-auto">
-        <PanelSection title="Formato">
-          <Segmented name="Formato" value={formatId} onValueChange={setFormatId} options={CARD_FORMATS.map((f) => ({ label: f.label.split(" ")[1], value: f.id }))} />
-          <Actions
-            name="Exportar"
-            showLabel={false}
-            buttonColumns={2}
-            actions={[
-              { value: "one", label: `Exportar ${format.label.split(" ")[0]}` },
-              { value: "all", label: "Exportar todos" },
-            ]}
-            actionStates={{ one: { loading: busy }, all: { loading: busy } }}
-            onAction={(a) => void exportNow(a === "all" ? CARD_FORMATS.map((f) => f.id) : [formatId])}
-          />
-          {status ? <p className="text-[11px] leading-4 opacity-65">{status}</p> : null}
-        </PanelSection>
-        <PanelSection title="Cena">
-          <TextInput name="Nome" value={doc.name} commitOnBlur onValueChange={(name) => set({ name })} />
-          <div className="grid grid-cols-2 gap-1.5">
-            <MiniSelect label="Padrão" value={doc.pattern} options={PATTERNS.map((p) => ({ value: p.id, label: `Padrão: ${p.label}` }))} onChange={(pattern) => set({ pattern })} />
-            <MiniSelect
-              label="Tema"
-              value={doc.theme}
-              options={[
-                { value: "escuro", label: "Tema escuro" },
-                { value: "claro", label: "Tema claro" },
-              ]}
-              onChange={(theme) => set({ theme })}
-            />
-          </div>
-          <p className="text-[11px] leading-4 opacity-55">{PATTERNS.find((p) => p.id === doc.pattern)?.note}</p>
-          <Switch name="Logo no topo" checked={doc.logo} onCheckedChange={(logo) => set({ logo })} />
-          <TextField label="Sobretítulo" placeholder="Sobretítulo" value={doc.eyebrow} onCommit={(eyebrow) => set({ eyebrow })} />
-          <TextAreaField name="Título" value={doc.title} onValueChange={(title) => set({ title })} />
-          <TextAreaField name="Subtítulo" value={doc.subtitle} onValueChange={(subtitle) => set({ subtitle })} />
-          <BackgroundField doc={doc} onChange={(background) => set({ background })} />
-        </PanelSection>
-        {doc.cards.map((card, i) => (
-          <PanelSection key={card.id} title={`Card ${i + 1}`}>
-            <div className="-mt-1 flex items-center justify-end gap-0.5">
-              <IconButton label="Subir" className="size-6" onClick={() => i > 0 && move(i, -1)}>
+        {card ? (
+          <PanelSection title="Card">
+            <div className="-mt-1 flex items-center gap-0.5">
+              <button type="button" className="mr-auto cursor-pointer text-[11.5px] opacity-60 hover:opacity-100" onClick={() => setSelected(undefined)}>
+                ← Cena
+              </button>
+              <IconButton label="Mover para trás" className="size-6" onClick={() => move(-1)}>
                 <ArrowUp />
               </IconButton>
-              <IconButton label="Descer" className="size-6" onClick={() => i < doc.cards.length - 1 && move(i, 1)}>
+              <IconButton label="Mover para frente" className="size-6" onClick={() => move(1)}>
                 <ArrowDown />
               </IconButton>
-              {doc.cards.length > 1 ? <RemoveButton label="Remover card" onClick={() => set({ cards: doc.cards.filter((_, j) => j !== i) })} /> : null}
+              {doc.cards.length > 1 ? (
+                <RemoveButton
+                  label="Remover card"
+                  onClick={() => {
+                    set({ cards: doc.cards.filter((c) => c.id !== card.id) });
+                    setSelected(undefined);
+                  }}
+                />
+              ) : null}
             </div>
-            <CardFields card={card} onChange={(patch) => setCard(i, patch)} />
+            <p className="text-[11px] leading-4 opacity-50">Clique num texto do card para editar direto no canvas.</p>
+            <CardFields card={card} onChange={(patch) => setCard(card.id, patch)} />
           </PanelSection>
-        ))}
-        {doc.cards.length < 6 ? (
-          <div className="px-3 pb-3">
-            <Actions name="Cards" showLabel={false} buttonColumns={1} actions={[{ value: "add", label: "Adicionar card" }]} onAction={() => set({ cards: [...doc.cards, newCard(doc.cards.length, doc.cards[doc.cards.length - 1]?.visual.kind)] })} />
-          </div>
-        ) : null}
-        <div className="px-3 pb-3">
-          <Actions
-            name="Excluir"
-            showLabel={false}
-            buttonColumns={1}
-            actions={[{ value: "delete", label: "Excluir cena" }]}
-            onAction={() => {
-              if (!window.confirm(`Excluir “${doc.name}”?`)) return;
-              void remove(doc.id);
-              setCurrentId(undefined);
-            }}
-          />
-        </div>
+        ) : (
+          <>
+            <PanelSection title="Cena">
+              <TextInput name="Nome" value={doc.name} commitOnBlur onValueChange={(name) => set({ name })} />
+              <div className="grid grid-cols-2 gap-1.5">
+                <MiniSelect label="Padrão" value={doc.pattern} options={PATTERNS.map((p) => ({ value: p.id, label: `Padrão: ${p.label}` }))} onChange={(pattern) => set({ pattern })} />
+                <MiniSelect
+                  label="Tema"
+                  value={doc.theme}
+                  options={[
+                    { value: "escuro", label: "Cards escuros" },
+                    { value: "claro", label: "Cards claros" },
+                  ]}
+                  onChange={(theme) => set({ theme })}
+                />
+              </div>
+              <p className="text-[11px] leading-4 opacity-55">{PATTERNS.find((p) => p.id === doc.pattern)?.note}</p>
+            </PanelSection>
+            <PanelSection title="Fundo">
+              <Segmented
+                name="Fundo"
+                value={transparent ? "transparente" : "tema"}
+                onValueChange={(v) => set({ canvas: v as CardsDoc["canvas"] })}
+                options={[
+                  { label: "Cor ou efeito", value: "tema" },
+                  { label: "Transparente", value: "transparente" },
+                ]}
+              />
+              {transparent ? <p className="text-[11px] leading-4 opacity-55">O PNG sai só com os cards, pronto para colocar em slides e posts.</p> : <BackgroundField doc={doc} onChange={(background) => set({ background })} />}
+            </PanelSection>
+            <PanelSection title={`Cards · ${doc.cards.length}`}>
+              <div className="flex flex-col gap-px">
+                {doc.cards.map((c, i) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setSelected(c.id)}
+                    className="flex h-8 cursor-pointer items-center gap-2 rounded-md px-1.5 text-left text-[12.5px] hover:bg-[color:color-mix(in_oklab,var(--foreground)_6%,transparent)]"
+                  >
+                    <span className="w-5 shrink-0 font-mono text-[11px] opacity-45">{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate">{c.title.replace(/\n/g, " ")}</span>
+                    <span className="shrink-0 text-[10.5px] opacity-45">{VISUAL_KINDS.find((v) => v.id === c.visual.kind)?.label}</span>
+                  </button>
+                ))}
+              </div>
+              {doc.cards.length < 6 ? (
+                <Actions
+                  name="Cards"
+                  showLabel={false}
+                  buttonColumns={1}
+                  actions={[{ value: "add", label: "Adicionar card" }]}
+                  onAction={() => {
+                    const c = newCard(doc.cards.length, doc.cards[doc.cards.length - 1]?.visual.kind);
+                    set({ cards: [...doc.cards, c] });
+                    setSelected(c.id);
+                  }}
+                />
+              ) : null}
+            </PanelSection>
+            <PanelSection title="Exportar">
+              <Actions
+                name="Exportar"
+                showLabel={false}
+                buttonColumns={2}
+                actions={[
+                  { value: "one", label: `PNG ${format.label.split(" ")[1]}` },
+                  { value: "all", label: "Todos os formatos" },
+                  { value: "delete", label: "Excluir cena" },
+                ]}
+                actionStates={{ one: { loading: busy }, all: { loading: busy } }}
+                onAction={(a) => {
+                  if (a === "delete") {
+                    if (!window.confirm(`Excluir “${doc.name}”?`)) return;
+                    void remove(doc.id);
+                    onClose();
+                    return;
+                  }
+                  void exportNow(a === "all" ? CARD_FORMATS.map((f) => f.id) : [formatId]);
+                }}
+              />
+              {status ? <p className="text-[11px] leading-4 opacity-65">{status}</p> : null}
+            </PanelSection>
+          </>
+        )}
       </div>
     </Panel>
   );
 
+  const toolbar = (
+    <PanelSurface className="pointer-events-auto flex items-center gap-1 rounded-lg p-1" data-panel-id="cards-bar">
+      <IconButton label="Voltar às cenas" onClick={onClose}>
+        <ArrowLeft />
+      </IconButton>
+      <span className="mx-1 block h-5 w-px bg-[color:color-mix(in_oklab,var(--border)_8%,transparent)]" />
+      <Segmented name="Formato" value={formatId} onValueChange={setFormatId} options={CARD_FORMATS.map((f) => ({ label: f.label.split(" ")[1], value: f.id }))} />
+    </PanelSurface>
+  );
+
   return (
-    <div className="absolute inset-0">
-      {leftPanel}
-      <div className="absolute inset-y-0 right-0 left-[504px]">
-        <Workspace artboard={{ width: format.width, height: format.height, label: `${doc.name} · ${format.label}` }} panel={panel} fitMode="contain" inset={[40, 360]}>
-          <CardScene doc={doc} format={format} />
-        </Workspace>
+    <Workspace
+      artboard={{ width: format.width, height: format.height, label: `${doc.name} · ${format.label}` }}
+      panel={panel}
+      toolbar={toolbar}
+      fitMode="contain"
+      onBackgroundPointerDown={() => setSelected(undefined)}
+    >
+      <div className="relative size-full" style={transparent ? { backgroundImage: CHECKER, backgroundSize: "48px 48px" } : undefined}>
+        <CardScene doc={doc} format={format} edit={edit} />
       </div>
-    </div>
+    </Workspace>
   );
 }
+
+const CHECKER = "conic-gradient(#2a2833 25%, #1f1d26 0 50%, #2a2833 0 75%, #1f1d26 0)";
 
 function BackgroundField({ doc, onChange }: { doc: CardsDoc; onChange: (bg: CardsDoc["background"]) => void }) {
   const presets = usePresets();

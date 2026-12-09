@@ -1,0 +1,1679 @@
+{
+  "id": "seq-carrossel-glp1-mitos",
+  "name": "Carrossel · Caneta: mito ou verdade",
+  "kind": "sequence",
+  "format": "carousel",
+  "style": "Gráfico",
+  "audience": "paciente",
+  "topics": [
+    "GLP-1"
+  ],
+  "source": "ref:mwslzhsq-17c404",
+  "base": {
+    "width": 1080,
+    "height": 1350
+  },
+  "frames": [
+    {
+      "id": "gmif01",
+      "name": "01 Capa",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gmi001",
+          "type": "image",
+          "x": 0,
+          "y": 0,
+          "anchor": "top",
+          "name": "Foto",
+          "slot": "Foto",
+          "fill": true,
+          "w": 1080,
+          "h": 1350,
+          "src": "assets/posts/glp1/people/portrait-woman.webp",
+          "fit": "cover",
+          "position": "50% 0%"
+        },
+        {
+          "id": "gmi002",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "anchor": "top",
+          "name": "Véu topo",
+          "w": 1080,
+          "h": 520,
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/70 0%, {violet.950}/0 100%)"
+          }
+        },
+        {
+          "id": "gmi003",
+          "type": "rect",
+          "x": 0,
+          "y": 760,
+          "anchor": "bottom",
+          "name": "Véu base",
+          "w": 1080,
+          "h": 590,
+          "style": {
+            "backgroundImage": "linear-gradient(in oklab 180deg, {violet.950}/0 0%, {violet.950}/85 100%)"
+          }
+        },
+        {
+          "id": "gmi004",
+          "type": "text",
+          "x": 80,
+          "y": 112,
+          "anchor": "top",
+          "name": "Palavra · caneta",
+          "text": "Caneta para",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/40"
+          }
+        },
+        {
+          "id": "gmi005",
+          "type": "text",
+          "x": 80,
+          "y": 204,
+          "anchor": "top",
+          "name": "Palavra · emagrecer",
+          "text": "emagrecer:",
+          "font": "display",
+          "size": 92,
+          "color": "{white}",
+          "leading": 98,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/40"
+          }
+        },
+        {
+          "id": "gmi006",
+          "type": "text",
+          "x": 90,
+          "y": 1000,
+          "anchor": "bottom",
+          "name": "Selo · mito",
+          "text": "mito",
+          "font": "display",
+          "size": 100,
+          "color": "{white}",
+          "leading": 106,
+          "tracking": -0.035,
+          "weight": 600,
+          "rotate": -4,
+          "style": {
+            "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+            "padding": "6px 34px 18px",
+            "borderRadius": "20px",
+            "boxShadow": "0 24px 48px -16px {violet.950}/60"
+          }
+        },
+        {
+          "id": "gmi007",
+          "type": "text",
+          "x": 330,
+          "y": 1130,
+          "anchor": "bottom",
+          "name": "Palavra · ou verdade",
+          "text": "ou verdade?",
+          "font": "display",
+          "size": 100,
+          "color": "{white}",
+          "leading": 106,
+          "tracking": -0.035,
+          "weight": 600,
+          "style": {
+            "textShadow": "0 4px 28px {ink.950}/40"
+          },
+          "w": 700
+        },
+        {
+          "id": "gmi008",
+          "type": "text",
+          "x": 80,
+          "y": 1262,
+          "anchor": "bottom",
+          "name": "Arraste",
+          "text": "arraste →",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi009",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 40
+        },
+        {
+          "id": "gmi010",
+          "type": "text",
+          "x": 600,
+          "y": 1262,
+          "anchor": "bottom",
+          "name": "Marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif02",
+      "name": "02 Receita",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gmi014",
+          "type": "group",
+          "x": 120,
+          "y": 190,
+          "anchor": "center",
+          "name": "Conteúdo",
+          "w": 860,
+          "h": 960,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "44px"
+          },
+          "children": [
+            {
+              "id": "gmi011",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Selo · MITO",
+              "text": "MITO",
+              "font": "display",
+              "size": 64,
+              "color": "{white}",
+              "leading": 70,
+              "tracking": -0.035,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "10px 34px 18px",
+                "borderRadius": "18px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60",
+                "marginLeft": "-6px"
+              },
+              "rotate": -3
+            },
+            {
+              "id": "gmi012",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "Todo mundo sai da consulta com receita.",
+              "font": "display",
+              "size": 100,
+              "color": "{violet.200}",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "Todo mundo sai da consulta "
+                },
+                {
+                  "text": "com receita.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi013",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "Só sai com receita quando o tratamento é indicado e seguro. Quem decide é o médico.",
+              "font": "body",
+              "size": 42,
+              "color": "{violet.100}",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Só sai com receita "
+                },
+                {
+                  "text": "quando o tratamento é indicado e seguro.",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": " Quem decide é o médico."
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi015",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi016",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 40
+        },
+        {
+          "id": "gmi017",
+          "type": "text",
+          "x": 80,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi018",
+          "type": "logo",
+          "x": 522,
+          "y": 1246,
+          "anchor": "bottom",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 36
+        },
+        {
+          "id": "gmi019",
+          "type": "text",
+          "x": 600,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · página",
+          "text": "02 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif03",
+      "name": "03 Farmácia",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "gmi023",
+          "type": "group",
+          "x": 120,
+          "y": 190,
+          "anchor": "center",
+          "name": "Conteúdo",
+          "w": 860,
+          "h": 960,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "44px"
+          },
+          "children": [
+            {
+              "id": "gmi020",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Selo · VERDADE",
+              "text": "VERDADE",
+              "font": "display",
+              "size": 64,
+              "color": "{white}",
+              "leading": 70,
+              "tracking": -0.035,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "10px 34px 18px",
+                "borderRadius": "18px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60",
+                "marginLeft": "-6px"
+              },
+              "rotate": 3
+            },
+            {
+              "id": "gmi021",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "A receita vale em qualquer farmácia.",
+              "font": "display",
+              "size": 100,
+              "color": "{iris.950}/70",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "A receita vale em "
+                },
+                {
+                  "text": "qualquer farmácia.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi022",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "Ela é digital, assinada com certificado ICP-Brasil. A farmácia fica com a receita, como manda a lei.",
+              "font": "body",
+              "size": 42,
+              "color": "{iris.900}",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Ela é digital, assinada com "
+                },
+                {
+                  "text": "certificado ICP-Brasil",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{iris.950}"
+                  }
+                },
+                {
+                  "text": ". A farmácia fica com a receita, como manda a lei."
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi024",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi025",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "h": 40
+        },
+        {
+          "id": "gmi026",
+          "type": "text",
+          "x": 80,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi027",
+          "type": "logo",
+          "x": 522,
+          "y": 1246,
+          "anchor": "bottom",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "h": 36
+        },
+        {
+          "id": "gmi028",
+          "type": "text",
+          "x": 600,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · página",
+          "text": "03 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif04",
+      "name": "04 Plano",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gmi029",
+          "type": "effect",
+          "x": 0,
+          "y": 0,
+          "anchor": "top",
+          "name": "Fundo",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "n1",
+              "effect": "solid",
+              "params": {
+                "color": "{violet.950}"
+              }
+            },
+            {
+              "id": "n2",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 12000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.900}",
+                  "{violet.800}",
+                  "{violet.950}"
+                ],
+                "distortion": 0.6,
+                "swirl": 0.2
+              },
+              "opacity": 0.9
+            },
+            {
+              "id": "n3",
+              "effect": "dithering",
+              "params": {
+                "shape": "warp",
+                "type": "4x4",
+                "size": 2,
+                "colorBack": "{violet.950}",
+                "colorFront": "{violet.600}",
+                "frame": 4000
+              },
+              "blend": "screen",
+              "opacity": 0.22
+            },
+            {
+              "id": "n4",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.500}",
+                "x": 95,
+                "y": 5,
+                "size": 70,
+                "softness": 80
+              },
+              "blend": "screen",
+              "opacity": 0.55
+            },
+            {
+              "id": "n5",
+              "effect": "grain",
+              "params": {
+                "amount": 0.35
+              },
+              "blend": "overlay"
+            }
+          ],
+          "fill": true,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "gmi033",
+          "type": "group",
+          "x": 120,
+          "y": 190,
+          "anchor": "center",
+          "name": "Conteúdo",
+          "w": 860,
+          "h": 960,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "44px"
+          },
+          "children": [
+            {
+              "id": "gmi030",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Selo · MITO",
+              "text": "MITO",
+              "font": "display",
+              "size": 64,
+              "color": "{white}",
+              "leading": 70,
+              "tracking": -0.035,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "10px 34px 18px",
+                "borderRadius": "18px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60",
+                "marginLeft": "-6px"
+              },
+              "rotate": -4
+            },
+            {
+              "id": "gmi031",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "O remédio já vem incluso no plano.",
+              "font": "display",
+              "size": 100,
+              "color": "{violet.200}",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "O remédio já vem "
+                },
+                {
+                  "text": "incluso no plano.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi032",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "O plano inclui consultas e acompanhamento. A caneta tem desconto nas farmácias parceiras.",
+              "font": "body",
+              "size": 42,
+              "color": "{violet.100}",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "O plano inclui "
+                },
+                {
+                  "text": "consultas e acompanhamento",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": ". A caneta tem desconto nas farmácias parceiras."
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi034",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi035",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 40
+        },
+        {
+          "id": "gmi036",
+          "type": "text",
+          "x": 80,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi037",
+          "type": "logo",
+          "x": 522,
+          "y": 1246,
+          "anchor": "bottom",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 36
+        },
+        {
+          "id": "gmi038",
+          "type": "text",
+          "x": 600,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · página",
+          "text": "04 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif05",
+      "name": "05 Parar",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "gmi039",
+          "type": "effect",
+          "x": 0,
+          "y": 0,
+          "anchor": "top",
+          "name": "Fundo",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "d1",
+              "effect": "solid",
+              "params": {
+                "color": "{iris.100}"
+              }
+            },
+            {
+              "id": "d2",
+              "effect": "glow",
+              "params": {
+                "color": "{violet.300}",
+                "x": 90,
+                "y": 0,
+                "size": 70,
+                "softness": 70
+              },
+              "opacity": 0.6
+            },
+            {
+              "id": "d3",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.200}",
+                "x": 0,
+                "y": 100,
+                "size": 60,
+                "softness": 70
+              },
+              "opacity": 0.8
+            },
+            {
+              "id": "d4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.25
+              },
+              "blend": "multiply",
+              "opacity": 0.5
+            }
+          ],
+          "fill": true,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "gmi043",
+          "type": "group",
+          "x": 120,
+          "y": 190,
+          "anchor": "center",
+          "name": "Conteúdo",
+          "w": 860,
+          "h": 960,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "44px"
+          },
+          "children": [
+            {
+              "id": "gmi040",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Selo · VERDADE",
+              "text": "VERDADE",
+              "font": "display",
+              "size": 64,
+              "color": "{white}",
+              "leading": 70,
+              "tracking": -0.035,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "10px 34px 18px",
+                "borderRadius": "18px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60",
+                "marginLeft": "-6px"
+              },
+              "rotate": 2
+            },
+            {
+              "id": "gmi041",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "Se parar, o peso pode voltar.",
+              "font": "display",
+              "size": 100,
+              "color": "{iris.950}/70",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "Se parar, o peso "
+                },
+                {
+                  "text": "pode voltar.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi042",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "Pode, se os hábitos não mudarem junto. Por isso o plano inclui médico e nutricionista.",
+              "font": "body",
+              "size": 42,
+              "color": "{iris.900}",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Pode, se os hábitos "
+                },
+                {
+                  "text": "não mudarem junto",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{iris.950}"
+                  }
+                },
+                {
+                  "text": ". Por isso o plano inclui médico e nutricionista."
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi044",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi045",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "h": 40
+        },
+        {
+          "id": "gmi046",
+          "type": "text",
+          "x": 80,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi047",
+          "type": "logo",
+          "x": 522,
+          "y": 1246,
+          "anchor": "bottom",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "h": 36
+        },
+        {
+          "id": "gmi048",
+          "type": "text",
+          "x": 600,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · página",
+          "text": "05 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif06",
+      "name": "06 Quem pode",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gmi052",
+          "type": "group",
+          "x": 120,
+          "y": 190,
+          "anchor": "center",
+          "name": "Conteúdo",
+          "w": 860,
+          "h": 960,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "44px"
+          },
+          "children": [
+            {
+              "id": "gmi049",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Selo · MITO",
+              "text": "MITO",
+              "font": "display",
+              "size": 64,
+              "color": "{white}",
+              "leading": 70,
+              "tracking": -0.035,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "10px 34px 18px",
+                "borderRadius": "18px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60",
+                "marginLeft": "-6px"
+              },
+              "rotate": -3
+            },
+            {
+              "id": "gmi050",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "Qualquer pessoa pode usar.",
+              "font": "display",
+              "size": 100,
+              "color": "{violet.200}",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "Qualquer pessoa "
+                },
+                {
+                  "text": "pode usar.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.300} 0%, {violet.400} 45%, {azure.400} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi051",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "Não é para gestantes nem para quem amamenta. Também fica de fora quem tem histórico de alguns tipos de câncer de tireoide ou pancreatite, entre outros casos.",
+              "font": "body",
+              "size": 42,
+              "color": "{violet.100}",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Não é para "
+                },
+                {
+                  "text": "gestantes",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": " nem para quem amamenta. Também fica de fora quem tem histórico de "
+                },
+                {
+                  "text": "alguns tipos de câncer de tireoide ou pancreatite",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": ", entre outros casos."
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi053",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi054",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 40
+        },
+        {
+          "id": "gmi055",
+          "type": "text",
+          "x": 80,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi056",
+          "type": "logo",
+          "x": 522,
+          "y": 1246,
+          "anchor": "bottom",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 36
+        },
+        {
+          "id": "gmi057",
+          "type": "text",
+          "x": 600,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · página",
+          "text": "06 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{violet.300}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif07",
+      "name": "07 Efeitos",
+      "background": "{iris.100}",
+      "layers": [
+        {
+          "id": "gmi061",
+          "type": "group",
+          "x": 120,
+          "y": 190,
+          "anchor": "center",
+          "name": "Conteúdo",
+          "w": 860,
+          "h": 960,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "gap": "44px"
+          },
+          "children": [
+            {
+              "id": "gmi058",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Selo · VERDADE",
+              "text": "VERDADE",
+              "font": "display",
+              "size": 64,
+              "color": "{white}",
+              "leading": 70,
+              "tracking": -0.035,
+              "weight": 600,
+              "style": {
+                "alignSelf": "flex-start",
+                "backgroundImage": "linear-gradient(100deg, {violet.600} 0%, {violet.500} 45%, {azure.400} 100%)",
+                "padding": "10px 34px 18px",
+                "borderRadius": "18px",
+                "boxShadow": "0 24px 48px -18px {violet.950}/60",
+                "marginLeft": "-6px"
+              },
+              "rotate": 3
+            },
+            {
+              "id": "gmi059",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "Pode dar enjoo, sim.",
+              "font": "display",
+              "size": 100,
+              "color": "{iris.950}/70",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "Pode dar "
+                },
+                {
+                  "text": "enjoo, sim.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.500} 0%, {violet.600} 45%, {azure.500} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi060",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "Também intestino solto ou preso e menos apetite. É mais comum quando a dose sobe, e o médico ajusta o ritmo.",
+              "font": "body",
+              "size": 42,
+              "color": "{iris.900}",
+              "leading": 56,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Também "
+                },
+                {
+                  "text": "intestino solto ou preso",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{iris.950}"
+                  }
+                },
+                {
+                  "text": " e menos apetite. É mais comum quando a dose sobe, e o médico "
+                },
+                {
+                  "text": "ajusta o ritmo",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{iris.950}"
+                  }
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "style": {
+                "maxWidth": "780px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi062",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi063",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "h": 40
+        },
+        {
+          "id": "gmi064",
+          "type": "text",
+          "x": 80,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · marca",
+          "text": "Viva Mais",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 300
+        },
+        {
+          "id": "gmi065",
+          "type": "logo",
+          "x": 522,
+          "y": 1246,
+          "anchor": "bottom",
+          "name": "Símbolo",
+          "variant": "symbolViolet",
+          "h": 36
+        },
+        {
+          "id": "gmi066",
+          "type": "text",
+          "x": 600,
+          "y": 1250,
+          "anchor": "bottom",
+          "name": "Rodapé · página",
+          "text": "07 / 08",
+          "font": "body",
+          "size": 26,
+          "color": "{iris.700}",
+          "leading": 34,
+          "tracking": 0,
+          "w": 400,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "gmif08",
+      "name": "08 CTA",
+      "background": "{violet.950}",
+      "layers": [
+        {
+          "id": "gmi067",
+          "type": "effect",
+          "x": 0,
+          "y": 0,
+          "anchor": "top",
+          "name": "Fundo",
+          "effect": "stack",
+          "params": {},
+          "stack": [
+            {
+              "id": "a1",
+              "effect": "meshGradient",
+              "params": {
+                "frame": 9000,
+                "colors": [
+                  "{violet.950}",
+                  "{violet.800}",
+                  "{violet.500}",
+                  "{iris.400}"
+                ],
+                "distortion": 0.9,
+                "swirl": 0.3
+              }
+            },
+            {
+              "id": "a2",
+              "effect": "glow",
+              "params": {
+                "color": "{iris.300}",
+                "x": 85,
+                "y": 8,
+                "size": 60,
+                "softness": 75
+              },
+              "blend": "screen",
+              "opacity": 0.7
+            },
+            {
+              "id": "a3",
+              "effect": "vignette",
+              "params": {
+                "amount": 0.6
+              }
+            },
+            {
+              "id": "a4",
+              "effect": "grain",
+              "params": {
+                "amount": 0.45
+              },
+              "blend": "overlay"
+            }
+          ],
+          "fill": true,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "gmi070",
+          "type": "group",
+          "x": 80,
+          "y": 190,
+          "anchor": "top",
+          "name": "Conteúdo",
+          "w": 920,
+          "h": 520,
+          "style": {
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "flex-start",
+            "gap": "36px"
+          },
+          "children": [
+            {
+              "id": "gmi068",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Título",
+              "text": "Quem decide\né o médico.",
+              "font": "display",
+              "size": 100,
+              "color": "{white}",
+              "leading": 106,
+              "tracking": -0.035,
+              "weight": 600,
+              "runs": [
+                {
+                  "text": "Quem decide\né "
+                },
+                {
+                  "text": "o médico.",
+                  "style": {
+                    "backgroundImage": "linear-gradient(90deg, {violet.200} 0%, {iris.300} 50%, {azure.300} 100%)",
+                    "WebkitBackgroundClip": "text",
+                    "backgroundClip": "text",
+                    "color": "transparent",
+                    "WebkitBoxDecorationBreak": "clone",
+                    "boxDecorationBreak": "clone"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "gmi069",
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "anchor": "top",
+              "name": "Texto",
+              "text": "Consulta por vídeo hoje, 24 horas. Se a caneta fizer sentido para você, a receita chega no app.",
+              "font": "body",
+              "size": 38,
+              "color": "{violet.100}",
+              "leading": 50,
+              "tracking": 0,
+              "runs": [
+                {
+                  "text": "Consulta por vídeo "
+                },
+                {
+                  "text": "hoje, 24 horas",
+                  "style": {
+                    "fontWeight": 600,
+                    "color": "{white}"
+                  }
+                },
+                {
+                  "text": ". Se a caneta fizer sentido para você, a receita chega no app."
+                }
+              ],
+              "style": {
+                "maxWidth": "700px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gmi071",
+          "type": "phone",
+          "x": 560,
+          "y": 800,
+          "anchor": "top",
+          "name": "Celular",
+          "screen": "consultation-record--documents",
+          "w": 414,
+          "rotate": -6
+        },
+        {
+          "id": "gmi072",
+          "type": "text",
+          "x": 80,
+          "y": 72,
+          "anchor": "top",
+          "name": "Série",
+          "text": "Caneta para emagrecer: mito ou verdade",
+          "font": "body",
+          "size": 26,
+          "color": "{white}",
+          "leading": 34,
+          "tracking": 0,
+          "runs": [
+            {
+              "text": "Caneta para emagrecer: "
+            },
+            {
+              "text": "mito ou verdade",
+              "style": {
+                "fontWeight": 600
+              }
+            }
+          ],
+          "w": 760
+        },
+        {
+          "id": "gmi073",
+          "type": "logo",
+          "x": 970,
+          "y": 66,
+          "anchor": "top",
+          "name": "Símbolo",
+          "variant": "symbolWhite",
+          "h": 40
+        },
+        {
+          "id": "gmi074",
+          "type": "text",
+          "x": 80,
+          "y": 1230,
+          "anchor": "bottom",
+          "name": "CTA",
+          "text": "Fale com um médico no app",
+          "font": "body",
+          "size": 30,
+          "color": "{violet.950}",
+          "leading": 38,
+          "tracking": 0,
+          "weight": 600,
+          "style": {
+            "background": "{white}",
+            "padding": "20px 34px",
+            "borderRadius": "999px"
+          }
+        }
+      ]
+    }
+  ]
+}
