@@ -3275,6 +3275,9 @@
   .vmw .max-h-96 {
     max-height: calc(var(--spacing) * 96);
   }
+  .vmw .max-h-\[16\.5rem\] {
+    max-height: 16.5rem;
+  }
   .vmw .max-h-\[19rem\] {
     max-height: 19rem;
   }
@@ -3346,6 +3349,9 @@
   }
   .vmw .max-h-\[calc\(94dvh-2px\)\] {
     max-height: calc(94dvh - 2px);
+  }
+  .vmw .max-h-\[calc\(94dvh-2rem\)\] {
+    max-height: calc(94dvh - 2rem);
   }
   .vmw .max-h-\[calc\(100\%-1rem\+var\(--bleed\)\)\] {
     max-height: calc(100% - 1rem + var(--bleed));
@@ -3514,6 +3520,12 @@
   }
   .vmw .min-h-\[2lh\] {
     min-height: 2lh;
+  }
+  .vmw .min-h-\[14rem\] {
+    min-height: 14rem;
+  }
+  .vmw .min-h-\[15rem\] {
+    min-height: 15rem;
   }
   .vmw .min-h-\[16\.5rem\] {
     min-height: 16.5rem;

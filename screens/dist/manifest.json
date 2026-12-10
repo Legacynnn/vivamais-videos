@@ -411,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3885,
+    "sources": 3897,
     "changed": true
   },
   "kit-buttons": {
@@ -806,8 +806,7 @@
       "default"
     ],
     "sources": 100,
-    "changed": true,
-    "stale": true
+    "changed": true
   },
   "painel-empresa": {
     "audience": "empresa",
@@ -820,8 +819,7 @@
       "default"
     ],
     "sources": 95,
-    "changed": true,
-    "stale": true
+    "changed": true
   },
   "pesquisas-nr1": {
     "audience": "empresa",
@@ -834,8 +832,7 @@
       "default"
     ],
     "sources": 66,
-    "changed": true,
-    "stale": true
+    "changed": true
   },
   "relatorios": {
     "audience": "empresa",
@@ -848,8 +845,7 @@
       "default"
     ],
     "sources": 75,
-    "changed": true,
-    "stale": true
+    "changed": true
   },
   "doctor-web-home": {
     "audience": "medico",
@@ -861,7 +857,7 @@
     "states": [
       "default"
     ],
-    "sources": 4117,
+    "sources": 4129,
     "changed": true
   },
   "doctor-web-prepare": {
@@ -874,7 +870,7 @@
     "states": [
       "default"
     ],
-    "sources": 4244,
+    "sources": 4256,
     "changed": true
   },
   "doctor-web-patients": {
@@ -929,7 +925,7 @@
       "remuneracoes",
       "transferencias"
     ],
-    "sources": 4117,
+    "sources": 4129,
     "changed": true
   },
   "doctor-web-models": {
@@ -970,7 +966,7 @@
     "states": [
       "default"
     ],
-    "sources": 4131,
+    "sources": 4143,
     "changed": true
   },
   "doctor-web-anamnese-models": {
@@ -1010,8 +1006,7 @@
       "default"
     ],
     "sources": 206,
-    "changed": true,
-    "stale": true
+    "changed": true
   },
   "doctor-web-availability": {
     "audience": "medico",
@@ -1037,7 +1032,7 @@
       "resumo",
       "documentos"
     ],
-    "sources": 4244,
+    "sources": 4256,
     "changed": true
   },
   "doctor-web-patient": {
@@ -1066,7 +1061,7 @@
       "vazio",
       "conversa"
     ],
-    "sources": 4050,
+    "sources": 4062,
     "changed": true
   },
   "doctor-web-profile": {
@@ -1080,9 +1075,8 @@
       "default",
       "dados"
     ],
-    "sources": 3949,
-    "changed": true,
-    "stale": true
+    "sources": 4039,
+    "changed": true
   },
   "doctor-web-credenciamento": {
     "audience": "medico",
@@ -1114,9 +1108,8 @@
       "evolucao",
       "receita-exames"
     ],
-    "sources": 4120,
-    "changed": true,
-    "stale": true
+    "sources": 4210,
+    "changed": true
   },
   "doctor-web-signup": {
     "audience": "medico",
@@ -1130,8 +1123,7 @@
       "senha"
     ],
     "sources": 70,
-    "changed": true,
-    "stale": true
+    "changed": true
   },
   "doctor-web-room": {
     "audience": "medico",
@@ -1144,9 +1136,8 @@
       "prontuario",
       "ia"
     ],
-    "sources": 4239,
-    "changed": true,
-    "stale": true
+    "sources": 4329,
+    "changed": true
   },
   "doctor-web-finalize": {
     "audience": "medico",
@@ -1159,7 +1150,7 @@
       "revisar",
       "revisao-ia"
     ],
-    "sources": 4317,
+    "sources": 4329,
     "changed": true
   }
 }
