@@ -7,7 +7,7 @@ Every new Remotion video imports from `@/kit` (`remotion/src/kit/`). Live exampl
 - No green, ever. Spark `#12FFD7` counts as green. Violet is the accent, never a full-screen fill.
 - Ground is light and quiet: `tile` (#F6F5F9), `white` (#FDFCFF) or `mesh` (soft violet). Pick with `<Scene ground>`.
 - Type: Space Grotesk 500 headlines (never 700), DM Sans body. Headlines are literal (describe the action) and always ONE line. Accent word uses the violet to iris to azure gradient (`Headline accent`).
-- Real product UI only: stills from `screens/dist` (`Screen id`). Never draw UI.
+- Real product UI only, current and whole: see "App UI: current, whole, faithful" below. Never draw UI.
 - The device stays visible. Details pop OUT of the device enlarged and tied to their origin (`Pop`); never a pane floating alone on the ground.
 - Taps are very visible: `Finger` (ripple) on mobile, `Cursor` (bezier, dwell) on desktop. The camera never moves on the same frame as a press.
 - Camera: Wide (everything) or one WHOLE pane (`Camera` focus). `Camera` mattes everything outside the focused pane to the ground (clip with the pane's corner radius), so neighbours never show cut at the frame edges. If the pane cannot fill the frame within the 2.5 scale cap it sits centred on the ground. No free tight zoom on one detail. Pane rects in `PANES` are measured from the real DOM at 1440x900 (radius `PANE_RADIUS`), never estimated.
@@ -16,6 +16,21 @@ Every new Remotion video imports from `@/kit` (`remotion/src/kit/`). Live exampl
 - Between scenes: `SceneSeries` with one of the four remocn transitions. Inside one app: `PageSwap` (content swaps, shell still) or `ContainerTransform` (card grows into the screen). Old out then new in, or fade through the surface.
 - Quiet motion: no hard cuts, no 3D tilt, no idle wobble, no glow rings, no dim overlays, no icon tiles, no bento boldness, no Viva Mais logo overlay on product films.
 - Colours come from `COLOR` (reads `brand/tokens.json`). Never hard-code hex that exists there.
+
+## App UI: current, whole, faithful
+
+The app on screen is the app people will open. Doctors and companies notice when it isn't.
+
+- Current: screens come from `screens/dist`, which CI rebuilds from the monorepo `hml`. Before planning or building, run `pnpm run equipe telas` (pull the latest CI screens) and `pnpm run video:telas`; if it reports `velha`, `sem registro` or `sumiu`, run `pnpm run video:telas atualizar` (re-renders `public/shots` and recopies `public/kit/desk` from `screens/dist`). A screen that `sumiu` no longer exists in the app: replace it, never keep the old picture. The brief records the `hml` commit the film was built against (`monorepo.lock`).
+- Whole: show a screen as the app renders it in that state: every section, list row, label, badge, icon and the real copy density. Never remove elements, shorten lists, swap components for simpler shapes, blank out data, restyle, or re-layout a screen to make it look cleaner, and never crop it to hide its complexity. Legibility comes from the camera (Wide or one whole pane), `Pop`, a longer hold or a calmer pace, never from editing the screen.
+- Faithful in behaviour: every action happens the way the app does it (check `.monorepo/apps/mobile/src` or `apps/web` before scripting a step: which control, which gesture, which screen comes next). Copy, prices, names and states come from fixtures in `screens/fixtures/`, not from the script.
+- Which kind of UI, in order: (1) `Screen` stills from `screens/dist`; (2) live real components (`src/gen/app.cjs`, rebuilt by `pnpm --dir remotion app` after `pnpm run setup:monorepo`) when the beat needs typing, streaming or in-place state changes; (3) a port, only when neither can animate the beat: a DOM recreation read verbatim from the app source at the pinned commit (labels, layout, sizes, radii, icons; contract in `src/prontuario/PORTS.md`), recording that commit, rechecked when the monorepo moves. A missing screen or state is added to the screen library (`screens/README.md`: real component plus fixture), then used; it is never faked inside the video.
+- Not in the app yet: only when the request explicitly asks for a feature the app doesn't have (concept, roadmap, pitch). Build it from the app's real components and tokens (`@vivamais/web-ui`, `apps/mobile/DESIGN.md`, `brand/app-ui.css`) at the same density as the real screens around it, mark the scene `conceito` in the brief, and keep every existing screen real. Never present an existing screen as the concept and never simplify an existing screen so the concept fits.
+
+## References and library
+
+- References: Studio › Referências, `references/index.json`. Video refs carry timestamped `moments` (what to copy and how), `avoid` (what not to copy), a contact sheet (`references/frames/<id>.jpg`) and stills per moment. `pnpm run referencias video [termos]` lists them for agents; look at the sheets and stills, not only the notes. Every brief cites 2–3 refs with the moment it takes from each and the scene that applies it; the review checks it was applied. When a ref inspires a kit piece, link it (`pnpm run referencias kit <ref> <kit-id>`).
+- Library: build from the kit before writing anything new. Every scene picks its opener, transitions, effects and closer from `Kit · Aberturas`, `Kit · Transições`, `Kit · Efeitos`, `Kit · Encerramentos` (READMEs in `src/kit/openers/`, `house-transitions/`, `effects/`, `closers/`), plus `Textos`, `Componentes`, `Telas`, `Movimento`. Entries tagged `aprovado` are house defaults; `candidato` pieces are allowed but say so in the brief so the user judges them on the cut. A new reusable piece goes into the kit (component + demo + registry entry tagged `candidato`), never only inside one video.
 
 ## Catalog
 
@@ -80,7 +95,7 @@ Add an `Entry` in `src/registry.ts` (not in the kit registry) and list scenes, t
 
 ## Banned
 
-remocn `fog-rise`, `ui-callout`, `cta-collapse-mark` (broken vertical, hard-coded text); crossfading two different UIs; hard cuts; free 3x zooms; tilt; wobble; glow rings; dim overlays; icon tiles; green; weight 700 headlines; two-line headlines; invented UI; logo overlay on product films; `src/gen/site.cjs` / `site.css` in kit code (heavy global Tailwind).
+remocn `fog-rise`, `ui-callout`, `cta-collapse-mark` (broken vertical, hard-coded text); crossfading two different UIs; hard cuts; free 3x zooms; tilt; wobble; glow rings; dim overlays; icon tiles; green; weight 700 headlines; two-line headlines; invented UI; simplified or outdated app screens; logo overlay on product films; `src/gen/site.cjs` / `site.css` in kit code (heavy global Tailwind).
 
 ## Médico real (talk videos)
 

@@ -21,9 +21,9 @@ function Sala(props: ShotProps) {
 
 const SCENES: Record<SceneName, ComponentType<ShotProps>> = { Inicio, Agenda, PreConsulta, Celular, Sala, Pos };
 
-export function Jornada({ only }: { only?: SceneName | 'none' }) {
+export function Jornada({ only, background }: { only?: SceneName | 'none'; background?: string }) {
   return (
-    <Ground>
+    <Ground background={background}>
       <AbsoluteFill>
         <TransitionSeries>
           {SHOTS.flatMap((shot, index) => {

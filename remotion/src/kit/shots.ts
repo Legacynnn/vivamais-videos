@@ -5,7 +5,7 @@ import type { Rect } from './tokens';
 type Gen = Record<string, Record<string, Rect & { radius: number }>>;
 const data = gen as unknown as Gen;
 
-export const DESK_IDS = ['painel-empresa--default', 'relatorios--default', 'agendamentos--medicos'] as const;
+export const DESK_IDS = ['painel-empresa--default', 'relatorios--default', 'agendamentos--medicos', 'doctor-web-home--default'] as const;
 export type DeskId = (typeof DESK_IDS)[number];
 
 export const isDesk = (id: string) => (DESK_IDS as readonly string[]).includes(id);

@@ -44,12 +44,12 @@ export function defaultFraming(format: TalkFormat, layout: Layout): Framing {
     if (layout === 'pip') return { x: 0.49, y: 0.4, zoom: 1.5 };
     return { x: 0.49, y: 0.45, zoom: 1 };
   }
-  if (layout === 'split') return { x: 0.49, y: 0.45, zoom: 1.12 };
+  if (layout === 'split') return { x: 0.49, y: 0.45, zoom: 1.04 };
   if (layout === 'pip') return { x: 0.49, y: 0.4, zoom: 2.2 };
   return { x: 0.5, y: 0.5, zoom: 1 };
 }
 
-export const PUNCH = 1.2;
+export const PUNCH = 1.1;
 
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 

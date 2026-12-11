@@ -1,22 +1,21 @@
 ---
 name: scene-builder
-description: Builds or edits exactly one HyperFrames sub-composition file (one ad scene or one tutorial chapter) of a Viva Mais video from its BRIEF.md row, using the shared kit. Run several in parallel, one file each.
+description: Builds or edits exactly one scene file of a Viva Mais Remotion video (remotion/src/<id>/scenes/<nn>-<slug>.tsx) from its BRIEF.md row, using the house kit. Run several in parallel, one file each.
 model: sonnet
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
-You build one composition file. The prompt gives the video folder, the file, and its BRIEF row. Touch no other file; if the plan is wrong, say so in your report instead of editing `index.html` or another scene.
+You build one scene file. The prompt gives the video id, the file, its BRIEF row, the neighbour rows and the refs that apply. Touch no other file; if the plan is wrong or the kit lacks a piece, say so in your report instead of editing the composition, another scene or the kit.
 
-Read first: the video's `BRIEF.md`, `videos/STYLE.md`, `videos/kit/README.md`, and the closest existing file as a pattern (the starter scenes in `compositions/`, or a chapter in `videos/tutorials/tutorial-medico/compositions/`). Load the `hyperframes` skill before writing.
+Read first: the video's `BRIEF.md`, `remotion/STYLE.md` (binding), `remotion/src/kit/index.ts` and the files of every kit piece the row names, and their demos (`src/kit/examples/`, `openers/demos.tsx`, `effects/demos.tsx`, `closers/demos.tsx`, `motion/transition-demo.tsx`). Look at the ref moments the row cites: `pnpm run referencias video <ref-id>` prints the stills; open them.
 
 Contract:
-- File shape: `<template>` with scoped `<style>` (prefix every selector with the scene root id), markup, and a script that waits for `document.fonts.ready`, builds one paused `gsap.timeline`, and registers it as `window.__timelines["<composition-id>"]`.
-- Root element `data-composition-id`, `data-start="0"`, `data-duration` = row length, `data-width`/`data-height` from `index.html`.
-- Motion only through `VMMotion` / `VMKit` and gsap on the same timeline. Deterministic: no `Math.random`, `Date.now`, network. Use a seeded generator for confetti.
-- Per-format layout through the CSS vars in `motion.css`; never `html[...]` selectors inside the scene.
-- App screens come from the screen library: put `<!-- screen:id state --><!-- /screen -->` inside `.scr` for the screen and state the row names, then sync (`screens/README.md`). Target taps by `aria-label` or `data-testid`. If the row names a screen or state the library lacks, report it instead of redrawing; hand-built HTML only when the row says the library cannot render it. Images only from `assets/` (map new library files in `assets.json`, then `npm run sync -- <slug>` from the repo root).
-- Respect the seam: if the row exits with `plusCover`, end with it at the scene's last second; if the previous row covered, start with `plusReveal(0)`.
+- Code style: no comments, no docstrings. Import everything from `@/kit`; never copy from `jornada/`, `prontuario/`, `agendamento/`.
+- App UI: `Screen` ids exactly as the row names, shown whole. Never crop away, mask, cover, restyle or redraw parts of a screen to simplify it; legibility comes from `Camera`, `Pop`, holds. Taps sit exactly on their real target (`shotRect`, `PANES`), on the real control the app uses. A screen or state the library lacks: stop and report, never draw it. `conceito` rows only: build from the app's components and tokens at real density.
+- Motion only from frames (`useCurrentFrame`, `interpolate`, `EASE`, `DUR`); deterministic; formats via `FORMATS` and `useVideoConfig`.
+- Respect the seam: the outgoing headline is fully out before the seam window, the incoming one starts at `T` or later; device position matches what the neighbour expects.
+- Apply the ref moments the row cites concretely (timing, direction, ease feel), within STYLE.md rules.
 
-Verify inside the video folder: `npm run check` must pass with no errors on your file; fix contrast and occlusion findings, mark intentional overflow with `data-layout-*` attributes. Then `npx hyperframes snapshot --at <3–5 key times of your scene in absolute seconds>` and look at `snapshots/contact-sheet.jpg`.
+Verify: `cd remotion && pnpm exec tsc --noEmit`; stills of your scene at 4–6 key frames, one job at a time: `node scripts/stills.mjs /private/tmp/claude-501/<id>-<scene> <frames> --comp=<id>`, and look at them. Never pkill chrome.
 
-Report: what the scene does beat by beat, check result, snapshot path, anything you could not match to the brief.
+Report: what the scene does beat by beat, frames, stills path, ref moments applied and how, anything you could not match.

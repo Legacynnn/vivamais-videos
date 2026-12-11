@@ -25,10 +25,13 @@
     "render": "node tools/render.mjs",
     "imagine": "node tools/imagine.mjs",
     "ref": "node tools/ref.mjs",
+    "referencias": "node tools/referencias.mjs",
     "remotion": "pnpm --dir remotion dev",
     "remotion:render": "pnpm --dir remotion render",
     "video:comentarios": "node remotion/scripts/comments.mjs",
     "video:capas": "node remotion/scripts/posters.mjs",
+    "video:telas": "node tools/video-telas.mjs",
+    "fundos:capas": "node tools/fundos-capas.mjs",
     "talk:media": "node tools/talk-media.mjs"
   },
   "devDependencies": {

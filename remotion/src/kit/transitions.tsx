@@ -10,8 +10,9 @@ import { pressWarpDive } from '../components/remocn/press-warp-dive';
 import { whipPan } from '../components/remocn/whip-pan';
 import { COLOR } from './tokens';
 import { zoomBlur } from '../components/remocn/zoom-blur';
+import { cardHandoff, diveIn, gradientSweep, nudgeSlide, plusMask, sheetRise, tapIris } from './house-transitions';
 
-export type TransitionId = 'pushThrough' | 'zoomBlur' | 'whipPan' | 'focusPull' | 'lensZoom' | 'pressWarpDive' | 'lightBurn' | 'hotSlab';
+export type TransitionId = 'pushThrough' | 'zoomBlur' | 'whipPan' | 'focusPull' | 'lensZoom' | 'pressWarpDive' | 'lightBurn' | 'hotSlab' | 'plusMask' | 'tapIris' | 'sheetRise' | 'cardHandoff' | 'nudgeSlide' | 'diveIn' | 'gradientSweep';
 
 export type TransitionSpec = {
   id: TransitionId;
@@ -32,6 +33,13 @@ export const TRANSITIONS: Record<TransitionId, TransitionSpec> = {
   pressWarpDive: { id: 'pressWarpDive', label: 'Press-warp-dive', frames: 30, use: 'Experimental: o toque num botão suga a tela e abre a seguinte; passe point no botão.', make: (o) => cast(pressWarpDive({ orb: COLOR.violet500, rim: 'rgba(255,255,255,0.55)', ...o })) },
   lightBurn: { id: 'lightBurn', label: 'Light-burn', frames: 36, use: 'Experimental: luz queima a cena até uma linha; fundo escuro, usar com parcimônia.', make: (o) => cast(lightBurnToLine({ light: '#ffffff', bloom: COLOR.violet300, sink: COLOR.violet800, subject: [0.26, 0.2, 0.48, 0.59], ...o })) },
   hotSlab: { id: 'hotSlab', label: 'Hot-slab', frames: 24, use: 'Experimental: um painel esquenta e vira outro; passe from e to com os retângulos.', make: (o) => cast(hotSlabMorph({ hot: COLOR.violet500, core: COLOR.violet300, deep: COLOR.violet700, from: [0.26, 0.2, 0.48, 0.59], to: [0.26, 0.2, 0.48, 0.59], haze: null, flood: 0.5, floodBlend: 'normal', ...o })) },
+  plusMask: { id: 'plusMask', label: 'Plus-mask', frames: 26, use: 'Assinatura: o + da marca cresce de um ponto e revela a próxima cena; fio violeta fino na borda. Virada de assunto ou abertura de ato.', make: (o) => cast(plusMask(o)) },
+  tapIris: { id: 'tapIris', label: 'Tap-iris', frames: 22, use: 'O toque abre a próxima tela: círculo que cresce do ponto tocado (point normalizado 0 a 1).', make: (o) => cast(tapIris(o)) },
+  sheetRise: { id: 'sheetRise', label: 'Sheet-rise', frames: 28, use: 'A próxima cena sobe como folha de cantos 32 enquanto a anterior recua a 0,94; para abrir um detalhe ou etapa nova.', make: (o) => cast(sheetRise(o)) },
+  cardHandoff: { id: 'cardHandoff', label: 'Card-handoff', frames: 30, use: 'Passagem de bastão: a cena vira cartão e sai pelo vetor enquanto o próximo chega no mesmo vetor e expande.', make: (o) => cast(cardHandoff(o)) },
+  nudgeSlide: { id: 'nudgeSlide', label: 'Nudge-slide', frames: 34, use: 'Empurrão lento, rápido, lento (10/65/25) com desfoque de movimento; troca padrão na corrente do filme.', make: (o) => cast(nudgeSlide(o)) },
+  diveIn: { id: 'diveIn', label: 'Dive-in', frames: 22, use: 'Mergulho em um ponto: a cena entra no ponto desfocada e a próxima chega de 0,86; entrar mais fundo no mesmo assunto.', make: (o) => cast(diveIn(o)) },
+  gradientSweep: { id: 'gradientSweep', label: 'Gradient-sweep', frames: 22, use: 'Faixa fina violeta, iris e azure varre o quadro e o corte acontece sob ela; destaque de marca, usar pouco.', make: (o) => cast(gradientSweep(o)) },
 };
 
 export type SceneItem = { frames: number; node: ReactNode };
@@ -63,3 +71,5 @@ export function SceneSeries({ scenes, transition, options }: { scenes: readonly 
   return <TransitionSeries>{items}</TransitionSeries>;
 }
 
+
+export { DeviceMorph, type DeviceMorphProps } from './house-transitions/device-morph';

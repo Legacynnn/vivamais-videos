@@ -4,6 +4,7 @@ import type { Format } from "./formats";
 import type { Frame, Layer, Override, PostDoc } from "./model";
 import { FrameView, LayerView, place, type EditHandler, type Placement } from "./render";
 import { SNAP_PX, guidesFor, measureScene, snapMove, snapSize, type Box, type Guides, type Scene } from "./snap";
+import { Reframe, canReframe, type Framing, type ReframeSetup } from "./reframe";
 
 export const FRAME_GAP = 80;
 
@@ -100,6 +101,10 @@ export function PostCanvas({
   onDuplicate,
   onEdit,
   onTransform,
+  editing,
+  onEditing,
+  reframe,
+  onReframe,
 }: {
   doc: PostDoc;
   format: Format;
@@ -112,9 +117,13 @@ export function PostCanvas({
   onDuplicate: (frame: string, layer: string) => string | undefined;
   onEdit: (frame: string, layer: string, patch: Partial<Layer>) => void;
   onTransform: (frame: string, layer: string, patch: Partial<Layer> & Partial<Placement>) => void;
+  editing: string | null;
+  onEditing: (id: string | null) => void;
+  reframe: { frame: string; layer: string; setup: ReframeSetup; image: Extract<Layer, { type: "image" }>; onChange: (framing: Framing) => void; onDone: () => void; onCancel: () => void } | null;
+  onReframe: (frame: string, layer: string) => void;
 }) {
   const zoom = React.useContext(ZoomContext);
-  const [editing, setEditing] = React.useState<string | null>(null);
+  const setEditing = onEditing;
   const drag = React.useRef<Drag | null>(null);
   const [snap, setSnap] = React.useState<{ frame: string; guides: Guides } | null>(null);
   const [marquee, setMarquee] = React.useState<{ frame: string; box: Box } | null>(null);
@@ -249,7 +258,7 @@ export function PostCanvas({
 
   function transformTarget(frame: Frame, layerId: string): TransformTarget | undefined {
     const layer = frame.layers.find((l) => l.id === layerId);
-    if (!layer || layer.locked || layer.fill || layer.type === "screen" || editing === layer.id) return;
+    if (!layer || layer.locked || layer.fill || layer.type === "screen" || editing === layer.id || reframe?.layer === layer.id) return;
     const placement = place(layer, size, doc.base, (overrides as Record<string, Override> | undefined)?.[layer.id], frame.layers);
     return {
       layer,
@@ -269,7 +278,7 @@ export function PostCanvas({
       {doc.frames.map((frame) => {
         const frameSelected = selection?.frame === frame.id;
         return (
-          <div key={frame.id} className="relative shrink-0">
+          <div key={frame.id} className="relative shrink-0" data-frame-host={frame.id}>
             <div
               className="absolute bottom-full left-0 flex cursor-pointer justify-between pb-2 font-mono text-[12px] whitespace-nowrap tabular-nums hover:!text-[color:var(--foreground)]"
               onPointerDown={(event) => {
@@ -317,6 +326,14 @@ export function PostCanvas({
                     onEdit={editHandler(frame)}
                     className={editing === layer.id || layer.locked || layer.fill ? undefined : "cursor-move"}
                     onDoubleClick={(event) => {
+                      const hit = layer.type === "group" ? document.elementFromPoint(event.clientX, event.clientY) : null;
+                      const child = hit && event.currentTarget.contains(hit) ? hit.closest<HTMLElement>("[data-child]")?.dataset.child : undefined;
+                      const nested = child && layer.type === "group" ? findChild(layer.children, child) : undefined;
+                      if (canReframe(nested) || (!nested && canReframe(layer))) {
+                        event.stopPropagation();
+                        onReframe(frame.id, nested ? nested.id : layer.id);
+                        return;
+                      }
                       if (layer.type !== "text" && layer.type !== "chip" && layer.type !== "group") return;
                       event.stopPropagation();
                       onSelect({ frame: frame.id, layer: layer.id });
@@ -337,6 +354,9 @@ export function PostCanvas({
                     <SelectionBox key={id} layerId={id} outline={outline} zoom={zoom} target={all.length === 1 ? transformTarget(frame, id) : undefined} />
                   ))
                 : null}
+              {reframe?.frame === frame.id ? (
+                <Reframe setup={reframe.setup} layer={reframe.image} canvasZoom={zoom} onChange={reframe.onChange} onDone={reframe.onDone} onCancel={reframe.onCancel} />
+              ) : null}
               {guides ? <Guides format={format} width={size.width} /> : null}
               {snap?.frame === frame.id ? <SnapGuides guides={snap.guides} zoom={zoom} /> : null}
               {marquee?.frame === frame.id ? (
@@ -358,6 +378,16 @@ export function PostCanvas({
       })}
     </div>
   );
+}
+
+function findChild(layers: Layer[], id: string): Layer | undefined {
+  for (const l of layers) {
+    if (l.id === id) return l;
+    if (l.type === "group") {
+      const hit = findChild(l.children, id);
+      if (hit) return hit;
+    }
+  }
 }
 
 type Handle = { hx: number; hy: number; cursor: string };

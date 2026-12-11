@@ -1,0 +1,56 @@
+{
+  "video": "medico-ia--vertical",
+  "comments": [
+    {
+      "id": "cmxicpt0zqvu",
+      "frame": 150,
+      "text": "esse corte da sendo meio brusco dmais",
+      "author": "Legacynnn",
+      "createdAt": "2026-12-11T02:12:57.779Z",
+      "status": "feito",
+      "replies": [
+        {
+          "author": "Claude",
+          "text": "O corte 'consultório' → 'Agora quem escreve' tirava só 0,2s da mesma tomada e ainda dava punch-in: virou fala contínua, sem corte.",
+          "at": "2026-12-11T02:18:31.993Z"
+        }
+      ]
+    },
+    {
+      "id": "cmxicqgrbbrl",
+      "frame": 443,
+      "text": "aqui uma hora so corta pra um preto",
+      "author": "Legacynnn",
+      "createdAt": "2026-12-11T02:13:28.535Z",
+      "status": "feito",
+      "replies": [
+        {
+          "author": "Claude",
+          "text": "O preto era a janela do médico saindo com o vídeo de outro trecho (a pausa), que no player ainda carregava. Agora, quando o médico sai da tela, a janela continua mostrando a fala que já estava tocando (sem som) até sumir, e a pausa só entra com o áudio. A pausa também continua a mesma tela em vez de trocar.",
+          "at": "2026-12-11T02:18:32.313Z"
+        }
+      ]
+    },
+    {
+      "id": "cmxhprbjwoex",
+      "frame": 1005,
+      "text": "A transicao desse frame pro proxima continua pessima, algumas outras transicoes tao bem ruins tbm",
+      "author": "Legacynnn",
+      "createdAt": "2026-12-10T15:30:17.314Z",
+      "status": "feito",
+      "replies": [
+        {
+          "author": "Claude",
+          "text": "Corte resumo→ficha: o desktop agora fica preso ao capítulo (não cai mais na cena seguinte do filme), resumo e ficha entram já assentados e mais lentos; troca de tela virou sequencial com profundidade (a antiga recua e desfoca antes da nova chegar, sem misturar duas telas); um movimento por corte em todo o vídeo: quando o layout muda não há efeito no médico, quando só a tela troca o médico ganha só um foco leve (sem zoom/flash).",
+          "at": "2026-12-10T15:44:27.892Z"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "durationInFrames": 1801
+  }
+}

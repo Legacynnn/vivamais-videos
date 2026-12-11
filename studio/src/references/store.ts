@@ -11,7 +11,16 @@ export type Reference = {
   url?: string;
   source?: string;
   createdAt: string;
+  video?: { duration: number; width: number; height: number; fps: number };
+  moments?: Moment[];
+  avoid?: string;
+  kit?: string[];
+  sheet?: string;
 };
+
+export type Moment = { t: number; to?: number; note: string; tags?: string[] };
+
+export type ReferencePatch = Partial<Pick<Reference, "title" | "note" | "tags" | "url" | "moments" | "avoid" | "kit">>;
 
 export type NewReference = {
   kind?: Reference["kind"];
@@ -35,10 +44,23 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const referencesApi = {
   list: () => request<Reference[]>(""),
   create: (item: NewReference) => request<Reference>("", { method: "POST", body: JSON.stringify(item) }),
-  update: (id: string, patch: Partial<Pick<Reference, "title" | "note" | "tags" | "url">>) =>
+  update: (id: string, patch: ReferencePatch) =>
     request<Reference>(`/${id}`, { method: "PUT", body: JSON.stringify(patch) }),
   remove: (id: string) => request<{ ok: true }>(`/${id}`, { method: "DELETE" }),
+  vocab: () => request<{ video: string[] }>("/vocab"),
 };
+
+export const framesUrl = (src: string) => `/references-frames/${src.replace(/^references\/frames\//, "")}`;
+
+export const fmtTime = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+
+export function useVideoVocab() {
+  const [vocab, setVocab] = React.useState<string[]>([]);
+  React.useEffect(() => {
+    referencesApi.vocab().then((v) => setVocab(v.video ?? [])).catch(() => setVocab([]));
+  }, []);
+  return vocab;
+}
 
 export const isVideo = (src: string) => /\.(mp4|webm|mov)$/i.test(src);
 
@@ -86,7 +108,7 @@ export function useReferences() {
     }
   }, []);
 
-  const update = React.useCallback(async (id: string, patch: Partial<Pick<Reference, "title" | "note" | "tags" | "url">>) => {
+  const update = React.useCallback(async (id: string, patch: ReferencePatch) => {
     setItems((list) => (list ?? []).map((i) => (i.id === id ? { ...i, ...patch } : i)));
     try {
       await referencesApi.update(id, patch);

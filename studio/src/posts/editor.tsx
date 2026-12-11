@@ -1,19 +1,27 @@
 import * as React from "react";
-import { ArrowLeft, Cards, DeviceMobile, FilmStrip, Image as ImageIcon, Shapes, Sparkle, Square, TextT } from "@phosphor-icons/react";
-import { builtInPresets, effectLayer, usePresets } from "@/toolkit/presets";
+import { ArrowLeft, Cards, DeviceMobile, FilmStrip, Image as ImageIcon, Keyboard, Shapes, Sparkle, Square, TextT } from "@phosphor-icons/react";
+import { builtInPresets, effectLayer } from "@/toolkit/presets";
 import { Actions, Panel, PanelIconButton, PanelSection, PanelSurface, Select, Switch, TextInput } from "@/ui";
 import { cn } from "@/ui/lib/utils";
 import { Workspace } from "@/shell/workspace";
 import { FRAME_GAP, PostCanvas, selectedIds, toggleSelection, type Selection } from "./canvas";
 import { FORMATS, FORMAT_BY_ID, KIND_LABEL, frameSize, type Format } from "./formats";
 import { BackgroundPicker, backgroundLayer } from "./background";
-import { ContentFields, LayerDesign, LayerRow, MultiDesign, TYPE_LABEL } from "./inspector";
-import { IconButton, MiniSelect } from "./props";
+import { ContentFields, LayerDesign, LayerRow, MultiDesign, TYPE_LABEL, measure } from "./inspector";
+import { IconButton } from "./props";
 import { useFocusMode } from "@/shell/focus";
 import { photos, screens } from "./library";
 import { cloneWithIds, findLayer, isTopLevel, mapLayers, slugify, uid, walk, type Frame, type Kind, type Layer, type Override, type PostDoc } from "./model";
-import { BENEFITS, FRAME_PRESETS, TEXTURES, benefitLayer, textureLayer } from "./presets";
+import { ElementsPanel, SaveElementForm } from "./elements-panel";
+import { elementFromSelection, elementId, previewFor, putElement, type Preview } from "./elements";
+import { cloneForPaste, lastStash, resolvePaste, stashLayers, type Stash } from "./clipboard";
+import { CanvasMenu, canvasEntries, layerEntries, type MenuEntry } from "./context-menu";
+import { ShortcutSheet } from "./shortcut-sheet";
+import { commandLabel, loadKeyboardLayout, matchShortcut, shortcutLabel, type CommandId } from "./shortcuts";
+import { arrangeLayers, boundsOf, cycleLayer, framePoint, inside, roughSize, selectableLayers, shiftLayers, visibleArea, type Arrange } from "./commands";
+import { canReframe, measureReframe, type Framing, type ReframeSetup } from "./reframe";
 import { DOC_AUDIENCES, STYLES, TOPICS, audienceOfDoc, cloneFrame, type DocAudience } from "./catalog";
+import { TEXT_STYLE_BY_ID, stylePatch, styleUnit } from "./text-styles";
 import { AudienceContext } from "./audience-context";
 import { ClipsProvider } from "./clips-context";
 import { useClips, type Clip } from "../videos/api";
@@ -43,7 +51,7 @@ function newLayer(type: Layer["type"], size: { width: number; height: number }, 
   const base = { id: uid(), x: Math.round(size.width * 0.1), y: Math.round(size.height * 0.4), anchor: "center" as const };
   switch (type) {
     case "text":
-      return { ...base, type, name: "Texto", text: "Novo texto", font: "display", size: 72, color: "{white}", w: 800 };
+      return { ...base, type, name: "Texto", text: "Novo texto", font: "display", size: 72, color: "{white}", w: Math.round(size.width * 0.74), ...stylePatch(TEXT_STYLE_BY_ID.titulo, styleUnit(size)) };
     case "image":
       return { ...base, type, name: "Imagem", src: photos[0]?.value ?? "", w: 480, h: 600, radius: 24 };
     case "phone":
@@ -67,7 +75,7 @@ function exportSummary(files: string[], where: string) {
   return `${parts.join(" + ")} em ${where}`;
 }
 
-function FormatBar({ formats, current, onSelect, back }: { formats: Format[]; current?: string; onSelect: (id: string) => void; back?: () => void }) {
+function FormatBar({ formats, current, onSelect, back, onHelp }: { formats: Format[]; current?: string; onSelect: (id: string) => void; back?: () => void; onHelp: () => void }) {
   return (
     <PanelSurface className="pointer-events-auto flex items-center gap-0.5 rounded-lg p-1" data-panel-id="formats">
       {back ? (
@@ -95,6 +103,10 @@ function FormatBar({ formats, current, onSelect, back }: { formats: Format[]; cu
           {f.label}
         </button>
       ))}
+      <span className="mx-1 block h-5 w-px bg-[color:color-mix(in_oklab,var(--border)_8%,transparent)]" />
+      <PanelIconButton label="Atalhos do teclado (?)" onClick={onHelp}>
+        <Keyboard />
+      </PanelIconButton>
     </PanelSurface>
   );
 }
@@ -133,7 +145,8 @@ export function TopicPicker({ value, onChange }: { value: string[]; onChange: (t
 export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore; doc: PostDoc; onOpen: (id: string) => void; onClose: () => void }) {
   const { docs, put, remove, save, flush } = store;
   const { clips } = useClips();
-  const effectPresets = usePresets();
+  const [elementsOpen, setElementsOpen] = React.useState(false);
+  const [saving, setSaving] = React.useState<{ key: string; draft: { layers: Layer[]; size: { w: number; h: number }; base: { width: number; height: number } }; name: string; preview: Preview } | null>(null);
   const kind: Kind = doc.kind ?? "post";
   const formats =
     kind === "post"
@@ -148,6 +161,11 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
   const [status, setStatus] = React.useState<string | null>(null);
   const [closed, setClosed] = React.useState<Record<string, boolean>>({ frame: true, insert: true });
   const history = React.useRef<{ undo: PostDoc[]; redo: PostDoc[] }>({ undo: [], redo: [] });
+  const [editing, setEditing] = React.useState<string | null>(null);
+  const [reframe, setReframe] = React.useState<{ frame: string; layer: string; setup: ReframeSetup } | null>(null);
+  const reframePushed = React.useRef(false);
+  const [menu, setMenu] = React.useState<{ x: number; y: number; kind: "layer" | "canvas"; frame: string; point?: { x: number; y: number } } | null>(null);
+  const [sheet, setSheet] = React.useState(false);
 
   const format = formats.find((f) => f.id === viewFormat) ?? formats[0];
   const size = frameSize(format, doc.base);
@@ -164,6 +182,10 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     history.current = { undo: [], redo: [] };
     setSelection(null);
     setStatus(null);
+    setSaving(null);
+    setEditing(null);
+    setReframe(null);
+    setMenu(null);
   }, [doc?.id]);
 
   useFocusMode();
@@ -415,6 +437,34 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     setSelection({ frame: frame.id, layer: made[made.length - 1].id });
   }
 
+  function insertLayers(made: Layer[], below: boolean) {
+    if (!frame || !made.length) return;
+    addLayers(made, below);
+    const top = made.filter((l) => l.type !== "screen");
+    setSelection({ frame: frame.id, layer: top[0]?.id, extra: top.length > 1 ? top.slice(1).map((l) => l.id) : undefined });
+  }
+
+  function startSave(frameId: string, layerIds: string[]) {
+    const target = doc.frames.find((f) => f.id === frameId);
+    if (!target) return;
+    const top = layerIds.filter((id) => target.layers.some((l) => l.id === id));
+    if (!top.length) {
+      setStatus("Selecione camadas soltas (fora de grupo) para salvar como elemento.");
+      return;
+    }
+    const draft = elementFromSelection(target, top, placeOf, measure, size);
+    if (!draft) return;
+    const first = target.layers.find((l) => l.id === top[0]);
+    setSaving({ key: `${frameId}:${top.join(",")}`, draft, name: top.length === 1 && first ? first.name : "", preview: previewFor(target.background) });
+  }
+
+  async function saveElement(meta: { name: string; group?: string; preview: Preview }) {
+    if (!saving) return;
+    await putElement({ id: elementId(meta.name), ...meta, ...saving.draft, createdAt: new Date().toISOString() });
+    setSaving(null);
+    setStatus(`Elemento “${meta.name}” salvo em Elementos › Salvos.`);
+  }
+
   function reorderLayer(fromId: string, toId: string, pos: "above" | "below") {
     if (!frame || fromId === toId) return;
     updateFrame(frame.id, (f) => {
@@ -467,66 +517,281 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
 
   const ids = selectedIds(selection);
   const placeOf = (l: Layer) => place(l, size, doc.base, overrides?.[l.id], frame?.layers);
-  const keyState = React.useRef({ frame, layer, doc, placement, topLevel, ids });
-  keyState.current = { frame, layer, doc, placement, topLevel, ids };
+  const keyState = React.useRef({ frame, layer, doc, placement, topLevel, ids, blocked: false });
+  keyState.current = { frame, layer, doc, placement, topLevel, ids, blocked: !!menu || sheet || !!reframe };
+
+  const topIds = frame ? ids.filter((id) => isTopLevel(frame, id)) : [];
+  const allTop = !!ids.length && topIds.length === ids.length;
+
+  function placeAtView(made: Layer[], frameId: string, at?: { x: number; y: number }): Layer[] {
+    const movable = made.filter((l) => !l.fill && l.type !== "screen");
+    const box = boundsOf(movable);
+    if (!box) return made;
+    if (at) return shiftLayers(made, at.x - box.x, at.y - box.y);
+    const area = visibleArea(frameId);
+    if (!area || inside(area, box.x + box.w / 2, box.y + box.h / 2)) return made;
+    return shiftLayers(made, area.x + area.w / 2 - (box.x + box.w / 2), area.y + area.h / 2 - (box.y + box.h / 2));
+  }
+
+  function insertType(type: Layer["type"]) {
+    if (!frame) return;
+    const made = newLayer(type, size, clips);
+    const area = visibleArea(frame.id);
+    if (!area || made.fill) return addLayer(made);
+    const { w, h } = roughSize(made);
+    addLayer({ ...made, x: Math.round(area.x + area.w / 2 - w / 2), y: Math.round(area.y + area.h / 2 - h / 2) } as Layer);
+  }
+
+  function pasteStash(stash: Stash, at?: { x: number; y: number }) {
+    const into = frame ?? doc.frames[0];
+    if (!into) return;
+    const made = placeAtView(cloneForPaste(stash, { doc: doc.id, frame: into.id, base: doc.base }), into.id, at);
+    updateFrame(into.id, (f) => ({ ...f, layers: [...f.layers, ...made] }));
+    const top = made.filter((l) => l.type !== "screen");
+    setSelection({ frame: into.id, layer: top[0]?.id, extra: top.length > 1 ? top.slice(1).map((l) => l.id) : undefined });
+    setStatus(`${top.length === 1 ? "Camada colada" : `${top.length} camadas coladas`}${stash.doc === doc.id ? "" : ` de ${docs?.find((d) => d.id === stash.doc)?.name ?? stash.doc}`}`);
+  }
+
+  async function pasteFromClipboard(at?: { x: number; y: number }) {
+    let stash: Stash | undefined;
+    try {
+      stash = resolvePaste(await navigator.clipboard.readText(), docs);
+    } catch {
+      stash = undefined;
+    }
+    stash ??= lastStash();
+    if (stash) pasteStash(stash, at);
+    else setStatus("Nada para colar. Copie uma camada com ⌘C primeiro.");
+  }
+
+  function copySelection(cut = false) {
+    if (!frame) return;
+    const ref = ids.length ? stashLayers(doc, frame.id, ids) : undefined;
+    if (!ref) {
+      void copyRef(frame.id, layer?.id);
+      return;
+    }
+    void navigator.clipboard.writeText(ref).catch(() => undefined);
+    if (cut) {
+      removeLayers(frame.id, ids);
+      setSelection({ frame: frame.id });
+      setStatus(ids.length > 1 ? `${ids.length} camadas recortadas. Cole com ⌘V.` : "Camada recortada. Cole com ⌘V.");
+    } else setStatus(ids.length > 1 ? `${ids.length} camadas copiadas. Cole com ⌘V em qualquer peça.` : `Copiado ${ref}. Cole com ⌘V em qualquer peça.`);
+  }
+
+  function arrange(op: Arrange) {
+    if (!frame || !allTop) return;
+    updateFrame(frame.id, (f) => {
+      const layers = arrangeLayers(f.layers, ids, op, backgroundLayer(f)?.id);
+      return layers === f.layers ? f : { ...f, layers };
+    });
+  }
+
+  function toggleFlag(key: "locked" | "hidden") {
+    if (!frame || !ids.length) return;
+    const targets = ids.map((id) => findLayer(frame.layers, id)).filter((l): l is Layer => !!l);
+    const on = targets.every((l) => (key === "hidden" ? placeOf(l).hidden ?? l.hidden : l[key]));
+    updateLayers(frame.id, targets.map((l) => ({ id: l.id, patch: { [key]: on ? undefined : true } })));
+    setStatus(`${targets.length > 1 ? `${targets.length} camadas` : "Camada"} ${key === "locked" ? (on ? "desbloqueada" : "bloqueada") : on ? "visível" : "oculta"}${targets.length > 1 ? "s" : ""}`);
+  }
+
+  function startReframe(frameId: string, layerId: string) {
+    const owner = doc.frames.find((f) => f.id === frameId);
+    const target = owner && findLayer(owner.layers, layerId);
+    if (!canReframe(target)) return;
+    setSelection({ frame: frameId, layer: layerId });
+    setEditing(null);
+    if (target.locked) return setStatus("Camada bloqueada. Desbloqueie (⌘⇧L) para reenquadrar.");
+    const host = document.querySelector<HTMLElement>(`[data-frame-host="${CSS.escape(frameId)}"]`);
+    const setup = host ? measureReframe(host, layerId) : "A foto não está visível.";
+    if (typeof setup === "string") return setStatus(setup);
+    reframePushed.current = false;
+    setReframe({ frame: frameId, layer: layerId, setup });
+    setStatus("Reenquadrando: arraste a foto, role para zoom. ↵ confirma, Esc desfaz.");
+  }
+
+  function reframeChange(framing: Framing) {
+    if (!reframe) return;
+    if (!reframePushed.current) {
+      reframePushed.current = true;
+      history.current.undo.push(doc);
+      history.current.redo = [];
+    }
+    updateLayer(reframe.frame, reframe.layer, framing, false);
+  }
+
+  function reframeEnd(cancel: boolean) {
+    if (cancel && reframePushed.current) {
+      const before = history.current.undo.pop();
+      if (before) put(before);
+    }
+    reframePushed.current = false;
+    setReframe(null);
+    setStatus(cancel ? "Enquadramento desfeito." : null);
+  }
+
+  function enter() {
+    if (!frame || !layer || ids.length !== 1) return;
+    if (canReframe(layer)) return startReframe(frame.id, layer.id);
+    if (topLevel && (layer.type === "text" || layer.type === "chip" || layer.type === "group")) setEditing(layer.id);
+  }
+
+  function run(id: CommandId, event?: KeyboardEvent) {
+    if (id === "undo" || id === "redo") return undo(id);
+    if (id === "sheet") return setSheet((o) => !o);
+    if (id === "insertText") return insertType("text");
+    if (id === "insertRect") return insertType("rect");
+    if (id === "insertImage") return insertType("image");
+    if (!frame) return;
+    if (id === "selectAll") {
+      const all = selectableLayers(frame).map((l) => l.id);
+      return setSelection(all.length ? { frame: frame.id, layer: all[0], extra: all.length > 1 ? all.slice(1) : undefined } : { frame: frame.id });
+    }
+    if (id === "nextLayer" || id === "prevLayer") {
+      const next = cycleLayer(frame, topLevel ? layer?.id : undefined, id === "nextLayer" ? 1 : -1);
+      return next ? setSelection({ frame: frame.id, layer: next }) : undefined;
+    }
+    if (id === "copy") return copySelection();
+    if (id === "deselect") return setSelection(layer ? { frame: frame.id } : null);
+    if (!layer) return;
+    if (id === "cut") return allTop ? copySelection(true) : undefined;
+    if (id === "remove") {
+      removeLayers(frame.id, ids);
+      return setSelection({ frame: frame.id });
+    }
+    if (id === "saveElement") return startSave(frame.id, ids);
+    if (id === "group") return groupLayers(frame.id, ids);
+    if (id === "ungroup") return layer.type === "group" && topLevel ? ungroupLayer(frame.id, layer.id) : undefined;
+    if (id === "duplicate") {
+      if (!topLevel || ids.length !== 1) return;
+      const copy = duplicateLayer(frame.id, layer.id, 24);
+      return copy ? setSelection({ frame: frame.id, layer: copy }) : undefined;
+    }
+    if (id === "forward" || id === "backward" || id === "front" || id === "back") return arrange(id);
+    if (id === "lock") return toggleFlag("locked");
+    if (id === "hide") return toggleFlag("hidden");
+    if (id === "enter") return enter();
+    if ((id === "nudge" || id === "nudgeFar") && event && placement) {
+      const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      const step = arrows[event.key];
+      const k = id === "nudgeFar" ? 10 : 1;
+      if (!step) return;
+      updateLayers(
+        frame.id,
+        ids.flatMap((i) => {
+          const l = frame.layers.find((x) => x.id === i);
+          if (!l || l.locked) return [];
+          const p = placeOf(l);
+          return [{ id: i, patch: { x: p.x + step[0] * k, y: p.y + step[1] * k } }];
+        }),
+      );
+    }
+  }
+
+  const runRef = React.useRef(run);
+  runRef.current = run;
+
+  React.useEffect(() => {
+    loadKeyboardLayout();
+    window.addEventListener("focus", loadKeyboardLayout);
+    return () => window.removeEventListener("focus", loadKeyboardLayout);
+  }, []);
+
+  React.useEffect(() => {
+    if (reframe && (selection?.frame !== reframe.frame || selection?.layer !== reframe.layer)) reframeEnd(false);
+  });
 
   React.useEffect(() => {
     function onKey(event: KeyboardEvent) {
       const target = event.target as HTMLElement;
-      if (target.isContentEditable || target.closest("input, textarea, select")) return;
-      const { frame, layer, doc, placement, topLevel, ids } = keyState.current;
-      const mod = event.metaKey || event.ctrlKey;
-      if (mod && event.key.toLowerCase() === "z") {
-        event.preventDefault();
-        undo(event.shiftKey ? "redo" : "undo");
-        return;
-      }
-      if (mod && event.key.toLowerCase() === "c" && doc && frame && !window.getSelection()?.toString()) {
-        event.preventDefault();
-        void copyRef(frame.id, layer?.id);
-        return;
-      }
-      if (!doc || !frame || !layer) {
-        if (event.key === "Escape") setSelection(null);
-        return;
-      }
-      if (event.key === "Escape") setSelection({ frame: frame.id });
-      if (event.key === "Backspace" || event.key === "Delete") {
-        event.preventDefault();
-        removeLayers(frame.id, ids);
-        setSelection({ frame: frame.id });
-      }
-      if (mod && event.key.toLowerCase() === "g") {
-        event.preventDefault();
-        if (event.shiftKey) {
-          if (layer.type === "group" && topLevel) ungroupLayer(frame.id, layer.id);
-        } else groupLayers(frame.id, ids);
-        return;
-      }
-      if (mod && event.key.toLowerCase() === "d" && topLevel && ids.length === 1) {
-        event.preventDefault();
-        const id = duplicateLayer(frame.id, layer.id, 24);
-        if (id) setSelection({ frame: frame.id, layer: id });
-      }
-      const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-      const step = arrows[event.key];
-      if (step && placement) {
-        event.preventDefault();
-        const k = event.shiftKey ? 10 : 1;
-        updateLayers(
-          frame.id,
-          ids.flatMap((id) => {
-            const l = frame.layers.find((x) => x.id === id);
-            if (!l || l.locked) return [];
-            const p = placeOf(l);
-            return [{ id, patch: { x: p.x + step[0] * k, y: p.y + step[1] * k } }];
-          }),
-        );
-      }
+      if (event.defaultPrevented || target.isContentEditable || target.closest("input, textarea, select")) return;
+      const { frame, doc, blocked } = keyState.current;
+      if (blocked || !doc) return;
+      const hit = matchShortcut(event);
+      if (!hit) return;
+      const row = !!target.closest("[data-layer-row]");
+      const control = target !== document.body && !!target.closest("button, a, [role=button], [role=menuitem], [tabindex]");
+      if (control && (hit.id === "enter" || ((hit.id === "nextLayer" || hit.id === "prevLayer") && !row))) return;
+      if (hit.id === "copy" && window.getSelection()?.toString()) return;
+      if (!frame && hit.id !== "sheet" && hit.id !== "undo" && hit.id !== "redo" && hit.id !== "deselect") return;
+      event.preventDefault();
+      runRef.current(hit.id, event);
+    }
+    function onPaste(event: ClipboardEvent) {
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+      if (keyState.current.blocked) return;
+      const stash = resolvePaste(event.clipboardData?.getData("text") ?? "", docs);
+      if (!stash) return;
+      event.preventDefault();
+      pasteRef.current(stash);
+    }
+    function onContextMenu(event: MouseEvent) {
+      const target = event.target as HTMLElement;
+      if (!target.closest?.('[data-slot="studio-canvas"]') || target.closest("[data-panel-id], [data-workspace-overlay]")) return;
+      event.preventDefault();
+      if (target.closest("[data-reframe]")) return;
+      menuRef.current(event, target);
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+    window.addEventListener("paste", onPaste);
+    window.addEventListener("contextmenu", onContextMenu);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("paste", onPaste);
+      window.removeEventListener("contextmenu", onContextMenu);
+    };
+  }, [docs]);
+
+  const pasteRef = React.useRef(pasteStash);
+  pasteRef.current = pasteStash;
+
+  function openMenu(event: MouseEvent, target: HTMLElement) {
+    const host = target.closest<HTMLElement>("[data-frame-host]");
+    const frameId = host?.dataset.frameHost ?? frame?.id ?? doc.frames[0]?.id;
+    if (!frameId) return;
+    const owner = doc.frames.find((f) => f.id === frameId);
+    const layerId = host ? target.closest<HTMLElement>("[data-frame-view] > [data-layer]")?.dataset.layer : undefined;
+    if (owner && layerId) {
+      const current = selection?.frame === frameId ? ids : [];
+      const hitLayer = owner.layers.find((l) => l.id === layerId);
+      const keepsNested = current.length === 1 && hitLayer?.type === "group" && !!findLayer(hitLayer.children, current[0]);
+      if (!current.includes(layerId) && !keepsNested) setSelection({ frame: frameId, layer: layerId });
+      setEditing(null);
+      return setMenu({ x: event.clientX, y: event.clientY, kind: "layer", frame: frameId });
+    }
+    setSelection({ frame: frameId });
+    setMenu({ x: event.clientX, y: event.clientY, kind: "canvas", frame: frameId, point: framePoint(frameId, event.clientX, event.clientY) });
+  }
+
+  const menuRef = React.useRef(openMenu);
+  menuRef.current = openMenu;
+
+  function rowMenu(event: React.MouseEvent, l: Layer, depth: number) {
+    if (!frame) return;
+    event.preventDefault();
+    if (!ids.includes(l.id) || depth > 0) setSelection({ frame: frame.id, layer: l.id });
+    setMenu({ x: event.clientX, y: event.clientY, kind: "layer", frame: frame.id });
+  }
+
+  function menuEntries(): MenuEntry[] {
+    if (!menu) return [];
+    const common = { run, shortcutLabel, commandLabel, paste: (at?: { x: number; y: number }) => void pasteFromClipboard(at) };
+    if (menu.kind === "canvas" || !layer || !frame) return canvasEntries({ ...common, point: menu.point, openElements: () => setElementsOpen(true), openSheet: () => setSheet(true) });
+    const targets = ids.map((id) => findLayer(frame.layers, id)).filter((l): l is Layer => !!l);
+    return layerEntries({
+      ...common,
+      layer,
+      many: ids.length > 1,
+      topLevel,
+      allTop,
+      locked: targets.every((l) => l.locked),
+      hidden: targets.every((l) => placeOf(l).hidden ?? l.hidden),
+      reframe: canReframe(layer),
+      copyRef: () => void copyRef(frame.id, layer.id),
+      exportPng: () => void exportLayers(frame.id, ids),
+    });
+  }
 
   const slots: Layer[] = [];
   const tree: { layer: Layer; depth: number }[] = [];
@@ -544,6 +809,14 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     visit(frame.layers, 0);
   }
 
+  const reframeOwner = reframe ? doc.frames.find((f) => f.id === reframe.frame) : undefined;
+  const reframeLayer = reframe && reframeOwner ? findLayer(reframeOwner.layers, reframe.layer) : undefined;
+  const reframeView =
+    reframe && reframeLayer?.type === "image"
+      ? { ...reframe, image: reframeLayer, onChange: reframeChange, onDone: () => reframeEnd(false), onCancel: () => reframeEnd(true) }
+      : null;
+
+  const closeElements = React.useCallback(() => setElementsOpen(false), []);
   const saveLabel = save === "saving" ? "Salvando…" : save === "error" ? "Erro ao salvar" : doc ? `posts/${doc.id}.json` : "";
   const insertAt = { x: Math.round(size.width * 0.12), y: Math.round(size.height * 0.45) };
 
@@ -610,7 +883,6 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
         <PanelSection title="Tela" {...fold("frame")}>
           <TextInput name="Nome" value={frame.name} commitOnBlur onValueChange={(name) => updateFrame(frame.id, (f) => ({ ...f, name }))} />
           <Actions name="Referência" showLabel={false} buttonColumns={1} actions={[{ value: "ref", label: "Copiar ID do quadro  ⌘C" }]} onAction={() => void copyRef(frame.id)} />
-          <TextInput name="Fundo (CSS)" value={frame.background} commitOnBlur onValueChange={(background) => updateFrame(frame.id, (f) => ({ ...f, background }))} />
           {(kind === "sequence" && doc.format === "carousel") || kind === "deck" ? (
             <Actions
               name="Telas"
@@ -643,6 +915,9 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     </Panel>
   );
 
+  const saveForm = saving ? (
+    <SaveElementForm key={saving.key} draft={saving.draft} name={saving.name} preview={saving.preview} onSave={saveElement} onCancel={() => setSaving(null)} />
+  ) : null;
   const statusLine = status ? (
     <p className="px-3 pt-2 font-mono text-[10.5px] leading-4 text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]">{status}</p>
   ) : null;
@@ -651,6 +926,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
     frame && multi.length > 1 ? (
       <Panel title="Design" className="max-h-full w-[280px]">
         {statusLine}
+        {saveForm}
         <MultiDesign
           items={multi.map((l) => ({ layer: l, placement: placeOf(l) }))}
           onPatch={(patches) => updateLayers(frame.id, patches)}
@@ -660,11 +936,14 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
           }}
           onExport={() => void exportLayers(frame.id, ids)}
           onGroup={() => groupLayers(frame.id, ids)}
+          size={size}
+          onSaveElement={() => startSave(frame.id, ids)}
         />
       </Panel>
     ) : frame && layer ? (
       <Panel title="Design" className="max-h-full w-[280px]">
         {statusLine}
+        {saveForm}
         <LayerDesign
           key={layer.id}
           layer={layer}
@@ -689,6 +968,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
             copyRef: () => void copyRef(frame.id, layer.id),
             exportPng: topLevel ? () => void exportLayers(frame.id, [layer.id]) : undefined,
             ungroup: topLevel && layer.type === "group" ? () => ungroupLayer(frame.id, layer.id) : undefined,
+            saveElement: topLevel && layer.type !== "screen" ? () => startSave(frame.id, [layer.id]) : undefined,
           }}
         />
       </Panel>
@@ -712,51 +992,23 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
       <div className="flex flex-col gap-2 px-2 pt-1 pb-2">
         <div className="grid grid-cols-8 justify-items-center">
           {INSERT.map((t) => (
-            <IconButton key={t.type} label={`Inserir ${TYPE_LABEL[t.type].toLowerCase()}`} onClick={() => addLayer(newLayer(t.type, size, clips))}>
+            <IconButton key={t.type} label={`Inserir ${TYPE_LABEL[t.type].toLowerCase()}`} onClick={() => insertType(t.type)}>
               {t.icon}
             </IconButton>
           ))}
         </div>
-        <MiniSelect
-          label="Inserir benefício flutuante"
-          value=""
-          onChange={(label) => {
-            const b = BENEFITS.find((x) => x.label === label);
-            if (b) addLayer(benefitLayer(b, insertAt.x, insertAt.y));
-          }}
-          options={[{ label: "+ Benefício flutuante…", value: "" }, ...BENEFITS.map((b) => ({ label: b.label, value: b.label }))]}
-        />
-        <MiniSelect
-          label="Inserir moldura"
-          value=""
-          onChange={(label) => {
-            const preset = FRAME_PRESETS.find((x) => x.label === label);
-            if (preset) addLayers(preset.build(doc.base));
-          }}
-          options={[{ label: "+ Moldura…", value: "" }, ...FRAME_PRESETS.map((p) => ({ label: p.label, value: p.label }))]}
-        />
-        <MiniSelect
-          label="Inserir textura"
-          value=""
-          onChange={(label) => {
-            const texture = TEXTURES.find((x) => x.label === label);
-            if (texture) addLayers([textureLayer(texture, doc.base)], true);
-          }}
-          options={[{ label: "+ Textura…", value: "" }, ...TEXTURES.map((t) => ({ label: t.label, value: t.label }))]}
-        />
-        <MiniSelect
-          label="Inserir efeito de fundo"
-          value=""
-          onChange={(id) => {
-            const preset = [...effectPresets.list, ...builtInPresets()].find((p) => p.id === id);
-            if (preset) addLayers([effectLayer(preset, doc.base)], true);
-          }}
-          options={[
-            { label: "+ Efeito de fundo…", value: "" },
-            ...effectPresets.list.map((p) => ({ label: `★ ${p.name}`, value: p.id })),
-            ...builtInPresets().map((p) => ({ label: p.name, value: p.id })),
-          ]}
-        />
+        <button
+          type="button"
+          onClick={() => setElementsOpen((o) => !o)}
+          className={cn(
+            "flex h-7 cursor-pointer items-center justify-between rounded-lg border px-2 text-xs transition-colors",
+            "border-[color:color-mix(in_oklab,var(--border)_12%,transparent)] hover:border-[color:color-mix(in_oklab,var(--border)_20%,transparent)]",
+            elementsOpen && "bg-[color:color-mix(in_oklab,var(--primary)_22%,transparent)]",
+          )}
+        >
+          <span>+ Elementos…</span>
+          <span className="opacity-50">{elementsOpen ? "fechar" : "abrir"}</span>
+        </button>
       </div>
       <div
         className="flex min-h-0 flex-col gap-px overflow-y-auto border-t border-[color:color-mix(in_oklab,var(--border)_8%,transparent)] px-1.5 py-1.5"
@@ -766,8 +1018,8 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
         }}
       >
         {tree.map(({ layer: l, depth }) => (
+          <div key={l.id} className="contents" data-layer-row={l.id} onContextMenu={(event) => rowMenu(event, l, depth)}>
           <LayerRow
-            key={l.id}
             layer={l}
             depth={depth}
             active={ids.includes(l.id)}
@@ -782,6 +1034,7 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
               setDropHint(null);
             }}
           />
+          </div>
         ))}
       </div>
     </Panel>
@@ -800,10 +1053,15 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
       artboard={artboard}
       panel={panel}
       bare
-      leftPanel={leftPanel}
+      leftPanel={
+        <div className="relative flex max-h-full min-h-0 items-start gap-2">
+          {leftPanel}
+          {elementsOpen && frame ? <ElementsPanel base={doc.base} insertAt={insertAt} onInsert={insertLayers} onClose={closeElements} /> : null}
+        </div>
+      }
       fitMode={vertical ? "width" : "contain"}
       onBackgroundPointerDown={() => setSelection(null)}
-      toolbar={<FormatBar formats={formats} current={format.id} onSelect={(id) => setViewFormat(id)} back={onClose} />}
+      toolbar={<FormatBar formats={formats} current={format.id} onSelect={(id) => setViewFormat(id)} back={onClose} onHelp={() => setSheet(true)} />}
     >
       <LiveEffects.Provider value>
       <PostCanvas
@@ -821,9 +1079,15 @@ export function PostsEditor({ store, doc, onOpen, onClose }: { store: PostsStore
           onDuplicate={(f, l) => duplicateLayer(f, l)}
           onEdit={(f, l, patch) => updateLayer(f, l, patch)}
           onTransform={(f, l, patch) => updateLayer(f, l, patch, false)}
+          editing={editing}
+          onEditing={setEditing}
+          onReframe={startReframe}
+          reframe={reframeView}
         />
       </LiveEffects.Provider>
     </Workspace>
+    <CanvasMenu menu={menu ? { x: menu.x, y: menu.y, entries: menuEntries() } : null} onClose={() => setMenu(null)} />
+    <ShortcutSheet open={sheet} onOpenChange={setSheet} />
     </ClipsProvider>
     </AudienceContext.Provider>
   );

@@ -8,10 +8,11 @@ import { NumberField } from "@/posts/fields";
 import { IconButton, MiniSelect } from "@/posts/props";
 import { cssColor } from "@/posts/tokens";
 import { EFFECTS, EFFECT_BY_ID, GROUPS, PALETTES, applyPalette, vary, type EffectGroup, type StackItem } from "./effects";
-import { EffectView, StackView, gradientCss } from "./effect-view";
+import { EffectView, gradientCss } from "./effect-view";
 import { EffectControls } from "./controls";
-import { EffectThumb } from "./thumb";
-import { usePresets, type EffectPreset } from "./presets";
+import { EffectThumb, PresetThumb } from "./thumb";
+import { matchesTags, presetTags, usePresets, type EffectPreset, type EffectTag } from "./presets";
+import { TagFilter, TagPicker } from "./tags";
 
 const SIZES = [
   { id: "slide", label: "16:9", width: 1920, height: 1080 },
@@ -40,7 +41,7 @@ const BLENDS: { value: string; label: string }[] = [
 ];
 
 type Tab = EffectGroup | "salvos";
-type State = { name: string; preset?: string; stack: StackItem[] };
+type State = { name: string; preset?: string; stack: StackItem[]; tags: EffectTag[] };
 
 const item = (effect: string, params = {}): StackItem => ({ id: uid("s"), effect, params, blend: EFFECT_BY_ID[effect]?.blend });
 
@@ -87,7 +88,7 @@ function useHistory(initial: State) {
 export function ToolkitPage() {
   const presets = usePresets();
   const hashEffect = readHashEffect();
-  const { state, commit, undo, redo, canUndo, canRedo } = useHistory({ name: "Fundo da marca", stack: hashEffect ? [item(hashEffect)] : STARTER });
+  const { state, commit, undo, redo, canUndo, canRedo } = useHistory({ name: "Fundo da marca", stack: hashEffect ? [item(hashEffect)] : STARTER, tags: [] });
   const [selId, setSelId] = React.useState<string>(state.stack[0].id);
   const [tab, setTab] = React.useState<Tab>(hashEffect ? EFFECT_BY_ID[hashEffect].group : "gradiente");
   const [sizeId, setSizeId] = React.useState("slide");
@@ -95,6 +96,7 @@ export function ToolkitPage() {
   const [status, setStatus] = React.useState<React.ReactNode>(null);
   const [scale, setScale] = React.useState("1");
   const [busy, setBusy] = React.useState<string | null>(null);
+  const [filter, setFilter] = React.useState<EffectTag[]>([]);
   const size = SIZES.find((s) => s.id === sizeId) ?? SIZES[0];
   const sel = state.stack.find((s) => s.id === selId) ?? state.stack[state.stack.length - 1];
   const def = sel ? EFFECT_BY_ID[sel.effect] : undefined;
@@ -114,7 +116,7 @@ export function ToolkitPage() {
 
   function loadPreset(p: EffectPreset) {
     const stack = presetStack(p);
-    commit({ name: p.name, preset: p.id, stack });
+    commit({ name: p.name, preset: p.id, stack, tags: presetTags(p) });
     setSelId(stack[0].id);
   }
 
@@ -148,11 +150,12 @@ export function ToolkitPage() {
     const name = state.name.trim() || "Fundo";
     const id = state.preset ?? slugify(`fundo-${name}`);
     const single = state.stack.length === 1 && !state.stack[0].hidden && !state.stack[0].blend && (state.stack[0].opacity ?? 1) === 1;
-    const preset: EffectPreset = single ? { id, name, effect: state.stack[0].effect, params: state.stack[0].params } : { id, name, effect: "stack", params: {}, stack: state.stack };
+    const tags = state.tags.length ? { tags: state.tags } : {};
+    const preset: EffectPreset = single ? { id, name, effect: state.stack[0].effect, params: state.stack[0].params, ...tags } : { id, name, effect: "stack", params: {}, stack: state.stack, ...tags };
     try {
       await presets.save(preset);
       commit((s) => ({ ...s, preset: id, name }), false);
-      setStatus(`Salvo como “${name}”. Já aparece em peças, cards e slides.`);
+      setStatus(`Salvo como “${name}”. Já aparece em peças, cards e slides. A capa do fundo é gerada em alguns segundos.`);
     } catch (e) {
       setStatus(e instanceof Error ? e.message : String(e));
     }
@@ -193,7 +196,7 @@ export function ToolkitPage() {
 
   const gallery =
     tab === "salvos"
-      ? presets.list.map((p) => ({ key: p.id, label: p.name, effect: p.effect, params: p.params, preset: p }))
+      ? presets.list.filter((p) => matchesTags(p, filter)).map((p) => ({ key: p.id, label: p.name, effect: p.effect, params: p.params, preset: p }))
       : EFFECTS.filter((e) => e.group === tab).map((e) => ({ key: e.id, label: e.label, effect: e.id, params: {}, preset: undefined as EffectPreset | undefined }));
 
   const leftPanel = (
@@ -216,11 +219,18 @@ export function ToolkitPage() {
             </button>
           ))}
         </div>
+        {tab === "salvos" ? (
+          <div className="px-2 pb-2">
+            <TagFilter presets={presets.list} value={filter} onChange={setFilter} />
+          </div>
+        ) : null}
         <p className="px-3 pb-2 text-[10.5px] leading-4 opacity-50">
           {tab === "salvos" ? "Clique pra abrir o fundo salvo." : "Clique troca a camada selecionada. O + empilha como camada nova."}
         </p>
         <div className="grid min-h-0 grid-cols-2 gap-2 overflow-y-auto border-t border-[color:color-mix(in_oklab,var(--border)_8%,transparent)] p-2">
-          {gallery.length === 0 ? <p className="col-span-2 p-2 text-[11px] opacity-55">Nenhum fundo salvo ainda. Monte um e clique em “Salvar”.</p> : null}
+          {gallery.length === 0 ? (
+            <p className="col-span-2 p-2 text-[11px] opacity-55">{filter.length ? "Nenhum fundo salvo com essas etiquetas." : "Nenhum fundo salvo ainda. Monte um e clique em “Salvar”."}</p>
+          ) : null}
           {gallery.map((g) => (
             <div key={g.key} className="group relative">
               <button
@@ -233,7 +243,7 @@ export function ToolkitPage() {
                 )}
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-[color:var(--background)]">
-                  {g.preset?.stack ? <StackView stack={g.preset.stack} /> : <EffectThumb effect={g.effect} params={g.params} />}
+                  {g.preset ? <PresetThumb preset={g.preset} /> : <EffectThumb effect={g.effect} params={g.params} />}
                 </div>
                 <span className="truncate px-0.5 text-[11.5px] font-medium">{g.label}</span>
               </button>
@@ -342,6 +352,10 @@ export function ToolkitPage() {
         ) : null}
         <PanelSection title="Salvar e exportar">
           <TextInput name="Nome" value={state.name} onValueChange={(name) => commit((s) => ({ ...s, name }), false)} />
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[11px] opacity-60">Etiquetas (ajudam a achar o fundo nas peças)</span>
+            <TagPicker value={state.tags} onChange={(tags) => commit((s) => ({ ...s, tags }), false)} />
+          </div>
           <MiniSelect label="Resolução" value={scale} options={EXPORT_SCALES.map((o) => ({ ...o, label: `Resolução: ${o.label}` }))} onChange={setScale} />
           <Actions
             name="Ações"

@@ -2,7 +2,14 @@ import * as React from "react";
 import { ArrowSquareOut, Link as LinkIcon } from "@phosphor-icons/react";
 import { Actions, CanvasDotPattern, Field, Input, Panel, PanelSection, Textarea, TextInput } from "@/ui";
 import { cn } from "@/ui/lib/utils";
-import { STARTER_TAGS, isVideo, mediaOf, mediaUrl, useReferences, type Reference } from "./store";
+import { STARTER_TAGS, fmtTime, framesUrl, isVideo, mediaOf, mediaUrl, useReferences, useVideoVocab, type Moment, type Reference, type ReferencePatch } from "./store";
+
+const KINDS = [
+  { id: "video", label: "Vídeos", match: (i: Reference) => i.kind === "video" },
+  { id: "post", label: "Posts", match: (i: Reference) => i.kind === "post" || i.kind === "carousel" },
+  { id: "image", label: "Imagens", match: (i: Reference) => i.kind === "image" },
+  { id: "link", label: "Links", match: (i: Reference) => i.kind === "link" },
+] as const;
 
 const URL_RE = /^https?:\/\/\S+$/i;
 
@@ -64,7 +71,9 @@ function Card({ item, selected, onOpen }: { item: Reference; selected: boolean; 
           {mediaOf(item).length > 1 ? (
             <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 font-mono text-[10px] leading-5 text-white">1/{mediaOf(item).length}</span>
           ) : isVideo(item.src) ? (
-            <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 font-mono text-[10px] leading-5 text-white">vídeo</span>
+            <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 font-mono text-[10px] leading-5 text-white">
+              {item.video ? fmtTime(item.video.duration).replace(/\.\d$/, "") : "vídeo"}
+            </span>
           ) : null}
         </span>
       ) : (
@@ -138,6 +147,103 @@ function AddPanel({ busy, error, onLink, onFiles }: { busy: boolean; error: stri
   );
 }
 
+function VideoSection({ item, playerRef, onUpdate }: { item: Reference; playerRef: React.RefObject<HTMLDivElement | null>; onUpdate: (patch: ReferencePatch) => void }) {
+  const vocab = useVideoVocab();
+  const [avoid, setAvoid] = React.useState(item.avoid ?? "");
+  React.useEffect(() => setAvoid(item.avoid ?? ""), [item.id, item.avoid]);
+  const moments = item.moments ?? [];
+  const video = () => playerRef.current?.querySelector("video") ?? null;
+  const save = (next: Moment[]) => onUpdate({ moments: [...next].sort((a, b) => a.t - b.t) });
+  const mark = () => {
+    const t = Math.round((video()?.currentTime ?? 0) * 100) / 100;
+    save([...moments, { t, note: "" }]);
+  };
+  const patchAt = (index: number, patch: Partial<Moment>) => save(moments.map((m, i) => (i === index ? { ...m, ...patch } : m)));
+  const toggleTag = (index: number, tag: string) => {
+    const tags = moments[index].tags ?? [];
+    patchAt(index, { tags: tags.includes(tag) ? tags.filter((x) => x !== tag) : [...tags, tag] });
+  };
+  const seek = (t: number) => {
+    const el = video();
+    if (el) el.currentTime = t;
+  };
+  return (
+    <>
+      <Actions
+        name="Marcar momento"
+        showLabel={false}
+        buttonColumns={1}
+        actions={[{ value: "mark", label: "Marcar momento" }]}
+        onAction={mark}
+      />
+      {moments.length ? (
+        <div className="flex flex-col gap-2">
+          {moments.map((m, i) => (
+            <div key={`${m.t}-${i}`} className="flex flex-col gap-1.5 rounded-md border border-[color:color-mix(in_oklab,var(--border)_14%,transparent)] p-2">
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => seek(m.t)} className="cursor-pointer font-mono text-[11px] text-[color:var(--link)] hover:underline">
+                  {fmtTime(m.t)}
+                  {m.to ? `–${fmtTime(m.to)}` : ""}
+                </button>
+                <button type="button" onClick={() => save(moments.filter((_, x) => x !== i))} className="ml-auto cursor-pointer text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_50%,transparent)] hover:text-[color:var(--foreground)]">
+                  Excluir
+                </button>
+              </div>
+              <MomentNote value={m.note} onCommit={(note) => patchAt(i, { note })} />
+              <div className="flex flex-wrap gap-1">
+                {vocab.map((t) => (
+                  <Chip key={t} label={t} active={m.tags?.includes(t)} onClick={() => toggleTag(i, t)} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="font-mono text-[10.5px] leading-4 text-[color:color-mix(in_oklab,var(--foreground)_50%,transparent)]">Pause o vídeo no ponto que vale copiar e marque o momento.</p>
+      )}
+      <Field className="min-w-0 !gap-[6px]">
+        <span className="text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]">Evitar</span>
+        <Textarea
+          value={avoid}
+          placeholder="O que não copiar deste vídeo?"
+          onChange={(e) => setAvoid(e.target.value)}
+          onBlur={() => avoid !== (item.avoid ?? "") && onUpdate({ avoid })}
+          className="min-h-14"
+        />
+      </Field>
+      {item.kit?.length ? (
+        <Field className="min-w-0 !gap-[6px]">
+          <span className="text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]">Kit inspirado</span>
+          <div className="flex flex-wrap gap-1.5">
+            {item.kit.map((k) => (
+              <Chip key={k} label={`${k} ×`} active onClick={() => onUpdate({ kit: item.kit?.filter((x) => x !== k) })} />
+            ))}
+          </div>
+        </Field>
+      ) : null}
+      {item.sheet ? (
+        <a href={framesUrl(item.sheet)} target="_blank" rel="noreferrer">
+          <img alt="Folha de contato" src={framesUrl(item.sheet)} loading="lazy" className="w-full rounded-md" />
+        </a>
+      ) : null}
+    </>
+  );
+}
+
+function MomentNote({ value, onCommit }: { value: string; onCommit: (note: string) => void }) {
+  const [text, setText] = React.useState(value);
+  React.useEffect(() => setText(value), [value]);
+  return (
+    <Textarea
+      value={text}
+      placeholder="O que copiar neste ponto?"
+      onChange={(e) => setText(e.target.value)}
+      onBlur={() => text !== value && onCommit(text)}
+      className="min-h-12"
+    />
+  );
+}
+
 function DetailPanel({
   item,
   all,
@@ -147,12 +253,13 @@ function DetailPanel({
 }: {
   item: Reference;
   all: Reference[];
-  onUpdate: (patch: Partial<Pick<Reference, "title" | "note" | "tags" | "url">>) => void;
+  onUpdate: (patch: ReferencePatch) => void;
   onRemove: () => void;
   onClose: () => void;
 }) {
   const [note, setNote] = React.useState(item.note);
   const [tag, setTag] = React.useState("");
+  const playerRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => setNote(item.note), [item.id, item.note]);
   const used = React.useMemo(() => [...new Set(all.flatMap((i) => i.tags))].filter((t) => !STARTER_TAGS.includes(t)), [all]);
   const suggestions = [...STARTER_TAGS, ...used].filter((t) => !item.tags.includes(t));
@@ -165,7 +272,7 @@ function DetailPanel({
     <Panel title="Referência" className="max-h-full w-[300px]">
       <PanelSection title={item.source ?? item.kind}>
         {mediaOf(item).length ? (
-          <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto">
+          <div ref={playerRef} className="flex max-h-[420px] flex-col gap-2 overflow-y-auto">
             {mediaOf(item).map((src, i) => (
               <div key={src} className="relative">
                 <Media src={src} controls className="max-h-[360px] w-full rounded-md bg-[color:var(--muted)] object-contain" />
@@ -187,6 +294,7 @@ function DetailPanel({
             className="min-h-20"
           />
         </Field>
+        {item.kind === "video" ? <VideoSection item={item} playerRef={playerRef} onUpdate={onUpdate} /> : null}
         <Field className="min-w-0 !gap-[8px]">
           <span className="text-[11px] text-[color:color-mix(in_oklab,var(--foreground)_55%,transparent)]">Tags</span>
           <div className="flex flex-wrap gap-1.5">
@@ -243,6 +351,7 @@ export function ReferencesPage() {
   const { items, add, update, remove, busy, error } = useReferences();
   const [query, setQuery] = React.useState("");
   const [tag, setTag] = React.useState<string | null>(null);
+  const [kind, setKind] = React.useState<(typeof KINDS)[number]["id"] | null>(null);
   const [openId, setOpenId] = React.useState<string | null>(null);
   const [dragging, setDragging] = React.useState(false);
 
@@ -293,12 +402,14 @@ export function ReferencesPage() {
 
   const shown = React.useMemo(() => {
     const q = query.trim().toLowerCase();
+    const kindMatch = KINDS.find((k) => k.id === kind)?.match;
     return all.filter(
       (i) =>
+        (!kindMatch || kindMatch(i)) &&
         (!tag || i.tags.includes(tag)) &&
         (!q || [i.title, i.note, i.source ?? "", i.tags.join(" ")].join(" ").toLowerCase().includes(q)),
     );
-  }, [all, query, tag]);
+  }, [all, query, tag, kind]);
 
   const open = all.find((i) => i.id === openId);
 
@@ -338,9 +449,15 @@ export function ReferencesPage() {
               Adicionar
             </button>
           </div>
+          <div className="flex flex-wrap gap-1.5">
+            <Chip label="Todas" count={all.length} active={kind === null} onClick={() => setKind(null)} />
+            {KINDS.map((k) => (
+              <Chip key={k.id} label={k.label} count={all.filter(k.match).length} active={kind === k.id} onClick={() => setKind(kind === k.id ? null : k.id)} />
+            ))}
+          </div>
           {counts.length ? (
             <div className="flex flex-wrap gap-1.5">
-              <Chip label="Todas" count={all.length} active={tag === null} onClick={() => setTag(null)} />
+              <Chip label="Todas as tags" active={tag === null} onClick={() => setTag(null)} />
               {counts.map(([t, n]) => (
                 <Chip key={t} label={t} count={n} active={tag === t} onClick={() => setTag(tag === t ? null : t)} />
               ))}

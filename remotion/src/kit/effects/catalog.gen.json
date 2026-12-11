@@ -1,0 +1,592 @@
+{
+ "gradient": {
+  "brand": {
+   "type": "linear",
+   "angle": 150,
+   "cx": 80,
+   "cy": 10,
+   "stops": [
+    "{violet.950} 0%",
+    "{violet.700} 55%",
+    "{violet.400} 100%"
+   ],
+   "grain": 0.18
+  },
+  "animated": false,
+  "sizing": false,
+  "css": false,
+  "image": false
+ },
+ "meshGradient": {
+  "brand": {
+   "colors": [
+    "{violet.950}",
+    "{violet.600}",
+    "{iris.400}",
+    "{violet.300}"
+   ],
+   "distortion": 0.8,
+   "swirl": 0.15,
+   "grainMixer": 0,
+   "grainOverlay": 0.12,
+   "speed": 0.4
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "staticMeshGradient": {
+  "brand": {
+   "colors": [
+    "{violet.900}",
+    "{violet.500}",
+    "{iris.300}",
+    "{violet.950}"
+   ],
+   "positions": 42,
+   "waveX": 0.45,
+   "waveY": 0.3,
+   "mixing": 0.8,
+   "grainOverlay": 0.1
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "staticRadialGradient": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.400}",
+    "{violet.700}",
+    "{violet.950}"
+   ],
+   "radius": 0.9,
+   "focalDistance": 0.9,
+   "focalAngle": 220,
+   "falloff": 0.2,
+   "mixing": 0.7,
+   "grainOverlay": 0.12
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "grainGradient": {
+  "brand": {
+   "colorBack": "{violet.900}",
+   "colors": [
+    "{violet.500}",
+    "{iris.400}",
+    "{violet.300}"
+   ],
+   "shape": "corners",
+   "softness": 0.5,
+   "intensity": 0.5,
+   "noise": 0.35,
+   "speed": 0.6
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "colorPanels": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.500}",
+    "{iris.400}",
+    "{violet.300}",
+    "{azure.400}"
+   ],
+   "speed": 0.5
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "dithering": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.400}",
+   "shape": "sphere",
+   "type": "4x4",
+   "size": 3,
+   "speed": 0.6
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "dotGrid": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFill": "{violet.400}",
+   "colorStroke": "{violet.400}/0",
+   "shape": "circle",
+   "size": 2,
+   "gapX": 32,
+   "gapY": 32,
+   "sizeRange": 0.4,
+   "opacityRange": 0.6
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "waves": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.500}",
+   "shape": 1,
+   "frequency": 0.5,
+   "amplitude": 0.5,
+   "spacing": 1.2,
+   "proportion": 0.1,
+   "softness": 0
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "perlinNoise": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.500}",
+   "proportion": 0.35,
+   "softness": 0.1,
+   "octaveCount": 2,
+   "persistence": 1,
+   "lacunarity": 1.5,
+   "speed": 0.4
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "simplexNoise": {
+  "brand": {
+   "colors": [
+    "{violet.950}",
+    "{violet.700}",
+    "{violet.500}",
+    "{iris.400}"
+   ],
+   "stepsPerColor": 2,
+   "softness": 0.4,
+   "speed": 0.4
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "neuroNoise": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorMid": "{violet.500}",
+   "colorFront": "{violet.100}",
+   "brightness": 0.1,
+   "contrast": 0.35,
+   "speed": 0.6
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "warp": {
+  "brand": {
+   "colors": [
+    "{violet.950}",
+    "{violet.600}",
+    "{iris.300}",
+    "{violet.200}"
+   ],
+   "shape": "stripes",
+   "shapeScale": 0.1,
+   "proportion": 0.45,
+   "softness": 1,
+   "distortion": 0.25,
+   "swirl": 0.8,
+   "swirlIterations": 10,
+   "speed": 0.3
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "swirl": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.300}",
+    "{violet.600}",
+    "{iris.400}"
+   ],
+   "bandCount": 4,
+   "twist": 0.3,
+   "softness": 0.6,
+   "speed": 0.4
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "voronoi": {
+  "brand": {
+   "colors": [
+    "{violet.700}",
+    "{violet.500}",
+    "{iris.400}"
+   ],
+   "colorGap": "{violet.950}",
+   "colorGlow": "{violet.200}",
+   "gap": 0.03,
+   "glow": 0.4,
+   "distortion": 0.4,
+   "speed": 0.4
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "godRays": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorBloom": "{violet.400}",
+   "colors": [
+    "{violet.300}/60",
+    "{iris.300}/50",
+    "{violet.100}/40"
+   ],
+   "density": 0.3,
+   "spotty": 0.3,
+   "midSize": 0.2,
+   "midIntensity": 0.4,
+   "intensity": 0.8,
+   "bloom": 0.4,
+   "speed": 0.6
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "metaballs": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.400}",
+    "{iris.300}",
+    "{violet.200}"
+   ],
+   "count": 8,
+   "size": 0.8,
+   "speed": 0.6
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "smokeRing": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.200}",
+    "{violet.500}",
+    "{iris.400}"
+   ],
+   "noiseScale": 3,
+   "noiseIterations": 8,
+   "radius": 0.25,
+   "thickness": 0.65,
+   "innerShape": 0.7,
+   "speed": 0.5
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "pulsingBorder": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.300}",
+    "{iris.400}",
+    "{violet.500}"
+   ],
+   "roundness": 0.25,
+   "thickness": 0.1,
+   "margin": 0.05,
+   "softness": 0.75,
+   "intensity": 0.2,
+   "bloom": 0.25,
+   "spots": 5,
+   "spotSize": 0.5,
+   "pulse": 0.25,
+   "smoke": 0.3,
+   "smokeSize": 0.6,
+   "speed": 1
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "spiral": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.400}",
+   "density": 0.6,
+   "strokeWidth": 0.5,
+   "speed": 0.4
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": false
+ },
+ "imageDithering": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.300}",
+   "colorHighlight": "{white}",
+   "type": "8x8",
+   "size": 2,
+   "colorSteps": 2
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "halftoneDots": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.300}",
+   "type": "classic",
+   "grid": "hex",
+   "size": 0.4,
+   "radius": 1.25,
+   "contrast": 0.5
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "halftoneCmyk": {
+  "brand": {
+   "colorBack": "{white}",
+   "colorC": "{iris.400}",
+   "colorM": "{violet.500}",
+   "colorY": "{violet.200}",
+   "colorK": "{violet.950}",
+   "type": "ink",
+   "size": 0.2,
+   "contrast": 1
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "ascii": {
+  "brand": {
+   "image": "logo:symbolWhite",
+   "colorBack": "{violet.950}",
+   "colorFront": "{violet.300}",
+   "charset": "classico",
+   "custom": "",
+   "cell": 14,
+   "contrast": 1.2,
+   "brightness": 0
+  },
+  "animated": false,
+  "sizing": false,
+  "css": false,
+  "image": true
+ },
+ "flutedGlass": {
+  "brand": {
+   "colorBack": "{violet.950}/0",
+   "colorShadow": "{violet.950}",
+   "colorHighlight": "{white}",
+   "shape": "lines",
+   "distortionShape": "prism",
+   "size": 0.5,
+   "angle": 0,
+   "distortion": 0.5,
+   "blur": 0.1,
+   "shadows": 0.25,
+   "highlights": 0.1
+  },
+  "animated": false,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "water": {
+  "brand": {
+   "colorBack": "{violet.950}",
+   "colorHighlight": "{white}",
+   "highlights": 0.1,
+   "layering": 0.5,
+   "edges": 0.8,
+   "caustic": 0.15,
+   "waves": 0.3,
+   "size": 1,
+   "speed": 0.5
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "liquidMetal": {
+  "brand": {
+   "image": "logo:symbolViolet",
+   "colorBack": "{violet.950}",
+   "colorTint": "{violet.300}",
+   "repetition": 2,
+   "softness": 0.1,
+   "shiftRed": 0.3,
+   "shiftBlue": 0.3,
+   "distortion": 0.07,
+   "contour": 0.4,
+   "angle": 70,
+   "scale": 0.6,
+   "speed": 1
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "heatmap": {
+  "brand": {
+   "image": "logo:symbolViolet",
+   "colorBack": "{violet.950}",
+   "colors": [
+    "{violet.950}",
+    "{violet.700}",
+    "{violet.500}",
+    "{iris.400}",
+    "{violet.200}",
+    "{white}"
+   ],
+   "contour": 0.5,
+   "angle": 0,
+   "noise": 0,
+   "innerGlow": 0.5,
+   "outerGlow": 0.5,
+   "scale": 0.75,
+   "speed": 1
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "gemSmoke": {
+  "brand": {
+   "image": "logo:symbolViolet",
+   "colorBack": "{violet.950}",
+   "colorInner": "{violet.900}",
+   "colors": [
+    "{violet.300}",
+    "{iris.400}",
+    "{violet.500}"
+   ],
+   "scale": 0.7,
+   "speed": 1
+  },
+  "animated": true,
+  "sizing": true,
+  "css": false,
+  "image": true
+ },
+ "solid": {
+  "brand": {
+   "color": "{violet.950}"
+  },
+  "animated": false,
+  "sizing": false,
+  "css": true,
+  "image": false
+ },
+ "glow": {
+  "brand": {
+   "color": "{violet.400}",
+   "x": 82,
+   "y": 12,
+   "size": 70,
+   "softness": 70
+  },
+  "animated": false,
+  "sizing": false,
+  "css": true,
+  "image": false
+ },
+ "grain": {
+  "brand": {
+   "amount": 0.35,
+   "scale": 240
+  },
+  "animated": false,
+  "sizing": false,
+  "css": true,
+  "image": false
+ },
+ "vignette": {
+  "brand": {
+   "color": "{violet.950}",
+   "amount": 0.75,
+   "size": 45
+  },
+  "animated": false,
+  "sizing": false,
+  "css": true,
+  "image": false
+ },
+ "lines": {
+  "brand": {
+   "color": "{white}/10",
+   "angle": 135,
+   "width": 2,
+   "gap": 28
+  },
+  "animated": false,
+  "sizing": false,
+  "css": true,
+  "image": false
+ },
+ "logoPattern": {
+  "brand": {
+   "variant": "symbolWhite",
+   "size": 72,
+   "gap": 110,
+   "rotation": 0,
+   "stagger": true
+  },
+  "animated": false,
+  "sizing": false,
+  "css": true,
+  "image": false
+ }
+}

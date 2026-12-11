@@ -33,4 +33,10 @@ if (!local) lines.push("No .monorepo checkout: app source/docs (CONTEXT.md, apps
 else if (lock && local !== lock.sha) lines.push(`.monorepo is at ${local.slice(0, 9)}, lock says ${lock.sha.slice(0, 9)}: run \`pnpm run setup:monorepo\`.`);
 else lines.push("App source and docs: .monorepo (CONTEXT.md, apps/mobile/DESIGN.md, PRODUCT.md) match the screens.");
 
+const telas = spawnSync(process.execPath, [join(root, "tools/video-telas.mjs"), "--json"], { cwd: root, encoding: "utf8", timeout: 4000 });
+if (telas.status === 0) {
+  const bad = JSON.parse(telas.stdout).filter((r) => r.state !== "ok");
+  if (bad.length) lines.push(`Remotion stills: ${bad.length} not in step with screens/dist (${[...new Set(bad.map((r) => r.state))].join(", ")}): run \`pnpm run video:telas atualizar\` before building or editing a video.`);
+}
+
 console.log(lines.join("\n"));

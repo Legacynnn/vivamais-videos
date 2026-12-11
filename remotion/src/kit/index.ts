@@ -37,3 +37,6 @@ export * from './motion/big-stat';
 export * from './motion/word-swap';
 export * from './motion/end-card';
 export * from './motion/caption-words';
+export * from './openers';
+export * from './effects';
+export * from './closers';

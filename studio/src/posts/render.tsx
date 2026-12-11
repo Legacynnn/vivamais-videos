@@ -7,6 +7,7 @@ import { ClipVideo } from "./clips-context";
 import { PhotoScreen, photoHasScreen, quadBounds } from "./photo-screen";
 import { autoSized, frameLayout, legacyPlace, setMeasured, type Placement } from "./reflow";
 import { EffectView } from "@/toolkit/effect-view";
+import { CARD_ICONS } from "@/cards/icons";
 import { AdjustOverlays, DuotoneDefs, adjustFilter, hasAdjust, useDuoId } from "@/toolkit/adjust";
 
 const INK = scales.ink["900"];
@@ -70,21 +71,106 @@ function Edit({ layerId, field, value }: { layerId: string; field: "text" | "tit
   );
 }
 
-function Chip({ layer }: { layer: ChipLayer }) {
-  const dark = layer.tone === "dark";
-  const violet = layer.tone === "violet";
+const PILL_SIZE = {
+  sm: { font: 20, line: 26, py: 11, pl: 12, pr: 20, gap: 10, lead: 34, dot: 11 },
+  md: { font: 24, line: 30, py: 15, pl: 16, pr: 24, gap: 12, lead: 42, dot: 14 },
+  lg: { font: 30, line: 36, py: 20, pl: 20, pr: 32, gap: 16, lead: 54, dot: 17 },
+};
+
+function pillTone(tone: ChipLayer["tone"]): { bg: string; fg: string; sub: string; lead: string; leadFg: string; border?: string; blur?: boolean; shadow: boolean } {
+  switch (tone) {
+    case "violet":
+      return { bg: scales.violet["500"], fg: "#fff", sub: "rgb(255 255 255 / 0.75)", lead: "rgb(255 255 255 / 0.18)", leadFg: "#fff", shadow: true };
+    case "dark":
+      return { bg: scales.ink["900"], fg: "#fff", sub: "rgb(255 255 255 / 0.7)", lead: "rgb(255 255 255 / 0.1)", leadFg: scales.violet["300"], shadow: true };
+    case "deep":
+      return { bg: scales.violet["950"], fg: "#fff", sub: "rgb(255 255 255 / 0.7)", lead: scales.violet["800"], leadFg: scales.violet["200"], shadow: true };
+    case "tint":
+      return { bg: scales.violet["100"], fg: scales.violet["900"], sub: scales.violet["700"], lead: "#fff", leadFg: scales.violet["600"], shadow: false };
+    case "glass":
+      return { bg: "rgb(255 255 255 / 0.14)", fg: "#fff", sub: "rgb(255 255 255 / 0.75)", lead: "rgb(255 255 255 / 0.18)", leadFg: "#fff", border: "rgb(255 255 255 / 0.28)", blur: true, shadow: false };
+    case "outline":
+      return { bg: "transparent", fg: "#fff", sub: "rgb(255 255 255 / 0.75)", lead: "rgb(255 255 255 / 0.14)", leadFg: "#fff", border: "rgb(255 255 255 / 0.7)", shadow: false };
+    case "outline-violet":
+      return { bg: "transparent", fg: scales.violet["700"], sub: scales.violet["600"], lead: scales.violet["100"], leadFg: scales.violet["600"], border: scales.violet["300"], shadow: false };
+    case "gradient":
+      return { bg: `linear-gradient(120deg, ${scales.violet["600"]} 0%, ${scales.violet["500"]} 45%, ${scales.iris["400"]} 100%)`, fg: "#fff", sub: "rgb(255 255 255 / 0.8)", lead: "rgb(255 255 255 / 0.2)", leadFg: "#fff", shadow: true };
+    case "effect":
+      return { bg: scales.violet["900"], fg: "#fff", sub: "rgb(255 255 255 / 0.8)", lead: "rgb(255 255 255 / 0.2)", leadFg: "#fff", border: "rgb(255 255 255 / 0.18)", shadow: true };
+    default:
+      return { bg: "#fff", fg: INK, sub: BODY, lead: scales.violet["50"], leadFg: scales.violet["600"], shadow: true };
+  }
+}
+
+export const EffectRenderer = React.createContext<typeof EffectView>(EffectView);
+
+function Pill({ layer }: { layer: ChipLayer }) {
+  const Effect = React.useContext(EffectRenderer);
+  const s = PILL_SIZE[layer.size ?? "md"];
+  const t = pillTone(layer.tone);
+  const Icon = layer.icon ? CARD_ICONS[layer.icon]?.Icon : undefined;
+  const dot = layer.dot ?? "spark";
+  const lead = layer.image ? (
+    <img src={assetUrl(layer.image)} alt="" className="shrink-0 rounded-full object-cover object-[50%_30%]" style={{ width: s.lead, height: s.lead }} />
+  ) : Icon ? (
+    <span className="flex shrink-0 items-center justify-center rounded-full" style={{ width: s.lead, height: s.lead, background: t.lead, color: t.leadFg }}>
+      <Icon size={s.lead * 0.56} weight="duotone" />
+    </span>
+  ) : dot === "none" ? null : (
+    <span
+      className="shrink-0 rounded-full"
+      style={{
+        width: s.dot,
+        height: s.dot,
+        background: dot === "violet" ? scales.violet["500"] : dot === "white" ? "#fff" : scales.spark["600"],
+        boxShadow: `0 0 0 ${Math.round(s.dot * 0.43)}px ${dot === "violet" ? scales.violet["200"] : dot === "white" ? "rgb(255 255 255 / 0.3)" : scales.spark["100"]}`,
+        marginLeft: s.dot * 0.4,
+      }}
+    />
+  );
+  const padLeft = layer.image || Icon ? s.py * 0.55 : lead ? s.pl : s.pr;
+  return (
+    <div
+      className="relative isolate flex items-center overflow-hidden rounded-full whitespace-nowrap"
+      style={{
+        gap: s.gap,
+        padding: `${layer.image || Icon ? s.py * 0.55 : s.py}px ${s.pr}px ${layer.image || Icon ? s.py * 0.55 : s.py}px ${padLeft}px`,
+        background: t.bg,
+        color: t.fg,
+        fontFamily: TEXT,
+        boxShadow: [t.shadow ? SHADOW : "", t.border ? `inset 0 0 0 ${layer.tone === "outline" || layer.tone === "outline-violet" ? 2 : 1.5}px ${t.border}` : ""].filter(Boolean).join(", ") || undefined,
+        backdropFilter: t.blur ? "blur(18px) saturate(1.4)" : undefined,
+      }}
+    >
+      {layer.effect ? (
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <Effect effect={layer.effect.effect} params={layer.effect.params} stack={layer.effect.stack} />
+        </div>
+      ) : null}
+      {lead}
+      <span className="flex flex-col">
+        <span className="font-medium" style={{ fontSize: s.font, lineHeight: `${s.line}px` }}>
+          <Edit layerId={layer.id} field="title" value={layer.title} />
+        </span>
+        {layer.subtitle ? (
+          <span style={{ fontSize: s.font * 0.72, lineHeight: `${s.line * 0.74}px`, color: t.sub }}>
+            <Edit layerId={layer.id} field="subtitle" value={layer.subtitle} />
+          </span>
+        ) : null}
+      </span>
+    </div>
+  );
+}
+
+export function Chip({ layer }: { layer: ChipLayer }) {
+  const dark = layer.tone === "dark" || layer.tone === "deep" || layer.tone === "glass" || layer.tone === "outline" || layer.tone === "effect";
+  const violet = layer.tone === "violet" || layer.tone === "gradient";
   const surface = dark ? scales.ink["900"] : violet ? scales.violet["500"] : "#fff";
   const fg = dark || violet ? "#fff" : INK;
   const sub = dark || violet ? "rgb(255 255 255 / 0.72)" : BODY;
   const base: React.CSSProperties = { background: surface, color: fg, boxShadow: SHADOW, fontFamily: TEXT };
 
-  if (layer.variant === "pill")
-    return (
-      <div className="flex items-center gap-3 rounded-full py-4 pr-6 pl-4" style={base}>
-        <Dot />
-        <span className="text-[24px] leading-[30px] font-medium"><Edit layerId={layer.id} field="title" value={layer.title} /></span>
-      </div>
-    );
+  if (layer.variant === "pill") return <Pill layer={layer} />;
 
   if (layer.variant === "cta")
     return (
@@ -282,6 +368,8 @@ function LayerContent({ layer }: { layer: Layer }) {
       return <EffectLayerView layer={layer} />;
     case "image": {
       if (hasAdjust(layer.adjust)) return <AdjustedImage layer={layer} />;
+      const zoomed = imageZoom(layer) > 1;
+      const shadow = layer.shadow ? "0 40px 80px -24px rgb(13 12 18 / 0.6)" : undefined;
       const img = (
         <img
           src={(layer.screen && isDesktopScreen(layer.screen) ? screenUrl(layer.screen) : undefined) ?? assetUrl(layer.src)}
@@ -291,14 +379,20 @@ function LayerContent({ layer }: { layer: Layer }) {
           style={{
             objectFit: layer.fit ?? "cover",
             objectPosition: layer.position ?? "50% 50%",
-            borderRadius: cornerRadius(layer),
-            boxShadow: layer.shadow ? "0 40px 80px -24px rgb(13 12 18 / 0.6)" : undefined,
+            borderRadius: zoomed ? undefined : cornerRadius(layer),
+            boxShadow: zoomed ? undefined : shadow,
             filter: layer.blur ? `blur(${layer.blur}px)` : undefined,
             scale: layer.blur ? String(1 + (layer.blur * 4) / Math.max(200, Math.min(layer.w ?? 1080, layer.h ?? 1350))) : undefined,
           }}
         />
       );
-      return layer.screen && photoHasScreen(layer.src) ? <ScreenedImage layer={layer}>{img}</ScreenedImage> : img;
+      const body = layer.screen && photoHasScreen(layer.src) ? <ScreenedImage layer={layer} round={!zoomed}>{img}</ScreenedImage> : img;
+      if (!zoomed) return body;
+      return (
+        <div className="relative size-full overflow-hidden" style={{ borderRadius: cornerRadius(layer), boxShadow: shadow }}>
+          <ZoomBox layer={layer}>{body}</ZoomBox>
+        </div>
+      );
     }
     case "text":
       return (
@@ -355,7 +449,8 @@ export const LiveEffects = React.createContext(false);
 
 function EffectLayerView({ layer }: { layer: EffectLayer }) {
   const live = React.useContext(LiveEffects);
-  return <EffectView effect={layer.effect} params={layer.params} stack={layer.stack} radius={cornerRadius(layer)} animate={live && !!layer.params.live} />;
+  const Effect = React.useContext(EffectRenderer);
+  return <Effect effect={layer.effect} params={layer.params} stack={layer.stack} radius={cornerRadius(layer)} animate={live && !!layer.params.live} />;
 }
 
 function AdjustedImage({ layer }: { layer: ImageLayer }) {
@@ -373,7 +468,7 @@ function AdjustedImage({ layer }: { layer: ImageLayer }) {
       style={{
         objectFit: layer.fit ?? "cover",
         objectPosition: layer.position ?? "50% 50%",
-        borderRadius: radius,
+        borderRadius: imageZoom(layer) > 1 ? undefined : radius,
         filter,
         scale: layer.blur ? String(1 + (layer.blur * 4) / Math.max(200, Math.min(layer.w ?? 1080, layer.h ?? 1350))) : undefined,
       }}
@@ -382,7 +477,7 @@ function AdjustedImage({ layer }: { layer: ImageLayer }) {
   return (
     <div className="relative size-full overflow-hidden" style={{ borderRadius: radius, boxShadow: layer.shadow ? "0 40px 80px -24px rgb(13 12 18 / 0.6)" : undefined }}>
       {adjust.duotone ? <DuotoneDefs id={duoId} colors={adjust.duotone} /> : null}
-      {layer.screen && photoHasScreen(layer.src) ? <ScreenedImage layer={layer}>{img}</ScreenedImage> : img}
+      <ZoomBox layer={layer}>{layer.screen && photoHasScreen(layer.src) ? <ScreenedImage layer={layer} round={imageZoom(layer) === 1}>{img}</ScreenedImage> : img}</ZoomBox>
       <AdjustOverlays adjust={adjust} radius={radius} />
     </div>
   );
@@ -415,7 +510,22 @@ function RunsOrEdit({ layer }: { layer: Extract<Layer, { type: "text" }> }) {
   );
 }
 
-function ScreenedImage({ layer, children }: { layer: ImageLayer; children: React.ReactNode }) {
+export function imageZoom(layer: { zoom?: number }): number {
+  const z = layer.zoom ?? 1;
+  return Number.isFinite(z) && z > 1 ? Math.min(4, z) : 1;
+}
+
+function ZoomBox({ layer, children }: { layer: ImageLayer; children: React.ReactNode }) {
+  const z = imageZoom(layer);
+  if (z === 1) return <>{children}</>;
+  return (
+    <div className="size-full" style={{ scale: String(z), transformOrigin: layer.position ?? "50% 50%" }}>
+      {children}
+    </div>
+  );
+}
+
+function ScreenedImage({ layer, round = true, children }: { layer: ImageLayer; round?: boolean; children: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [box, setBox] = React.useState<{ w: number; h: number } | null>(null);
   React.useLayoutEffect(() => {
@@ -429,11 +539,17 @@ function ScreenedImage({ layer, children }: { layer: ImageLayer; children: React
   }, []);
   const screen: ScreenLayer = { id: `${layer.id}-screen`, type: "screen", name: "Tela", x: 0, y: 0, screen: layer.screen ?? "", photo: layer.id };
   return (
-    <div ref={ref} className="relative size-full overflow-hidden" style={{ borderRadius: cornerRadius(layer) }}>
+    <div ref={ref} className="relative size-full overflow-hidden" style={{ borderRadius: round ? cornerRadius(layer) : undefined }}>
       {children}
       {box && box.w > 0 ? <PhotoScreen layer={screen} photo={layer} box={{ x: 0, y: 0, ...box }} /> : null}
     </div>
   );
+}
+
+function zoomPoint(position: string | undefined, box: { x: number; y: number; w: number; h: number }): [number, number] {
+  const parts = (position ?? "50% 50%").trim().split(/\s+/);
+  const read = (v: string | undefined) => (v && v.endsWith("%") ? parseFloat(v) / 100 : 0.5);
+  return [box.x + box.w * read(parts[0]), box.y + box.h * read(parts[1] ?? parts[0])];
 }
 
 export function cornerRadius(layer: { radius?: number; corners?: [number, number, number, number] }): string | number | undefined {
@@ -599,10 +715,26 @@ export function FrameView({
           const box = { x: pp.x, y: pp.y, w: pp.w ?? width, h: pp.h ?? height, rotate: pp.rotate };
           const bounds = quadBounds(photo, box);
           if (!bounds || layer.hidden) return null;
-          const placement = { x: bounds.left, y: bounds.top, w: bounds.width, h: bounds.height };
+          const z = imageZoom(photo);
+          const [ox, oy] = zoomPoint(photo.position, box);
+          const placement =
+            z === 1 || box.rotate
+              ? { x: bounds.left, y: bounds.top, w: bounds.width, h: bounds.height }
+              : { x: ox + (bounds.left - ox) * z, y: oy + (bounds.top - oy) * z, w: bounds.width * z, h: bounds.height * z };
           return (
             <React.Fragment key={layer.id}>
-              <PhotoScreen layer={layer} photo={photo} box={box} />
+              {z === 1 ? (
+                <PhotoScreen layer={layer} photo={photo} box={box} />
+              ) : (
+                <div
+                  className="pointer-events-none absolute overflow-hidden"
+                  style={{ left: box.x, top: box.y, width: box.w, height: box.h, rotate: box.rotate ? `${box.rotate}deg` : undefined, transformOrigin: "0 0" }}
+                >
+                  <div className="relative size-full" style={{ scale: String(z), transformOrigin: photo.position ?? "50% 50%" }}>
+                    <PhotoScreen layer={layer} photo={photo} box={{ x: 0, y: 0, w: box.w, h: box.h }} />
+                  </div>
+                </div>
+              )}
               {renderLayer ? renderLayer(layer, placement) : null}
             </React.Fragment>
           );

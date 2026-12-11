@@ -2,7 +2,7 @@ export type TalkFormat = '9:16' | '16:9';
 
 export type Layout = 'full' | 'split' | 'app' | 'pip';
 
-export type EnterKind = 'auto' | 'cut' | 'punch' | 'blur' | 'zoom' | 'whip';
+export type EnterKind = 'auto' | 'cut' | 'punch' | 'blur' | 'zoom' | 'whip' | 'through';
 
 export type Framing = { x: number; y: number; zoom: number };
 
@@ -70,6 +70,7 @@ export const ENTERS: { id: EnterKind; label: string; hint: string }[] = [
   { id: 'blur', label: 'Foco', hint: 'Desfoca e refoca em 18 frames.' },
   { id: 'zoom', label: 'Zoom-blur', hint: 'Avança com desfoque radial; virada de assunto.' },
   { id: 'whip', label: 'Whip', hint: 'Deslize lateral com desfoque; mudança de tema.' },
+  { id: 'through', label: 'Atravessar', hint: 'A tela do app anterior cresce para a câmera, desfoca e some; o médico já está inteiro atrás. Para sair de um título ou de "Só app".' },
 ];
 
 export const MORPH = 20;

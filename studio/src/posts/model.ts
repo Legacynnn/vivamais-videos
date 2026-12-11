@@ -44,6 +44,7 @@ export type ImageLayer = LayerBase & {
   src: string;
   fit?: "cover" | "contain";
   position?: string;
+  zoom?: number;
   radius?: number;
   corners?: Corners;
   shadow?: boolean;
@@ -66,6 +67,7 @@ export type TextLayer = LayerBase & {
   tracking?: number;
   align?: "left" | "center" | "right";
   upper?: boolean;
+  textStyle?: string;
 };
 
 export type PhoneLayer = LayerBase & { type: "phone"; screen: string; image?: string; frame?: "dark" | "none"; clip?: string };
@@ -80,8 +82,15 @@ export type ChipLayer = LayerBase & {
   title: string;
   subtitle?: string;
   badge?: string;
-  tone?: "light" | "violet" | "dark";
+  tone?: ChipTone;
+  icon?: string;
+  image?: string;
+  dot?: "spark" | "violet" | "white" | "none";
+  size?: "sm" | "md" | "lg";
+  effect?: { effect: string; params: EffectParams; stack?: StackItem[] };
 };
+
+export type ChipTone = "light" | "violet" | "dark" | "deep" | "tint" | "glass" | "outline" | "outline-violet" | "gradient" | "effect";
 
 export type LogoVariant =
   | "lockupWhite"

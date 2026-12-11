@@ -1,0 +1,13 @@
+[
+  { "id": "numero-grande", "name": "Número grande", "use": "Um número ou dado sozinho na peça", "font": "display", "size": 220, "weight": 600, "leading": 0.96, "tracking": -0.05 },
+  { "id": "titulo-xl", "name": "Título XL", "use": "Capa de carrossel, frase de impacto", "font": "display", "size": 104, "weight": 600, "leading": 1.02, "tracking": -0.035 },
+  { "id": "titulo", "name": "Título", "use": "Título principal do post", "font": "display", "size": 84, "weight": 500, "leading": 1.05, "tracking": -0.045 },
+  { "id": "subtitulo", "name": "Subtítulo", "use": "Título de slide interno, segunda linha forte", "font": "display", "size": 60, "weight": 600, "leading": 1.08, "tracking": -0.035 },
+  { "id": "titulo-pequeno", "name": "Título pequeno", "use": "Título de cartão, nome de item numa lista", "font": "display", "size": 40, "weight": 600, "leading": 1.15, "tracking": -0.03 },
+  { "id": "corpo-grande", "name": "Corpo grande", "use": "Frase de apoio logo abaixo do título", "font": "body", "size": 36, "weight": 400, "leading": 1.3, "tracking": 0 },
+  { "id": "corpo", "name": "Corpo", "use": "Texto corrido, explicação", "font": "body", "size": 28, "weight": 400, "leading": 1.32, "tracking": 0 },
+  { "id": "rotulo", "name": "Rótulo", "use": "Nome de botão, item ou etapa em destaque", "font": "body", "size": 28, "weight": 600, "leading": 1.2, "tracking": 0 },
+  { "id": "corpo-pequeno", "name": "Corpo pequeno", "use": "Texto de cartão, detalhe", "font": "body", "size": 24, "weight": 400, "leading": 1.28, "tracking": 0 },
+  { "id": "legenda", "name": "Legenda", "use": "Fonte, aviso, nota de rodapé", "font": "body", "size": 20, "weight": 400, "leading": 1.3, "tracking": 0 },
+  { "id": "sobretitulo", "name": "Sobretítulo", "use": "Linha curta acima do título, em caixa alta", "font": "body", "size": 22, "weight": 600, "leading": 1.25, "tracking": 0.12, "upper": true }
+]

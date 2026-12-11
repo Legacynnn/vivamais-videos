@@ -14,6 +14,7 @@ import {
   ArrowsOutLineHorizontal,
   ArrowsOutLineVertical,
   BezierCurve,
+  BookmarkSimple,
   Cards,
   DeviceMobile,
   FilmStrip,
@@ -56,13 +57,18 @@ import { AddButton, ColorField, EffectRow, IconButton, IconGroup, MiniSelect, Re
 import { ScreenPicker } from "./screen-picker";
 import { photoHasScreen } from "./photo-screen";
 import { highlightIcons, isDesktopScreen, people, photoChoices, screens } from "./library";
-import type { BlendMode, ChipLayer, Corners, EffectLayer, Layer, LogoVariant, PhoneLayer } from "./model";
+import type { BlendMode, ChipLayer, Corners, EffectLayer, Layer, LogoVariant, PhoneLayer, TextLayer } from "./model";
 import { ClipPicker, isFlowClip } from "./clip-picker";
 import { ClipsContext } from "./clips-context";
 import { EFFECTS, EFFECT_BY_ID, GROUPS } from "@/toolkit/effects";
+import { usePresets } from "@/toolkit/presets";
+import { CARD_ICONS } from "@/cards/icons";
 import { AdjustControls, EffectControls } from "@/toolkit/controls";
 import type { Placement } from "./render";
 import type { Clip } from "../videos/api";
+import { FramingControl } from "./framing";
+import { TextStylePicker } from "./text-style-picker";
+import { TEXT_STYLE_BY_ID, frameOfLayer, stylePatch, styleUnit } from "./text-styles";
 
 export const TYPE_LABEL: Record<Layer["type"], string> = {
   rect: "Forma",
@@ -303,6 +309,11 @@ const BLEND_OPTIONS: { value: BlendMode | "normal"; label: string }[] = [
   { value: "luminosity", label: "Luminosidade" },
 ];
 
+const FIT_OPTIONS = [
+  { value: "cover" as const, label: "Encaixe: preencher" },
+  { value: "contain" as const, label: "Encaixe: caber inteira" },
+];
+
 const WEIGHTS = [
   { value: "300", label: "Light" },
   { value: "400", label: "Regular" },
@@ -325,7 +336,7 @@ const adaptOf = (layer: Layer): AdaptChoice => (layer.fill ? "fill" : (layer.ada
 
 const adaptPatch = (v: AdaptChoice): Partial<Layer> => (v === "fill" ? { fill: true, adapt: undefined } : { fill: undefined, adapt: v === "auto" ? undefined : v });
 
-function measure(id: string): { w: number; h: number } | undefined {
+export function measure(id: string): { w: number; h: number } | undefined {
   const el = document.querySelector<HTMLElement>(`[data-frame-view] [data-layer="${id}"]`);
   if (!el) return;
   const k = Number(el.style.scale || 1);
@@ -340,6 +351,7 @@ export type LayerActions = {
   copyRef: () => void;
   exportPng?: () => void;
   ungroup?: () => void;
+  saveElement?: () => void;
 };
 
 export function LayerDesign({
@@ -431,6 +443,11 @@ export function LayerDesign({
             {actions.exportPng ? (
               <IconButton label="Exportar PNG transparente" onClick={actions.exportPng} className="size-6">
                 <DownloadSimple />
+              </IconButton>
+            ) : null}
+            {actions.saveElement ? (
+              <IconButton label="Salvar como elemento (⌘⇧E)" onClick={actions.saveElement} className="size-6">
+                <BookmarkSimple />
               </IconButton>
             ) : null}
             <IconButton label="Copiar referência (⌘C)" onClick={actions.copyRef} className="size-6">
@@ -584,6 +601,7 @@ export function LayerDesign({
 
       {layer.type === "text" ? (
         <Section title="Texto">
+          <TextStylePicker layers={[layer]} unit={styleUnit(size)} onApply={(style) => onChange(stylePatch(style, styleUnit(size)))} />
           <TextAreaField name="Conteúdo" value={layer.text} onValueChange={(text) => onChange({ text, runs: undefined })} />
           <MiniSelect
             label="Fonte"
@@ -597,7 +615,7 @@ export function LayerDesign({
           />
           <Row>
             <MiniSelect label="Peso" value={String(layer.weight ?? (layer.font === "display" ? 500 : 400))} options={WEIGHTS} onChange={(v) => onChange({ weight: Number(v) })} />
-            <NumberField name="Tamanho" label={<TextAa />} fill={false} min={6} max={400} unit="px" value={layer.size} onValueChange={(v) => onChange({ size: v, leading: undefined })} />
+            <NumberField name="Tamanho" label={<TextAa />} fill={false} min={6} max={400} unit="px" value={layer.size} onValueChange={(v) => onChange({ size: v, leading: layer.textStyle && TEXT_STYLE_BY_ID[layer.textStyle] ? Math.round(v * TEXT_STYLE_BY_ID[layer.textStyle].leading) : undefined })} />
           </Row>
           <Row>
             <NumberField
@@ -659,6 +677,13 @@ export function LayerDesign({
         </Section>
       ) : null}
 
+      {layer.type === "image" ? (
+        <Section title="Enquadramento">
+          <MiniSelect label="Encaixe" value={layer.fit ?? "cover"} options={FIT_OPTIONS} onChange={(fit) => onChange({ fit: fit === "cover" ? undefined : fit })} />
+          {(layer.fit ?? "cover") === "cover" ? <FramingControl layer={layer} box={box()} onChange={onChange} /> : null}
+        </Section>
+      ) : null}
+
       {layer.type === "image" || layer.type === "clip" || layer.type === "phone" || layer.type === "screen" || layer.type === "chip" || layer.type === "logo" ? (
         <Section title="Conteúdo">
           {layer.type === "chip" ? (
@@ -667,15 +692,17 @@ export function LayerDesign({
               <MiniSelect
                 label="Tom"
                 value={layer.tone ?? "light"}
-                options={[
-                  { label: "Claro", value: "light" },
-                  { label: "Violeta", value: "violet" },
-                  { label: "Escuro", value: "dark" },
-                ]}
-                onChange={(v) => onChange({ tone: v === "light" ? undefined : v })}
+                options={(layer.variant === "pill" ? CHIP_TONES : CHIP_TONES.slice(0, 3)).map((t) => ({ ...t, label: `Tom: ${t.label}` }))}
+                onChange={(v) =>
+                  onChange({
+                    tone: v === "light" ? undefined : v,
+                    effect: v === "effect" ? (layer.effect ?? { effect: "meshGradient", params: { frame: 6000 } }) : undefined,
+                  })
+                }
               />
             </Row>
           ) : null}
+          {layer.type === "chip" && layer.variant === "pill" ? <PillFields layer={layer} onChange={onChange} /> : null}
           {layer.type === "logo" ? <LogoPicker value={layer.variant} onChange={(variant) => onChange({ variant })} /> : <ContentFields layer={layer} onChange={onChange} />}
           {layer.type === "chip" && (layer.variant === "date" || layer.variant === "stat") ? (
             <TextInput name={layer.variant === "date" ? "Data (MÊS DIA)" : "Rótulo"} value={layer.badge ?? ""} onValueChange={(badge) => onChange({ badge })} />
@@ -683,17 +710,9 @@ export function LayerDesign({
           {layer.type === "chip" && layer.variant === "person" ? (
             <ImagePicker name="Foto" items={people.map((p) => ({ alt: p.label, src: p.src, value: p.value }))} value={layer.badge} onValueChange={(badge) => onChange({ badge })} />
           ) : null}
-          {layer.type === "image" || layer.type === "clip" ? (
+          {layer.type === "clip" ? (
             <Row>
-              <MiniSelect
-                label="Encaixe"
-                value={layer.fit ?? "cover"}
-                options={[
-                  { value: "cover", label: "Preencher" },
-                  { value: "contain", label: "Caber inteira" },
-                ]}
-                onChange={(fit) => onChange({ fit: fit === "cover" ? undefined : fit })}
-              />
+              <MiniSelect label="Encaixe" value={layer.fit ?? "cover"} options={FIT_OPTIONS} onChange={(fit) => onChange({ fit: fit === "cover" ? undefined : fit })} />
               <TextField label="Enquadramento (x% y%)" mono value={layer.position ?? "50% 50%"} onCommit={(position) => onChange({ position })} />
             </Row>
           ) : null}
@@ -774,19 +793,113 @@ function EffectSection({ layer, onChange }: { layer: EffectLayer; onChange: (pat
   );
 }
 
+const CHIP_TONES: { label: string; value: NonNullable<ChipLayer["tone"]> }[] = [
+  { label: "Claro", value: "light" },
+  { label: "Violeta", value: "violet" },
+  { label: "Escuro", value: "dark" },
+  { label: "Violeta profundo", value: "deep" },
+  { label: "Tinta", value: "tint" },
+  { label: "Vidro", value: "glass" },
+  { label: "Contorno branco", value: "outline" },
+  { label: "Contorno violeta", value: "outline-violet" },
+  { label: "Gradiente", value: "gradient" },
+  { label: "Efeito", value: "effect" },
+];
+
+function PillFields({ layer, onChange }: { layer: ChipLayer; onChange: (patch: Partial<Layer>) => void }) {
+  const lead = layer.image ? "image" : layer.icon ? "icon" : (layer.dot ?? "spark") === "none" ? "none" : "dot";
+  const effects = usePresets();
+  return (
+    <>
+      <Row>
+        <MiniSelect
+          label="Tamanho"
+          value={layer.size ?? "md"}
+          options={[
+            { label: "Tamanho: pequeno", value: "sm" },
+            { label: "Tamanho: médio", value: "md" },
+            { label: "Tamanho: grande", value: "lg" },
+          ]}
+          onChange={(size) => onChange({ size: size === "md" ? undefined : size })}
+        />
+        <MiniSelect
+          label="Início"
+          value={lead}
+          options={[
+            { label: "Início: ponto ao vivo", value: "dot" },
+            { label: "Início: ícone", value: "icon" },
+            { label: "Início: foto", value: "image" },
+            { label: "Início: só texto", value: "none" },
+          ]}
+          onChange={(v) =>
+            onChange({
+              icon: v === "icon" ? (layer.icon ?? "Heartbeat") : undefined,
+              image: v === "image" ? (layer.image ?? "assets/posts/photos/avatar-julia.webp") : undefined,
+              dot: v === "none" ? "none" : v === "dot" && layer.dot === "none" ? undefined : layer.dot,
+            })
+          }
+        />
+      </Row>
+      {lead === "dot" ? (
+        <IconGroup
+          value={layer.dot ?? "spark"}
+          options={[
+            { value: "spark", label: "Ponto spark", icon: <span className="size-3 rounded-full" style={{ background: scales.spark["600"] }} /> },
+            { value: "violet", label: "Ponto violeta", icon: <span className="size-3 rounded-full" style={{ background: scales.violet["500"] }} /> },
+            { value: "white", label: "Ponto branco", icon: <span className="size-3 rounded-full border border-black/20 bg-white" /> },
+          ]}
+          onChange={(dot) => onChange({ dot: dot === "spark" ? undefined : dot })}
+        />
+      ) : null}
+      {lead === "icon" ? (
+        <div className="grid grid-cols-8 gap-0.5">
+          {Object.entries(CARD_ICONS).map(([name, { label, Icon }]) => (
+            <IconButton key={name} label={label} active={layer.icon === name} onClick={() => onChange({ icon: name })}>
+              <Icon weight="duotone" />
+            </IconButton>
+          ))}
+        </div>
+      ) : null}
+      {lead === "image" ? (
+        <ImagePicker name="Foto" items={[...people, ...photoChoices("assets/posts/photos/")].map((p) => ({ alt: p.label, src: p.src, value: p.value }))} value={layer.image} onValueChange={(image) => onChange({ image })} />
+      ) : null}
+      {layer.tone === "effect" ? (
+        <MiniSelect
+          label="Efeito do fundo"
+          value={layer.effect?.stack ? (effects.list.find((p) => JSON.stringify(p.stack) === JSON.stringify(layer.effect?.stack))?.id ?? "") : (layer.effect?.effect ?? "")}
+          options={[
+            ...effects.list.map((p) => ({ value: p.id, label: `Fundo: ★ ${p.name}` })),
+            ...EFFECTS.filter((e) => e.group !== "imagem" && !e.css).map((e) => ({ value: e.id, label: `Fundo: ${e.label}` })),
+          ]}
+          onChange={(v) => {
+            const saved = effects.list.find((p) => p.id === v);
+            onChange({ effect: saved ? { effect: saved.effect, params: structuredClone(saved.params), ...(saved.stack ? { stack: structuredClone(saved.stack) } : {}) } : { effect: v, params: {} } });
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
 export function MultiDesign({
   items,
   onPatch,
   onRemove,
   onExport,
   onGroup,
+  onSaveElement,
+  size,
 }: {
   items: { layer: Layer; placement: Placement }[];
   onPatch: (patches: { id: string; patch: Partial<Layer> | Partial<Placement> }[]) => void;
   onRemove: () => void;
   onExport: () => void;
   onGroup: () => void;
+  onSaveElement: () => void;
+  size?: { width: number; height: number };
 }) {
+  const texts = items.every((i) => i.layer.type === "text") ? items.map((i) => i.layer as TextLayer) : [];
+  const unit = styleUnit(size ?? (texts[0] && frameOfLayer(texts[0].id)) ?? { width: 1080, height: 1350 });
   const boxes = items.map(({ layer, placement }) => {
     const m = measure(layer.id) ?? { w: placement.w ?? 0, h: placement.h ?? 0 };
     return { id: layer.id, x: placement.x, y: placement.y, w: m.w, h: m.h, locked: !!layer.locked };
@@ -836,6 +949,9 @@ export function MultiDesign({
           <div className="flex items-center">
             <IconButton label="Agrupar (⌘G)" onClick={onGroup} className="size-6">
               <SelectionPlus />
+            </IconButton>
+            <IconButton label="Salvar como elemento (⌘⇧E)" onClick={onSaveElement} className="size-6">
+              <BookmarkSimple />
             </IconButton>
             <IconButton label="Exportar PNG transparente" onClick={onExport} className="size-6">
               <DownloadSimple />
@@ -900,6 +1016,11 @@ export function MultiDesign({
           />
         </Row>
       </Section>
+      {texts.length ? (
+        <Section title="Estilo de texto">
+          <TextStylePicker layers={texts} unit={unit} onApply={(style) => onPatch(texts.map((t) => ({ id: t.id, patch: stylePatch(style, unit) })))} />
+        </Section>
+      ) : null}
     </>
   );
 }

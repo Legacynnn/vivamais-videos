@@ -38,7 +38,9 @@ const probe = (file) => {
   return { w: j.streams[0].width, h: j.streams[0].height, fps: n / d, duration: Number(j.format.duration) };
 };
 
-const audioChain = "highpass=f=80,afftdn=nf=-30,loudnorm=I=-16:TP=-1.5:LRA=11";
+// iPhone indoor footage is noisy and soft; zooms magnify both.
+const CLEAN = "hqdn3d=2:1.5:6:4.5,unsharp=5:5:0.55:5:5:0";
+const audioChain ="highpass=f=80,afftdn=nf=-30,loudnorm=I=-16:TP=-1.5:LRA=11";
 
 function speechChunks(pk) {
   const { rate, peaks: v } = pk;
@@ -155,7 +157,7 @@ for (const src of doc.sources) {
   const master = join(pub, `${src.id}.mp4`);
   if (want("master") && (force || !existsSync(master))) {
     console.log("  master 30fps…");
-    run("ffmpeg", ["-v", "error", "-stats", "-y", "-i", file, "-map", "0:v:0", "-map", "0:a:0", "-vf", "fps=30,format=yuv420p", "-c:v", "h264_videotoolbox", "-b:v", "36M", "-profile:v", "high", "-g", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", audioChain, "-movflags", "+faststart", master]);
+    run("ffmpeg", ["-v", "error", "-stats", "-y", "-i", file, "-map", "0:v:0", "-map", "0:a:0", "-vf", `fps=30,${CLEAN},format=yuv420p`, "-c:v", "h264_videotoolbox", "-b:v", "60M", "-profile:v", "high", "-g", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", audioChain, "-movflags", "+faststart", master]);
   }
   const proxy = join(pub, `${src.id}.proxy.mp4`);
   if (want("proxy") && (force || !existsSync(proxy))) {

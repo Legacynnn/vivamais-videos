@@ -1,5 +1,7 @@
 # House style
 
+New videos are Remotion (`remotion/STYLE.md` is the rulebook); this file covers the HyperFrames videos in `videos/` and the editorial taste both share.
+
 What every Viva Mais video keeps, whatever the model. `brand/frame.md` owns palette, type and the motion contract; this file owns the editorial taste learned from review rounds. When a review adds a rule, add it here.
 
 ## Every video
@@ -15,7 +17,7 @@ What every Viva Mais video keeps, whatever the model. `brand/frame.md` owns pale
 
 ## App UI on screen
 
-- Recreate screens in HTML from the app source (`../vivamais-monorepo/apps/mobile`, `apps/web`): same layout, tokens (`brand/app-ui.css`), fonts, copy, simplified to what the beat needs. Never capture the running app.
+- Screens come from the screen library (`screens/dist`, current `hml`): same layout, every element, real copy. Never simplify, trim or restyle an existing screen; legibility comes from camera, lift-outs and holds. Something the app doesn't have yet only when the request asks for it, built from the app's components and tokens and marked as concept in the brief. Never capture the running app.
 - Use the app's own illustrations (`assets/app/illustrations/`) and real doctor portraits (`assets/people/doctors/`) in their slots, never invented art.
 - Real steps are acted out: typed text, chips, taps. Every tap/click sits exactly on its target and the result is visible at that moment.
 - Skeleton states between pages; pages really scroll with a steady camera; horizontal rows scroll horizontally.

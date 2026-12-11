@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { Entry, Loaded, Marker } from '../registry';
 import type { TransitionId } from './transitions';
 import { TRANSITIONS } from './transitions';
+import { ENTRIES as HOUSE_TRANS_ENTRIES } from './house-transitions/registry';
 
 const as = (c: unknown) => c as ComponentType<Record<string, unknown>>;
 const one = (component: unknown, durationInFrames: number, markers?: Marker[]) => Promise.resolve<Loaded>({ component: as(component), durationInFrames, markers });
@@ -248,4 +249,4 @@ const TRANS_ENTRIES: Entry[] = TRANS_DEFS.map((t) => ({
   },
 }));
 
-export const MOTION_ENTRIES: Entry[] = [...TEXT_ENTRIES, ...TRANS_ENTRIES];
+export const MOTION_ENTRIES: Entry[] = [...TEXT_ENTRIES, ...TRANS_ENTRIES, ...HOUSE_TRANS_ENTRIES];

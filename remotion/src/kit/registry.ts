@@ -2,6 +2,9 @@ import type { ComponentType } from 'react';
 import type { Entry, Loaded, Marker } from '../registry';
 import { MOTION_ENTRIES } from './registry-motion';
 import { COMPONENT_ENTRIES } from './registry-components';
+import { ENTRIES as OPENER_ENTRIES } from './openers/registry';
+import { ENTRIES as EFFECT_ENTRIES } from './effects/registry';
+import { ENTRIES as CLOSER_ENTRIES } from './closers/registry';
 
 const as = (c: unknown) => c as ComponentType<Record<string, unknown>>;
 const FPS = 30;
@@ -186,4 +189,7 @@ export const KIT_ENTRIES: Entry[] = [
   }),
   ...MOTION_ENTRIES,
   ...COMPONENT_ENTRIES,
+  ...OPENER_ENTRIES,
+  ...EFFECT_ENTRIES,
+  ...CLOSER_ENTRIES,
 ];

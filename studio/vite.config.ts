@@ -14,6 +14,7 @@ import { videosApi } from "./scripts/videos.mjs";
 import { effectsApi } from "./scripts/effects.mjs";
 import { cardsApi } from "./scripts/cards.mjs";
 import { decksApi } from "./scripts/decks.mjs";
+import { elementsApi } from "./scripts/elements.mjs";
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const monorepo = here("../.monorepo/packages");
@@ -46,7 +47,7 @@ function screenAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [videosApi(), react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi(), talksApi(), clipsApi(), effectsApi(), cardsApi(), decksApi()],
+  plugins: [videosApi(), react(), tailwindcss(), screenAssets(), postsApi(), referencesApi(), teamApi(), talksApi(), clipsApi(), effectsApi(), cardsApi(), decksApi(), elementsApi()],
   resolve: {
     alias: [
       { find: "@vm-remotion/registry", replacement: here("../remotion/src/registry.ts") },

@@ -30,7 +30,7 @@ export function blankFrames(format: Format, base: { width: number; height: numbe
   }));
 }
 
-type Benefit = { label: string; chip: Omit<ChipLayer, "id" | "x" | "y" | "type" | "name"> };
+export type Benefit = { label: string; chip: Omit<ChipLayer, "id" | "x" | "y" | "type" | "name"> };
 
 export const BENEFITS: Benefit[] = [
   { label: "Plantão ao vivo", chip: { variant: "pill", title: "Plantão 24h · ao vivo" } },
@@ -51,12 +51,12 @@ export function benefitLayer(benefit: Benefit, x: number, y: number): ChipLayer 
 
 type Size = { width: number; height: number };
 
-export type Texture = { label: string; src: string; opacity: number; blend?: ImageLayer["blend"] };
+export type Texture = { label: string; src: string; opacity: number; blend?: ImageLayer["blend"]; light?: boolean };
 
 export const TEXTURES: Texture[] = [
   { label: "Grão", src: "assets/posts/textures/grao.svg", opacity: 0.35, blend: "overlay" },
   { label: "Pontos", src: "assets/posts/textures/pontos.svg", opacity: 0.18 },
-  { label: "Pontos violeta (fundo claro)", src: "assets/posts/textures/pontos-violeta.svg", opacity: 0.22 },
+  { label: "Pontos violeta (fundo claro)", src: "assets/posts/textures/pontos-violeta.svg", opacity: 0.22, light: true },
   { label: "Cruzes", src: "assets/posts/patterns/cruzes.svg", opacity: 0.14 },
   { label: "Linhas diagonais", src: "assets/posts/textures/linhas.svg", opacity: 0.08 },
   { label: "Grade", src: "assets/posts/textures/grade.svg", opacity: 0.1 },
@@ -119,11 +119,12 @@ const logo = (variant: LogoVariant, h: number): Layer => ({ id: uid(), type: "lo
 const group = (name: string, x: number, y: number, w: number | undefined, h: number | undefined, children: Layer[], extra: Partial<Layer> = {}): Layer =>
   ({ id: uid(), type: "group", name, x, y, w, h, anchor: "center", children, ...extra }) as Layer;
 
-export type FramePreset = { label: string; build: (size: Size) => Layer[] };
+export type FramePreset = { label: string; preview: "dark" | "light"; sample?: Size; build: (size: Size) => Layer[] };
 
 export const FRAME_PRESETS: FramePreset[] = [
   {
     label: "Foto · moldura branca",
+    preview: "dark",
     build: ({ width, height }) => [
       group("Moldura · foto", Math.round((width - 560) / 2), Math.round(height * 0.3), 560, 700, [
         at(rect("Moldura", 560, 700, "{white}", 44, { dropShadow: { x: 0, y: 40, blur: 80, color: "{violet.950}/35" } }), 0, 0),
@@ -133,6 +134,7 @@ export const FRAME_PRESETS: FramePreset[] = [
   },
   {
     label: "Foto · contorno violeta",
+    preview: "dark",
     build: ({ width, height }) => [
       group("Moldura · foto violeta", Math.round((width - 560) / 2), Math.round(height * 0.3), 560, 700, [
         at(rect("Contorno", 560, 700, "{violet.400}", 48), 0, 0),
@@ -142,6 +144,7 @@ export const FRAME_PRESETS: FramePreset[] = [
   },
   {
     label: "Polaroid",
+    preview: "dark",
     build: ({ width, height }) => [
       group(
         "Moldura · polaroid",
@@ -160,6 +163,7 @@ export const FRAME_PRESETS: FramePreset[] = [
   },
   {
     label: "Selo inclinado (gradiente)",
+    preview: "light",
     build: ({ width, height }) => [
       group(
         "Selo",
@@ -177,6 +181,7 @@ export const FRAME_PRESETS: FramePreset[] = [
   },
   {
     label: "Etiqueta de destaque",
+    preview: "light",
     build: ({ width, height }) => [
       group(
         "Etiqueta",
@@ -194,6 +199,7 @@ export const FRAME_PRESETS: FramePreset[] = [
   },
   {
     label: "Navegador com tela",
+    preview: "dark",
     build: ({ width, height }) => [
       group("Navegador", Math.round((width - 1000) / 2), Math.round(height * 0.32), 1000, 660, [
         at(rect("Navegador · moldura", 1000, 660, "{white}", 22, { dropShadow: { x: 0, y: 50, blur: 100, color: "{violet.950}/40" } }), 0, 0),
@@ -209,7 +215,9 @@ export const FRAME_PRESETS: FramePreset[] = [
   },
   ...(["escuro", "claro"] as const).map(
     (tone): FramePreset => ({
-      label: `Cabeçalho e rodapé de série · fundo ${tone}`,
+      label: `Série · topo e rodapé (${tone})`,
+      preview: tone === "escuro" ? "dark" : "light",
+      sample: { width: 1080, height: 280 },
       build: ({ width, height }) => {
         const ink = tone === "escuro" ? "{white}/70" : "{ink.500}";
         const pad = 60;
