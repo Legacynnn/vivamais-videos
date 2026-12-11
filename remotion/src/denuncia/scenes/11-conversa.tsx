@@ -21,7 +21,7 @@ const CAMERA = { at: 14, dur: 20 };
 const T_FIELD = 54;
 const T_SEND = 106;
 const TYPE = { from: 58, cpf: 2.1 };
-const FLY_BOLHA = { from: 108, out: 12, hold: 4, scale: 1.08 };
+const FLY_BOLHA = { from: 108, out: 12, hold: 14, scale: 1.4 };
 
 const PATH: readonly FreeKey[] = [
   { at: 0, view: { ...DIALOG, pane: PANE.colunaEsq } },

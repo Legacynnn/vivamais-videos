@@ -2551,5 +2551,53 @@
       "h": 48,
       "radius": 9999
     }
+  },
+  "glp1-quiz--objetivo": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "perderPeso": {
+      "x": 24,
+      "y": 271,
+      "w": 354,
+      "h": 64,
+      "radius": 18
+    }
+  },
+  "glp1-quiz--objetivo-marcado": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "perderPeso": {
+      "x": 24,
+      "y": 271,
+      "w": 354,
+      "h": 64,
+      "radius": 18
+    }
+  },
+  "glp1-quiz--perfil": {
+    "_height": {
+      "x": 0,
+      "y": 0,
+      "w": 402,
+      "h": 874,
+      "radius": 0
+    },
+    "texto": {
+      "x": 24,
+      "y": 179,
+      "w": 354,
+      "h": 69,
+      "radius": 0
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -17,6 +17,12 @@ writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel=
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
 const manifest = JSON.parse(readFileSync(join(dist, "manifest.json"), "utf8"));
 const pages = new Map([[undefined, { browser, page: await browser.newPage() }]]);
+const sources = join(pkg, "../screens");
+const localeOf = (id) => {
+  if (manifest[id]?.locale) return manifest[id].locale;
+  const file = ["web", "mobile"].map((dir) => join(sources, dir, `${id}.screen.tsx`)).find((f) => existsSync(f));
+  return file ? /locale:\s*['"]([\w-]+)['"]/.exec(readFileSync(file, "utf8"))?.[1] : undefined;
+};
 const pageFor = async (locale) => {
   if (!pages.has(locale)) {
     const native = await puppeteer.launch({ executablePath: findLocaleChrome(), headless: true, args: localeArgs(locale) });
@@ -29,7 +35,7 @@ const stripInfo = {};
 
 for (const [shot, entry] of Object.entries(spec)) {
   const { _height: height = 874, _overlay: _o, _web: web = false, ...targets } = entry;
-  const page = await pageFor(manifest[shot.split("--")[0]]?.locale);
+  const page = await pageFor(localeOf(shot.split("--")[0]));
   await page.setViewport({ width: 402, height, deviceScaleFactor: 3 });
   await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
   await page.evaluate((h, web) => {

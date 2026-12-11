@@ -3,7 +3,7 @@ import { AbsoluteFill, OffthreadVideo, Sequence, getRemotionEnvironment, staticF
 import { Scene } from '../kit/scene';
 import { ACCENT_GRADIENT, COLOR, EASE, FONT, clamp01, ramp } from '../kit/tokens';
 import { beatOf } from './beat-list';
-import { cueFrom } from './beats';
+import { bare, cueFrom } from './beats';
 import { PUNCH, cover, defaultFraming, lerp, lerpBox, lerpFraming, stage, type Box, type Stage } from './layout';
 import { MORPH, captionWords, clipAt, timeline, type Cut, type Framing, type TalkDoc, type Timed, type Word } from './schema';
 
@@ -195,6 +195,7 @@ function Captions({ doc, cut, cur, words, at, format }: { doc: TalkDoc; cut: Cut
   const { fps } = useVideoConfig();
   const list = useMemo(() => chunks(captionWords(cur, words[cur.src] ?? [], doc.fixes)), [cur, words, doc.fixes]);
   if (!cut.captions || cur.caption?.off || !list.length) return null;
+  if (letteringOn(cur, words[cur.src] ?? [], fps, frame - cur.from)) return null;
   const t = cur.in + (frame - cur.from) / fps;
   const i = list.findIndex((c, k) => t >= c.s - 0.06 && t < Math.min(list[k + 1]?.s ?? Infinity, c.e + 0.45) - 0.06);
   if (i < 0) return null;
@@ -240,6 +241,53 @@ function TextCard({ cur, format }: { cur: Timed; format: Cut['format'] }) {
     </div>
   );
 }
+
+function letteringAt(cur: Timed, words: Word[], fps: number) {
+  const lines = cur.lettering?.lines ?? [];
+  const inside = words.filter((w) => w.s >= cur.in - 0.05 && w.s < cur.out);
+  let last = 0;
+  return lines.map((line, i) => {
+    const key = bare(line.cue ?? '');
+    const hit = key ? (inside.find((w) => bare(w.w) === key) ?? inside.find((w) => bare(w.w).startsWith(key))) : undefined;
+    const at = Math.max(i ? last + 5 : 0, hit ? Math.round((hit.s - cur.in) * fps) - 2 : i ? last + 12 : 6);
+    last = at;
+    return { ...line, at };
+  });
+}
+
+function LetteringCard({ cur, words, format }: { cur: Timed; words: Record<string, Word[]>; format: Cut['format'] }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const lines = useMemo(() => letteringAt(cur, words[cur.src] ?? [], fps), [cur, words, fps]);
+  if (!lines.length) return null;
+  const local = frame - cur.from;
+  const out = ramp(local, cur.frames - 8, cur.frames, EASE.in);
+  const tall = format === '9:16';
+  const size = tall ? 112 : 96;
+  const pos: CSSProperties = tall ? { left: 0, right: 0, bottom: 420, alignItems: 'center' } : { left: 110, bottom: 150, alignItems: 'flex-start' };
+  return (
+    <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', gap: size * 0.16, zIndex: 86, opacity: 1 - out, ...pos }}>
+      {lines.map((line) => {
+        const p = ramp(local, line.at, line.at + 13, EASE.pop);
+        if (p <= 0) return null;
+        const settle = 1 + 0.05 * (1 - ramp(local, line.at + 13, line.at + 24, EASE.out)) * (local >= line.at + 13 ? 1 : 0);
+        return (
+          <div
+            key={line.text}
+            style={{ background: line.accent ? COLOR.violet600 : COLOR.white, color: line.accent ? COLOR.white : COLOR.ink900, borderRadius: size * 0.3, padding: `${size * 0.1}px ${size * 0.34}px ${size * 0.14}px`, boxShadow: '0 22px 60px rgba(34,8,74,.28)', fontFamily: FONT.display, fontWeight: 500, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.04em', whiteSpace: 'nowrap', opacity: Math.min(1, p * 1.6), transform: `translateY(${((1 - p) * size * 0.5).toFixed(2)}px) scale(${((0.72 + 0.28 * p) * settle).toFixed(4)})`, transformOrigin: tall ? '50% 100%' : '0 100%' }}
+          >
+            {line.text}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const letteringOn = (cur: Timed, words: Word[], fps: number, local: number) => {
+  const first = letteringAt(cur, words, fps)[0];
+  return !!first && local >= first.at - 2;
+};
 
 const GROUNDS: Record<NonNullable<Cut['ground']>, CSSProperties> = {
   tile: { background: COLOR.tile },
@@ -305,6 +353,7 @@ export function Talk({ doc, cutId, words }: TalkProps) {
         </filter>
       </svg>
       <TextCard cur={cur} format={format} />
+      <LetteringCard cur={cur} words={words} format={format} />
       <Captions doc={doc} cut={cut} cur={cur} words={words} at={st.caption} format={format} />
     </Scene>
   );

@@ -20,6 +20,10 @@ export type Source = {
 
 export type AppRef = { beat: string; opts?: Record<string, unknown> };
 
+export type LetteringLine = { text: string; cue?: string; accent?: boolean };
+
+export type Lettering = { lines: LetteringLine[] };
+
 export type Clip = {
   id: string;
   src: string;
@@ -32,6 +36,7 @@ export type Clip = {
   enter?: EnterKind;
   caption?: { off?: boolean; text?: string };
   text?: { text: string; accent?: string };
+  lettering?: Lettering;
   note?: string;
 };
 

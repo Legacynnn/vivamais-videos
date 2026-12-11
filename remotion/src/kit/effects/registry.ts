@@ -136,6 +136,18 @@ export const ENTRIES: Entry[] = [
     markers: [m(6, 'Título', 70), m(20, 'Sublinhado'), m(96, 'Círculo', 200)],
   }),
   fx({
+    id: 'kit-fx-moldura-palco',
+    title: 'Moldura de palco',
+    size: V,
+    frames: 90,
+    file: 'stage-frame.tsx',
+    demo: 'DemoStageFrame',
+    description: 'Camada estática por cima do filme inteiro: um anel na cor tone (tile, violet50 ou violet100) em volta de uma janela de cantos internos arredondados, como o quadro creme do Wellhub. A margem padrão é 20 em 9:16, 18 em 4:5 e 24 em 16:9, raio 44. Toda emenda acontece dentro da janela. Não anima, não captura toque. Não use em cenas que precisam de tela cheia.',
+    usage: `<Scene ground="white">\n  ...\n  <StageFrame tone="violet100" />\n</Scene>\n// inset e radius sobrescrevem o padrão do formato`,
+    markers: [m(0, 'Moldura fixa')],
+    tags: ['acabamento'],
+  }),
+  fx({
     id: 'kit-fx-paralaxe',
     title: 'Paralaxe com câmera',
     size: V,

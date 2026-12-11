@@ -59,6 +59,12 @@
         "ai-chat",
         "ai-chat-duvida"
       ]
+    },
+    {
+      "label": "GLP-1",
+      "flows": [
+        "glp1-quiz"
+      ]
     }
   ],
   "medico": [

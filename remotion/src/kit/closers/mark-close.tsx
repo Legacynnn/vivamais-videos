@@ -17,6 +17,7 @@ export type MarkCloseProps = {
   lockupW?: number;
   lockupTop?: number;
   textTop?: number;
+  textSize?: number;
   stagger?: number;
 };
 
@@ -24,7 +25,7 @@ export const MARK_CLOSE = { rest: 6, rise: 22, unfold: 12, text: 20 } as const;
 
 export const markCloseText = (from = 0, pull = 26) => from + pull + MARK_CLOSE.text;
 
-export function MarkClose({ children, from = 0, pull = 26, reach, lines, accent, lockupW = MARK_CARD.lockupW, lockupTop = MARK_CARD.lockupTop, textTop = MARK_CARD.textTop, stagger = 3 }: MarkCloseProps) {
+export function MarkClose({ children, from = 0, pull = 26, reach, lines, accent, lockupW = MARK_CARD.lockupW, lockupTop = MARK_CARD.lockupTop, textTop = MARK_CARD.textTop, textSize = MARK_CARD.textSize, stagger = 3 }: MarkCloseProps) {
   const frame = useCurrentFrame();
   const s = useSpots();
   const t = frame - from;
@@ -42,7 +43,7 @@ export function MarkClose({ children, from = 0, pull = 26, reach, lines, accent,
         {children}
       </MarkWindow>
       {unfold > 0 ? <Lockup width={rect.w / SYMBOL_FRACTION} reveal={unfold} style={{ position: 'absolute', left: rect.x, top: rect.y }} /> : null}
-      <CardLines lines={lines} accent={accent} top={textTop} from={markCloseText(from, pull)} stagger={stagger} />
+      <CardLines lines={lines} accent={accent} top={textTop} size={textSize} from={markCloseText(from, pull)} stagger={stagger} />
     </>
   );
 }

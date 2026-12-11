@@ -5,8 +5,8 @@ formatos: [9:16]
 duração: 41
 público: paciente
 áudio: mudo (trilha leve e calma pode entrar depois; nenhum corte na batida)
-status: plano
-hml: 77aeba5f60053c3509f7d46a9b4c2899e9f84190
+status: construindo
+hml: 43d2c84dad345f3971f861e495332df5dc566718
 ---
 
 # GLP-1
@@ -129,15 +129,15 @@ Fora: `Confetti` (não há conquista para comemorar sem prometer resultado), `Pl
 
 Frames globais; as cenas se sobrepõem na janela da emenda. Soma por `seriesLength`: 156 + 240 + 250 + 112 + 160 + 180 + 128 + 158 = 1384, menos 30 + 28 + 34 + 14 + 14 + 32 = 152, total **1232**. Os frames dentro de "O que acontece" são locais da cena.
 
-| # | Frames | Texto na tela (pt-BR, **provisório**) | O que acontece | Saída |
+| # | Frames | Texto na tela (pt-BR, final, aprovado 2026-12-11) | O que acontece | Saída |
 | --- | --- | --- | --- | --- |
 | 1 gancho | 0–156 | A: "Caneta para emagrecer **sem médico do lado?**" (−10 a 50). B: "Na Viva Mais, **o médico vem junto.**" (58 a 118) | Palco branco. f0 já legível: primeira linha de A composta e a foto `paciente-sofa` no painel de baixo (raio 32, aproximação 1,00 → 1,04 na cena toda; com F3 vira vídeo). A termina palavra por palavra até f16. 50–62: B entra pela direita com desfoque e empurra A para a esquerda. 118–126: B sai pela esquerda. Fica só o painel da foto | `cardHandoff` esquerda |
-| 2 planos | 126–366 | "O paciente escolhe **a equipe.**" (30 a 204). Nos cartões, texto literal de `tiers.ts` | `PlanRow` chega com a cena, cartões apagados. Destaque: Essencial em 34 (Clínico; Receita digital, se indicada; Ajuste de dose pelo app; Cupom nas farmácias parceiras), Completo em 96 (selo "Mais escolhido"; Clínico + Nutricionista; Tudo do Essencial, mais; Plano alimentar para a caneta), Premium em 150 (Clínico + Nutricionista + Endocrinologista; Tudo do Completo, mais; Pedido e leitura de exames). A trilha desliza para a esquerda a cada passo. 204–212 título e vizinhos somem; Premium fica no centro | `gradPlus` no centro |
+| 2 planos | 126–366 | "Todo plano tem **médico.**" (30 a 204). Nos cartões, texto literal de `tiers.ts` | `PlanRow` chega com a cena, cartões apagados. Destaque: Essencial em 34 (Clínico; Receita digital, se indicada; Ajuste de dose pelo app; Cupom nas farmácias parceiras), Completo em 96 (selo "Mais escolhido"; Clínico + Nutricionista; Tudo do Essencial, mais; Plano alimentar para a caneta), Premium em 150 (Clínico + Nutricionista + Endocrinologista; Tudo do Completo, mais; Pedido e leitura de exames). A trilha desliza para a esquerda a cada passo. 204–212 título e vizinhos somem; Premium fica no centro | `gradPlus` no centro |
 | 3 medicos | 338–588 | "O médico atende **por vídeo.**" (30 a 108), depois "Médicos de **todo o Brasil.**" (126 a 208). Rótulos "Médicos" e "Paciente". Chip "+2.000 profissionais credenciados" (140 a 208) | 14–24: o tile violeta com o símbolo encolhe de 2,2× para o tamanho de ícone sob a abertura do +. 36: pilha de 3 médicos à esquerda, pontilhado até o tile, rótulo. 52: pontilhado do tile até a foto da paciente, rótulo. 108–118: pontilhados recolhem, tile e paciente saem pela direita. 112–132: a pilha abre na fileira de médicos (cartões com especialidade). 132 em diante a fileira deriva para a esquerda. 208–218 a deriva acelera | `nudgeSlide` esquerda |
-| 4 perguntas | 554–666 | "O paciente conta **o objetivo.**" (34 a 90) | Celular em `phonePlace` chega da direita com `MotionBlur`, `GlassSheen` em 36. Tela `glp1-quiz--objetivo` inteira. Dedo parte em 74, toca "Perder peso" em 92 (ondulação); no mesmo frame a tela vira `objetivo-marcado`. Câmera parada | `lineWipe` esquerda |
+| 4 perguntas | 554–666 | "O paciente conta **o que busca.**" (34 a 90) | Celular em `phonePlace` chega da direita com `MotionBlur`, `GlassSheen` em 36. Tela `glp1-quiz--objetivo` inteira. Dedo parte em 74, toca "Perder peso" em 92 (ondulação); no mesmo frame a tela vira `objetivo-marcado`. Câmera parada | `lineWipe` esquerda |
 | 5 perfil | 652–812 | "O médico **lê tudo antes.**" (14 a 138) | Mesmo celular, mesmo lugar, `glp1-quiz--perfil` inteira. 46–118: `Pop` do parágrafo "Suas respostas preparam a consulta…" a 1,5× abaixo do título, `Defocus` no aparelho; volta ao lugar em 118–130. 138–146 título sai | `whipPan` esquerda |
 | 6 farmacia | 798–978 | "até **30%**" / "de desconto na caneta" / "20.000 farmácias parceiras" (14 a 140). Pills: logos Drogasil, Pague Menos, Panvel, Drogaria São Paulo; "Cupom nas farmácias parceiras", "Receita digital, se indicada". Nota: "A compra é na farmácia, com a receita do médico." (70 a 140) | `NumeroRotulo` no topo conta 0 → 30 de 20 a 60, filete, rótulo. 44: `PillConveyor`, fileira 1 entra pela direita e fileira 2 pela esquerda, 6 f entre pills, depois deriva lenta. 70: nota em `Caption`. 140–150: pills aceleram para fora, número e nota somem; palco vazio | `gradLight` |
-| 7 cuidado | 946–1074 | "O médico ajusta **cada dose.**" (32 a 116). Pills presas ao painel: "Ajuste de dose pelo app" (54), "Nutricionista no plano" (64) | Painel da filmagem `glp1-passeio` (raio 32, 904×1080) com a paciente caminhando e sorrindo, a 0,8×, aproximação 1,00 → 1,05. Rosto no terço de cima, onde estava o número. Duas pills entram nos cantos do painel. 116–124 título e pills saem | emenda contínua |
+| 7 cuidado | 946–1074 | "O médico **segue junto.**" (32 a 116). Pills presas ao painel: "Ajuste de dose pelo app" (54), "Nutricionista no plano" (64) | Painel da filmagem `glp1-passeio` (raio 32, 904×1080) com a paciente caminhando e sorrindo, a 0,8×, aproximação 1,00 → 1,05. Rosto no terço de cima, onde estava o número. Duas pills entram nos cantos do painel. 116–124 título e pills saem | emenda contínua |
 | 8 fim | 1074–1232 | "Caneta para emagrecer," / "**com médico do lado.**" (de 50), `vivamais.ai/glp1` (de 92) | `MarkClose`: 4–30 o + do símbolo fecha sobre o painel da filmagem (que segue tocando), 30–36 parado, 36–58 o símbolo sobe e o lockup abre, 50–79 a frase entra palavra por palavra, 92 o endereço é digitado embaixo. Parado até 158 | fim |
 
 ### Tensão e fato por cena (para a skill `textos-video`)
@@ -222,7 +222,11 @@ Não usados de propósito: `farmacia-receita.webp` (a cena 6 ficou só número e
 
 Cada cena termina no estado descrito em `HANDOFF` (`scenes/shared.tsx`) e começa no estado da coluna "Entra" da tabela de emendas.
 
-## Perguntas abertas
+## Decisões (2026-12-11, usuário mandou construir com os padrões propostos)
+
+Moldura `violet100`; sem logo fixo; destaque dos planos termina no Premium; "84 kg" fica na ficha; nota da cena 6 fica; 4:5 depois do 9:16. Cena 6: a esteira tem três fileiras (logos Drogasil, Pague Menos, Panvel / Drogaria São Paulo + "Receita digital, se indicada" / "Cupom nas farmácias parceiras"), `LAYOUT.pharmacy.rows` com três y, deriva lenta (0,25) para nada sair do palco.
+
+## Perguntas abertas (respondidas acima)
 
 1. Moldura: anel em `violet100` (visível, como o creme escuro do Wellhub) ou em `tile` (quase invisível sobre o palco branco, mais dentro da regra de chão)? O esqueleto está em `violet100`.
 2. Regra 14 do STYLE na emenda 1→2: o plano segue a regra (a frase B sai antes da janela e o cartão leva só a foto). No Wellhub o cartão do gancho sai com o texto dentro. Quer a frase B saindo junto com o cartão?

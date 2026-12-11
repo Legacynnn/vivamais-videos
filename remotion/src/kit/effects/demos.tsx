@@ -32,6 +32,7 @@ import { Grain } from './grain';
 import { MotionBlur } from './motion-blur';
 import { Parallax } from './parallax';
 import { DeviceScreen, useDemoDevice } from './shared';
+import { StageFrame } from './stage-frame';
 import { UnderlinedHeadline } from './underline-draw';
 
 export function DemoGround({ id = 'fundo-nevoa-lilas' }: { id?: string }) {
@@ -232,3 +233,14 @@ export function DemoParallax() {
   );
 }
 
+
+export function DemoStageFrame() {
+  const d = useDemoDevice();
+  return (
+    <Scene ground="white">
+      <Headline text="Palco emoldurado" accent="emoldurado" from={4} />
+      <DeviceScreen device={d} />
+      <StageFrame tone="violet100" />
+    </Scene>
+  );
+}

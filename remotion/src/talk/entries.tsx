@@ -18,6 +18,7 @@ export function talkMeta(doc: TalkDoc, cutId: string) {
     markers.push({ frame: c.from, to: c.from + c.frames, label: c.note ?? c.app?.beat ?? LAYOUTS.find((l) => l.id === c.layout)?.label ?? c.id, kind: 'cena' });
     if (prev && (prev.layout !== c.layout || (c.enter && c.enter !== 'auto' && c.enter !== 'cut'))) markers.push({ frame: c.from - 4, to: c.from + 12, label: prev.layout !== c.layout ? `${prev.layout} → ${c.layout}` : c.enter ?? '', kind: 'transicao' });
     if (c.text?.text) markers.push({ frame: c.from, to: c.from + c.frames, label: c.text.text, kind: 'texto' });
+    if (c.lettering?.lines.length) markers.push({ frame: c.from, to: c.from + c.frames, label: c.lettering.lines.map((l) => l.text).join(' '), kind: 'texto' });
   });
   return { durationInFrames: totalFrames(cut, doc.fps), markers };
 }

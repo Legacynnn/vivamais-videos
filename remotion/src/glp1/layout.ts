@@ -16,7 +16,7 @@ export type FilmLayout = {
   plans: { cy: number; card: { w: number; h: number } };
   hub: { node: number; tile: number; reach: number };
   doctors: { y: number; card: { w: number; h: number } };
-  pharmacy: { rows: readonly [number, number]; pill: number; note: number };
+  pharmacy: { rows: readonly number[]; pill: number; note: number };
   care: { panel: Rect };
   finger: number;
 };
@@ -27,13 +27,13 @@ export const LAYOUT: Record<FilmFormat, FilmLayout> = {
     w: 1080,
     h: 1920,
     frame: { inset: 20, radius: 44 },
-    phone: phonePlace(540, 950, 1.3),
+    phone: phonePlace(540, 975, 1.25),
     centre: { x: 540, y: 900 },
     hook: { text: { x: 88, y: 250, w: 904, h: 570 }, photo: { x: 88, y: 900, w: 904, h: 590 } },
     plans: { cy: 900, card: { w: 560, h: 720 } },
-    hub: { node: 168, tile: 260, reach: 392 },
-    doctors: { y: 900, card: { w: 300, h: 380 } },
-    pharmacy: { rows: [1040, 1180], pill: 112, note: 1380 },
+    hub: { node: 220, tile: 320, reach: 390 },
+    doctors: { y: 900, card: { w: 380, h: 476 } },
+    pharmacy: { rows: [930, 1050, 1170], pill: 100, note: 1310 },
     care: { panel: { x: 88, y: 420, w: 904, h: 1080 } },
     finger: 1,
   },
@@ -48,7 +48,7 @@ export const LAYOUT: Record<FilmFormat, FilmLayout> = {
     plans: { cy: 700, card: { w: 500, h: 620 } },
     hub: { node: 156, tile: 240, reach: 380 },
     doctors: { y: 700, card: { w: 280, h: 350 } },
-    pharmacy: { rows: [860, 990], pill: 104, note: 1160 },
+    pharmacy: { rows: [836, 952, 1068], pill: 104, note: 1196 },
     care: { panel: { x: 80, y: 250, w: 920, h: 1000 } },
     finger: 0.9,
   },

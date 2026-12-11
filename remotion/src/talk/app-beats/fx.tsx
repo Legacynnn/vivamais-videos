@@ -42,9 +42,11 @@ export function Float({ s, c, f, at, until, y, dx = 0, children, z = 25 }: { s: 
   );
 }
 
-export function Pill({ u, children, tone = 'white', size = 30 }: { u: number; children: ReactNode; tone?: 'white' | 'violet' | 'tile'; size?: number }) {
-  const bg = tone === 'violet' ? COLOR.violet600 : tone === 'tile' ? COLOR.tile : COLOR.white;
-  const ink = tone === 'violet' ? COLOR.white : COLOR.ink900;
+export const ALERT_RED = '#EF4444';
+
+export function Pill({ u, children, tone = 'white', size = 30 }: { u: number; children: ReactNode; tone?: 'white' | 'violet' | 'tile' | 'red'; size?: number }) {
+  const bg = tone === 'violet' ? COLOR.violet600 : tone === 'red' ? ALERT_RED : tone === 'tile' ? COLOR.tile : COLOR.white;
+  const ink = tone === 'violet' || tone === 'red' ? COLOR.white : COLOR.ink900;
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14 * u, padding: `${16 * u}px ${28 * u}px`, borderRadius: 999, background: bg, boxShadow: SHADOW, fontFamily: FONT.body, fontWeight: 500, fontSize: size * u, lineHeight: 1.15, letterSpacing: '-0.01em', color: ink, whiteSpace: 'nowrap' }}>
       {children}
@@ -123,6 +125,7 @@ export function Lift({
   radius = 16,
   badge,
   clean,
+  ring = COLOR.violet300,
 }: {
   root: RefObject<HTMLDivElement | null>;
   device: Device;
@@ -136,6 +139,7 @@ export function Lift({
   radius?: number;
   badge?: ReactNode;
   clean?: (clone: HTMLElement) => void;
+  ring?: string;
 }) {
   const [tries, setTries] = useState(0);
   useFontsReady();
@@ -170,7 +174,7 @@ export function Lift({
     const w = lerp(from0.w, to0.w, p);
     const h = lerp(from0.h, to0.h, p);
     const z = w / (local.w + 2 * pad);
-    Object.assign(cd.style, { display: 'block', left: `${lerp(from0.x, to0.x, p)}px`, top: `${lerp(from0.y, to0.y, p)}px`, width: `${w}px`, height: `${h}px`, borderRadius: `${radius * z}px`, boxShadow: `0 0 0 ${1.5}px ${COLOR.violet300}, 0 26px 64px rgba(34,8,74,${(0.2 * p).toFixed(3)})` });
+    Object.assign(cd.style, { display: 'block', left: `${lerp(from0.x, to0.x, p)}px`, top: `${lerp(from0.y, to0.y, p)}px`, width: `${w}px`, height: `${h}px`, borderRadius: `${radius * z}px`, boxShadow: `0 0 0 ${ring === COLOR.violet300 ? 1.5 : 3}px ${ring}, 0 26px 64px rgba(34,8,74,${(0.2 * p).toFixed(3)})` });
     const clone = el.cloneNode(true) as HTMLElement;
     for (const node of [clone, ...clone.querySelectorAll<HTMLElement>('*')]) for (const name of STRIP) node.removeAttribute(name);
     Object.assign(clone.style, { width: `${local.w}px`, margin: '0', opacity: '1', transform: 'none', maxHeight: 'none' });
@@ -182,7 +186,7 @@ export function Lift({
   });
   return (
     <>
-      <div ref={slot} style={{ position: 'absolute', display: 'none', boxSizing: 'border-box', border: `2px dashed ${COLOR.violet400}`, zIndex: 24, pointerEvents: 'none' }} />
+      <div ref={slot} style={{ position: 'absolute', display: 'none', boxSizing: 'border-box', border: `2px dashed ${ring === COLOR.violet300 ? COLOR.violet400 : ring}`, zIndex: 24, pointerEvents: 'none' }} />
       <div ref={card} style={{ position: 'absolute', display: 'none', background: COLOR.white, overflow: 'visible', zIndex: 30 }}>
         <div style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', overflow: 'hidden' }}>
           <div ref={inner} style={{ position: 'absolute', transformOrigin: '0 0' }} />
@@ -193,10 +197,10 @@ export function Lift({
   );
 }
 
-export function Badge({ u, p, children, tone = 'violet' }: { u: number; p: number; children: ReactNode; tone?: 'violet' | 'white' }) {
+export function Badge({ u, p, children, tone = 'violet' }: { u: number; p: number; children: ReactNode; tone?: 'violet' | 'white' | 'red' }) {
   return (
     <div style={{ position: 'absolute', left: 22 * u, top: -10 * u, transform: `translateY(-100%) scale(${(0.6 + 0.4 * p).toFixed(4)})`, transformOrigin: '0 100%', opacity: p }}>
-      <Pill u={u} tone={tone === 'violet' ? 'violet' : 'white'} size={24}>
+      <Pill u={u} tone={tone} size={24}>
         {children}
       </Pill>
     </div>

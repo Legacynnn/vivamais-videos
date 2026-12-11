@@ -1042,5 +1042,22 @@
     "agendar": {
       "label": "Agendar"
     }
+  },
+  "glp1-quiz--objetivo": {
+    "perderPeso": {
+      "label": "Perder peso",
+      "climb": 340
+    }
+  },
+  "glp1-quiz--objetivo-marcado": {
+    "perderPeso": {
+      "label": "Perder peso",
+      "climb": 340
+    }
+  },
+  "glp1-quiz--perfil": {
+    "texto": {
+      "label": "Suas respostas preparam a consulta.*"
+    }
   }
 }

@@ -51,7 +51,7 @@
         {
           "id": "titulo",
           "src": "gancho",
-          "in": 22.9,
+          "in": 24.3,
           "out": 24.7,
           "layout": "app",
           "app": {
@@ -100,47 +100,46 @@
           "id": "transcreve",
           "src": "corpo-b",
           "in": 25.8,
-          "out": 27.6,
+          "out": 28.4,
           "layout": "split",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "transcricao",
-              "offset": "4",
-              "rate": "0.45"
-            }
+            "beat": "falas"
           },
-          "note": "IA transcreve (desktop)"
+          "note": "IA transcreve: falas de médico e paciente"
+        },
+        {
+          "id": "transcreve-respiro",
+          "src": "corpo-b",
+          "in": 168.6,
+          "out": 171.9,
+          "layout": "app",
+          "app": {
+            "beat": "falas"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "campos",
           "src": "corpo-b",
-          "in": 27.6,
+          "in": 28.4,
           "out": 31.2,
-          "layout": "split",
+          "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "prontuario",
-              "offset": "1",
-              "rate": "0.45"
-            }
+            "beat": "campos-ia"
           },
-          "note": "Preenche nos meus campos (desktop)"
+          "note": "Preenche vários campos, zoom na evolução"
         },
         {
           "id": "campos-respiro",
           "src": "corpo-b",
-          "in": 193.6,
-          "out": 195.2,
+          "in": 198.7,
+          "out": 202.4,
           "layout": "app",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "prontuario",
-              "offset": "1",
-              "rate": "0.45"
-            }
+            "beat": "campos-ia"
           },
           "caption": {
             "off": true
@@ -152,26 +151,40 @@
           "src": "corpo-b",
           "in": 188.36,
           "out": 193.4,
-          "layout": "split",
+          "layout": "pip",
           "app": {
-            "beat": "receita"
+            "beat": "receita-web"
           },
           "enter": "blur",
-          "note": "Losartana → receita (app)"
+          "note": "Losartana: IA propõe a receita na sala web, aplica e assina"
         },
         {
           "id": "receita-respiro",
           "src": "corpo-b",
           "in": 193.4,
-          "out": 194.8,
+          "out": 195.86,
           "layout": "app",
           "app": {
-            "beat": "receita"
+            "beat": "receita-web"
           },
           "caption": {
             "off": true
           },
           "note": "Respiro: só a tela, som ambiente"
+        },
+        {
+          "id": "receita-respiro-2",
+          "src": "corpo-b",
+          "in": 125.35,
+          "out": 128.55,
+          "layout": "app",
+          "app": {
+            "beat": "receita-web"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: assinatura, som ambiente"
         },
         {
           "id": "documentos",
@@ -189,7 +202,7 @@
           "id": "documentos-respiro",
           "src": "corpo-b",
           "in": 199.1,
-          "out": 200.5,
+          "out": 202.4,
           "layout": "app",
           "app": {
             "beat": "documentos"
@@ -206,15 +219,10 @@
           "out": 43.5,
           "layout": "split",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "historico",
-              "offset": "2",
-              "rate": "0.3"
-            }
+            "beat": "notas"
           },
           "enter": "whip",
-          "note": "Resume do meu jeito (desktop)",
+          "note": "Notas: médico, paciente e plano de ação",
           "framing": {
             "x": 0.5,
             "y": 0.33,
@@ -224,16 +232,11 @@
         {
           "id": "resumo-respiro",
           "src": "parte-4",
-          "in": 43.5,
-          "out": 44.9,
+          "in": 263.5,
+          "out": 267.3,
           "layout": "app",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "historico",
-              "offset": "2",
-              "rate": "0.3"
-            }
+            "beat": "notas"
           },
           "caption": {
             "off": true
@@ -247,55 +250,54 @@
           "out": 149.5,
           "layout": "split",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "ficha",
-              "offset": "1.25",
-              "rate": "0.35"
-            }
+            "beat": "conhece"
           },
           "enter": "zoom",
-          "note": "Conhece o paciente: ficha e exames (desktop)",
+          "note": "O que a IA já sabe da paciente",
           "framing": {
             "x": 0.5,
             "y": 0.33,
             "zoom": 1.3
           }
+        },
+        {
+          "id": "conhece-respiro",
+          "src": "parte-4",
+          "in": 263.5,
+          "out": 266.8,
+          "layout": "app",
+          "app": {
+            "beat": "conhece"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "pubmed",
           "src": "parte-4",
           "in": 149.5,
           "out": 152.9,
-          "layout": "split",
+          "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "pesquisa",
-              "offset": "1.6",
-              "rate": "0.45"
-            }
+            "beat": "pubmed"
           },
-          "note": "Estudos do PubMed (desktop)",
+          "note": "Artigo do PubMed relacionado à paciente",
           "framing": {
             "x": 0.5,
             "y": 0.33,
-            "zoom": 1.3
+            "zoom": 1.5
           }
         },
         {
           "id": "pubmed-respiro",
           "src": "parte-4",
           "in": 152.9,
-          "out": 154.4,
+          "out": 155.7,
           "layout": "app",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "pesquisa",
-              "offset": "1.6",
-              "rate": "0.45"
-            }
+            "beat": "pubmed"
           },
           "caption": {
             "off": true
@@ -315,7 +317,7 @@
             }
           },
           "enter": "blur",
-          "note": "Interação: IA avisa (app)",
+          "note": "Interação: alerta em vermelho",
           "framing": {
             "x": 0.5,
             "y": 0.33,
@@ -325,8 +327,8 @@
         {
           "id": "interage-respiro",
           "src": "parte-4",
-          "in": 212.8,
-          "out": 214.2,
+          "in": 263.5,
+          "out": 267.9,
           "layout": "app",
           "app": {
             "beat": "revisao-ia",
@@ -346,7 +348,20 @@
           "out": 210.2,
           "layout": "full",
           "enter": "punch",
-          "note": "Isso salva vidas"
+          "note": "Isso salva vidas",
+          "lettering": {
+            "lines": [
+              {
+                "text": "Um profissional",
+                "cue": "um"
+              },
+              {
+                "text": "ainda melhor",
+                "cue": "ainda",
+                "accent": true
+              }
+            ]
+          }
         },
         {
           "id": "cta-gratis",
@@ -358,18 +373,35 @@
           "note": "Não é teste de 7 dias",
           "caption": {
             "text": "E isso não é teste de sete dias. É de graça, pra sempre, sem cartão."
+          },
+          "lettering": {
+            "lines": [
+              {
+                "text": "Grátis",
+                "cue": "graca",
+                "accent": true
+              },
+              {
+                "text": "pra sempre",
+                "cue": "pra"
+              },
+              {
+                "text": "sem cartão",
+                "cue": "sem"
+              }
+            ]
           }
         },
         {
           "id": "cta",
           "src": "parte-4",
           "in": 374.2,
-          "out": 378.2,
+          "out": 379.9,
           "layout": "app",
           "app": {
             "beat": "final"
           },
-          "note": "Clique no botão: tela final",
+          "note": "Tela final com a faixa de recursos de IA",
           "caption": {
             "off": true
           }
@@ -386,7 +418,7 @@
         {
           "id": "titulo",
           "src": "gancho",
-          "in": 22.9,
+          "in": 24.3,
           "out": 24.7,
           "layout": "app",
           "app": {
@@ -435,47 +467,46 @@
           "id": "transcreve",
           "src": "corpo-b",
           "in": 25.8,
-          "out": 27.6,
+          "out": 28.4,
           "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "transcricao",
-              "offset": "4",
-              "rate": "0.45"
-            }
+            "beat": "falas"
           },
-          "note": "IA transcreve (desktop)"
+          "note": "IA transcreve: falas de médico e paciente"
+        },
+        {
+          "id": "transcreve-respiro",
+          "src": "corpo-b",
+          "in": 168.6,
+          "out": 171.9,
+          "layout": "app",
+          "app": {
+            "beat": "falas"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "campos",
           "src": "corpo-b",
-          "in": 27.6,
+          "in": 28.4,
           "out": 31.2,
           "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "prontuario",
-              "offset": "1",
-              "rate": "0.45"
-            }
+            "beat": "campos-ia"
           },
-          "note": "Preenche nos meus campos (desktop)"
+          "note": "Preenche vários campos, zoom na evolução"
         },
         {
           "id": "campos-respiro",
           "src": "corpo-b",
-          "in": 193.6,
-          "out": 195.2,
+          "in": 198.7,
+          "out": 202.4,
           "layout": "app",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "prontuario",
-              "offset": "1",
-              "rate": "0.45"
-            }
+            "beat": "campos-ia"
           },
           "caption": {
             "off": true
@@ -487,26 +518,40 @@
           "src": "corpo-b",
           "in": 188.36,
           "out": 193.4,
-          "layout": "split",
+          "layout": "pip",
           "app": {
-            "beat": "receita"
+            "beat": "receita-web"
           },
           "enter": "blur",
-          "note": "Losartana → receita (app)"
+          "note": "Losartana: IA propõe a receita na sala web, aplica e assina"
         },
         {
           "id": "receita-respiro",
           "src": "corpo-b",
           "in": 193.4,
-          "out": 194.8,
+          "out": 195.86,
           "layout": "app",
           "app": {
-            "beat": "receita"
+            "beat": "receita-web"
           },
           "caption": {
             "off": true
           },
           "note": "Respiro: só a tela, som ambiente"
+        },
+        {
+          "id": "receita-respiro-2",
+          "src": "corpo-b",
+          "in": 125.35,
+          "out": 128.55,
+          "layout": "app",
+          "app": {
+            "beat": "receita-web"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: assinatura, som ambiente"
         },
         {
           "id": "documentos",
@@ -524,7 +569,7 @@
           "id": "documentos-respiro",
           "src": "corpo-b",
           "in": 199.1,
-          "out": 200.5,
+          "out": 202.4,
           "layout": "app",
           "app": {
             "beat": "documentos"
@@ -541,29 +586,19 @@
           "out": 43.5,
           "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "historico",
-              "offset": "2",
-              "rate": "0.3"
-            }
+            "beat": "notas"
           },
           "enter": "whip",
-          "note": "Resume do meu jeito (desktop)"
+          "note": "Notas: médico, paciente e plano de ação"
         },
         {
           "id": "resumo-respiro",
           "src": "parte-4",
-          "in": 43.5,
-          "out": 44.9,
+          "in": 263.5,
+          "out": 267.3,
           "layout": "app",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "historico",
-              "offset": "2",
-              "rate": "0.3"
-            }
+            "beat": "notas"
           },
           "caption": {
             "off": true
@@ -577,15 +612,24 @@
           "out": 149.5,
           "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "ficha",
-              "offset": "1.25",
-              "rate": "0.35"
-            }
+            "beat": "conhece"
           },
           "enter": "zoom",
-          "note": "Conhece o paciente: ficha e exames (desktop)"
+          "note": "O que a IA já sabe da paciente"
+        },
+        {
+          "id": "conhece-respiro",
+          "src": "parte-4",
+          "in": 263.5,
+          "out": 266.8,
+          "layout": "app",
+          "app": {
+            "beat": "conhece"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "pubmed",
@@ -594,28 +638,18 @@
           "out": 152.9,
           "layout": "pip",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "pesquisa",
-              "offset": "1.6",
-              "rate": "0.45"
-            }
+            "beat": "pubmed"
           },
-          "note": "Estudos do PubMed (desktop)"
+          "note": "Artigo do PubMed relacionado à paciente"
         },
         {
           "id": "pubmed-respiro",
           "src": "parte-4",
           "in": 152.9,
-          "out": 154.4,
+          "out": 155.7,
           "layout": "app",
           "app": {
-            "beat": "desktop",
-            "opts": {
-              "trecho": "pesquisa",
-              "offset": "1.6",
-              "rate": "0.45"
-            }
+            "beat": "pubmed"
           },
           "caption": {
             "off": true
@@ -635,13 +669,13 @@
             }
           },
           "enter": "blur",
-          "note": "Interação: IA avisa (app)"
+          "note": "Interação: alerta em vermelho"
         },
         {
           "id": "interage-respiro",
           "src": "parte-4",
-          "in": 212.8,
-          "out": 214.2,
+          "in": 263.5,
+          "out": 267.9,
           "layout": "app",
           "app": {
             "beat": "revisao-ia",
@@ -661,7 +695,20 @@
           "out": 210.2,
           "layout": "full",
           "enter": "punch",
-          "note": "Isso salva vidas"
+          "note": "Isso salva vidas",
+          "lettering": {
+            "lines": [
+              {
+                "text": "Um profissional",
+                "cue": "um"
+              },
+              {
+                "text": "ainda melhor",
+                "cue": "ainda",
+                "accent": true
+              }
+            ]
+          }
         },
         {
           "id": "cta-gratis",
@@ -673,18 +720,35 @@
           "note": "Não é teste de 7 dias",
           "caption": {
             "text": "E isso não é teste de sete dias. É de graça, pra sempre, sem cartão."
+          },
+          "lettering": {
+            "lines": [
+              {
+                "text": "Grátis",
+                "cue": "graca",
+                "accent": true
+              },
+              {
+                "text": "pra sempre",
+                "cue": "pra"
+              },
+              {
+                "text": "sem cartão",
+                "cue": "sem"
+              }
+            ]
           }
         },
         {
           "id": "cta",
           "src": "parte-4",
           "in": 374.2,
-          "out": 378.2,
+          "out": 379.9,
           "layout": "app",
           "app": {
             "beat": "final"
           },
-          "note": "Clique no botão: tela final",
+          "note": "Tela final com a faixa de recursos de IA",
           "caption": {
             "off": true
           }

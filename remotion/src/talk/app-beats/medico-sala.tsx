@@ -11,7 +11,7 @@ import { T } from '../../prontuario/ports/mobile';
 import { callClock } from '../../prontuario/scenes/shared';
 import { COLOR, EASE, ramp } from '../../kit/tokens';
 import type { BeatCtx, BeatDef, BeatOpt } from '../beats';
-import { Badge, Float, Lift, Orb, Pill, enter, laneAt, stage } from './fx';
+import { ALERT_RED, Badge, Float, Lift, Orb, Pill, enter, laneAt, stage } from './fx';
 import { PhoneBeat, SelfView, lerpDevice, useHost } from './kit';
 import { DoctorAiChat } from './ports/DoctorAiChat';
 import { DoctorPlanPanel } from './ports/DoctorPlan';
@@ -372,7 +372,12 @@ function Revisao({ c }: { c: BeatCtx }) {
             at={laneAt(st, c, st.lane.h * 0.08)}
             scale={1.24}
             pad={12}
-            badge={<Badge u={u} p={enter(f, liftAt + 10)}>{first.topic ?? spec.view.title}</Badge>}
+            ring={first.level === 'critical' ? ALERT_RED : undefined}
+            badge={
+              <Badge u={u} p={enter(f, liftAt + 10)} tone={first.level === 'critical' ? 'red' : 'violet'}>
+                {first.topic ?? spec.view.title}
+              </Badge>
+            }
           />
         </>
       )}

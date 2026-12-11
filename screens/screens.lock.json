@@ -378,5 +378,9 @@
   "denuncia-provas-conceito": {
     "hash": "16834c9159c204d48db97bae41985e36c22a416c",
     "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
+  },
+  "glp1-quiz": {
+    "hash": "7a6d242ca5734ef638f75381a2d887fa141c3145",
+    "commit": "43d2c84dad345f3971f861e495332df5dc566718"
   }
 }

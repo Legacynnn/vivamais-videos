@@ -73,5 +73,35 @@
     "creditos": 240000,
     "tarefa": "Ga1D8C-dI-QmmWkHuBIbj",
     "data": "2026-12-11T04:57:45.143Z"
+  },
+  {
+    "slug": "glp1-gancho",
+    "arquivo": "remotion/public/footage/gerado/glp1-gancho.mp4",
+    "prompt": "Locked-off shot, static camera, no zoom. The woman on the sofa smiles and talks to her phone as in a video call, nods lightly, natural blinking. The phone stays in her hand with its back to the camera.",
+    "still": "remotion/public/footage/gerado/glp1-gancho.still.jpg",
+    "origem": "../../../../../private/tmp/claude-501/-Users-legacyn-www-vivamais-vivamais-videos/85888877-7142-4ff8-8048-5f327bc4d364/scratchpad/gancho-16x9.jpg",
+    "modelo": "google/veo-3.1-lite-generate-001",
+    "duracao": 4,
+    "formato": "16:9",
+    "custo_usd": 0.2,
+    "custo_estimado_usd": 0.2,
+    "creditos": 400000,
+    "tarefa": "Eu2c1X9wU6Mq9UjNmv-wJ",
+    "data": "2026-12-11T19:18:53.136Z"
+  },
+  {
+    "slug": "glp1-passeio",
+    "arquivo": "remotion/public/footage/gerado/glp1-passeio.mp4",
+    "prompt": "She walks slowly toward the camera with a relaxed, genuine smile, hair moving lightly in the breeze, soft morning light through the trees. Steady camera moving back at her pace, no zoom, no cuts, no text.",
+    "still": "remotion/public/footage/gerado/glp1-passeio.still.jpg",
+    "origem": "remotion/public/people/glp1/paciente-passeio.jpg",
+    "modelo": "google/veo-3.1-lite-generate-001",
+    "duracao": 4,
+    "formato": "9:16",
+    "custo_usd": 0.2,
+    "custo_estimado_usd": 0.2,
+    "creditos": 400000,
+    "tarefa": "wVzsVds-N8SaE92lCt9Xb",
+    "data": "2026-12-11T19:18:54.063Z"
   }
 ]

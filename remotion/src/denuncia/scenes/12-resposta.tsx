@@ -2,7 +2,6 @@ import { useCurrentFrame } from 'remotion';
 import { Finger, FlyOut, FreeScreen, Screen, ToastIn, TypeReveal, center, freeViewAt, pointOn, shotRect, type FreeKey, type Rect } from '@/kit';
 import { Stage, Titles, VIEW, mid, touchSize } from './shared';
 
-const RECEBIDA = 'denuncia-detalhe--recebida-conversa';
 const RESPOSTA = 'denuncia-detalhe--resposta';
 const DIGITADA = 'denuncia-detalhe--resposta-digitada';
 const ANDAMENTO = 'denuncia-detalhe--andamento';
@@ -11,8 +10,7 @@ const TEXT = 'Aconteceu de novo ontem, no fim do turno.';
 const VALUE: Rect = { x: 30, y: 788, w: 236.8, h: 40 };
 
 const T = { field: 88, send: 132 };
-const ARRIVE = { from: 6, out: 14, hold: 2, scale: 1.3 };
-const LAND = ARRIVE.from + ARRIVE.out;
+const ARRIVE = { from: 16, out: 12, hold: 2, scale: 1.25 };
 const TYPE = { from: 91, cpf: 1.86 };
 const TOAST = { from: 138, to: 166 };
 const FLY = { from: 156, out: 12, hold: 2 };
@@ -28,7 +26,6 @@ const PATH: readonly FreeKey[] = [
 
 function Form() {
   const frame = useCurrentFrame();
-  if (frame < LAND) return <Screen id={RECEBIDA} />;
   if (frame >= T.send) return <Screen id={ANDAMENTO} />;
   if (frame <= TYPE.from) return <Screen id={RESPOSTA} />;
   return <TypeReveal empty={RESPOSTA} filled={DIGITADA} rect={VALUE} lineHeight={20} font={{ size: 16 }} text={TEXT} from={TYPE.from} cpf={TYPE.cpf} />;
@@ -62,7 +59,6 @@ export function Resposta() {
         radius={16}
         from={ARRIVE.from}
         out={ARRIVE.out}
-        arrive={{ from: { x: -620, y: home.y }, scale: ARRIVE.scale }}
         peak={{ x: home.x, y: home.y, scale: ARRIVE.scale }}
         hold={ARRIVE.hold}
         land="back"

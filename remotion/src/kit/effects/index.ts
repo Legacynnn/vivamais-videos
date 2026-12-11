@@ -7,3 +7,4 @@ export * from './motion-blur';
 export * from './confetti';
 export * from './underline-draw';
 export * from './parallax';
+export * from './stage-frame';

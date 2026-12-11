@@ -1,7 +1,9 @@
-import { AbsoluteFill, useVideoConfig } from 'remotion';
-import { COLOR, FONT, Scene, type GroundId } from '@/kit';
+import { AbsoluteFill, Freeze, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLOR, FONT, Scene, StageFrame, type GroundId } from '@/kit';
 import { LAYOUT, formatOf, type FilmLayout } from '../layout';
-import { CLOSE, HOOK, PHARMACY, PLANS, ROW, headlinesOf, sceneOf, type SceneId } from '../timeline';
+import type { Rect } from '@/kit';
+import { FootageShot } from '@/kit';
+import { CLOSE, FOOTAGE, HOOK, PHARMACY, PLANS, ROW, headlinesOf, sceneOf, type SceneId } from '../timeline';
 
 export const GROUND: Record<SceneId, GroundId> = {
   gancho: 'white',
@@ -31,13 +33,8 @@ export function useFilm(): FilmLayout {
 }
 
 export function Moldura({ tone = COLOR.violet100 }: { tone?: string }) {
-  const film = useFilm();
-  const { inset, radius } = film.frame;
-  return (
-    <AbsoluteFill style={{ pointerEvents: 'none', zIndex: 200 }}>
-      <div style={{ position: 'absolute', left: inset, top: inset, right: inset, bottom: inset, borderRadius: radius, boxShadow: `0 0 0 ${Math.max(film.w, film.h)}px ${tone}` }} />
-    </AbsoluteFill>
-  );
+  const { frame } = useFilm();
+  return <StageFrame inset={frame.inset} radius={frame.radius} tone={tone === COLOR.violet50 ? 'violet50' : tone === COLOR.tile ? 'tile' : 'violet100'} />;
 }
 
 const linesOf = (id: SceneId): string[] => {
@@ -68,5 +65,23 @@ export function Placeholder({ id }: { id: SceneId }) {
         </div>
       </AbsoluteFill>
     </Scene>
+  );
+}
+
+function Held({ slot, frame, radius }: { slot: keyof typeof FOOTAGE; frame: Rect; radius: number }) {
+  const f = useCurrentFrame();
+  const spec = FOOTAGE[slot];
+  return (
+    <Freeze frame={Math.max(0, Math.min(f, spec.hold))}>
+      <FootageShot src={spec.mode === 'video' ? spec.src : undefined} poster={spec.poster} rate={spec.rate} frame={frame} window={spec.window} source={spec.source} radius={radius} push={{ to: spec.push, over: spec.hold }} />
+    </Freeze>
+  );
+}
+
+export function FootagePanel({ slot, frame, offset = 0, radius = 32 }: { slot: keyof typeof FOOTAGE; frame: Rect; offset?: number; radius?: number }) {
+  return (
+    <Sequence from={-offset} layout="none">
+      <Held slot={slot} frame={frame} radius={radius} />
+    </Sequence>
   );
 }

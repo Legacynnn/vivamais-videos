@@ -5,8 +5,8 @@ formatos: [9:16]
 duração: 80.1
 público: empresa
 áudio: mudo (VO pt-BR depois)
-status: construindo
-hml: 77aeba5f60053c3509f7d46a9b4c2899e9f84190
+status: pronto
+hml: 43d2c84dad345f3971f861e495332df5dc566718
 ---
 
 # Canal de denúncias v2 (sem aparelhos, bem animado)
@@ -52,7 +52,7 @@ Vistas em `references/frames/` (folha de contato e stills dos momentos). A bibli
 | `mxiddpvr-ff885d` | 0:43–0:46 | Logo sobe de baixo em ~8–10 f e fica. | CTA extra. | Cena 16 (108–118): o símbolo sobe do centro do mergulho até o lugar do cartão enquanto o lockup abre. |
 | `mxiddpvt-e0a8b0` Gorhom | 0:02.3–0:04.5 | Tela recortada enorme, só a faixa que importa; entra de baixo já cortada (~15 f, ease-out). | Fundo preto, azul saturado, grade no fundo, o aparelho (aqui não há aparelho nenhum). | Todo plano `larga` (tela a 1000 px de largura, 593 px de tela à vista). Cena 15 (46–64): a página pública sobe de baixo já em `larga`. |
 | `mxiddpvt-e0a8b0` | 0:03.8–0:06.7 | Indicador de toque sem mão: círculo translúcido no ponto, encolhe ao apertar, some ao soltar. | Azul. | Todos os toques em tela de celular (K9). |
-| `mxiddpvt-e0a8b0` | 0:07–0:07.6 | Linha fina diagonal cruza o quadro e atrás dela já é o próximo passo. | Trocar a cor do fundo atrás da linha. | `lineWipe` (K8) nos saltos de tempo 5\|6, 10\|11, 15\|16. |
+| `mxiddpvt-e0a8b0` | 0:07–0:07.6 | Linha fina diagonal cruza o quadro e atrás dela já é o próximo passo. | Trocar a cor do fundo atrás da linha. | No v3 a `lineWipe` saiu do filme (ver Movimento v3): 5\|6 e 10\|11 viraram `RollSwap`, 15\|16 virou `tapIris`. A peça fica no kit. |
 | `mxiddpvw-08246f` Superhuman | 0:14–0:16.7 | Zoom-through: o elemento cresce ~8–10× em ease-in até encher o quadro e pousa na coisa seguinte. | Gradientes verde-água e magenta; nuvens em movimento constante (vira wobble). | Mergulhos 8\|9 (protocolo → mesma denúncia na caixa) e 9\|10 ("Gerenciar" branco → diálogo branco), K6. Mesma ideia no mergulho pelo + da abertura (K3). |
 
 ## Modos de plano (sem aparelho)
@@ -313,6 +313,8 @@ O usuário viu o primeiro corte: algumas transições boas, alguns zooms e trans
 **Contratos dos cortes secos novos**
 - 5\|6: último frame da cena 5 = still `denuncia-nova--local-sem-data` na vista `VIEW.formFim` (em `shared.tsx`; o construtor da 5 ajusta o valor), sem toque nem peça voando nem título. A cena 6 começa nesse mesmo quadro e faz o `RollSwap` para `denuncia-provas-conceito--vazio`.
 - 10\|11: último frame da cena 10 = still `denuncias-detalhe--recebida` no lugar em que a cena já termina, sem cursor, peça ou título. A cena 11 começa nesse mesmo quadro e faz o `RollSwap` (clip = corpo do diálogo) direto para o estado em andamento já rolado na conversa; o levantar do selo "Em andamento" sai.
+
+**Depois da 3ª revisão:** 2402 f (80,1 s). `tapIris` ganhou `flat` (sem escala dos dois lados; usado em 15\|16 para a URL não pular) e `edge` (fio violeta na borda do círculo; nas duas íris). Cena 7: o espaço abre antes e as linhas da galeria entram pela direita. Cena 11: balão levanta a ×1,4 (33 px) com 14 f de pausa. Cena 12: chega do whip já com a mensagem da empresa no lugar. Cena 13: coluna em k 3,45 seguindo o cursor, aviso do PDF parado 24 f, 246 f. `crops.mjs` lê o idioma do `meta` da tela (o manifesto do CI não traz `locale`). Ficam para julgar no corte: encaixes sob o título das cenas 4 e 10 (cópia grande com o original à vista, da ref Clippulse), texto do diálogo da cena 10 em 18–23 px, campo digitado da cena 11 em 23 px, bordas da janela cortando colunas na caixa (cena 9).
 
 **Por cena:** 2 empurra desde o f0 · 5 termina em `VIEW.formFim` (sem `full()`) · 6 começa pelo `RollSwap`, folha "Anexar" em `mid`/`wide` · 8 detalhe em `wide(0…)` depois do envio (aviso + protocolo legíveis), `POINTS.protocolo` novo · 9 linha em k ≥ 2,0 · 10 fim limpo · 11 começa pelo `RollSwap`, balão volta ao lugar antes do whip · 12 sem `full()`, balão volta ao lugar antes do whip · 13 coluna k ≥ 2,6 seguindo o cursor · 14 começa em `wide`, não em `full()` · 15 toque em "Enviar denúncia" e `tapIris` · 16 abre sob o `tapIris`.
 

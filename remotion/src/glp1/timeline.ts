@@ -7,8 +7,8 @@ export type SceneId = 'gancho' | 'planos' | 'medicos' | 'perguntas' | 'perfil' |
 export type FootageMode = 'video' | 'still';
 
 export const FOOTAGE = {
-  gancho: { mode: 'still' as FootageMode, src: 'footage/gerado/glp1-gancho.mp4', poster: 'people/glp1/paciente-sofa.jpg', rate: 1, push: 1.04 },
-  cuidado: { mode: 'still' as FootageMode, src: 'footage/gerado/glp1-passeio.mp4', poster: 'people/glp1/paciente-passeio.jpg', rate: 0.8, push: 1.05 },
+  gancho: { mode: 'video' as FootageMode, src: 'footage/gerado/glp1-gancho.mp4', poster: 'people/glp1/paciente-sofa.jpg', rate: 0.75, hold: 156, push: 1.04, source: [1920, 1080] as [number, number], window: { x: 73, y: 0, w: 1655, h: 1080 } },
+  cuidado: { mode: 'video' as FootageMode, src: 'footage/gerado/glp1-passeio.mp4', poster: 'people/glp1/paciente-passeio.jpg', rate: 0.75, hold: 156, push: 1.05, source: [1080, 1920] as [number, number], window: { x: 0, y: 330, w: 1080, h: 1290 } },
 };
 
 export const PEOPLE = {
@@ -73,12 +73,12 @@ export const HOOK: readonly Line[] = [
 ];
 
 export const HEADLINES: readonly Line[] = [
-  { scene: 'planos', text: 'O paciente escolhe a equipe.', accent: 'a equipe.', from: 30, to: 204 },
-  { scene: 'medicos', text: 'O médico atende por vídeo.', accent: 'por vídeo.', from: 30, to: 108 },
+  { scene: 'planos', text: 'Todo plano tem médico.', accent: 'médico.', from: 30, to: 198 },
+  { scene: 'medicos', text: 'O médico atende por vídeo.', accent: 'por vídeo.', from: 30, to: 98 },
   { scene: 'medicos', text: 'Médicos de todo o Brasil.', accent: 'todo o Brasil.', from: 126, to: 208 },
-  { scene: 'perguntas', text: 'O paciente conta o objetivo.', accent: 'o objetivo.', from: 34, to: 90 },
+  { scene: 'perguntas', text: 'O paciente conta o que busca.', accent: 'o que busca.', from: 34, to: 90 },
   { scene: 'perfil', text: 'O médico lê tudo antes.', accent: 'lê tudo antes.', from: 14, to: 138 },
-  { scene: 'cuidado', text: 'O médico ajusta cada dose.', accent: 'cada dose.', from: 32, to: 116 },
+  { scene: 'cuidado', text: 'O médico segue junto.', accent: 'segue junto.', from: 32, to: 116 },
 ];
 
 export const headlinesOf = (id: SceneId) => HEADLINES.filter((h) => h.scene === id);
@@ -119,7 +119,7 @@ export const HUB = {
   introScale: 2.2,
   left: { label: 'Médicos', at: 36 },
   right: { label: 'Paciente', at: 52 },
-  to: 108,
+  to: 96,
 };
 
 export const ROW = {
@@ -140,12 +140,12 @@ export const QUIZ = {
 
 export const PROFILE = {
   screen: 'glp1-quiz--perfil',
-  pop: { rect: 'texto', from: 46, to: 118, scale: 1.5 },
+  pop: { rect: 'texto', from: 46, to: 118, scale: 1.7 },
 };
 
 export const PHARMACY = {
-  number: { value: 30, prefix: 'até ', suffix: '%', label: 'de desconto na caneta', detail: '20.000 farmácias parceiras', from: 14, to: 140 },
-  conveyor: { from: 44, to: 140 },
+  number: { value: 30, prefix: 'até ', suffix: '%', label: 'de desconto na caneta', detail: '20.000 farmácias parceiras', from: 4, to: 140 },
+  conveyor: { from: 34, to: 140 },
   logos: [
     { slug: 'drogasil', ratio: 500 / 81 },
     { slug: 'pague-menos', ratio: 500 / 158 },
@@ -153,7 +153,7 @@ export const PHARMACY = {
     { slug: 'drogaria-sao-paulo', ratio: 500 / 90 },
   ],
   pills: ['Cupom nas farmácias parceiras', 'Receita digital, se indicada'],
-  note: { text: 'A compra é na farmácia, com a receita do médico.', from: 70, to: 140 },
+  note: { text: 'A compra é na farmácia, com a receita do médico.', from: 60, to: 140 },
 } as const;
 
 export const CARE = {

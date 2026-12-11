@@ -11,12 +11,12 @@ const TOAST = 'denuncias-detalhe--resolvida-pdf-toast';
 const rectOf = (id: string, name: string) => (PANES as Record<string, Record<string, Rect>>)[id][name];
 const SIZE = { w: 1440, h: 900 };
 
-const T = { seletor: 32, opcao: 46, texto: 58, atualizar: 114, pdf: 198 };
-const TYPE = { from: 62, cpf: 3 };
-const HIST = { from: 140, out: 10, hold: 8, scale: 1.06 };
-const PAN = { toB: { at: 64, dur: 20 }, toC: { at: 118, dur: 20 }, toD: { at: 170, dur: 18 } };
-const CY = { a: 334, b: 412, c: 659, d: 336 };
-const TOAST_FLY = { from: 200, out: 10, scale: 0.75, row: 389, start: { x: 1500, y: 1960 } };
+const T = { seletor: 32, opcao: 46, texto: 58, atualizar: 110, pdf: 186 };
+const TYPE = { from: 62, cpf: 3.3 };
+const HIST = { from: 134, out: 10, hold: 4, scale: 1.06 };
+const PAN = { toB: { at: 64, dur: 20 }, toC: { at: 114, dur: 20 }, toD: { at: 160, dur: 18 } };
+const CY = { a: 334, b: 384, c: 659, d: 336 };
+const TOAST_FLY = { from: 188, out: 10, scale: 0.75, row: 389, start: { x: 1500, y: 1960 } };
 const CLICK_LEAD = 4;
 const COUNTER: Rect = { x: 1075, y: 409.2, w: 64, h: 12 };
 

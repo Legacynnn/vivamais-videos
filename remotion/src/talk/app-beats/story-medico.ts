@@ -62,7 +62,7 @@ export const REVIEWS: Record<ReviewKey, { view: ReviewSkillView; items: readonly
     items: [
       {
         id: 'r1',
-        level: 'important',
+        level: 'critical',
         kind: 'Alerta',
         topic: 'Interação',
         text: 'Losartana com ibuprofeno, que a paciente usa para a dor de cabeça: o anti-inflamatório reduz o efeito da losartana e pode piorar a função renal.',

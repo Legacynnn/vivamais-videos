@@ -11,7 +11,7 @@ import type { BeatCtx, BeatDef } from '../beats';
 import { BEZEL, PHONE_W } from '../../jornada/ports/PhoneShell';
 import { Badge, Lift, enter, laneAt, stage, type Stage } from './fx';
 import { PhoneBeat, lerpDevice, useHost } from './kit';
-import { DRUG, EXAMS } from './story';
+import { DRUG } from './story';
 
 const rowOf = (root: HTMLElement, name: string) => {
   const p = [...root.querySelectorAll('p')].find((el) => el.textContent === name);
@@ -118,8 +118,9 @@ function Receita({ c }: { c: BeatCtx }) {
 const DOCS = [
   { name: 'Receita Simples', detail: `${DRUG} · 1 vez ao dia`, icon: 'prontuario/doc-receita.webp', at: -20 },
   { name: 'Atestado', detail: 'Afastamento de 1 dia, hoje', icon: 'jornada/desk-atestado.webp', at: -4 },
-  { name: 'Pedido de exame', detail: EXAMS, icon: 'jornada/desk-exames.webp', at: 16 },
-  { name: 'Prontuário completo', detail: 'Com a evolução; vai ao paciente só se você enviar', icon: 'prontuario/doc-prontuario.png', at: 46 },
+  { name: 'Pedido de exame', detail: 'Creatinina, potássio e glicemia', icon: 'jornada/desk-exames.webp', at: 16 },
+  { name: 'Laudo médico', detail: 'Hipertensão arterial · I10', icon: 'jornada/desk-prontuario.webp', at: 30 },
+  { name: 'Prontuário completo', detail: 'Com a evolução da consulta', icon: 'prontuario/doc-prontuario.png', at: 46 },
 ];
 
 const ROW_MAX = 96;
@@ -129,7 +130,8 @@ const label = (size: number, line: number, weight: number, color: string) => ({ 
 type Doc = (typeof DOCS)[number];
 
 function docsTiming(c: BeatCtx): Doc[] {
-  const cues = [DOCS[0].at, c.cue('atestado', DOCS[1].at), c.cue('pedido', DOCS[2].at), c.cue('documento', DOCS[3].at)];
+  const laudo = c.cue('qualquer', DOCS[3].at);
+  const cues = [DOCS[0].at, c.cue('atestado', DOCS[1].at), c.cue('pedido', DOCS[2].at), laudo, Math.max(laudo + 10, c.cue('documento', DOCS[4].at))];
   return DOCS.map((d, i) => ({ ...d, at: cues[i] }));
 }
 
@@ -147,7 +149,7 @@ function DocRows({ f, docs }: { f: number; docs: Doc[] }) {
                 <Img src={staticFile(doc.icon)} width={36} height={36} style={{ display: 'block', flexShrink: 0, objectFit: 'contain' }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ ...label(13, 18, 700, T.foreground), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{doc.name}</p>
-                  <p style={{ ...label(12, 16, 400, T.mutedForeground), letterSpacing: 0.1 }}>{doc.detail}</p>
+                  <p style={{ ...label(12, 16, 400, T.mutedForeground), letterSpacing: 0.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{doc.detail}</p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
                   <HugeIcon icon={Tick02Icon} size={12} strokeWidth={2.5} color={T.successStrong} />
@@ -182,7 +184,8 @@ function Documentos({ c }: { c: BeatCtx }) {
   const k = 1.6;
   const st: Stage = tall ? { ...base, device: { k, ox: c.w * 0.36 - (PHONE_W * k) / 2, oy: c.h * 0.52 - (BEZEL + 560) * k } } : base;
   const { u, device } = st;
-  const step = tall ? 160 : st.wide ? 178 : st.lane.h * 0.25;
+  const scale = tall ? 1.1 : 1;
+  const step = 84 * device.k * scale + (tall ? 22 : 16);
   const docs = docsTiming(c);
   return (
     <PhoneBeat
@@ -192,8 +195,8 @@ function Documentos({ c }: { c: BeatCtx }) {
       extra={(root) => (
         <>
           <DocsPortal root={root} f={f} docs={docs} />
-          {docs.slice(1).map((doc, i) => (
-            <Lift key={doc.name} root={root} device={device} f={f} find={(el) => docRow(el, doc.name)} from={doc.at + 8} at={laneAt(st, c, st.lane.h * 0.04 + i * step)} scale={tall ? 1.1 : 1.25} pad={12} clean={(clone) => clone.firstElementChild instanceof HTMLElement && (clone.firstElementChild.style.borderTop = 'none')} />
+          {docs.map((doc, i) => (
+            <Lift key={doc.name} root={root} device={device} f={f} find={(el) => docRow(el, doc.name)} from={Math.max(6, doc.at + 8)} at={laneAt(st, c, st.lane.h * 0.03 + i * step)} scale={scale} pad={12} clean={(clone) => clone.firstElementChild instanceof HTMLElement && (clone.firstElementChild.style.borderTop = 'none')} />
           ))}
         </>
       )}

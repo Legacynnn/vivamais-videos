@@ -1156,5 +1156,20 @@
     "sources": 4336,
     "changed": true,
     "stale": true
+  },
+  "glp1-quiz": {
+    "audience": "paciente",
+    "title": "Ficha GLP-1",
+    "route": "(client)/glp1-quiz",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "objetivo",
+      "objetivo-marcado",
+      "perfil"
+    ],
+    "sources": 4017,
+    "changed": false
   }
 }

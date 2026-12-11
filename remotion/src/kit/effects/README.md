@@ -12,6 +12,7 @@ Camadas de acabamento e fundo. Tudo guiado pelo frame (30 fps), determinístico,
 | `MotionBlur` | Rastro em entradas e saídas rápidas do aparelho, flicks | Movimento lento, texto, várias telas ao mesmo tempo | janela `from`/`to` (14 amostras, obturador 0,5) |
 | `Confetti` | Sucesso (pagamento aprovado), só cores da marca, sem spark | Telas sem conquista; mais de uma vez por vídeo | 78 de vida |
 | `UnderlineDraw`, `UnderlinedHeadline` | Traço em gradiente sob ou ao redor de uma palavra do título | Sobre UI do app; mais de uma palavra por título | 18 |
+| `StageFrame` | Palco emoldurado: anel `tile`, `violet50` ou `violet100` por cima do filme, janela de cantos arredondados (`inset` 20/18/24 por formato, `radius` 44); emendas acontecem dentro da janela | Sobre cenas que precisam de tela cheia; animar o anel | estático, cena toda |
 | `Parallax` | Camadas de fundo que seguem uma fração da `Camera` | Fundo liso (não se vê); profundidade acima de 0,3 | acompanha a câmera |
 
 ## Fundos do Toolkit

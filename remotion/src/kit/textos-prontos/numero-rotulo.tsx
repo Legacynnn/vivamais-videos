@@ -3,9 +3,9 @@ import { bodyStyle, displayStyle, enter, useCount } from '../motion/shared';
 import { ACCENT_GRADIENT, EASE, ramp } from '../tokens';
 import { Overlay, TONES, useBox, type Position, type Tone } from './shared';
 
-export type NumeroRotuloProps = { value?: number; prefix?: string; suffix?: string; decimals?: number; label?: string; detail?: string; tone?: Tone; position?: Position; align?: 'left' | 'center'; from?: number; to?: number };
+export type NumeroRotuloProps = { value?: number; prefix?: string; prefixScale?: number; suffix?: string; decimals?: number; label?: string; detail?: string; tone?: Tone; position?: Position; align?: 'left' | 'center'; from?: number; to?: number };
 
-export function NumeroRotulo({ value = 24, prefix = '', suffix = 'h', decimals = 0, label = 'Plantão médico', detail = 'Atendimento a qualquer hora, todos os dias', tone = 'ink', position = 'centro', align = 'left', from = 0, to }: NumeroRotuloProps) {
+export function NumeroRotulo({ value = 24, prefix = '', prefixScale = 1, suffix = 'h', decimals = 0, label = 'Plantão médico', detail = 'Atendimento a qualquer hora, todos os dias', tone = 'ink', position = 'centro', align = 'left', from = 0, to }: NumeroRotuloProps) {
   const frame = useCurrentFrame();
   const { wide } = useBox();
   const text = useCount(frame, value, from + 6, 40, decimals);
@@ -18,7 +18,7 @@ export function NumeroRotulo({ value = 24, prefix = '', suffix = 'h', decimals =
     <Overlay position={position} align={align} tone={tone} from={from} to={to}>
       <div style={{ ...displayStyle(size), letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums', opacity: p, transform: `translateY(${((1 - p) * 36).toFixed(2)}px)` }}>
         <span style={{ ...t.accent, display: 'inline-block', paddingBottom: size * 0.08 }}>
-          {prefix}
+          {prefix ? <span style={{ fontSize: size * prefixScale, letterSpacing: prefixScale < 1 ? '-0.03em' : undefined, marginRight: prefixScale < 1 ? size * 0.06 : 0 }}>{prefix}</span> : null}
           {text}
           <span style={{ fontSize: size * 0.5 }}>{suffix}</span>
         </span>

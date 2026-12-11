@@ -7,8 +7,11 @@ import { MarkWindow, markReach, markRect, markWidth } from './mark-open';
 import { useSpots } from './shared';
 
 export type LogoOpenProps = {
-  lines: readonly [string, string];
+  lines: readonly string[];
   accent?: string;
+  composed?: number;
+  textTo?: number;
+  carry?: boolean;
   hold?: number;
   push?: number;
   reach?: number;
@@ -28,7 +31,7 @@ export const blendRect = (a: Rect, b: Rect, slide: number, grow: number): Rect =
   return { x: lerp(a.x + a.w / 2, b.x + b.w / 2, slide) - w / 2, y: lerp(a.y + a.h / 2, b.y + b.h / 2, grow) - h / 2, w, h };
 };
 
-export function LogoOpen({ lines, accent, hold = 56, push = 26, reach, lockupW = MARK_CARD.lockupW, lockupTop = MARK_CARD.lockupTop, textTop = MARK_CARD.textTop, children }: LogoOpenProps) {
+export function LogoOpen({ lines, accent, composed = 1, textTo, carry = false, hold = 56, push = 26, reach, lockupW = MARK_CARD.lockupW, lockupTop = MARK_CARD.lockupTop, textTop = MARK_CARD.textTop, children }: LogoOpenProps) {
   const frame = useCurrentFrame();
   const s = useSpots();
   const w0 = markWidth(s);
@@ -42,13 +45,14 @@ export function LogoOpen({ lines, accent, hold = 56, push = 26, reach, lockupW =
   const rect = frame <= land ? blendRect(home, rest, slide, grow) : markRect(s.centre, w0 * Math.pow(end, ramp(frame, dive, dive + push, EASE.inOut)));
   const gone = frame >= dive + push;
   const folded = slide >= 1;
+  const top = carry ? Math.max(textTop, rect.y + rect.h + textTop - home.y - home.h) : textTop;
   return (
     <>
       <MarkWindow rect={rect} open={gone} show={clamp01((frame - dive - 6) / 8)} symbol={folded && !gone}>
         {children}
       </MarkWindow>
       {folded ? null : <Lockup width={rect.w / SYMBOL_FRACTION} reveal={1 - slide} style={{ position: 'absolute', left: rect.x, top: rect.y }} />}
-      <CardLines lines={lines} accent={accent} top={textTop} composed={1} from={LOGO_OPEN.textFrom} stagger={LOGO_OPEN.stagger} to={hold} />
+      {lines.length ? <CardLines lines={lines} accent={accent} top={top} composed={composed} from={LOGO_OPEN.textFrom} stagger={LOGO_OPEN.stagger} to={textTo ?? hold} /> : null}
     </>
   );
 }

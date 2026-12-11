@@ -1,0 +1,115 @@
+import { ana, patientQueries } from '@screens/fixtures/patient';
+
+const EXCLUSIVE = new Set(['nenhum', 'nenhuma', 'nao_sei', 'prefiro_medico']);
+
+const list = (entries: Record<string, string>) => Object.entries(entries).map(([value, label]) => ({ value, label, clinical_label: label, exclusive: EXCLUSIVE.has(value) }));
+
+export const glp1Options = {
+  objective: list({ perder_peso: 'Perder peso', cuidar_saude: 'Cuidar melhor da saúde', controlar_peso: 'Controlar meu peso', conhecer_tratamentos: 'Conhecer os tratamentos' }),
+  sex: list({ feminino: 'Feminino', masculino: 'Masculino', prefiro_nao_informar: 'Prefiro não informar' }),
+  health_problems: list({
+    pressao_alta: 'Pressão alta',
+    diabetes: 'Diabetes',
+    colesterol_alto: 'Colesterol alto',
+    gordura_figado: 'Gordura no fígado',
+    apneia_sono: 'Apneia do sono (paradas na respiração ao dormir)',
+    coracao: 'Problema no coração',
+    outro: 'Outro problema de saúde',
+    nenhum: 'Nenhum desses',
+    nao_sei: 'Não sei informar',
+  }),
+  care_history: list({
+    pancreatite: 'Já tive inflamação no pâncreas (pancreatite)',
+    vesicula: 'Pedras ou problemas na vesícula',
+    estomago: 'Problemas graves no estômago ou digestão muito lenta',
+    cancer_tireoide: 'Eu ou alguém da família tivemos um tipo raro de câncer de tireoide',
+    cirurgia_estomago: 'Cirurgia para reduzir o estômago',
+    nenhuma: 'Nenhuma dessas',
+    nao_sei: 'Não sei informar',
+  }),
+  thyroid_cancer_type: list({ medular: 'Câncer medular de tireoide', nem2: 'Síndrome NEM2 (neoplasia endócrina múltipla tipo 2)', outro: 'Outro tipo', nao_sei: 'Não sei informar', prefiro_medico: 'Prefiro responder ao médico' }),
+  thyroid_cancer_who: list({ eu: 'Eu', familia: 'Alguém da minha família', eu_e_familia: 'Eu e alguém da família', nao_sei: 'Não sei informar', prefiro_medico: 'Prefiro responder ao médico' }),
+  pregnancy: list({ gravida: 'Estou grávida', amamentando: 'Estou amamentando', planejando: 'Planejo engravidar nos próximos meses', nenhuma: 'Nenhuma dessas', prefiro_medico: 'Prefiro responder ao médico' }),
+  takes_medication: list({ sim: 'Sim', nao: 'Não', nao_sei: 'Não sei informar' }),
+  weight_loss_attempts: list({ alimentacao: 'Mudar a alimentação', exercicios: 'Fazer exercícios', remedios: 'Remédios para emagrecer', canetas: 'Canetas para emagrecer', cirurgia: 'Cirurgia para emagrecer', nenhuma: 'Ainda não tentei' }),
+  weight_drugs: list({ ozempic: 'Ozempic', wegovy: 'Wegovy', mounjaro: 'Mounjaro', saxenda: 'Saxenda', rybelsus: 'Rybelsus', sibutramina: 'Sibutramina', orlistate: 'Orlistate', outro: 'Outro', nao_lembro: 'Não lembro' }),
+  weight_drug_start: list({ menos_3_meses: 'Há menos de 3 meses', de_3_a_12_meses: 'De 3 a 12 meses atrás', mais_1_ano: 'Há mais de 1 ano', nao_lembro: 'Não lembro' }),
+  weight_drug_effects: list({ nao: 'Não tive', leves: 'Sim, leves', fortes: 'Sim, fortes ou precisei parar', nao_lembro: 'Não lembro' }),
+  difficulties: list({ fome: 'Sinto muita fome', ansiedade: 'Como por ansiedade ou estresse', tempo: 'Tenho pouco tempo', exercicio: 'Tenho dificuldade para me exercitar', sono: 'Meu sono é ruim', nao_sei: 'Não sei o que dificulta' }),
+  loss_of_control: list({ nunca: 'Não, quase nunca', as_vezes: 'Às vezes', frequente: 'Sim, com frequência', prefiro_medico: 'Prefiro responder ao médico' }),
+  help_preference: list({ medico: 'Conversar com um médico', tratamentos: 'Conhecer os tratamentos', acompanhamento: 'Ter acompanhamento para perder peso' }),
+  age: { min: 18, max: 100, step: 1 },
+  weight: { min: 60, max: 200, step: 0.5 },
+  height_cm: { min: 120, max: 230, step: 1 },
+  target_weight: { min: 60, max: 200, step: 0.5 },
+  levels: 4,
+  quiz_coupon: null,
+};
+
+const suggestions = { weight: null, height_cm: null, age: null, sex: null, takes_medication: null, medications_text: '', medication_classes: [] };
+
+const blank = {
+  id: null,
+  started: false,
+  objective: null,
+  age: null,
+  sex: null,
+  weight: null,
+  height_cm: null,
+  target_weight: null,
+  health_problems: [],
+  care_history: [],
+  thyroid_cancer_type: null,
+  thyroid_cancer_who: null,
+  pregnancy: [],
+  takes_medication: null,
+  medications_text: '',
+  weight_loss_attempts: [],
+  weight_drugs: [],
+  weight_drug_current: null,
+  weight_drug_start: null,
+  weight_drug_effects: null,
+  difficulties: [],
+  loss_of_control: null,
+  help_preference: null,
+  current_level: 1,
+  is_completed: false,
+  completed_at: null,
+  suggestions,
+  created_at: null,
+  updated_at: null,
+};
+
+export const glp1Profiles = {
+  blank,
+  picked: { ...blank, objective: 'perder_peso' },
+  completed: {
+    ...blank,
+    id: 'glp1-ana',
+    started: true,
+    objective: 'perder_peso',
+    age: 42,
+    sex: 'feminino',
+    height_cm: 165,
+    weight: '84.0',
+    target_weight: null,
+    health_problems: ['pressao_alta'],
+    care_history: ['nenhuma'],
+    pregnancy: ['nenhuma'],
+    takes_medication: 'nao',
+    weight_loss_attempts: ['alimentacao', 'exercicios'],
+    difficulties: ['fome', 'ansiedade'],
+    loss_of_control: 'as_vezes',
+    help_preference: 'medico',
+    current_level: 4,
+    is_completed: true,
+    completed_at: '2026-11-24T10:12:00-03:00',
+    created_at: '2026-11-24T10:05:00-03:00',
+    updated_at: '2026-11-24T10:12:00-03:00',
+  },
+};
+
+export const glp1State = (profile: keyof typeof glp1Profiles) => ({
+  user: ana,
+  queries: [...patientQueries, { key: ['/patient-profile/glp1-profile/options/'], data: glp1Options }, { key: ['/patient-profile/glp1-profile/'], data: glp1Profiles[profile] }],
+});
