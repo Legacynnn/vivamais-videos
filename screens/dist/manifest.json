@@ -411,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3897,
+    "sources": 3904,
     "changed": true
   },
   "kit-buttons": {
@@ -857,7 +857,7 @@
     "states": [
       "default"
     ],
-    "sources": 4129,
+    "sources": 4136,
     "changed": true
   },
   "doctor-web-prepare": {
@@ -870,7 +870,7 @@
     "states": [
       "default"
     ],
-    "sources": 4256,
+    "sources": 4263,
     "changed": true
   },
   "doctor-web-patients": {
@@ -925,7 +925,7 @@
       "remuneracoes",
       "transferencias"
     ],
-    "sources": 4129,
+    "sources": 4136,
     "changed": true
   },
   "doctor-web-models": {
@@ -966,7 +966,7 @@
     "states": [
       "default"
     ],
-    "sources": 4143,
+    "sources": 4150,
     "changed": true
   },
   "doctor-web-anamnese-models": {
@@ -1032,7 +1032,7 @@
       "resumo",
       "documentos"
     ],
-    "sources": 4256,
+    "sources": 4263,
     "changed": true
   },
   "doctor-web-patient": {
@@ -1061,7 +1061,7 @@
       "vazio",
       "conversa"
     ],
-    "sources": 4062,
+    "sources": 4069,
     "changed": true
   },
   "doctor-web-profile": {
@@ -1075,7 +1075,7 @@
       "default",
       "dados"
     ],
-    "sources": 4039,
+    "sources": 4046,
     "changed": true
   },
   "doctor-web-credenciamento": {
@@ -1108,7 +1108,7 @@
       "evolucao",
       "receita-exames"
     ],
-    "sources": 4210,
+    "sources": 4217,
     "changed": true
   },
   "doctor-web-signup": {
@@ -1136,7 +1136,7 @@
       "prontuario",
       "ia"
     ],
-    "sources": 4329,
+    "sources": 4336,
     "changed": true
   },
   "doctor-web-finalize": {
@@ -1150,7 +1150,7 @@
       "revisar",
       "revisao-ia"
     ],
-    "sources": 4329,
+    "sources": 4336,
     "changed": true
   }
 }
