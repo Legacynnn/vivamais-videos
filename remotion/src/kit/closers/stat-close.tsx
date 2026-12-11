@@ -12,7 +12,7 @@ export function StatClose({ value = 24, suffix = 'h', label = 'Plantão médico'
   const lockIn = ramp(frame, from + 60, from + 80, EASE.out);
   const urlIn = ramp(frame, from + 76, from + 92, EASE.out);
   const lx = wide ? 1000 : f.padX;
-  const ly = wide ? 400 : id === '4:5' ? 880 : 1240;
+  const ly = wide ? 400 : id === '4:5' ? 880 : 1120;
   const lh = lw / LOCKUP_RATIO;
   return (
     <>

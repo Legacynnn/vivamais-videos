@@ -10,12 +10,12 @@ function Presentation({ children, presentationProgress: p, presentationDirection
   const px = blur * s;
 
   if (presentationDirection === 'exiting') {
-    if (p >= cut) return <Backing ground={ground} />;
+    if (p >= cut) return <Backing ground={ground} p={p} />;
     const u = p / cut;
     const sc = 1 + 0.5 * E.p3in(u);
     return (
       <>
-        <Backing ground={ground} />
+        <Backing ground={ground} p={p} />
         <Layer style={{ transform: `scale(${sc})`, transformOrigin: origin, filter: `blur(${px * E.p3in(u)}px)`, opacity: 1 - 0.85 * u }}>{children}</Layer>
       </>
     );

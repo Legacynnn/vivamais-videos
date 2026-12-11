@@ -222,7 +222,47 @@ export const aiConsultationCardio = {
   ],
 };
 
-export const submittedAnamnese = { ...plantaoAnamnese, consultation: 'consult-helena', status: 'submitted', submitted_at: '2026-11-11T09:15:00-03:00' };
+export const aiBookingTalk = {
+  ask: 'Quero uma consulta com clínico geral amanhã',
+  answer: 'Encontrei horários com a Dra. Camila Rocha:',
+};
+
+export const camilaNextTimes = ['09:00', '10:30', '14:00'];
+
+export const aiBooking = (date: string) => [
+  { id: 'msg-b1', role: 'user', parts: [{ type: 'text', text: aiBookingTalk.ask }] },
+  {
+    id: 'msg-b2',
+    role: 'assistant',
+    parts: [
+      { type: 'text', text: aiBookingTalk.answer },
+      {
+        type: 'data-viva-cards',
+        data: {
+          cards: [
+            {
+              kind: 'doctor_availability',
+              doctor: {
+                id: partner.id,
+                name: partner.name,
+                avatar_url: partner.avatar_url,
+                register_label: partner.register_label,
+                medical_register: partner.medical_register,
+                average_rating: partner.average_rating,
+                rating_count: partner.rating_count,
+              },
+              specialty: camila.specialty,
+              next_slots: camilaNextTimes.map((time) => ({ date, time })),
+              options: [{ kind: 'slot', specialty: camila.specialty, date, time: camilaNextTimes[0], consultation_type: 'online' }],
+            },
+          ],
+        },
+      },
+    ],
+  },
+];
+
+export const submittedAnamnese ={ ...plantaoAnamnese, consultation: 'consult-helena', status: 'submitted', submitted_at: '2026-11-11T09:15:00-03:00' };
 
 export const helenaQueries = [
   { key: ['userProfile'], data: helena },

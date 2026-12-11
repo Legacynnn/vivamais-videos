@@ -1,3 +1,8 @@
 doutora-call.mp4	Mixkit 4863 (Mixkit free license)	https://mixkit.co/free-stock-video/female-doctor-in-white-coat-in-her-office-talking-4863/
 paciente-pip.mp4	Mixkit 8831 (Mixkit free license)	https://mixkit.co/free-stock-video/elderly-woman-smiles-while-using-mobile-app-8831/
 consulta-estetoscopio.mp4	Pexels 4352128 (Pexels license, free commercial use)	https://www.pexels.com/video/a-doctor-checking-on-his-patient-s-breathing-4352128/
+gerado/paciente-tablet-sofa.mp4	gerado AIML kling-video/v2.6/pro/image-to-video (still Nano Banana 2.1), 2026-12-11	remotion/public/footage/gerado/
+gerado/paciente-celular-casa.mp4	gerado AIML kling-video/v2.6/pro/image-to-video (still Nano Banana 2.1), 2026-12-11	remotion/public/footage/gerado/
+gerado/medica-webcam.mp4	gerado AIML kling-video/v2.6/pro/image-to-video (still Nano Banana 2.1), 2026-12-11	remotion/public/footage/gerado/
+gerado/medico-notebook.mp4	gerado AIML kling-video/v2.6/pro/image-to-video (still Nano Banana 2.1), 2026-12-11	remotion/public/footage/gerado/
+gerado/paciente-webcam.mp4	gerado AIML google/veo-3.1-lite-generate-001 720P (still Nano Banana 2.1), 2026-12-11	remotion/public/footage/gerado/

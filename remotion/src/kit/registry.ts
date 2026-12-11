@@ -5,6 +5,11 @@ import { COMPONENT_ENTRIES } from './registry-components';
 import { ENTRIES as OPENER_ENTRIES } from './openers/registry';
 import { ENTRIES as EFFECT_ENTRIES } from './effects/registry';
 import { ENTRIES as CLOSER_ENTRIES } from './closers/registry';
+import { ENTRIES as GRADIENT_ENTRIES } from './gradientes/registry';
+import { ENTRIES as TEXT_READY_ENTRIES } from './textos-prontos/registry';
+import { ENTRIES as MOCKUP_ENTRIES } from './mockups/registry';
+import { ENTRIES as SCENE_ENTRIES } from './cenas/registry';
+import { ENTRIES as SCREENS_MOTION_ENTRIES } from './screens-motion/registry';
 
 const as = (c: unknown) => c as ComponentType<Record<string, unknown>>;
 const FPS = 30;
@@ -16,11 +21,12 @@ type Def = {
   size: [number, number];
   description: string;
   usage: string;
+  tags?: string[];
   source?: string;
   load: () => Promise<Loaded>;
 };
 
-const entry = (d: Def): Entry => ({ id: d.id, title: d.title, folder: d.folder, fps: FPS, width: d.size[0], height: d.size[1], description: d.description, usage: d.usage, source: d.source, load: d.load });
+const entry = (d: Def): Entry => ({ id: d.id, title: d.title, folder: d.folder, fps: FPS, width: d.size[0], height: d.size[1], description: d.description, usage: d.usage, tags: d.tags, source: d.source, load: d.load });
 
 const V: [number, number] = [1080, 1920];
 const H: [number, number] = [1920, 1080];
@@ -187,9 +193,98 @@ export const KIT_ENTRIES: Entry[] = [
       { frame: 124, to: 240, label: 'Título 2', kind: 'texto' },
     ]),
   }),
+  entry({
+    id: 'kit-ex-painel-gancho',
+    title: 'Exemplo: gancho filmado → painel',
+    folder: EX,
+    size: V,
+    tags: ['candidato'],
+    description: 'Filmagem com toque real, mergulho no ponto do toque, tablet com o painel e lista de recursos acendendo a cada clique do menu.',
+    usage: `<FootageShot ... /> + diveIn → <Tablet><DeskSwapSeries .../></Tablet> + <FeatureList items={...} />`,
+    source: 'remotion/src/painel-medico/PainelMedico.tsx',
+    load: async () => {
+      const m = await import('./examples/ex-painel');
+      return one(m.EX_PAINEL.gancho, m.PAINEL_CUTS.gancho.to - m.PAINEL_CUTS.gancho.from);
+    },
+  }),
+  entry({
+    id: 'kit-ex-painel-ia',
+    title: 'Exemplo: conversa com a IA em balões',
+    folder: EX,
+    size: V,
+    tags: ['candidato'],
+    description: 'Celular com a Super IA: a pergunta e o cartão de horários saltam do aparelho, toque no horário e a próxima tela entra empilhada.',
+    usage: `<Pop rect={shotRect(CHAT, "pergunta")} /> ... <StackPush from={CHAT} to={PROFILE} at={144} />`,
+    source: 'remotion/src/painel-medico/PainelMedico.tsx',
+    load: async () => {
+      const m = await import('./examples/ex-painel');
+      return one(m.EX_PAINEL.ia, m.PAINEL_CUTS.ia.to - m.PAINEL_CUTS.ia.from);
+    },
+  }),
+  entry({
+    id: 'kit-ex-painel-morph',
+    title: 'Exemplo: celular vira painel web',
+    folder: EX,
+    size: V,
+    tags: ['candidato'],
+    description: 'Toque no celular, o aparelho vira tablet com a tela web e o resultado salta ampliado. O fundo acompanha a troca.',
+    usage: `<DeviceMorph to="tablet" phoneScreen={...} deskScreen={...} /> → <Pop rect={PANES[...].proxima} />`,
+    source: 'remotion/src/painel-medico/PainelMedico.tsx',
+    load: async () => {
+      const m = await import('./examples/ex-painel');
+      return one(m.EX_PAINEL.morph, m.PAINEL_CUTS.morph.to - m.PAINEL_CUTS.morph.from);
+    },
+  }),
+  entry({
+    id: 'kit-ex-painel-ficha',
+    title: 'Exemplo: rolar a página e destacar um bloco',
+    folder: EX,
+    size: V,
+    tags: ['candidato'],
+    description: 'Rolagem real de uma página web dentro do tablet e um bloco inteiro medido do DOM saltando legível.',
+    usage: `<ScrollSwap stops={[...]} clip={rolagem} /> → <Pop rect={PANES[...].historico} scale={3} />`,
+    source: 'remotion/src/painel-medico/PainelMedico.tsx',
+    load: async () => {
+      const m = await import('./examples/ex-painel');
+      return one(m.EX_PAINEL.ficha, m.PAINEL_CUTS.ficha.to - m.PAINEL_CUTS.ficha.from);
+    },
+  }),
+  entry({
+    id: 'kit-ex-painel-lado',
+    title: 'Exemplo: câmera segue um clique',
+    folder: EX,
+    size: V,
+    tags: ['candidato'],
+    description: 'Câmera num painel inteiro, clique que muda o estado da mesma página e a câmera segue para o painel que abriu.',
+    usage: `<Camera keys={[wide, prontuario, ia]} overlay={<Cursor .../>}><Tablet><StateSwap a={FROM} b={TO} at={80} /></Tablet></Camera>`,
+    source: 'remotion/src/painel-medico/PainelMedico.tsx',
+    load: async () => {
+      const m = await import('./examples/ex-painel');
+      return one(m.EX_PAINEL.lado, m.PAINEL_CUTS.lado.to - m.PAINEL_CUTS.lado.from);
+    },
+  }),
+  entry({
+    id: 'kit-ex-painel-fecho',
+    title: 'Exemplo: respiro e fecho com CTA',
+    folder: EX,
+    size: V,
+    tags: ['candidato'],
+    description: 'Varredura em gradiente para a filmagem com o título final, foco puxado e botão tocado que vira a marca.',
+    usage: `gradientSweep → <FootageShot /> + <Headline /> → focusPull → <CtaPress label="Conhecer o painel" url="vivamais.ai/medicos" />`,
+    source: 'remotion/src/painel-medico/PainelMedico.tsx',
+    load: async () => {
+      const m = await import('./examples/ex-painel');
+      return one(m.EX_PAINEL.fecho, m.PAINEL_CUTS.fecho.to - m.PAINEL_CUTS.fecho.from);
+    },
+  }),
   ...MOTION_ENTRIES,
   ...COMPONENT_ENTRIES,
   ...OPENER_ENTRIES,
   ...EFFECT_ENTRIES,
   ...CLOSER_ENTRIES,
+  ...SCREENS_MOTION_ENTRIES,
+  ...GRADIENT_ENTRIES,
+  ...TEXT_READY_ENTRIES,
+  ...MOCKUP_ENTRIES,
+  ...SCENE_ENTRIES,
 ];

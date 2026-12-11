@@ -28,7 +28,9 @@ export const useUnit = () => {
 
 export const SOFT_SHADOW = '0 24px 64px rgba(34,8,74,.14), 0 4px 16px rgba(34,8,74,.06)';
 
-export function Backing({ ground = COLOR.tile }: { ground?: string }) {
+export function Backing({ ground = COLOR.tile, p }: { ground?: string; p?: number }) {
+  // TransitionSeries wraps a scene in its exit presentation at progress 0 while it is still entering, so an opaque ground there would hide the scene before it.
+  if (p !== undefined && p <= 0) return null;
   return <AbsoluteFill style={{ background: ground }} />;
 }
 

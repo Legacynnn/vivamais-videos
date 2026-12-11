@@ -1,5 +1,15 @@
 import type { TalkDoc } from "@vm-talk/schema";
 
+export type FormatId = "9:16" | "16:9" | "4:5";
+
+export const FORMAT_SIZE: Record<FormatId, { w: number; h: number }> = {
+  "9:16": { w: 1080, h: 1920 },
+  "16:9": { w: 1920, h: 1080 },
+  "4:5": { w: 1080, h: 1350 },
+};
+
+export const isFormat = (v: unknown): v is FormatId => typeof v === "string" && v in FORMAT_SIZE;
+
 export type MarkerKind = "cena" | "transicao" | "texto";
 
 export type Marker = { frame: number; to?: number; label: string; kind: MarkerKind };
@@ -18,6 +28,8 @@ export type CatalogEntry = {
   audience?: "paciente" | "medico" | "empresa";
   group?: string;
   source?: string;
+  formats?: FormatId[];
+  alpha?: boolean;
 };
 
 export type BeatOpt = { key: string; label: string; kind: "text" | "screen" | "select"; options?: string[] };

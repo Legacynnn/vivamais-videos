@@ -20,7 +20,7 @@ function answerInfinite(options) {
   return { ...result, data: options?.select ? options.select(data) : data };
 }
 
-const mutation = { mutate: noop, mutateAsync: async () => ({}), reset: noop, isPending: false, isError: false, isSuccess: false, isIdle: true, status: "idle", data: undefined, error: null, variables: undefined };
+const mutation = { mutate: noop, mutateAsync: () => (globalThis.__vmsFixture?.hang ? new Promise(() => {}) : Promise.resolve({})), reset: noop, isPending: false, isError: false, isSuccess: false, isIdle: true, status: "idle", data: undefined, error: null, variables: undefined };
 const client = { invalidateQueries: async () => {}, setQueryData: noop, getQueryData: () => undefined, prefetchQuery: async () => {}, cancelQueries: async () => {}, removeQueries: noop, refetchQueries: async () => {}, resetQueries: async () => {}, clear: noop };
 
 const query = withFallback({

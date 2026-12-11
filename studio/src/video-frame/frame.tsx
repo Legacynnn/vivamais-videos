@@ -3,7 +3,7 @@ import { Player, type PlayerRef } from "@remotion/player";
 import { REGISTRY, findEntry, talkMeta, type Entry, type Loaded } from "@vm-remotion/registry";
 import { BEATS } from "@vm-remotion/beats";
 import type { TalkDoc } from "@vm-talk/schema";
-import type { CatalogEntry, FromFrame, Options, Pin, ToFrame } from "@/videos/protocol";
+import { FORMAT_SIZE, isFormat, type CatalogEntry, type FromFrame, type Options, type Pin, type ToFrame } from "@/videos/protocol";
 
 const post = (m: FromFrame) => window.parent.postMessage(m, window.location.origin);
 
@@ -105,7 +105,10 @@ function Guides({ width, height }: { width: number; height: number }) {
 
 export function VideoFrame() {
   const id = new URLSearchParams(window.location.search).get("id") ?? "";
-  const entry = findEntry(id);
+  const base = findEntry(id);
+  const formatParam = new URLSearchParams(window.location.search).get("format");
+  const format = isFormat(formatParam) && base?.formats?.includes(formatParam) ? formatParam : null;
+  const entry = React.useMemo(() => (base && format ? { ...base, width: FORMAT_SIZE[format].w, height: FORMAT_SIZE[format].h } : base), [base, format]);
   const player = React.useRef<PlayerRef>(null);
   const [loaded, setLoaded] = React.useState<Loaded | null>(null);
   const [error, setError] = React.useState<string | null>(null);
@@ -128,7 +131,7 @@ export function VideoFrame() {
   React.useEffect(() => {
     post({
       type: "v:catalog",
-      entries: REGISTRY.map((e: Entry & Pick<CatalogEntry, "tags" | "audience" | "group" | "source">) => ({
+      entries: REGISTRY.map((e: Entry & Pick<CatalogEntry, "tags" | "audience" | "group" | "source" | "formats" | "alpha">) => ({
         id: e.id,
         title: e.title,
         folder: e.folder,
@@ -142,6 +145,8 @@ export function VideoFrame() {
         audience: e.audience,
         group: e.group,
         source: e.source,
+        formats: e.formats,
+        alpha: e.alpha,
       })),
     });
   }, []);

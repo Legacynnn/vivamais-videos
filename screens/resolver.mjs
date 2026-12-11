@@ -27,6 +27,8 @@ const packages = {
   "@legendapp/list": shim("pkg-legendList.cjs"),
   "@legendapp/list/reanimated": shim("pkg-legendList.cjs"),
   "@gorhom/bottom-sheet": shim("bottom-sheet.jsx"),
+  "@react-native-community/datetimepicker": shim("datetimepicker.jsx"),
+  "expo-audio": shim("pkg-expoAudio.cjs"),
   "react-native-bottom-sheet-stack": shim("bottom-sheet.jsx"),
   "react-native-markdown-display": shim("markdown.jsx"),
   "react-hook-form": shim("hook-form.cjs"),

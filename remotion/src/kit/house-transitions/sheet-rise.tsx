@@ -12,7 +12,7 @@ function Presentation({ children, presentationProgress: p, presentationDirection
   if (presentationDirection === 'exiting') {
     return (
       <>
-        <Backing ground={ground} />
+        <Backing ground={ground} p={p} />
         <Layer style={{ transform: `translateY(${-1.6 * e}%) scale(${1 - (1 - recede) * e})`, transformOrigin: '50% 40%', borderRadius: r * e, overflow: 'hidden' }}>{children}</Layer>
       </>
     );

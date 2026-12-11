@@ -10,7 +10,7 @@ export function CtaPress({ label = 'Falar com um médico', url = 'vivamais.ai', 
   const frame = useCurrentFrame();
   const { width, id, lockupW } = useStage();
   const cyy = cy ?? (id === '9:16' ? 1000 : id === '4:5' ? 700 : 560);
-  const fs = id === '16:9' ? 40 : 46;
+  const fs = id === '16:9' ? 44 : 56;
   const padV = fs * 0.78;
   const padH = fs * 1.7;
   const down = tapAt - DUR.tapHold;
@@ -54,7 +54,7 @@ export function CtaPress({ label = 'Falar com um médico', url = 'vivamais.ai', 
           <Icon name="arrow" size={fs * 0.9} color={COLOR.white} stroke={2.4} />
         </div>
       ) : null}
-      <Finger T={tapAt} at={{ x: width / 2 + btnW * 0.12, y: cyy + btnH * 0.1 }} size={id === '16:9' ? 0.9 : 1.1} />
+      <Finger T={tapAt} at={{ x: width / 2 + btnW * 0.12, y: cyy + btnH * 0.1 }} size={id === '16:9' ? 1.2 : 1.5} />
       <div style={{ position: 'absolute', left: width / 2 - lockupW / 2, top: cyy - lockH / 2 - 28, opacity: lock, transform: `translateY(${((1 - lock) * 28).toFixed(2)}px) scale(${(0.96 + 0.04 * lock).toFixed(4)})` }}>
         <Lockup width={lockupW} />
       </div>

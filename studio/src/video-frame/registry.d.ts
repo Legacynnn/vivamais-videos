@@ -13,6 +13,8 @@ declare module "@vm-remotion/registry" {
     description?: string;
     usage?: string;
     talk?: { doc: string; cut: string };
+    formats?: ("9:16" | "16:9" | "4:5")[];
+    alpha?: boolean;
     load: () => Promise<Loaded>;
   };
   export const REGISTRY: Entry[];

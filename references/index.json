@@ -1,5 +1,2342 @@
 [
   {
+    "id": "mxihj3cs-95b5b1",
+    "kind": "video",
+    "title": "Feegow · Software de gestão clínica, tour de módulos (pt-BR)",
+    "note": "Vídeo brasileiro do Feegow (gestão de clínicas), cortado para 2:00: 0:00–1:25 do original (abertura, agenda, prontuário) + 4:22–fim (multitela, segurança, CTA). Sistema de cartões claros sem borda: foto + título com ícone + lista de recursos que se monta item a item, e um leque de três cartões de módulo que gira para trocar de capítulo. Serve para vídeos que listam muitos recursos do lado clínica/empresa (agenda, financeiro, relatórios do painel-empresa) com o vocabulário em português do mercado.",
+    "tags": [
+      "texto",
+      "transição",
+      "efeito",
+      "ui real",
+      "ritmo",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:27:42.652Z",
+    "src": "references/media/mxihj3cs-95b5b1.mp4",
+    "video": {
+      "duration": 120.36,
+      "width": 1280,
+      "height": 720,
+      "fps": 23.98
+    },
+    "sheet": "references/frames/mxihj3cs-95b5b1.jpg",
+    "moments": [
+      {
+        "t": 22,
+        "note": "Contador de recursos: o monitor com o painel sobe de baixo (~10 frames), o '+' entra sozinho e o número conta de +115 até +200 em ~1s enquanto 'recursos' é digitado embaixo; dentro do painel o gráfico de linha se desenha e a pizza se preenche no mesmo tempo, e a frase 'que encaixam em qualquer realidade' completa. Número e UI animando juntos. Para o painel-empresa/relatorios: '+X colaboradores atendidos' contando com o gráfico da tela real se desenhando, sem o iMac (usar a moldura de navegador do kit).",
+        "to": 29,
+        "tags": [
+          "efeito",
+          "texto",
+          "ui real"
+        ]
+      },
+      {
+        "t": 30,
+        "note": "Carrossel de módulos: um contorno de quadrado arredondado duplo cresce do centro (0:30–0:31) e dele sobem três cartões verticais com foto, ícone e nome (Estoque, Relatórios, Agenda); o do meio fica maior com um ponto de seleção; aos 0:35 a fileira anda um lugar para a esquerda (~12 frames), entra Prontuário pela direita e o novo do meio ganha o ponto. Aos 0:39 o cartão do meio se abre num painel branco que vira o próximo título (card-handoff). Estrutura de capítulos para um tour do médico (Agenda, Prontuário, Receitas, Financeiro) ou do painel-empresa.",
+        "to": 40,
+        "tags": [
+          "transição",
+          "efeito",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 40,
+        "note": "Título de capítulo num cartão branco grande sem borda: 'Descomplique sua recepção com uma agenda fácil e versátil' entra linha a linha e as palavras-chave em negrito ganham um sublinhado que se desenha (~8 frames); depois o cartão vira o cartão do módulo: ícone + 'Agenda' digitado, a foto desliza da esquerda e a lista de recursos aparece item a item com check (~15 frames entre itens), com uma mancha de luz suave no canto. Para nós: sublinhado em violeta (underline-draw do kit) e a lista de recursos ao lado de um recorte de doctor-web-agenda no lugar da foto de banco.",
+        "to": 55,
+        "tags": [
+          "texto",
+          "efeito",
+          "ui real"
+        ]
+      },
+      {
+        "t": 91,
+        "note": "Tela + lista que se monta: o painel fica à esquerda e 'App rápido e intuitivo' à direita, com a lista (Prontuário eletrônico, Prescrições + Memed, Controle de agenda, Dashboards) entrando item a item; em seguida o bloco de segurança: ícone de cadeado num ladrilho, dois cartões de usuário empilhados e 'Tão seguro quanto o seu banco' com Criptografia, ICP-Brasil, LGPD. É o vocabulário que o médico brasileiro espera ouvir. Aplicar no trecho de confiança do vídeo do médico: assinatura ICP-Brasil, LGPD, receita digital, com ícone violeta.",
+        "to": 106,
+        "tags": [
+          "texto",
+          "ui real",
+          "efeito"
+        ]
+      },
+      {
+        "t": 114,
+        "note": "Fecho: o símbolo entra e o logotipo se escreve letra a letra a partir dele (~10 frames), sai, e fica só a assinatura 'Sua clínica no futuro.' com a última palavra na cor da marca, centralizada em branco. Simples e curto. Versão nossa: logo do Viva Mais e 'Seu consultório, sem papel.' com a palavra final em violeta.",
+        "to": 120,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=8ilVoX6hlcE",
+    "source": "youtube",
+    "avoid": "O gradiente verde-azul dos cartões de título (0:04–0:08, 1:47–1:54), o verde dos pontos de seleção e das manchas de luz, o iMac 3D (0:22–0:29) e as fotos de banco nos cartões de módulo. Evitar também a repetição do mesmo esquema por muitos módulos: no original são ~4 min; dois ou três capítulos bastam."
+  },
+  {
+    "id": "mxihhldl-45fe37",
+    "kind": "video",
+    "title": "ProDoctor · Prontuário com IA especializada (pt-BR)",
+    "note": "Filme brasileiro de 128s do ProDoctor anunciando o prontuário gerado por IA (parceria com a Voa): consulta real filmada num consultório claro, com a janela do prontuário aparecendo como vidro sobre a cena e depois em tela cheia, o botão roxo de gerar e a nota estruturada (Queixa, HDA, Sinais vitais, Hipóteses diagnósticas). É a referência local mais próxima do nosso doctor-web-room → nota, em português e com médico de verdade; serve para o tipo Médico real e para a linguagem de anúncio para médico brasileiro.",
+    "tags": [
+      "texto",
+      "ui real",
+      "câmera",
+      "toque",
+      "transição",
+      "efeito",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:26:32.698Z",
+    "url": "https://www.youtube.com/watch?v=VEC5LUc0CKA",
+    "source": "youtube",
+    "src": "references/media/mxihhldl-45fe37.mp4",
+    "video": {
+      "duration": 127.31,
+      "width": 1280,
+      "height": 720,
+      "fps": 24
+    },
+    "sheet": "references/frames/mxihhldl-45fe37.jpg",
+    "moments": [
+      {
+        "t": 2,
+        "note": "Lower third de produto sobre a médica filmada: chip branco translúcido no canto inferior esquerdo com ícone de onda sonora, a primeira linha 'Menos digitação no Prontuário' é digitada (~15 frames) e a segunda, em negrito, 'Mais foco no paciente' entra logo depois; o chip fica ~2s e sai. Tipografia pequena, sem tarja. Formato pronto para os vídeos Médico real do Viva Mais: chip violeta-50 com ícone do scribe e duas linhas.",
+        "to": 5,
+        "tags": [
+          "texto",
+          "efeito"
+        ]
+      },
+      {
+        "t": 12,
+        "note": "Do monitor filmado para a UI: a câmera empurra no monitor da médica (~1s) e, quando a tela ocupa o quadro, corta por crossfade (~6 frames) para a janela do prontuário limpa sobre o fundo azul, no mesmo enquadramento do monitor. Ponte honesta entre filmagem e tela real. Aplicar no Médico real: plano do médico no notebook → doctor-web-room em alta, encaixando a janela onde estava a tela.",
+        "to": 15,
+        "tags": [
+          "transição",
+          "câmera",
+          "ui real"
+        ]
+      },
+      {
+        "t": 40,
+        "note": "Prontuário como vidro sobre a consulta: a janela aparece semitransparente flutuando entre médico e paciente (0:40–0:43), com o indicador de gravação no canto; aos 0:44 o fundo desfoca (rack focus, ~10 frames) e a janela cresce e fica nítida no centro. Diz 'o sistema está ouvindo a conversa' sem narração. Nossa versão: doctor-web-room semitransparente sobre a filmagem e desfoque do fundo (defocus do kit), sem a borda azul do Windows.",
+        "to": 47,
+        "tags": [
+          "efeito",
+          "ui real",
+          "transição"
+        ]
+      },
+      {
+        "t": 73,
+        "note": "Gerar prontuário com IA: o modal de opções (modelo de prontuário, especialidade) abre sobre a tela, o cursor marca as opções e clica no botão roxo cheio 'Gerar prontuário' (1:18); a nota aparece já pronta e a câmera faz uma rolagem contínua para cima passando por Queixa principal, HDA, Dados antropométricos, Sinais vitais e Hipóteses diagnósticas (~5s). Rolagem lenta como prova de que a nota é completa: aplicar em doctor-web-finalize com o nosso modelo de anamnese, sem cortes no meio da rolagem.",
+        "to": 84,
+        "tags": [
+          "ui real",
+          "toque",
+          "câmera"
+        ]
+      },
+      {
+        "t": 111,
+        "note": "Fecho em pt-BR: 'Viu só como é simples?' com as letras voando e assentando (~15 frames); depois um bloco à esquerda 'Usuários ProDoctor agora contam com opção de prontuário gerado com IA' com a janela pequena à direita, trocando a frase duas vezes, e o lockup ProDoctor + Voa. Copiar só a pergunta de fechamento e a frase-resumo com a tela ao lado; trocar o azul por fundo claro e violeta.",
+        "to": 128,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "O azul corporativo dos cartões de texto e as palavras em caixa-alta com letras voando (0:00–0:11, 1:51–1:53), a moldura do Windows nas janelas e a janela com borda azul flutuando (0:54–1:02). Também não copiar a câmera tremida no plano do monitor (0:48–0:53) nem os longos planos de reação sem produto (1:04–1:12, 1:38–1:50)."
+  },
+  {
+    "id": "mxihds0s-1f9821",
+    "kind": "video",
+    "title": "Dasa · Conheça o Nav Dasa",
+    "note": "Vídeo de 54s (mai/2023) do Nav, assistente de saúde da Dasa (rede brasileira de diagnósticos): pronto atendimento digital, agendamento com especialista e exames, contado pelo assistente em balões de fala, sem locução. É flat, 2D, com telas retas e uma única cor de fundo. Vale para a voz da Super IA em balões, o mosaico de telas na abertura e o mapa do Brasil como palco do atendimento nacional.",
+    "tags": [
+      "abertura",
+      "transição",
+      "texto",
+      "ui real",
+      "efeito",
+      "fundo",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:23:34.684Z",
+    "url": "https://www.youtube.com/watch?v=B76MWiTbZGQ",
+    "source": "youtube",
+    "src": "references/media/mxihds0s-1f9821.mp4",
+    "video": {
+      "duration": 54.37,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxihds0s-1f9821.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Abertura em mosaico: uma grade diagonal (~30°) de celulares com telas reais do app desliza devagar na diagonal sobre um azul sólido, com a frase do assistente no centro ('Oi, eu sou o Nav. Seu assistente de saúde pra toda a vida.'). Aos 0:04 a grade sai pela borda superior esquerda (~8 frames), fica 1s de azul vazio e um único celular sobe de baixo (~8 frames). É o 'todas as telas → uma tela'. Para nós: mosaico de telas reais do paciente em fundo violeta claro, a frase da Super IA no centro, e a home sobe sozinha. Grade em diagonal 2D, sem perspectiva.",
+        "to": 5.2,
+        "tags": [
+          "abertura",
+          "transição",
+          "ui real"
+        ]
+      },
+      {
+        "t": 5.5,
+        "note": "O texto ao lado do celular vem com uma fileira de ícones/emojis que entram um a um com pop (~3 frames de intervalo), e depois a frase é digitada embaixo. A tela do celular troca do splash amarelo para o formulário com um wipe vertical de dentro para fora. Para nós: 4 ícones de especialidade da Viva Mais em pop + 'E estou aqui pra cuidar de você 24h'.",
+        "to": 8,
+        "tags": [
+          "texto",
+          "efeito"
+        ]
+      },
+      {
+        "t": 8.5,
+        "note": "Balão de fala desenhado: o celular desliza para a direita, um balão em traço fino se desenha à esquerda (~8 frames) e a fala é digitada dentro dele ('Converse com um médico online a qualquer hora, de qualquer lugar…', ~18 caracteres/s). Um segundo balão traz 3 avatares de médicos. O assistente 'fala' em balões, sem locução. Para a Super IA: balões em traço violeta com a fala dela ao lado do chat real.",
+        "to": 14.5,
+        "tags": [
+          "texto",
+          "ui real"
+        ]
+      },
+      {
+        "t": 15,
+        "note": "Mapa como palco: o contorno do Brasil se desenha em traço fino atrás do celular e um pill no topo resume a ação ('Agende consulta online com especialista de onde estiver'). As telas trocam dentro do celular parado (especialidade → horários → resumo). Aos 0:27.6 o celular cai para fora por baixo (~8 frames) e sobra o mapa com a paciente no centro e os ícones de exame entrando em volta. Para o plantão nacional da Viva Mais: mapa em traço lavanda + 'Médico de onde você estiver', com o celular saindo e deixando o mapa.",
+        "to": 28,
+        "tags": [
+          "fundo",
+          "transição",
+          "ui real"
+        ]
+      },
+      {
+        "t": 45,
+        "note": "Logo construído e trocado: o monograma é desenhado traço a traço (~1s), abre para o wordmark completo, encolhe de volta ao monograma e vira o wordmark do assistente 'nav' (~2s). No fim desmonta na ordem inversa. Mostra marca-mãe → produto em um só gesto. Para nós: símbolo Viva Mais → 'Viva Mais' → 'Super IA'. Só se a marca permitir animar o desenho; nunca redesenhar o símbolo.",
+        "to": 53,
+        "tags": [
+          "encerramento",
+          "efeito"
+        ]
+      }
+    ],
+    "avoid": "O azul elétrico saturado e o amarelo-limão do splash (0:05): usar lavanda/violeta. Também os emojis da Apple como ilustração (0:05, 0:12, 0:28), que ficam baratos (usar ícones do app), e o fim em branco com texto azul pequeno (0:38–0:44), que tem pouco contraste e é lento."
+  },
+  {
+    "id": "mxihd3ge-33d588",
+    "kind": "video",
+    "title": "Alice · Demonstração do Alice Agora",
+    "note": "Demonstração de 2:21 (jul/2026) do Alice Agora, o pronto atendimento digital da healthtech brasileira Alice: triagem por chat → videochamada com médico → encaminhamento, filmada com o celular real na mão e peças da UI recriadas ao lado em tamanho legível. Mostra também o lado do médico (prontuário com a triagem). É a jornada do plantão 24h da Viva Mais quase passo a passo.",
+    "tags": [
+      "abertura",
+      "texto",
+      "ui real",
+      "toque",
+      "efeito",
+      "transição",
+      "câmera",
+      "ritmo",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:23:02.846Z",
+    "url": "https://www.youtube.com/watch?v=vN9KxPpB6So",
+    "source": "youtube",
+    "src": "references/media/mxihd3ge-33d588.mp4",
+    "video": {
+      "duration": 140.79,
+      "width": 1280,
+      "height": 720,
+      "fps": 29.97
+    },
+    "sheet": "references/frames/mxihd3ge-33d588.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Pergunta-gancho em painel lateral: um painel magenta chapado ocupa o terço esquerdo, sobre a live action (mãos no notebook), e a pergunta é digitada linha a linha ('Você acha que aplicativo de plano de saúde serve só pra consultar sua rede credenciada e pedir reembolso?'), ~1 linha a cada 15 frames. Aos 0:06 o painel escurece e vira 'O app da Alice…'. Para nós: painel lavanda com 'Você acha que plano de saúde é só pra emergência?' sobre o paciente pegando o celular.",
+        "to": 8,
+        "tags": [
+          "abertura",
+          "texto"
+        ]
+      },
+      {
+        "t": 21,
+        "note": "Callout ao lado do celular na mão: enquanto a pessoa segura o celular real, a peça da tela em uso é recriada ao lado em tamanho legível (~3x) num cartão branco. Primeiro a tab bar (0:21), depois a pergunta 'Olá, Bia! Qual tipo de atendimento você precisa?' com as opções (0:24.5), e a opção tocada fica rosa no cartão ao mesmo tempo que na tela (0:26.8). Corrige o problema da tela pequena na filmagem. Para nós: paciente real no plantão, com o cartão 'O que você está sentindo?' ao lado, espelhando o toque.",
+        "to": 27,
+        "tags": [
+          "ui real",
+          "toque",
+          "efeito"
+        ]
+      },
+      {
+        "t": 38,
+        "note": "Chat espelhado: as bolhas da conversa (usuário em magenta, resposta em branco) saem da tela e se empilham ao lado do celular, cada nova empurrando as anteriores para cima (~8 frames), enquanto a pessoa digita de verdade. A conversa fica legível sem cortar a cena. Para a Super IA ou a triagem do plantão filmada com paciente real: bolhas violeta/brancas em pilha ao lado do aparelho.",
+        "to": 46,
+        "tags": [
+          "ui real",
+          "texto",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 48.5,
+        "note": "Ilustração como espera: no toque de 'consulta por vídeo', a cena se dissolve em branco (~8 frames) numa ilustração de traço fino em tela cheia (pessoa com dor de garganta no espelho, ~2s), que se desfaz em branco e volta para a mão já com a tela de chamada conectando. A espera vira uma vinheta curta, em vez de mostrar o loading. Para o plantão: a fila de ~10 min resumida em 1,5s de ilustração da marca e depois a médica já na tela.",
+        "to": 53,
+        "tags": [
+          "transição",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 73,
+        "note": "O outro lado da consulta: corte da videochamada no celular para a tela do médico no desktop (chat da triagem, perfil, 'Pronto socorro'). A câmera recorta uma coluna por vez, com o resto desfocado, ~1,2s por foco, e volta para a tela inteira. Assim o paciente vê que o médico recebeu tudo o que ele contou. Para nós: depois da triagem do paciente, mostrar o prontuário do médico (doctor-web) com a queixa já preenchida, em focos com desfoque.",
+        "to": 81,
+        "tags": [
+          "câmera",
+          "ui real",
+          "transição"
+        ]
+      },
+      {
+        "t": 137,
+        "note": "Encerramento: cartão magenta chapado com o wordmark centralizado e a assinatura 'Saúde como deve ser' escrita à mão aparecendo à direita (~20 frames). Cor sólida, sem gradiente. Para nós: fundo violeta sólido + símbolo + assinatura curta, que fica parada 2s.",
+        "to": 140.8,
+        "tags": [
+          "encerramento"
+        ]
+      }
+    ],
+    "avoid": "Magenta como cor dominante (usar violeta). Também a videochamada parada de 1:21 a 1:40 (~20s sem ação), que deve ser cortada para 3s, e o dip para branco com ilustração (0:49–0:52), longo demais (~3s): reduzir para ~1,5s. As mãos com o celular pequeno no plano aberto (0:28–0:32) deixam a UI ilegível, então não copiar esse enquadramento."
+  },
+  {
+    "id": "mxihctp2-84fe06",
+    "kind": "video",
+    "title": "Rede D'Or · Novo app Rede D'Or",
+    "note": "Vídeo de 40s (jan/2026) do novo app Rede D'Or apresentado pela 'Dora', assistente digital, em live action com legendas: agendamento (especialidade, unidade, horário), resultados de exames e avisos. É brasileiro e mistura apresentadora + app real + notificações na cena. Referência para Médico real (lower third, notificação ao lado da pessoa) e para o índice com marcador sobre tela desfocada.",
+    "tags": [
+      "abertura",
+      "texto",
+      "ui real",
+      "efeito",
+      "câmera",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:22:50.198Z",
+    "url": "https://www.youtube.com/watch?v=HzaqQj-0TxQ",
+    "source": "youtube",
+    "src": "references/media/mxihctp2-84fe06.mp4",
+    "video": {
+      "duration": 40.05,
+      "width": 1280,
+      "height": 720,
+      "fps": 29.97
+    },
+    "sheet": "references/frames/mxihctp2-84fe06.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Lower third digitado com linha-guia: o nome 'Dora_' é digitado com cursor no canto superior esquerdo e uma linha fina desce até a apresentadora, com o cargo ('Assistente digital da Rede D'Or') em 3 linhas pequenas (~1s para montar). A legenda da fala fica centralizada embaixo, em 2 linhas. Para Médico real: 'Dra. Ana Lima_' digitado + 'Clínica geral · CRM-SP 123456', com a linha apontando para ela, só nos primeiros 3s.",
+        "to": 4,
+        "tags": [
+          "texto",
+          "abertura"
+        ]
+      },
+      {
+        "t": 12.5,
+        "note": "Índice com marcador: a tela de agendamento desfoca e escurece no fundo (~8 frames) e as palavras 'Especialidade / Unidade / Horário' entram uma por linha. Um quadradinho marcador desce até a linha ativa, que fica branca, enquanto a anterior apaga para ~70%, com ~1s por passo, acompanhando a fala. Uma linha fina se desenha no canto como fio condutor. Para nós: 'Especialidade → Médico → Horário' sobre a tela de agendamento desfocada, antes de mostrar os 3 toques reais.",
+        "to": 16,
+        "tags": [
+          "texto",
+          "ritmo",
+          "efeito"
+        ]
+      },
+      {
+        "t": 22.5,
+        "note": "Notificação real em live action: ao lado da apresentadora surge o banner de push do sistema ('Olá Dora, temos novidades! Alguns resultados…') com o ícone do app, pequeno e no canto superior esquerdo, entrando de cima em ~6 frames. Depois um ícone de lembrete em bolha no canto inferior. O produto 'fala' com a pessoa da cena. Para nós: o banner 'Seu médico entrou na sala' ou 'Sua receita está pronta' surgindo ao lado do paciente real.",
+        "to": 28,
+        "tags": [
+          "ui real",
+          "efeito",
+          "câmera"
+        ]
+      },
+      {
+        "t": 28.2,
+        "note": "Fechamento com ícone desenhado: whip pan com blur sai da live action para o azul (~4 frames), o contorno do ícone do app (squircle) se desenha em traço fino em volta do logo (~20 frames), fica ~1s e se desfaz no mesmo sentido, deixando só o logo. Para a Viva Mais: o squircle do ícone do app desenhado em traço violeta em volta do símbolo, antes do CTA.",
+        "to": 31,
+        "tags": [
+          "encerramento",
+          "transição",
+          "efeito"
+        ]
+      },
+      {
+        "t": 32,
+        "note": "CTA em fundo dividido: tela meio azul e meio branca, com o celular exatamente na divisa e o logo de um lado e o texto ('Sua saúde na palma da mão.' → 'Baixe agora.' + lojas) do outro. A tela troca do splash para a home sem mover o aparelho. Para nós: lavanda | branco, celular na divisa com a home do paciente, 'Baixe a Viva Mais' + lojas.",
+        "to": 40,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "As telas em perspectiva 3D e inclinadas (0:10–0:21) e o celular girando no fim (0:31–0:33): a casa usa telas retas. Também o azul-marinho corporativo (usar lavanda e violeta) e a apresentadora que parece gerada por IA, que não deve ser imitada; usar médicos e pacientes reais."
+  },
+  {
+    "id": "mxihch7h-7e41e1",
+    "kind": "video",
+    "title": "Amil · App Amil Clientes",
+    "note": "Vídeo de 71s (jul/2026) do novo App Amil Clientes, plano de saúde brasileiro: telemedicina 24h, rede credenciada, reembolso, dependentes e carteirinha. Em pt-BR e com o mesmo público da Viva Mais (beneficiário de plano empresarial). Valem o arco da marca como portador das transições, o fundo que muda junto com o tema do app e o CTA com o celular trocando telas.",
+    "tags": [
+      "abertura",
+      "transição",
+      "texto",
+      "ui real",
+      "fundo",
+      "câmera",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:22:34.013Z",
+    "url": "https://www.youtube.com/watch?v=rLCVwPk_tuA",
+    "source": "youtube",
+    "src": "references/media/mxihch7h-7e41e1.mp4",
+    "video": {
+      "duration": 71.39,
+      "width": 1280,
+      "height": 720,
+      "fps": 29.97
+    },
+    "sheet": "references/frames/mxihch7h-7e41e1.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Abertura em íris: live action da paciente com o celular dentro de um círculo, com um anel de progresso girando em volta (~2s). A lateral de um celular atravessa o quadro na horizontal e cobre a íris como cortina (~10 frames), revelando a tela de login, enquanto 'Aplicativo Amil Clientes' aparece letra a letra com tracking largo que se fecha. Para nós: paciente real na íris, com o anel violeta = tempo até o atendimento, e o celular como cortina até a home. Sem o giro 3D do aparelho.",
+        "to": 5,
+        "tags": [
+          "abertura",
+          "transição"
+        ]
+      },
+      {
+        "t": 11.8,
+        "note": "Wipe em arco: um anel ciano grosso cruza a tela na diagonal (~12 frames), levando o aparelho junto, e troca de cena atrás dele. O arco vem do símbolo da marca e é o portador da transição em todo o vídeo (0:31, 0:49). Para a Viva Mais: um arco violeta tirado do símbolo como wipe entre telas do paciente (home → plantão → receita), com a tela reta (sem perspectiva).",
+        "to": 13.5,
+        "tags": [
+          "transição",
+          "efeito"
+        ]
+      },
+      {
+        "t": 13.5,
+        "note": "O fundo acompanha o tema: o mesmo celular troca de plano/tema (roxo → ciano → escuro) e o fundo inteiro muda de cor junto, em corte seco a cada ~1s, enquanto o texto 'Todos os planos em um único lugar!' fica parado. A troca de estado do app vira a troca do quadro inteiro. Para nós: trocar de dependente (titular → filha → mãe) na home, com o fundo indo de lavanda claro para violeta claro, nunca para fora da paleta.",
+        "to": 17,
+        "tags": [
+          "fundo",
+          "ui real",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 17,
+        "note": "Promessa em número + prova na tela: 'Telemedicina Amil' com '24h por dia' e '7 dias da semana' em números grandes, entrando um após o outro (~10 frames), ao lado do celular rolando até a fila do pronto atendimento ('2º', barra de posição). O número vem antes e a tela confirma. Para o plantão 24h: '24h' e '~10 min' grandes ao lado da tela real da fila do plantão.",
+        "to": 20,
+        "tags": [
+          "texto",
+          "ui real"
+        ]
+      },
+      {
+        "t": 20,
+        "note": "Live action + tela flutuante: paciente idoso no sofá olhando o celular, com a tela da videochamada (médica de jaleco) flutuando ao lado e legenda de 3 linhas embaixo à esquerda. A tela flutuante é bem maior que o celular real da cena, para ficar legível. Para Médico real ou paciente 60+: plano do paciente em casa com a tela do plantão (a médica Viva Mais) ao lado, em tamanho de leitura.",
+        "to": 23.5,
+        "tags": [
+          "câmera",
+          "ui real"
+        ]
+      },
+      {
+        "t": 52,
+        "note": "Fechamento em 3 cartões: 'É todo seu.' com tracking abrindo e escala subindo (~1,2s); CTA 'App Amil Clientes' com 2 QR codes e um celular no meio que troca de tela a cada ~1s (home, mapa, carteirinha, modo escuro); corte para o logo no branco. O celular trocando telas resume o filme no CTA. Para nós: 'Baixe a Viva Mais' com o celular passando por home → plantão → receita → Super IA (4 telas reais) antes do logo.",
+        "to": 62,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "Os giros 3D e a perspectiva do celular (0:03–0:06, 0:12–0:13, 0:31, 0:49–0:52), proibidos na casa. Também o ciano e o modo escuro (0:14–0:17), as telas mostradas de lado ou cortadas pela perspectiva, que deixam a UI ilegível, e os QR codes no CTA, que não servem para Reels."
+  },
+  {
+    "id": "mxihc5q4-c79853",
+    "kind": "video",
+    "title": "Oura × Counsel · IA médica + médico em minutos",
+    "note": "Filme de 35s (out/2026) da parceria Oura × Counsel: o anel detecta sinais, o app sugere 'Connect to Care', a IA médica conversa e um médico real entra no chat em minutos ('15min wait', 'Dr. Green has joined'). É exatamente a promessa do plantão 24h da Viva Mais (IA → médico em minutos). Referência para isolar componentes da tela e para a pilha de avatares que vira a fileira de médicos.",
+    "tags": [
+      "ui real",
+      "transição",
+      "efeito",
+      "texto",
+      "ritmo",
+      "câmera",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:22:19.132Z",
+    "url": "https://www.youtube.com/watch?v=ip7nMgLs-As",
+    "source": "youtube",
+    "src": "references/media/mxihc5q4-c79853.mp4",
+    "video": {
+      "duration": 35.01,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxihc5q4-c79853.jpg",
+    "moments": [
+      {
+        "t": 6.5,
+        "note": "Os dados entram um de cada vez: no fundo vazio, um único cartão do app por vez (Readiness 88 → Daytime Stress → Cardiovascular age → temperatura e frequência cardíaca 'Elevated'). Cada um entra com fade e sobe ~10px em ~8 frames e sai antes do próximo, ~1s cada. Assim o problema se monta antes de aparecer o app inteiro. Para nós: 2–3 cartões reais do paciente (sintoma registrado, febre 38,2°, 'há 3 dias') antes de abrir a Super IA.",
+        "to": 10.5,
+        "tags": [
+          "ui real",
+          "ritmo",
+          "texto"
+        ]
+      },
+      {
+        "t": 13.8,
+        "note": "Isolar um botão: a tela do app escurece e some (~6 frames) e só o botão 'Connect to Care' fica; ele cresce ~1,6x e vai para o centro (~8 frames, ease-out). Depois o botão dá lugar a 4 cartões de opção que se montam numa grade 2x2, um a cada ~4 frames, cada um subindo de escala 0,9. Para o plantão: a tela some, sobra 'Falar com um médico agora' e ele se abre em 'Sintomas / Receita / Exames / Atestado'.",
+        "to": 17.5,
+        "tags": [
+          "transição",
+          "ui real",
+          "efeito"
+        ]
+      },
+      {
+        "t": 23.8,
+        "note": "O campo sai do celular: o celular desaparece e a barra 'Ask medical AI…' com o chip 'Add a doctor · 15min wait' fica sozinha, crescendo ~2x (~10 frames). O chip mostra o tempo de espera real, então a promessa vira um dado da interface. Para nós: o campo da Super IA com o chip 'Médico em ~10 min' vindo do plantão.",
+        "to": 26,
+        "tags": [
+          "ui real",
+          "efeito"
+        ]
+      },
+      {
+        "t": 25.8,
+        "note": "Pilha de avatares que se abre: os 3 rostos pequenos do chip crescem e se abrem numa fileira de 6 médicos (~8 frames, stagger de ~2 frames), aparece 'Get matched with a physician in minutes' em cima e a fileira desliza devagar para a esquerda com médicos novos entrando. Corta para o aviso 'Dr. Green has joined'. Para o plantão 24h: a pilha de fotos do botão vira a fileira de médicos reais da Viva Mais e termina em 'Dra. Ana entrou na consulta'.",
+        "to": 29,
+        "tags": [
+          "efeito",
+          "transição",
+          "ui real"
+        ]
+      },
+      {
+        "t": 31,
+        "note": "Encerramento em live action: mãos dadas contra o céu e o wordmark centralizado com 'In partnership with Counsel' embaixo, por ~3s sem movimento de câmera. Serve como referência de assinatura de parceria (logo + parceiro pequeno) para vídeos B2B ou de benefício da empresa: 'Viva Mais · benefício [Empresa]'.",
+        "to": 35,
+        "tags": [
+          "encerramento"
+        ]
+      }
+    ],
+    "avoid": "O fundo escuro chumbo (0:06–0:31): a casa usa fundo claro, então tudo isso vira lavanda/branco. Também a live action de cama e quarto (0:00–0:06), lenta demais para um anúncio, e os textos minúsculos nos cartões, que em 9:16 precisam dobrar de tamanho."
+  },
+  {
+    "id": "mxihbu2i-0c8220",
+    "kind": "video",
+    "title": "OpenAI · ChatGPT Health: preparar a consulta",
+    "note": "Demo de 53s (jan/2026) do ChatGPT Health: a tela real do app sem moldura num fundo em gradiente desfocado, com cortes para close na digitação e volta à tela inteira no envio. Mostra o caso 'preparar a consulta': pergunta → resumo dos exames → checklist para levar ao médico. É o fluxo que queremos para a Super IA antes de uma consulta ou do plantão.",
+    "tags": [
+      "abertura",
+      "câmera",
+      "transição",
+      "ui real",
+      "toque",
+      "ritmo",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:22:04.026Z",
+    "url": "https://www.youtube.com/watch?v=30RRJsIHmbQ",
+    "source": "youtube",
+    "src": "references/media/mxihbu2i-0c8220.mp4",
+    "video": {
+      "duration": 53.49,
+      "width": 1280,
+      "height": 720,
+      "fps": 60
+    },
+    "sheet": "references/frames/mxihbu2i-0c8220.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Abertura em 2 tempos: cartão branco com 1 frase ('Prepare for the doctor with ChatGPT' e 'Health' digitado no fim, 0:01) e corte seco para a tela do app sem moldura, com cantos arredondados, centralizada num fundo em gradiente suave e desfocado. O toque no item 'Health' do menu abre a tela inicial do recurso (0:05). Para nós: 'Prepare sua consulta com a Super IA' no branco → home da Super IA num fundo lavanda desfocado, com o toque grande da casa no atalho.",
+        "to": 6.5,
+        "tags": [
+          "abertura",
+          "texto",
+          "toque"
+        ]
+      },
+      {
+        "t": 6.9,
+        "note": "Corte para close na digitação: no frame em que o teclado abre, corte seco para um enquadramento ~2,5x só do campo e do teclado, com a pergunta digitada a ~15 caracteres/s e o cursor visível. No envio (0:11.6), corte seco de volta para a tela inteira, enquanto o teclado desce dentro do app. O corte acontece na ação (abrir o teclado, enviar), então não parece costura. Para a Super IA em 9:16: close no campo enquanto o paciente digita 'Tenho consulta amanhã, o que devo perguntar?' e volta à tela inteira no envio.",
+        "to": 11.9,
+        "tags": [
+          "câmera",
+          "transição",
+          "ui real"
+        ]
+      },
+      {
+        "t": 12,
+        "note": "Resposta longa sem cortes: o 'Thinking' pisca (0:12–0:14), a resposta entra em streaming e a tela rola sozinha em velocidade constante por ~15s, com o celular parado. O espectador lê os títulos em negrito ('Overall health — concise snapshot', 'Key findings') e não o texto todo. Para nós: a resposta da Super IA rolando devagar, com só os títulos legíveis, por no máximo 4–5s (o original é longo demais para um anúncio).",
+        "to": 31,
+        "tags": [
+          "ui real",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 32,
+        "note": "Repetição do padrão: a segunda pergunta usa o mesmo close no campo ('I have my annual physical tomorrow…'), incluindo a troca para o teclado numérico no '?', e o mesmo corte de volta no envio. Repetir o mesmo enquadramento ensina o ritmo ao espectador. Para nós: 2 perguntas seguidas com o mesmo close, e a segunda resposta vira um checklist ('Checklist para sua consulta ✓').",
+        "to": 37.5,
+        "tags": [
+          "ritmo",
+          "câmera"
+        ]
+      },
+      {
+        "t": 50.5,
+        "note": "Encerramento: corte do app para o branco, 'ChatGPT Health' digitado letra a letra (~0,6s) e corte para o símbolo sozinho. Três cartões estáticos em ~3s, sem animação além da digitação. Para nós: 'Super IA Viva Mais' digitado → símbolo violeta.",
+        "to": 53.5,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "Gradiente rosa-pêssego do fundo (o vídeo todo): usar lavanda claro. Também evitar a resposta rolando por 15s seguidos (0:14–0:31), que no anúncio deve ter no máximo 4–5s, e a tela sem moldura pequena no plano aberto, que em 9:16 precisa de mais zoom."
+  },
+  {
+    "id": "mxihbkmu-886850",
+    "kind": "video",
+    "title": "OpenAI · Health in ChatGPT",
+    "note": "Anúncio de 51s (jul/2026) do Health in ChatGPT: fundo branco, tipografia preta e peças da interface (exames, integrações, atividade, chat) flutuando sem celular. A pergunta digitada é a protagonista e a resposta cita os dados de saúde. Referência para a Super IA quando a ideia é 'a IA conhece seu histórico', e para abertura tipográfica em colagem.",
+    "tags": [
+      "abertura",
+      "texto",
+      "ui real",
+      "efeito",
+      "câmera",
+      "ritmo",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:21:51.798Z",
+    "url": "https://www.youtube.com/watch?v=lR58Dge8jE8",
+    "source": "youtube",
+    "src": "references/media/mxihbkmu-886850.mp4",
+    "video": {
+      "duration": 50.71,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxihbkmu-886850.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Abertura tipográfica em colagem: 'With ChatGPT' é digitado no branco; a cada ~6 frames (30fps) entra uma palavra gigante sobre um bloco de cor chapado ('now' em cinza, 'you' em amarelo, 'can' em rosa), sobrepostos e cortados seco, com fragmentos reais de dados atrás (valores de exame 180 mg/dL, barras de atividade). Para a Viva Mais: 'Agora / você / pode' em blocos lavanda, violeta claro e branco, com recortes do resultado de exame e da receita do app atrás. Corte seco por palavra, sem ease.",
+        "to": 4,
+        "tags": [
+          "abertura",
+          "texto",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 6,
+        "note": "Estado de conexão: dois ícones redondos lado a lado com três pontinhos pulsando entre eles; a legenda troca no lugar ('Syncing Apple Health' → 'Syncing Kaiser Permanente', ~1,5s cada). Depois, uma lista de integrações em que o '+' de cada linha vira check, em cascata de cima para baixo (~4 frames por linha). Para nós: o benefício da empresa sendo ativado (logo da empresa ↔ símbolo Viva Mais) e a lista 'Consultas / Plantão 24h / Receitas' ganhando check.",
+        "to": 11,
+        "tags": [
+          "efeito",
+          "ui real"
+        ]
+      },
+      {
+        "t": 13,
+        "note": "Do detalhe ao cartão: começa com barras azuis enormes cortadas na borda direita, a câmera recua (~12 frames, ease-out) até virarem o mini gráfico de um cartão 'Activity', e o cartão cresce para baixo revelando mais 3 linhas. O dado aparece primeiro como forma e só depois como interface. Para nós: começar no gráfico de pressão ou nos horários do plantão em close e recuar até o cartão real da home do paciente.",
+        "to": 18,
+        "tags": [
+          "câmera",
+          "transição",
+          "ui real"
+        ]
+      },
+      {
+        "t": 28,
+        "note": "Pergunta como protagonista: só o campo de mensagem no branco, com a pergunta real digitada (~20 caracteres por segundo); a posição do campo muda a cada beat (esquerda, centro, direita), em corte seco a cada ~2s. Ao enviar (0:38.7), o campo vira a bolha do usuário à direita, surge 'Used Health data' com brilho (estado pensando) e a resposta entra em linhas, com rolagem. Para a Super IA: 3 perguntas de paciente em sequência ('Posso tomar dipirona com…', 'O que significa este exame?') e uma resposta que cita os dados do app.",
+        "to": 41,
+        "tags": [
+          "texto",
+          "ui real",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 45,
+        "note": "Encerramento seco: corte para o wordmark preto no branco, que vira o símbolo (~2s parado). Sem movimento de câmera nem efeito: depois de um filme cheio de UI, o silêncio visual fecha. Para nós: wordmark Viva Mais → símbolo violeta no branco, parado, sem brilho.",
+        "to": 50.7,
+        "tags": [
+          "encerramento"
+        ]
+      }
+    ],
+    "avoid": "Os blocos amarelo e rosa da abertura (0:01–0:04): usar só tons de lavanda e violeta. Também a UI muito pequena nas cenas de app inteiro (0:18–0:24), que fica ilegível em 9:16, e a resposta longa de gestação (0:39–0:42), que é texto demais para ler; na Viva Mais, 2 linhas em destaque e o resto rolando."
+  },
+  {
+    "id": "mxihb9ah-b4deee",
+    "kind": "video",
+    "title": "Amazon · Health AI (One Medical)",
+    "note": "Lançamento de 66s (mar/2026) do Health AI da Amazon: agente de saúde com IA que conecta a médicos da One Medical, receitas e entrega da farmácia. É o filme mais próximo da jornada Super IA → médico → receita da Viva Mais. Título grande + 1 recorte do app por fala, componentes saindo do celular em tamanho legível e conversa em bolhas com profundidade. Modelo para o vídeo da Super IA e para ads do plantão.",
+    "tags": [
+      "abertura",
+      "transição",
+      "texto",
+      "ui real",
+      "toque",
+      "efeito",
+      "ritmo",
+      "encerramento",
+      "mobile",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:21:37.097Z",
+    "url": "https://www.youtube.com/watch?v=NoxBqhgCfXI",
+    "source": "youtube",
+    "src": "references/media/mxihb9ah-b4deee.mp4",
+    "video": {
+      "duration": 65.47,
+      "width": 1280,
+      "height": 720,
+      "fps": 24
+    },
+    "sheet": "references/frames/mxihb9ah-b4deee.jpg",
+    "moments": [
+      {
+        "t": 1.3,
+        "note": "O sorriso do logo cresce até virar uma onda branca que varre a tela (~5 frames a 24fps) e revela o fundo; o título 'Meet Health AI' já está assentado e o celular sobe de baixo girando de ~-12° para 0° em ~8 frames (ease-out). Em seguida o título sai para cima enquanto o celular centraliza: a câmera 'sobe' junto com o aparelho. Para a Viva Mais: o símbolo violeta varrendo para a tela inicial do paciente, com 'Conheça a Super IA' e o celular subindo até o centro, sem o giro (a casa não usa tilt).",
+        "to": 5.5,
+        "tags": [
+          "abertura",
+          "transição"
+        ]
+      },
+      {
+        "t": 5,
+        "note": "O celular desliza para a esquerda e a segunda linha do título entra como letreiro gigante vindo da direita, passando da borda do quadro ('health agent' com ~2x a altura da primeira linha), num movimento lateral contínuo de ~4s, sem parar. O texto enorme passa ao lado do app real, que continua legível. Para nós: 'Seu médico em minutos' correndo ao lado da home do paciente no plantão 24h.",
+        "to": 10,
+        "tags": [
+          "texto",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 17.5,
+        "note": "Componente sai do aparelho: o toque cai na barra 'Ask Health AI' (bolinha em 0:19.3), o celular desfoca e clareia ao fundo e a barra de pergunta cresce para fora dele até ~2x a largura do aparelho (~8 frames), virando um cartão grande onde a pergunta é digitada com cursor ('I have a dry cough...'). Essa é a melhor forma de mostrar a pergunta legível sem zoom de câmera. Para nós: o campo da Super IA saindo do celular com 'Estou com tosse seca há 3 dias' sendo digitado.",
+        "to": 21,
+        "tags": [
+          "ui real",
+          "toque",
+          "transição",
+          "efeito"
+        ]
+      },
+      {
+        "t": 24,
+        "note": "A conversa vira bolhas soltas em profundidade de campo: as bolhas da IA e do paciente sobem em fila, as mais próximas nítidas e as de trás desfocadas e menores, ao lado de um título fixo ('Let's figure this out together'). Cada bolha entra subindo ~20px com fade em ~6 frames, sobrepondo a anterior. Para a triagem da Super IA: perguntas e respostas reais do chat em bolhas, com 'Vamos entender juntos' fixo à esquerda.",
+        "to": 32,
+        "tags": [
+          "texto",
+          "efeito",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 41,
+        "note": "Título + 2–3 cartões do app em volta: 'Real medical providers' com o cartão do médico (foto, 'Available today') e chips de horário 3:30/4:00/4:30 entrando com ~3 frames de intervalo; depois 'Real care' com o cartão do plano de tratamento e o remédio prescrito. Cada fala tem um único bloco de texto e recortes do app como prova. Para nós: 'Médicos de verdade' com o card do médico e os horários do plantão vindos de screens/dist.",
+        "to": 47,
+        "tags": [
+          "texto",
+          "ui real"
+        ]
+      },
+      {
+        "t": 52.5,
+        "note": "Encerramento em dois tempos: o pill 'Medication delivered' monta peça por peça (cartão vidro → marca → check com pop → texto digitado, ~12 frames). Depois o ícone do app em vidro fosco surge e a estrela da IA entra com escala e overshoot (~6 frames), e o CTA 'Try Health AI' traz um campo onde as sugestões se alternam a cada ~1s ('Review my test results', 'Explain my diagnosis'). Para nós: ícone da Super IA + campo com perguntas reais se revezando antes do logo.",
+        "to": 57,
+        "tags": [
+          "encerramento",
+          "texto",
+          "efeito"
+        ]
+      }
+    ],
+    "avoid": "Toda a paleta verde-água/menta (o vídeo inteiro): na Viva Mais vira lavanda e violeta, sem verde. Também evitar o giro de entrada do celular (0:02, 0:18), porque a casa não usa tilt; o frasco de remédio e a caixa 3D (0:47–0:53), que são produto físico e não app; e o fundo com ondas que se movem o tempo todo, para não virar idle wobble."
+  },
+  {
+    "id": "mxihb2u7-738d3a",
+    "kind": "video",
+    "title": "Wellhub · O que é o Wellhub (plataforma de bem-estar para empresas)",
+    "note": "Explicador B2B de 81s do Wellhub (ex-Gympass) para RH: fundo creme, tipografia grande, fichas em pill que deslizam em esteira, cartões de plano, fotos recortadas em formas e um painel da empresa com números (colaboradores, ativos). É a referência para o lado empresa: como vender benefício de saúde para RH com ritmo e sem cara de banco. Aplica direto em vídeos do painel-empresa (benefícios, créditos, relatórios).",
+    "tags": [
+      "abertura",
+      "texto",
+      "efeito",
+      "transição",
+      "ui real",
+      "ritmo",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:21:28.735Z",
+    "url": "https://www.youtube.com/watch?v=DjRlDhLVHyY",
+    "source": "youtube",
+    "src": "references/media/mxihb2u7-738d3a.mp4",
+    "video": {
+      "duration": 80.05,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxihb2u7-738d3a.jpg",
+    "moments": [
+      {
+        "t": 16,
+        "note": "A tela inteira na cor da marca com o símbolo girando no centro encolhe (~10 frames, ease-out) até virar o ícone quadrado do app sobre o fundo creme; aí o diagrama se desenha: ícone 'Empresas' à esquerda com um pontilhado curto até o ícone central, e 0,5s depois 'Colaboradores' à direita com o mesmo pontilhado, rótulos entrando por fade. Explica um modelo B2B2C em 5s. Nosso uso: Empresa → Viva Mais → Colaboradores no vídeo do painel-empresa, com o quadro violeta encolhendo até o ícone do app.",
+        "to": 21,
+        "tags": [
+          "transição",
+          "efeito",
+          "texto"
+        ]
+      },
+      {
+        "t": 21,
+        "note": "Rede em fichas: título pequeno 'World's Best Network' com um fio que se desenha da esquerda para a direita; o símbolo fica no centro e pills de categorias (Fitness, Mindfulness, Nutrition, Sleep) entram rolando pelas laterais em duas fileiras, como esteira, cada uma de uma cor, ~6 frames entre elas. Para nós: especialidades e benefícios (Clínico geral, Psicologia, Nutrição, Saúde da mulher) em pills violeta-100/violeta-600 no vídeo da empresa ou do plano, sem a mistura de rosa e verde-limão.",
+        "to": 29,
+        "tags": [
+          "efeito",
+          "texto",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 34,
+        "note": "Fileira de cartões de plano (Gold, Gold+, Platinum, Diamond) em tom apagado; o destaque passa de um para o outro: o cartão escolhido sobe ~10% e ganha cor (0:35 Gold+, 0:36 Platinum) e, no último, aparece o check no canto (0:37). Seleção sem cursor, leitura imediata. Aplicar na escolha de plano/créditos do painel-empresa (creditos, grupos-assinatura): cartões --vm-tile e o escolhido em violeta.",
+        "to": 38,
+        "tags": [
+          "efeito",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 59,
+        "note": "Painel da empresa como prova: cartão 'for Companies' pequeno no centro com três números que contam (91 → 284 colaboradores, 42 → 196 membros, 25 → 158 inscritos) e três barras que crescem juntas em ~1,5s (ease-out); quando os números param, a palavra 'Online' é digitada ao lado e 'platform' cai letra a letra de cima, cada letra com leve atraso. Usar com o painel-empresa / relatorios: KPIs contando até o valor real da fixture e um título de uma palavra ao lado, em violeta.",
+        "to": 65,
+        "tags": [
+          "ui real",
+          "efeito",
+          "texto"
+        ]
+      },
+      {
+        "t": 73,
+        "note": "Fecho: símbolo pequeno aparece e o logotipo se monta a partir dele (~10 frames); a assinatura 'Wellness for every company, every employee, every day.' entra embaixo com as palavras-chave em cor da marca, e depois troca pela URL. Fundo creme o tempo todo. Versão nossa para o vídeo de empresas: 'Saúde para cada empresa, cada colaborador, todo dia.' com 'cada colaborador' em violeta e a URL do Viva Mais Empresas.",
+        "to": 81,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "A abertura em fundo preto com emoji de mãos (0:00–0:05), o rosa, o roxo saturado e o verde-limão da paleta Wellhub, as ilustrações de personagem (0:05–0:10) e as fotos em máscaras orgânicas (0:38–0:42, 1:06–1:12). Copiar só ritmo, fichas, diagrama e o painel com números, nas nossas cores."
+  },
+  {
+    "id": "mxihatip-7477e6",
+    "kind": "video",
+    "title": "Doctoralia · Noa Notes, anotações com IA (pt-BR)",
+    "note": "Vídeo brasileiro de 64s do Noa Notes, scribe da Doctoralia: consulta real filmada com textos em pt-BR sobrepostos, ícones de gravação e de balão subindo sobre a cena e depois a ficha do paciente entrando de lado e a nota resumida em painéis. É a referência do concorrente direto e do tom em português para médico (economia de tempo, LGPD, edite antes de salvar). Útil como contraponto: copiar a sequência consulta → resumo → editar e salvar, com o nosso doctor-web-room.",
+    "tags": [
+      "abertura",
+      "texto",
+      "ui real",
+      "toque",
+      "efeito",
+      "transição",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:21:16.657Z",
+    "url": "https://www.youtube.com/watch?v=CU3o1L7uJSI",
+    "source": "youtube",
+    "src": "references/media/mxihatip-7477e6.mp4",
+    "video": {
+      "duration": 63.03,
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "sheet": "references/frames/mxihatip-7477e6.jpg",
+    "moments": [
+      {
+        "t": 3,
+        "note": "Número como gancho em pt-BR: 'Economize até 30% do tempo nos atendimentos usando anotações automáticas' à esquerda, com '30%' grande e a última linha em negrito, e o produto à direita num laptop branco; o texto entra linha a linha (~6 frames cada) sobre um fundo menta chapado. Nossa versão: um número real do Viva Mais (ex.: minutos poupados por consulta) em violeta, com doctor-web-room à direita no navegador do kit. Usar só número que possamos provar.",
+        "to": 9,
+        "tags": [
+          "texto",
+          "abertura"
+        ]
+      },
+      {
+        "t": 9,
+        "note": "Consulta filmada com um chip pequeno de UI ('Noa Notes · gravando') preso na mesa à esquerda e, aos 0:16, o chip vira o indicador de gravação com ponto vermelho e onda animada; a legenda em pt-BR fica no rodapé com sombra. O produto aparece como um detalhe discreto dentro da cena real, sem tirar o médico do quadro. Serve para os vídeos Médico real: um chip do nosso scribe no canto do plano do médico (layout 'canto'), em violeta.",
+        "to": 18,
+        "tags": [
+          "ui real",
+          "texto",
+          "efeito"
+        ]
+      },
+      {
+        "t": 30,
+        "note": "Divisão de tela sem corte: a filmagem da consulta encolhe para a esquerda e a ficha do paciente (foto, nome, abas Evolução/Anotações) entra deslizando pela direita até ocupar ~1/3, com a frase 'Noa Notes prepara as anotações, depois é só copiar para a ficha' na esquerda. Depois a legenda troca para a garantia de LGPD (0:34). Aplicar no layout 50/50 dos vídeos Médico real com doctor-web-patient entrando pela direita.",
+        "to": 38,
+        "tags": [
+          "transição",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 44,
+        "note": "Resumo da IA como documento: o painel 'Episódio clínico' (seções Sintomas, Diagnóstico, Informações adicionais em barras) fica num fundo branco com a frase ao lado; aos 0:45 frase e painel trocam de lado; aos 0:51 zoom no campo 'Diagnóstico: Migrânea', a frase 'Precisa fazer alterações? Edite as anotações a qualquer momento' é digitada dentro do campo e o cursor clica em Salvar aos 0:55. Mostra o médico no controle. Usar com a nossa nota em doctor-web-finalize, Salvar/Assinar em violeta.",
+        "to": 55,
+        "tags": [
+          "ui real",
+          "toque",
+          "texto"
+        ]
+      },
+      {
+        "t": 56,
+        "note": "Encerramento em duas frases curtas pt-BR, centralizadas, fade de ~8 frames cada: 'Cuide dos seus pacientes' → 'nós fazemos o resto' → símbolo → logotipo. É a assinatura de tom certa para médico brasileiro. Versão nossa: 'Cuide do paciente. O Viva Mais cuida do resto.' em fundo claro e o logo do brand/logos.",
+        "to": 64,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "O verde e o menta da marca Doctoralia nos ícones e nos fundos (trocar por violeta e --vm-tile), os ícones de balão genéricos flutuando sobre a cabeça do médico (0:19–0:29) e o QR code com mão de celular (0:06–0:09). A UI aparece em barras cinza (0:39–0:50): nas nossas versões a tela é a real."
+  },
+  {
+    "id": "mxih9s65-9e0717",
+    "kind": "video",
+    "title": "Microsoft · Apresentação do Dragon Copilot",
+    "note": "Filme de lançamento de 149s do Dragon Copilot (scribe e assistente clínico da Microsoft): fundos claros com luz suave, títulos de uma linha, mosaico de fotos de consulta e trechos de UI ampliados (nota clínica, pergunta à IA com resposta em barras, pedidos). É a referência de acabamento premium e de como explicar perguntar à IA dentro do prontuário. Bom para o vídeo de lançamento do Viva Mais para médicos, tomando só o que é 2D.",
+    "tags": [
+      "texto",
+      "câmera",
+      "ui real",
+      "toque",
+      "efeito",
+      "transição",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:20:28.253Z",
+    "url": "https://www.youtube.com/watch?v=VYNz_VUoMZQ",
+    "source": "youtube",
+    "src": "references/media/mxih9s65-9e0717.mp4",
+    "video": {
+      "duration": 149.01,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxih9s65-9e0717.jpg",
+    "moments": [
+      {
+        "t": 24,
+        "note": "Equação do produto em ícones vivos: 'Linguagem natural e fala ambiente' com uma forma de onda violeta→azul que pulsa embaixo (~4s); aos 0:29 o bloco encolhe para a esquerda (~10 frames), surge um '+' e 'IA generativa' com um ícone de três linhas de texto que se desenham. Fala → texto explicado sem UI. Para nós: 'Sua consulta' (onda violeta) + 'IA do Viva Mais' (linhas) = 'prontuário pronto', antes de entrar em doctor-web-room.",
+        "to": 32,
+        "tags": [
+          "texto",
+          "efeito"
+        ]
+      },
+      {
+        "t": 55,
+        "note": "Trilho de capítulos: uma linha curva fina atravessa a tela com três pontos (Documentar, Encontrar informação, Automatizar) em volta do símbolo; a câmera aproxima e desliza pela curva até o primeiro ponto, que vira o título 'Streamline documentation' com subtítulo entrando por baixo; o ponto fica aceso no centro. Volta aos 1:19 e 1:48 para os outros capítulos. Dispositivo de capítulo calmo para filmes longos de médico (antes / durante / depois da consulta), linha em violeta-200 e ponto violeta.",
+        "to": 61,
+        "tags": [
+          "transição",
+          "texto",
+          "câmera"
+        ]
+      },
+      {
+        "t": 62,
+        "note": "Gravar → nota: a pill azul 'Iniciar gravação ambiente' com cronômetro 00:00 recebe o clique (com tooltip do atalho), o cronômetro corre (00:13 → 00:28) com a onda viva, encolhe e encaixa no canto da janela 'Sessão do paciente' (~10 frames); um cartão 'Gerando… Transcrição, Nota' com barras-esqueleto azuis que crescem da esquerda para a direita ocupa a nota até o texto real aparecer. Esqueleto antes do texto é a forma mais clara de 'a IA está trabalhando': aplicar no fim da consulta em doctor-web-room → doctor-web-finalize, barras em violeta-100.",
+        "to": 69,
+        "tags": [
+          "ui real",
+          "toque",
+          "efeito",
+          "transição"
+        ]
+      },
+      {
+        "t": 65,
+        "note": "Edição por voz com origem marcada: o médico dita 'Atualize que os inaladores do paciente são Spiriva e Advair', e na nota a frase antiga fica marcada em amarelo (~6 frames) e é substituída pela nova com um realce em gradiente violeta→azul que varre da esquerda para a direita e some (1:08–1:09). O realce que entra e sai mostra exatamente o que a IA mudou. Usar com varredura violeta-100 → transparente na nota do prontuário.",
+        "to": 69,
+        "tags": [
+          "efeito",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 83,
+        "note": "Perguntar ao prontuário: microfone + campo, a pergunta é digitada; as linhas da nota de cima viram barras violeta (a IA 'lendo' a fonte) por ~1s; a resposta pousa num cartão com um brilho em gradiente que atravessa o cartão em ~10 frames e se apaga, com 'Resposta da IA' e horário. Em seguida 'Quais os códigos CID-10?' mostra barras de progresso azuis que viram a lista de códigos linha a linha. Aplicar em doctor-web-ai: barras sobre o trecho-fonte, brilho de chegada da resposta (glass-sheen do kit) e lista de CID.",
+        "to": 91,
+        "tags": [
+          "efeito",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 110,
+        "note": "'Resuma as evidências do diagnóstico': a transcrição atrás vira faixas violeta linha por linha (varredura de cima para baixo, ~12 frames) e o cartão de resumo em duas colunas (Sintomas / Observações clínicas) sobe e cobre metade da transcrição, que fica visível atrás, ligando resumo e fonte. Para o resumo da anamnese em doctor-web-prepare: as respostas do paciente varridas em violeta e o resumo subindo por cima.",
+        "to": 114,
+        "tags": [
+          "efeito",
+          "ui real",
+          "transição"
+        ]
+      }
+    ],
+    "avoid": "Toda a UI em perspectiva 3D inclinada (1:02–2:05) e os dispositivos 3D girando (0:32–0:40): proibido no nosso estilo, copiar só a coreografia em 2D. Também o histórico de anos (0:00–0:08), o bloco Microsoft Fabric (1:35–1:46), o fundo rosado com gradiente forte e a sequência final de fotos de banco (2:08–2:20)."
+  },
+  {
+    "id": "mxih9dnh-91e531",
+    "kind": "video",
+    "title": "Elation Health · IA clínica no prontuário (visão geral)",
+    "note": "Visão geral de 118s da IA do Elation (prontuário de atenção primária): fundo branco, UI real do prontuário com desfoque do fundo e um painel em foco (Clinical Insights, Note Assist com transcrição ao vivo, formulário de receita, pedido de exame). Mostra a transcrição da consulta aparecendo linha a linha num painel flutuante sobre o prontuário desfocado e a nota sendo preenchida campo a campo. É a referência mais próxima do nosso doctor-web-room com o scribe e da tela de receita.",
+    "tags": [
+      "ui real",
+      "câmera",
+      "efeito",
+      "texto",
+      "transição",
+      "ritmo",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:20:09.437Z",
+    "url": "https://www.youtube.com/watch?v=t1hhBzqwMvg",
+    "source": "youtube",
+    "src": "references/media/mxih9dnh-91e531.mp4",
+    "video": {
+      "duration": 117.21,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxih9dnh-91e531.jpg",
+    "moments": [
+      {
+        "t": 11,
+        "note": "O prontuário inteiro entra pequeno, a câmera empurra até a busca (~1s) e aos 0:13 tudo menos o painel 'Clinical Insights' desfoca e clareia (blur ~8px + véu branco ~40%), enquanto o painel cresce ~2x no lugar. Aí o conteúdo escreve linha a linha (0:13.5–0:17): rótulo, depois bullet. Foco por desfoque, sem recortar a UI: aplicar no resumo da IA em doctor-web-prepare (pré-consulta), com o resto da tela desfocado atrás.",
+        "to": 17,
+        "tags": [
+          "câmera",
+          "efeito",
+          "ui real"
+        ]
+      },
+      {
+        "t": 26,
+        "note": "Scribe dentro do prontuário: painel 'Note Assist' flutuando à esquerda com a transcrição entrando por falas com carimbo de tempo (00:12, 00:15…), fala do médico em azul e do paciente em cinza, forma de onda viva no rodapé; à direita, o campo de história se preenche sozinho (caixas marcadas, texto curto) conforme a conversa. O prontuário atrás fica com véu cinza. É o desenho exato do nosso doctor-web-room com o scribe: conversa à esquerda, prontuário se preenchendo à direita.",
+        "to": 50,
+        "tags": [
+          "ui real",
+          "efeito",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 51,
+        "note": "Lista de ações geradas pela IA (renovar receita, iniciar medicamento, pedir exames, encaminhar): a câmera dá zoom de ~2,5x no painel até a tipografia ficar enorme, os itens são marcados um a um e a ficha 'Rx Refill … Assinado' aparece; aos 0:54 crossfade para o formulário de receita com o nome do remédio sendo digitado. Usar para os documentos que a IA prepara em doctor-web-finalize (receita, atestado, pedido de exame) num zoom legível no celular.",
+        "to": 57,
+        "tags": [
+          "câmera",
+          "ui real",
+          "transição"
+        ]
+      },
+      {
+        "t": 67,
+        "note": "O médico escreve um comando curto ('Write a referral to PT for right knee pain') num campo com o ícone de faísca, mostrado em zoom; depois o painel volta ao tamanho normal e a carta de encaminhamento escreve parágrafo a parágrafo, com destaques coloridos nos dados puxados do prontuário (nome, idade, queixa). Bom para o pedido em linguagem natural no doctor-web-ai e para mostrar de onde vem cada dado (destaque em violeta-100).",
+        "to": 75,
+        "tags": [
+          "ui real",
+          "efeito",
+          "texto"
+        ]
+      },
+      {
+        "t": 76,
+        "note": "Prontuário explodido: a tela vira um esqueleto de blocos cinza-claro (barras no lugar do texto) sobre branco; uma seção (Sinais vitais) salta para a direita a ~2x, os campos se preenchem um por um (PA, FC, Temp., ~10 frames cada) e ela voa de volta ao lugar (~10 frames) já preenchida; em seguida a próxima (Exame físico) repete. Ótimo para explicar 'a IA preenche cada parte do prontuário' sem tela poluída: aplicar com as seções da anamnese/prontuário (doctor-web-record).",
+        "to": 90,
+        "tags": [
+          "efeito",
+          "ui real",
+          "transição"
+        ]
+      },
+      {
+        "t": 95,
+        "note": "Bloco de texto fixo 'An intelligent platform that:' com a segunda linha trocando por crossfade (~10 frames) a cada ~2,5s, em azul da marca: economiza tempo, simplifica a clínica, deixa você no comando, maximiza o pagamento. Lista de benefícios sem cartões. Nossa versão: 'O Viva Mais para médicos:' + 'escreve o prontuário', 'prepara a receita', 'organiza a agenda', 'cuida do financeiro', segunda linha em violeta.",
+        "to": 115,
+        "tags": [
+          "texto",
+          "encerramento",
+          "ritmo"
+        ]
+      }
+    ],
+    "avoid": "O azul-petróleo do cabeçalho do prontuário deles e a UI desenhada em barras genéricas (1:16–1:30: aqui vale só o movimento, nossa tela é real e inteira). Evitar textos de abertura repetidos e lentos (0:00–0:11) e o véu cinza pesado sobre o prontuário (0:26–0:50), que deixa a tela suja: usar desfoque leve e branco."
+  },
+  {
+    "id": "mxih8yzh-9ae0b6",
+    "kind": "video",
+    "title": "Tandem Health · O que é o Tandem (assistente médico com IA)",
+    "note": "Filme de 71s do Tandem, scribe com IA europeu: fundo off-white quente, cartões de UI flutuando sem moldura de navegador, legenda curta embaixo e um único cartão escuro com tipografia serifada. Mostra o botão Iniciar, a nota se montando por seções, códigos CID em fichas que entram em cascata e a nota indo para o prontuário. Serve de modelo de calma e de como mostrar o resultado da IA (nota, códigos, documentos) sem a tela inteira, para doctor-web-room e para os documentos assinados.",
+    "tags": [
+      "abertura",
+      "texto",
+      "ui real",
+      "toque",
+      "efeito",
+      "transição",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:19:50.429Z",
+    "url": "https://www.youtube.com/watch?v=igAZAXa48bM",
+    "source": "youtube",
+    "src": "references/media/mxih8yzh-9ae0b6.mp4",
+    "video": {
+      "duration": 70.83,
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "sheet": "references/frames/mxih8yzh-9ae0b6.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "O símbolo entra sozinho (0:00), abre para o logotipo (0:01) e aos 0:02 o 'O' do símbolo vira uma máscara circular com o vídeo do médico dentro; o círculo cresce até ~25% da tela (0:04) e corta para o plano cheio. A marca vira a janela da história em ~2s. Nossa versão: o símbolo Viva Mais como máscara que abre para doctor-web-room em vez de filmagem.",
+        "to": 5,
+        "tags": [
+          "abertura",
+          "transição"
+        ]
+      },
+      {
+        "t": 11,
+        "note": "O gesto 'começar a ouvir': botão preto Iniciar com um anel desenhado à mão rabiscando em volta (~10 frames); no clique o botão encolhe para o ícone de microfone e o anel oscila (ouvindo, ~1,5s); depois vira um ponto, o anel cresce para ~3x e some em ~8 frames enquanto do ponto nasce uma caixinha branca que digita 'So…' e cresce até virar o cartão da nota (0:14.25–0:14.75). O botão vira o documento, sem corte. Aplicar no Iniciar gravação de doctor-web-room → nota da consulta, com o anel em violeta e traço limpo.",
+        "to": 15,
+        "tags": [
+          "toque",
+          "transição",
+          "efeito",
+          "ui real"
+        ]
+      },
+      {
+        "t": 14.5,
+        "note": "A nota escreve seção por seção (Histórico, Exame, Social, Comentário) com um ponto preto como 'caneta' no fim do texto que está sendo escrito, sem cursor piscando; cada seção leva ~1s. Esse ponto que corre o texto é a marca visual de 'a IA está escrevendo' mais limpa que vi; usar o mesmo ponto em violeta-600 nos textos da IA em doctor-web-finalize e no resumo da anamnese em doctor-web-prepare.",
+        "to": 18,
+        "tags": [
+          "efeito",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 19,
+        "note": "Edição por voz: a pill 'Adicionar ou ajustar' entra pela direita (~8 frames) ao lado do cartão, vira o anel de escuta e, enquanto ela oscila, a nota recebe as mudanças no lugar: trechos removidos ficam riscados em vermelho e os novos aparecem sublinhados em verde ao lado (0:21–0:22.5), como controle de alterações. Para nós: mesma ideia com riscado em cinza e inserção em violeta, para mostrar que o médico corrige a nota da IA antes de assinar.",
+        "to": 23,
+        "tags": [
+          "ui real",
+          "efeito",
+          "texto"
+        ]
+      },
+      {
+        "t": 26,
+        "note": "Códigos CID-10 e SNOMED em fichas (código em pill colorida + descrição) entram em cascata de cima para baixo, ~4 frames entre elas, cada uma com leve deslocamento lateral e assentando reta. Bom jeito de mostrar 'a IA já sugere o CID' sem a tela inteira: aplicar com os CIDs do nosso documento/atestado em doctor-web-finalize, pill em violeta-100.",
+        "to": 30,
+        "tags": [
+          "efeito",
+          "texto",
+          "ui real"
+        ]
+      },
+      {
+        "t": 35,
+        "note": "'Um clique': barra inferior com Modelo, Ajustar e o botão preto 'Salvar no prontuário'; o clique faz o cartão da nota subir e sumir enquanto a janela do prontuário sobe de baixo (~10 frames) e os campos se preenchem de cima para baixo, cada um com uma faixa azul-clara que varre o campo e o mesmo ponto-caneta no fim (0:37.5–0:40). Aplicar em Assinar e enviar: a receita/atestado entrando no histórico do paciente (doctor-web-patient), faixa em violeta-50.",
+        "to": 41,
+        "tags": [
+          "transição",
+          "ui real",
+          "toque",
+          "efeito"
+        ]
+      },
+      {
+        "t": 62,
+        "note": "Encerramento datilografado: 'Less admin.' com o ponto-caneta no fim, depois 'More patient time.' na mesma linha (1:03–1:04), o texto é apagado de trás para frente até 'Les•' e o ponto vira o símbolo do logo, que se completa em ~10 frames. Para nós: 'Menos burocracia. Mais tempo com o paciente.' apagando até o símbolo Viva Mais, fundo claro.",
+        "to": 71,
+        "tags": [
+          "encerramento",
+          "texto"
+        ]
+      }
+    ],
+    "avoid": "O cartão preto com serifada (0:30–0:35) e o verde-limão dos destaques e do anel: trocar por violeta e manter fundo claro. Evitar a leve inclinação dos cartões (0:14–0:18, 0:26–0:30), a filmagem com médicos de banco (0:05–0:11, 0:41–0:52) e a roda de idiomas (0:52–0:58), que não tem a ver com o nosso produto."
+  },
+  {
+    "id": "mxih884u-ee40f6",
+    "kind": "video",
+    "title": "Glass Health · Lançamento do Glass 6.0",
+    "note": "Filme de 65s do Glass 6.0, IA clínica para médicos: cada recurso é um título de uma linha no topo e um cartão de UI real embaixo, num fundo claro de aquarela azul. Mostra a IA redigindo avaliação e plano, o médico pedindo revisão em chat, a IA aprendendo uma preferência e o scribe com forma de onda. É o modelo mais direto para o nosso filme do prontuário com IA (doctor-web-prepare → doctor-web-room → documentos).",
+    "tags": [
+      "abertura",
+      "texto",
+      "ui real",
+      "toque",
+      "efeito",
+      "transição",
+      "encerramento",
+      "desktop",
+      "saúde"
+    ],
+    "createdAt": "2026-12-11T04:19:15.630Z",
+    "url": "https://www.youtube.com/watch?v=uRfnv5tzzm8",
+    "source": "youtube",
+    "src": "references/media/mxih884u-ee40f6.mp4",
+    "video": {
+      "duration": 64.01,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "sheet": "references/frames/mxih884u-ee40f6.jpg",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Abertura só com texto sobre o fundo parado: logo + uma linha (0:00–0:02), depois a frase de baixo some e outra linha é acrescentada embaixo da primeira (0:02–0:06), cada uma com fade de ~8 frames, sem movimento. Aos 0:06 troca para uma frase de três linhas com a última em negrito (o nome do recurso). Para nós: 'Viva Mais para médicos' → 'Prontuário com IA, receita e agenda num lugar só', fundo claro dos tokens no lugar da aquarela.",
+        "to": 10,
+        "tags": [
+          "abertura",
+          "texto"
+        ]
+      },
+      {
+        "t": 10,
+        "note": "O pedido à IA é digitado letra a letra num cartão branco vazio (~3s, ~12 caracteres/s), o cursor vai até o botão de enviar e clica aos 0:13.5; o cartão do pedido some em ~6 frames e no mesmo lugar nasce o cartão da nota, com o mesmo tamanho e posição, já com o título da seção escrevendo. A troca pedido → resposta sem mudar a moldura é o jeito de mostrar 'a IA responde' em doctor-web-ai e no chat do assistente.",
+        "to": 14.5,
+        "tags": [
+          "ui real",
+          "toque",
+          "transição"
+        ]
+      },
+      {
+        "t": 14,
+        "note": "Streaming da nota: título em negrito primeiro, depois cada parágrafo escreve da esquerda para a direita (~40 caracteres por 0,25s) e os rótulos Dx., Tx., Follow-up. aparecem um por vez, sempre com o texto em cima de branco puro, sem cursor piscando. A câmera não se mexe. Usar na nota que a IA monta ao fim da consulta (doctor-web-finalize / doctor-web-record): rótulos do nosso modelo de prontuário (Queixa, HDA, Conduta) escrevendo em sequência.",
+        "to": 19,
+        "tags": [
+          "efeito",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 19.5,
+        "note": "Revisão: o título troca por crossfade (~8 frames) enquanto o cartão some, o médico digita a correção no mesmo cartão de pedido e envia; quando a nota volta (0:22), só a linha Tx. desaparece e é reescrita no lugar, o resto da nota fica parado. Mostrar a edição como diff de uma linha é o jeito honesto de dizer 'você revisa e a IA ajusta'; aplicar no fluxo de editar a nota antes de assinar.",
+        "to": 26,
+        "tags": [
+          "transição",
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 26,
+        "note": "A IA oferece criar uma skill: cartão com a pergunta, a regra proposta em fundo levemente tingido (verde no deles, violeta-50 no nosso) e os botões Salvar/Agora não; o cursor clica em Salvar aos 0:30 e o bloco colapsa numa linha 'Salvo e ativado' com Desfazer. É exatamente a tela doctor-web-skills: mostrar a IA aprendendo uma preferência do médico em 6s, com clique e confirmação.",
+        "to": 32,
+        "tags": [
+          "ui real",
+          "toque"
+        ]
+      },
+      {
+        "t": 41,
+        "note": "Scribe ao vivo: barra de forma de onda azul no rodapé do cartão com cronômetro (02:24 → 02:27) e botões Pausar/Finalizar, enquanto em cima o 'Resumo clínico' e as 'Perguntas sugeridas' entram por bullets. Logo depois (0:46–0:52) o diagnóstico diferencial escreve com nota de rodapé sobrescrita (¹) no fim da frase, a fonte marcada sem abrir painel. Aplicar em doctor-web-room: onda violeta + perguntas sugeridas surgindo, e referência numerada discreta nos textos da IA.",
+        "to": 52,
+        "tags": [
+          "efeito",
+          "ui real"
+        ]
+      }
+    ],
+    "avoid": "O fundo de aquarela azul com objetos médicos (usar o fundo claro dos tokens, sem ilustração) e o azul como cor de destaque. Também não copiar o verde-claro do cartão de skill (0:26–0:32) nem o texto pequeno demais dentro dos cartões nos planos abertos (0:14–0:19): no nosso 9:16 o cartão precisa de zoom."
+  },
+  {
+    "id": "mxih50yn-fb6ef5",
+    "kind": "video",
+    "title": "Clínica Experts · CliniChat e automações de mensagem",
+    "note": "Concorrente direto. 2:34 sem apresentador: b-roll do problema, depois tour pela UI real das automações (lembretes, confirmações, variáveis), ferramentas de IA para reescrever mensagens, e uma montagem rápida de outros módulos. Mostra bem como isolar um card ou um menu da UI e como apresentar a IA dentro de um editor.",
+    "tags": [
+      "concorrente",
+      "clínica",
+      "saúde",
+      "desktop",
+      "ui real",
+      "câmera",
+      "transição",
+      "texto",
+      "efeito"
+    ],
+    "createdAt": "2026-12-11T04:16:46.367Z",
+    "src": "references/media/mxih50yn-fb6ef5.mp4",
+    "video": {
+      "duration": 154.44,
+      "width": 850,
+      "height": 480,
+      "fps": 25
+    },
+    "sheet": "references/frames/mxih50yn-fb6ef5.jpg",
+    "avoid": "15s de b-roll de banco no início (0:00–0:15), montagem de módulos a ~3s cada sem ação (1:48–2:00), barras e gráficos verdes, cartão arrastado inclinado (2:27), borda violeta brilhando em volta da tela no fim (2:33).",
+    "moments": [
+      {
+        "t": 18,
+        "note": "O nome do módulo aparece como o item real do menu lateral entrando em foco (os outros itens desfocados) antes de abrir a tela. Apresenta o recurso pela navegação do próprio app. Para nós: título de capítulo usando o item real da sidebar do doctor-web e PageSwap para a página.",
+        "to": 21,
+        "tags": [
+          "transição",
+          "ui real"
+        ]
+      },
+      {
+        "t": 36,
+        "note": "Começa com a grade de cards de automação, depois isola um card por vez grande no branco (Aniversário, Lembrete), ~3s cada. Para nós: Camera do Wide para um pane inteiro (o card com borda e raio reais), nunca o card redesenhado.",
+        "to": 51,
+        "tags": [
+          "câmera",
+          "ui real"
+        ]
+      },
+      {
+        "t": 57,
+        "note": "Editor de mensagem: tooltip \"Variáveis\" no botão, lista de variáveis rolando, e as variáveis viram chips violeta dentro do texto. Bom para mostrar templates. Para nós: modelos de documento e mensagem do médico (doctor-web-models), com o Cursor fazendo hover e os chips reais.",
+        "to": 69,
+        "tags": [
+          "ui real",
+          "texto"
+        ]
+      },
+      {
+        "t": 78,
+        "note": "Botão \"IA\" com tooltip \"Ferramentas de IA\", vinheta com o nome da IA num fundo de gradiente suave (1:24) e depois o texto reescrito \"mais formal\" com o menu (Sumarizar, Resumir, Estender). Para nós: a IA aparece pelo controle real que a chama, e o resultado entra por streaming (Typewriter) e não pronto.",
+        "to": 90,
+        "tags": [
+          "efeito",
+          "ui real"
+        ]
+      },
+      {
+        "t": 120,
+        "note": "Dropdown \"Comparar\" → \"Imagens lado a lado/sobrepostas\" → slider antes/depois sobre um rosto. A ação real leva direto ao resultado. Para nós: comparar exames ou documentos no prontuário com o controle real, e o resultado segurado ~1s.",
+        "to": 129,
+        "tags": [
+          "ui real",
+          "efeito"
+        ]
+      }
+    ],
+    "kit": [
+      "kit-tela-troca-web"
+    ]
+  },
+  {
+    "id": "mxih4u3b-399478",
+    "kind": "video",
+    "title": "Clínica Experts · Anna Transcrição (IA na consulta)",
+    "note": "Concorrente direto (software de clínica, marca violeta). 38s mostrando a transcrição por IA durante o atendimento: consulta real filmada intercalada com a UI real do fluxo inteiro (agenda → iniciar atendimento → gravar → transcrição → resumo estruturado). É a mesma história do nosso doctor-web-room / doctor-web-finalize, então serve de régua: precisamos mostrar o mesmo fluxo com mais clareza e mais calma.",
+    "tags": [
+      "concorrente",
+      "clínica",
+      "saúde",
+      "desktop",
+      "abertura",
+      "ui real",
+      "texto",
+      "encerramento",
+      "ritmo"
+    ],
+    "createdAt": "2026-12-11T04:16:37.463Z",
+    "src": "references/media/mxih4u3b-399478.mp4",
+    "video": {
+      "duration": 38.56,
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "sheet": "references/frames/mxih4u3b-399478.jpg",
+    "avoid": "Foco raso que borra a própria UI (0:00–0:04), botão em gradiente rosa, b-roll de mãos digitando com legenda genérica (0:31–0:34), legenda queimada em duas linhas sobre vídeo, verde da agenda colorida (0:06).",
+    "moments": [
+      {
+        "t": 0,
+        "note": "Abre num notebook com a tela do app já ligada, câmera deslizando devagar em foco raso, e corta para a consulta acontecendo (0:04). Para nós: abrir em kit-abre-desktop com o prontuário já aberto, sem o foco raso (a UI tem de ficar nítida).",
+        "to": 4,
+        "tags": [
+          "abertura",
+          "câmera"
+        ]
+      },
+      {
+        "t": 6,
+        "note": "Fluxo real em três cliques, ~1s cada: agenda → clica no agendamento → \"Iniciar atendimento\" → \"Iniciar gravação\" com spinner. Mostra que é rápido sem dizer. Para nós: Cursor com hold de ~8 f em cada alvo real de doctor-web-agenda → doctor-web-room, um clique por beat.",
+        "to": 9,
+        "tags": [
+          "ui real",
+          "toque"
+        ]
+      },
+      {
+        "t": 13,
+        "note": "Estados intermediários reais da IA: timer de gravação com waveform correndo, aba Transcrição com o texto completo, depois \"Preparando o resumo\" em loading. Mostrar o loading dá credibilidade. Para nós: segurar o estado gerando do resumo ~20 f antes do resultado, com o texto da transcrição real dos fixtures.",
+        "to": 19,
+        "tags": [
+          "ui real",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 20,
+        "note": "Resumo estruturado (Anamnese, História Médica, Queixa Principal, Intervenção Proposta) rolando devagar em tela cheia, ~1 seção por segundo. Para nós: Camera num pane inteiro do resumo em doctor-web-finalize e rolagem com EASE.inOut, nunca zoom solto num parágrafo.",
+        "to": 27,
+        "tags": [
+          "ui real",
+          "câmera",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 35,
+        "note": "Fecha com o celular do produto num cartão branco e a frase-benefício em uma linha (\"Não se preocupe em anotar durante os atendimentos\"). Para nós: kit-fim-resultado com o resumo pronto e um título literal; sem logo em filme de produto.",
+        "to": 38.5,
+        "tags": [
+          "encerramento"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mxih4g9h-9f0c3e",
+    "kind": "video",
+    "title": "Clínica Experts · Anna Chatbot (WhatsApp com IA)",
+    "note": "Concorrente direto. Apresentador em estúdio explica o chatbot de IA no WhatsApp que tira dúvidas e agenda sozinho, com recortes da conversa e das telas de configuração. Útil para o nosso Super IA e para os vídeos Médico real: mostra como intercalar a fala com a UI e como colocar a conversa ao lado da pessoa.",
+    "tags": [
+      "concorrente",
+      "clínica",
+      "saúde",
+      "desktop",
+      "mobile",
+      "abertura",
+      "ui real",
+      "câmera",
+      "encerramento"
+    ],
+    "createdAt": "2026-12-11T04:16:19.541Z",
+    "src": "references/media/mxih4g9h-9f0c3e.mp4",
+    "video": {
+      "duration": 112.08,
+      "width": 1274,
+      "height": 720,
+      "fps": 25
+    },
+    "sheet": "references/frames/mxih4g9h-9f0c3e.jpg",
+    "avoid": "Celular em fundo preto (0:05–0:12), agenda inclinada em perspectiva (0:27), card arrastado girando no kanban (0:32), modal sobre a UI escurecida (1:10), toggle verde \"Ativo\" (0:52), gradiente verde no cartão final.",
+    "moments": [
+      {
+        "t": 5,
+        "note": "Celular na mão com a conversa do WhatsApp e os balões chegando um a um, contorno violeta no balão ativo. Para nós: a conversa real do ai-chat no Phone em fundo claro, balões entrando no ritmo da fala (ChatExchange).",
+        "to": 12.5,
+        "tags": [
+          "abertura",
+          "ui real",
+          "mobile"
+        ]
+      },
+      {
+        "t": 17.5,
+        "note": "Apresentador à esquerda e a pilha de balões da conversa à direita, entrando conforme ele fala (\"tira dúvidas\", \"agenda procedimentos\"). É o nosso layout split/pip do Médico real: o beat do app dispara na palavra (c.cue) e a conversa fica legível ao lado do rosto.",
+        "to": 25,
+        "tags": [
+          "texto",
+          "ui real"
+        ]
+      },
+      {
+        "t": 52,
+        "note": "Recorte grande de um pedaço do formulário (status Ativo, nome Anna, tom Amigável, botão Configurar) com as bordas desfocadas, para ler um detalhe. Para nós: Pop saindo do aparelho em vez de recorte solto; a tela inteira continua visível atrás (Defocus).",
+        "to": 57.5,
+        "tags": [
+          "câmera",
+          "ui real"
+        ]
+      },
+      {
+        "t": 60,
+        "note": "Pan lento pela aba Regras com desfoque suave embaixo, ~1 linha a cada 0,8s, enquanto a voz explica. Para nós: rolagem de tela (Screen scroll) com pausa por item quando a fala cita a regra.",
+        "to": 67.5,
+        "tags": [
+          "câmera",
+          "ritmo"
+        ]
+      },
+      {
+        "t": 107.5,
+        "note": "Fecho: símbolo sozinho no branco, depois o wordmark, num canto de gradiente suave. Para nós (só anúncio): kit-fim-aparelho-marca ou lockup do brand/logos com fundo do Toolkit claro (EffectGround), sem verde.",
+        "to": 112,
+        "tags": [
+          "encerramento"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mxih441r-a85f49",
+    "kind": "video",
+    "title": "Clínica Experts · Tour da plataforma com apresentador",
+    "note": "Concorrente direto. 4 min de apresentador em estúdio passando por todos os módulos (agenda, automações, CRM, prontuário, assinatura, teleconsulta, financeiro, estoque) com recortes de UI. Mostra o padrão do mercado para vídeo institucional de software de clínica: muita UI real, ritmo de 5s por recurso. Serve de régua para o nosso vídeo para clínicas/médicos e de alerta do que deixa o vídeo cansativo.",
+    "tags": [
+      "concorrente",
+      "clínica",
+      "saúde",
+      "desktop",
+      "ui real",
+      "ritmo",
+      "texto",
+      "efeito"
+    ],
+    "createdAt": "2026-12-11T04:16:03.712Z",
+    "src": "references/media/mxih441r-a85f49.mp4",
+    "video": {
+      "duration": 242.6,
+      "width": 850,
+      "height": 480,
+      "fps": 25
+    },
+    "sheet": "references/frames/mxih441r-a85f49.jpg",
+    "avoid": "Agenda inclinada em perspectiva (0:25), crossfade do apresentador com a UI (1:20), gráficos verdes no financeiro (2:45), fundo escuro de estúdio com logo em neon, montagem longa sem ação na UI, fade para preto no fim (4:00).",
+    "moments": [
+      {
+        "t": 40,
+        "note": "Dashboards com números e anéis contando (220, 188) e barras subindo ao entrar. Dá vida a uma tela estática. Para nós: só quando o próprio app anima o dado; senão, CountUp em cima de um BigStat real fora da tela, nunca mudar o número dentro da UI.",
+        "to": 50,
+        "tags": [
+          "ui real",
+          "efeito"
+        ]
+      },
+      {
+        "t": 75,
+        "note": "Assinatura digital: \"AI\" escrito à mão aparecendo traço a traço no campo de assinatura. Gesto real legível em 2s. Para nós: assinatura do documento no doctor-web-finalize acontecendo de verdade, segurada ~0,5s antes de confirmar.",
+        "to": 80,
+        "tags": [
+          "ui real",
+          "toque"
+        ]
+      },
+      {
+        "t": 120,
+        "note": "Recorte enorme de uma linha do CRM (foto, nome, tags VIP e Lead, nota) para ler um detalhe de longe. Para nós: Pop do detalhe a 1,5x ligado à origem, com o aparelho visível; nunca um recorte que tire o contexto.",
+        "to": 125,
+        "tags": [
+          "câmera",
+          "ui real"
+        ]
+      },
+      {
+        "t": 135,
+        "note": "Orb de IA brilhando no centro de uma tela vazia (2:15) e depois o painel \"Pedir à Anna\" com a pergunta e a resposta em lista (agendamentos de hoje). Para nós: o AiOrb do nosso app em estado thinking → writing, e a resposta real entrando item a item.",
+        "to": 145,
+        "tags": [
+          "efeito",
+          "ui real"
+        ]
+      },
+      {
+        "t": 215,
+        "note": "Fecho com b-roll de tablet e o apresentador resumindo os benefícios. Mostra o risco: 4 min com o mesmo plano cansa. Para nós: Médico real alternando layouts (full, split, app) a cada 2–3 frases e cortando o tour em capítulos curtos.",
+        "to": 225,
+        "tags": [
+          "ritmo",
+          "encerramento"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mxiddpvq-3fb7fb",
+    "kind": "video",
+    "title": "SuperMotion · Promo do editor de vídeos de produto",
+    "note": "Promo de 44s do SuperMotion, da vitrine do Remotion e feito com ele. Títulos em gradiente violeta e UI de navegador em fundo cinza-claro, bem perto da nossa paleta. Serve de referência para a sequência \"cartão de capítulo violeta → UI real no navegador com rótulo em pill\", que se aplica direto aos vídeos do médico web (prontuário).",
+    "tags": [
+      "abertura",
+      "transição",
+      "texto",
+      "câmera",
+      "ui real",
+      "ritmo",
+      "encerramento",
+      "remotion",
+      "desktop"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://www.supermotion.co",
+    "source": "remotion",
+    "src": "references/media/mxiddpvq-3fb7fb.mp4",
+    "media": [
+      "references/media/mxiddpvq-3fb7fb.mp4"
+    ],
+    "video": {
+      "duration": 43.904,
+      "width": 1280,
+      "height": 720,
+      "fps": 60
+    },
+    "moments": [
+      {
+        "t": 0,
+        "to": 3.6,
+        "tags": [
+          "abertura",
+          "texto"
+        ],
+        "note": "Logo pequeno no topo (fade de ~5 frames) e headline de duas linhas montada palavra por palavra: cada palavra entra com blur e um deslocamento curto vindo de cima à direita, assenta em ~6 frames (30fps), com ~9 frames entre uma palavra e outra; a linha se recentraliza conforme cresce. A URL aparece por último, aos 0:03. Usar na abertura do vídeo do médico: \"Seu prontuário com IA\" palavra a palavra sobre violeta, sem mais nada na tela."
+      },
+      {
+        "t": 4,
+        "to": 5.3,
+        "tags": [
+          "transição",
+          "ui real"
+        ],
+        "note": "O painel violeta sai para a esquerda em ~5 frames e revela o fundo cinza-claro; a janela do navegador sobe de baixo com ease-out forte (~15 frames) e cresce até ~90% da largura. A UI já entra viva, sem tela vazia. Aplicar na passagem do título para a tela do prontuário web (moldura de navegador do kit)."
+      },
+      {
+        "t": 5.3,
+        "to": 10.5,
+        "tags": [
+          "texto",
+          "ui real"
+        ],
+        "note": "Rótulo em pill violeta ancorado na borda de cima da janela, com o texto revelado da esquerda para a direita (~10 frames). Aos 0:08 entra uma seta tracejada desenhada à mão apontando o elemento novo. Um rótulo por recurso, sempre na mesma posição: bom para nomear \"Receita digital\" ou \"Atestado\" sobre a tela real. A seta só em violeta e no máximo uma por cena."
+      },
+      {
+        "t": 10.5,
+        "to": 13,
+        "tags": [
+          "câmera"
+        ],
+        "note": "Push-in lento da janela inteira até a timeline (~2s), com o pill fixo no rodapé. Copiar só o zoom 2D com ease-in-out longo para chegar ao detalhe da UI; o tilt 3D que vem junto é proibido no nosso estilo."
+      },
+      {
+        "t": 17,
+        "to": 18.5,
+        "tags": [
+          "transição",
+          "ritmo",
+          "texto"
+        ],
+        "note": "Volta ao cartão de capítulo: o painel violeta entra pela direita e cobre a UI em ~3 frames (quase um corte seco), e \"Add Multiple Scenes\" se monta palavra a palavra de novo. O ritmo do vídeo é capítulo de ~1,5s → UI de ~5s → capítulo. Estrutura direta para tutoriais curtos, um recurso por vez."
+      },
+      {
+        "t": 38,
+        "to": 43.9,
+        "tags": [
+          "encerramento",
+          "texto"
+        ],
+        "note": "Encerramento no mesmo violeta da abertura: \"Video made with SuperMotion\" e depois \"Try at SuperMotion.co\", com a mesma entrada palavra a palavra e o logo no topo. Fecha o ciclo visual do começo. Para nós: \"Baixe o Viva Mais\" + URL no mesmo cartão violeta da abertura."
+      }
+    ],
+    "avoid": "Tilt 3D da janela (0:10–0:16), GIF de meme com confete (0:36) e o fundo do gradiente indo a quase preto (usar o gradiente dos tokens). Também não copiar a UI escura dentro do mockup.",
+    "sheet": "references/frames/mxiddpvq-3fb7fb.jpg"
+  },
+  {
+    "id": "mxiddpvr-ff885d",
+    "kind": "video",
+    "title": "Clippulse · Promo com tipografia cinética",
+    "note": "Promo de 46s do Clippulse, da vitrine do Remotion: é quase todo tipografia cinética no ritmo da batida, com trechos curtos da UI. É a melhor referência da vitrine para frases que se montam palavra a palavra e para alternar fundo violeta e branco no ritmo. Serve para ads silenciosos do Viva Mais em que o texto carrega a mensagem.",
+    "tags": [
+      "abertura",
+      "transição",
+      "texto",
+      "efeito",
+      "fundo",
+      "ritmo",
+      "ui real",
+      "encerramento",
+      "remotion",
+      "desktop"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://www.clippulse.com/",
+    "source": "remotion",
+    "src": "references/media/mxiddpvr-ff885d.mp4",
+    "media": [
+      "references/media/mxiddpvr-ff885d.mp4"
+    ],
+    "video": {
+      "duration": 46,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "moments": [
+      {
+        "t": 0,
+        "to": 1,
+        "tags": [
+          "abertura",
+          "texto"
+        ],
+        "note": "\"You\" é digitado letra a letra, cada letra saindo do blur em ~2 frames (0:00–0:20), no centro de um gradiente violeta→azul. Uma palavra legível em 0,5s: usar com \"Você\" ou \"Consulta\" no primeiro segundo de um ad."
+      },
+      {
+        "t": 1.5,
+        "to": 2.1,
+        "tags": [
+          "transição",
+          "texto",
+          "fundo"
+        ],
+        "note": "\"can make\" entra pela direita com blur e empurra \"You\" para a esquerda. No mesmo instante o fundo troca de violeta para branco num crossfade de ~6 frames, e a frase muda de cor (branco→violeta). É uma troca de fundo no beat em vez de corte: alternar violeta e branco (nunca o cinza-escuro deles) a cada ~1s nos ads."
+      },
+      {
+        "t": 2,
+        "to": 2.7,
+        "tags": [
+          "texto",
+          "efeito"
+        ],
+        "note": "Eco de contorno: cópias só com traço de \"great\" rolam na vertical atrás da palavra sólida por ~20 frames. O mesmo truque volta aos 0:06 (\"days of work\" empilhado) e aos 0:27 (\"in seconds\" espaçado). Bom efeito para uma palavra-chave (\"agora\", \"sem fila\"), em violeta 20% sobre branco."
+      },
+      {
+        "t": 7,
+        "to": 9.6,
+        "tags": [
+          "ritmo",
+          "texto"
+        ],
+        "note": "Contraste de tempo: cartões MON/TUE/WED trocam a cada ~5 frames no fundo escuro (0:07–0:08.7) e um corte seco leva a \"to minutes\" no branco, com \"minutes\" crescendo de ~0,8 para 1,2 em ~15 frames (ease-out). Para \"semanas na fila → minutos no app\": contar os dias rápido e estourar a palavra final em violeta."
+      },
+      {
+        "t": 12.8,
+        "to": 14,
+        "tags": [
+          "transição",
+          "ui real",
+          "texto"
+        ],
+        "note": "A frase continua dentro da UI: a próxima palavra (\"scene\", \"by\") aparece no canvas de preview do editor que entra em cena, ligando texto e produto sem cartão de capítulo. Aplicar com um título que termina dentro de um card do app (ex.: o nome da especialidade aparecendo no card de agendamento). Ignorar a perspectiva 3D."
+      },
+      {
+        "t": 43,
+        "to": 46,
+        "tags": [
+          "encerramento"
+        ],
+        "note": "\"With\" some com fade e o logo sobe de baixo (~8 frames) até o centro, em fundo branco, e fica 2s. Fecho limpo, sem CTA extra. Copiar a subida curta do logo."
+      }
+    ],
+    "avoid": "Fundos cinza-escuro e preto, palavras rotacionadas, a palavra \"video\" em 3D com sombra (0:36) e UI em perspectiva inclinada (0:13, 0:29). Também evitar a quantidade de trocas: mais de uma troca de fundo por segundo cansa em vídeos longos.",
+    "sheet": "references/frames/mxiddpvr-ff885d.jpg"
+  },
+  {
+    "id": "mxiddpvs-c399eb",
+    "kind": "video",
+    "title": "Remotion · Trailer do Remotion 2.0",
+    "note": "Trailer oficial de 81s do Remotion 2.0 (vitrine): fundo claro quase o tempo todo, tipografia grande e recursos apresentados em grade de cartões (bento). Serve de referência para listar muitas funções do app sem cansar e para um encerramento em grade de CTAs. Útil nos vídeos de empresas e médicos que precisam mostrar 6–8 benefícios.",
+    "tags": [
+      "transição",
+      "texto",
+      "efeito",
+      "ritmo",
+      "câmera",
+      "encerramento",
+      "remotion",
+      "desktop"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://youtube.com/watch?v=0r6ho5sNPm4",
+    "source": "remotion",
+    "src": "references/media/mxiddpvs-c399eb.mp4",
+    "media": [
+      "references/media/mxiddpvs-c399eb.mp4"
+    ],
+    "video": {
+      "duration": 80.823,
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "moments": [
+      {
+        "t": 6.2,
+        "to": 8,
+        "tags": [
+          "transição",
+          "texto",
+          "ritmo"
+        ],
+        "note": "Corte seco do mural de tweets para \"Made in Remotion\" em preto sobre branco, à esquerda. À direita, uma coluna de exemplos com rótulo sobe como esteira contínua (~1 cartão a cada 0,5s) enquanto o título fica parado. Usar para \"Feito para quem atende\", com uma esteira de telas reais (agenda, receita, prontuário) passando ao lado."
+      },
+      {
+        "t": 13,
+        "to": 16,
+        "tags": [
+          "texto"
+        ],
+        "note": "\"2.0\" gigante no centro; o subtítulo \"with audio support\" entra embaixo aos 0:15. O número enorme fica sozinho por 2s. Para números do app (\"+120 especialidades\", \"24h\") em violeta sobre branco."
+      },
+      {
+        "t": 31.7,
+        "to": 33.4,
+        "tags": [
+          "efeito",
+          "ritmo"
+        ],
+        "note": "Bento: 8 cartões aparecem um a um, coluna a coluna, com ~3 frames de intervalo; cada um faz fade + escala de ~0,9 para 1 em ~6 frames. A grade inteira se monta em ~1,5s e depois fica parada ~6s para leitura. Aplicar nos benefícios do plano empresa: cartões --vm-tile sem borda, ícone + 2 palavras, entrada em cascata e depois parados."
+      },
+      {
+        "t": 50,
+        "to": 54,
+        "tags": [
+          "texto",
+          "câmera"
+        ],
+        "note": "O changelog em colunas de versões (1.3, 1.4, 1.5) desliza para o lado num pan contínuo e lento. Funciona para uma linha do tempo do atendimento (antes, durante e depois da consulta) num pan horizontal sem cortes."
+      },
+      {
+        "t": 55,
+        "to": 63,
+        "tags": [
+          "encerramento"
+        ],
+        "note": "\"Thank you\" entra grande e encolhe para o topo enquanto a grade de colaboradores (avatar + nome) se preenche embaixo. Versão nossa: \"Médicos que já atendem\", com grade de retratos de assets/doctors."
+      },
+      {
+        "t": 74.6,
+        "to": 77,
+        "tags": [
+          "encerramento",
+          "efeito"
+        ],
+        "note": "Grade final 2×2 de CTAs: cada cartão nasce de um retângulo pequeno (escala ~0,3→1) em ~8 frames, com ~0,3s entre eles; depois uma linha colorida contorna a borda de cada cartão (0:76.1–0:76.9). Encerramento com 2–4 ações (baixar o app, site, WhatsApp) em cartões claros, trocando as cores por violeta e sem contorno multicolorido."
+      }
+    ],
+    "avoid": "Fundo de corações e retweets e as ondas de áudio verdes (0:17–0:31): verde é proibido. Também evitar os cartões laranja e vermelho saturados, o GIF \"Component\" com efeito de explosão e o terminal preto \"yarn create video\".",
+    "sheet": "references/frames/mxiddpvs-c399eb.jpg"
+  },
+  {
+    "id": "mxiddpvt-e0a8b0",
+    "kind": "video",
+    "title": "Gorhom · Bottom Sheet v4, tour de recursos",
+    "note": "Vídeo de 19s da vitrine do Remotion que apresenta 4 recursos de um componente mobile, com a tela do celular recortada bem grande e um ponto de toque visível. É referência de ritmo para clipes curtos de fluxo no app: título de 0,75s → interação no celular → wipe diagonal. Encaixa nos Clipes do kit e nos estáticos animados.",
+    "tags": [
+      "abertura",
+      "transição",
+      "câmera",
+      "toque",
+      "ui real",
+      "ritmo",
+      "encerramento",
+      "remotion",
+      "mobile"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://twitter.com/Gorhom/status/1432363415272558593",
+    "source": "remotion",
+    "src": "references/media/mxiddpvt-e0a8b0.mp4",
+    "media": [
+      "references/media/mxiddpvt-e0a8b0.mp4"
+    ],
+    "video": {
+      "duration": 19,
+      "width": 1280,
+      "height": 640,
+      "fps": 60
+    },
+    "moments": [
+      {
+        "t": 0,
+        "to": 1.5,
+        "tags": [
+          "abertura",
+          "transição"
+        ],
+        "note": "\"Bottom Sheet\" em branco no preto; uma linha fina diagonal varre a tela e revela o \"4\" sobre azul, e depois o título final em fundo claro (0:00.75). São três fundos em 1,5s, cada troca feita por uma linha diagonal que passa em ~6 frames. Usar a varredura diagonal com linha violeta fina e fundos branco ou --vm-tile."
+      },
+      {
+        "t": 2.25,
+        "to": 4.5,
+        "tags": [
+          "câmera",
+          "ui real"
+        ],
+        "note": "O celular entra de baixo já cortado: só a metade de baixo do aparelho, enorme, ocupando ~70% da altura (ease-out de ~15 frames). Mostra só a área que importa (o sheet), em tamanho legível. Para o Viva Mais: recortar a tela real no card do médico ou na confirmação, em vez de mostrar o celular inteiro pequeno."
+      },
+      {
+        "t": 3.75,
+        "to": 6.7,
+        "tags": [
+          "toque"
+        ],
+        "note": "Indicador de toque: um círculo azul translúcido (~40px em 720p) aparece no ponto, arrasta junto com o gesto (pull to refresh) e some ao soltar, enquanto o spinner aparece no topo do sheet. Toque bem visível e sem mão. Versão nossa: violeta a 50%, com uma leve escala no press (1→0,85), nos tutoriais."
+      },
+      {
+        "t": 7,
+        "to": 7.6,
+        "tags": [
+          "transição",
+          "ritmo"
+        ],
+        "note": "Saída de recurso: uma linha diagonal cruza a tela em ~8 frames, e atrás dela o fundo já é a cor do próximo capítulo, com o título \"Footer Component\". Cada recurso dura ~4s. Bom esqueleto para clipes de 15–20s com 3–4 recursos."
+      },
+      {
+        "t": 16,
+        "to": 17.6,
+        "tags": [
+          "encerramento",
+          "ui real"
+        ],
+        "note": "O último estado (sheet \"Setup Complete\" com botão violeta) fica parado ~1,5s antes do crédito em azul. Terminar o fluxo na tela de sucesso real (consulta confirmada) e segurar antes do logo."
+      }
+    ],
+    "avoid": "Fundo preto e azul saturado nos cartões de título, a grade de linhas no fundo e o celular Android genérico. Trocar por fundo claro e pelo mockup de celular do kit.",
+    "sheet": "references/frames/mxiddpvt-e0a8b0.jpg"
+  },
+  {
+    "id": "mxiddpvu-04dcb7",
+    "kind": "video",
+    "title": "Zocdoc · Insurance Checker (agendar médico pelo convênio)",
+    "note": "Filme de 98s do Zocdoc, app americano de agendamento de consultas, apresentando o leitor de carteirinha do convênio. É o mais próximo do nosso produto: lista de médicos com disponibilidade, perfil e confirmação de consulta. Serve de referência para entrar e sair da tela do celular e para dar voz aos médicos com balões.",
+    "tags": [
+      "câmera",
+      "transição",
+      "ui real",
+      "toque",
+      "efeito",
+      "texto",
+      "ritmo",
+      "encerramento",
+      "mobile"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://www.youtube.com/watch?v=GoHHMzjhLng",
+    "source": "youtube",
+    "src": "references/media/mxiddpvu-04dcb7.mp4",
+    "media": [
+      "references/media/mxiddpvu-04dcb7.mp4"
+    ],
+    "video": {
+      "duration": 98.383,
+      "width": 1280,
+      "height": 720,
+      "fps": 24
+    },
+    "moments": [
+      {
+        "t": 0,
+        "to": 56,
+        "tags": [
+          "ritmo",
+          "câmera"
+        ],
+        "note": "O problema em live action: close lento em carteirinhas confusas, macro nos números (0:10–0:28) e depois pilhas de cartões cada vez maiores (0:29–0:56). Mostra a dor sem texto, mas é longo demais para nós: no máximo 3–4s de \"antes\" (papelada, fila) antes de entrar no app."
+      },
+      {
+        "t": 57,
+        "to": 64,
+        "tags": [
+          "ui real",
+          "efeito"
+        ],
+        "note": "Celular na mão escaneando a carteirinha: os campos lidos aparecem como rótulos pequenos sobre a câmera (\"CARRIER: BENEFICO\") e uma barra amarela desce no topo da tela em ~8 frames, trocando o estado. Bom para a leitura de receita ou documento no app, com rótulos pousando sobre o que foi lido."
+      },
+      {
+        "t": 64.6,
+        "to": 66.5,
+        "tags": [
+          "câmera",
+          "transição"
+        ],
+        "note": "Push-in para dentro da tela: em ~20 frames a câmera entra no celular até a borda do aparelho sair do quadro e a UI ficar em tela cheia, grande e legível. Segue um pan vertical lento pela lista de médicos (~1 card a cada 0,6s). Usar para sair do mockup e ler a lista de médicos e horários em tamanho grande."
+      },
+      {
+        "t": 67.7,
+        "to": 69.3,
+        "tags": [
+          "efeito",
+          "texto",
+          "ui real"
+        ],
+        "note": "Balões de fala saem do avatar de cada médico (\"I take that\", \"Me too!\"): o balão cresce a partir do avatar e o texto é digitado dentro (~6 frames), um médico depois do outro. Isso dá personalidade à disponibilidade. Para nós: \"Atendo agora\" saindo dos médicos de plantão, em balão violeta, não verde."
+      },
+      {
+        "t": 71,
+        "to": 78,
+        "tags": [
+          "ui real",
+          "ritmo"
+        ],
+        "note": "Formulário de agendamento em tela cheia: os campos (paciente, convênio, tipo, data, coparticipação) passam num pan lento e o botão \"Book\" fecha o quadro (0:76). Ritmo calmo, uma informação a cada meio segundo: bom modelo para a confirmação de agendamento."
+      },
+      {
+        "t": 79.4,
+        "to": 81.2,
+        "tags": [
+          "toque",
+          "transição",
+          "encerramento"
+        ],
+        "note": "Um balão de joinha salta do avatar com overshoot (~4 frames) e ganha mais dois joinhas. Em ~15 frames a câmera recua da tela cheia para o celular na mão, e o polegar real faz joinha. Sai da UI pelo mesmo caminho por onde entrou (o pull-out espelha o push-in): ótimo fechamento de \"consulta marcada\"."
+      }
+    ],
+    "avoid": "Amarelo e verde da marca Zocdoc (usar violeta), os primeiros 56s de b-roll de carteirinhas (lento demais), a mesa de madeira escura, a nota de rodapé jurídica e o flash amarelo em tela cheia (0:86).",
+    "sheet": "references/frames/mxiddpvu-04dcb7.jpg"
+  },
+  {
+    "id": "mxiddpvv-20dad6",
+    "kind": "video",
+    "title": "Headspace · Ebb, companheira de IA no app",
+    "note": "Lançamento de 77s da Ebb, IA de conversa dentro do app Headspace (saúde mental). Mostra a conversa com a IA no celular sem obrigar a ler a tela miúda: as falas viram balões grandes ao lado da tela. Referência direta para os vídeos da IA do Viva Mais (triagem, agendamento por conversa) e para ligar o mascote ou ícone ao lugar dele no app.",
+    "tags": [
+      "texto",
+      "ui real",
+      "transição",
+      "fundo",
+      "efeito",
+      "câmera",
+      "encerramento",
+      "mobile"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://www.youtube.com/watch?v=xrX_p0qDPao",
+    "source": "youtube",
+    "src": "references/media/mxiddpvv-20dad6.mp4",
+    "media": [
+      "references/media/mxiddpvv-20dad6.mp4"
+    ],
+    "video": {
+      "duration": 77.346,
+      "width": 1280,
+      "height": 720,
+      "fps": 23.976
+    },
+    "moments": [
+      {
+        "t": 16,
+        "to": 21.5,
+        "tags": [
+          "texto"
+        ],
+        "note": "Lista vertical de temas (\"Work Stress / Sleep / Self-care / Relationships\"): o item ativo fica com 100% de opacidade e os outros com ~35%. A cada ~1,2s o destaque desce um item, e pequenos ícones-adesivo pulam em volta da palavra ativa. Para listar especialidades ou sintomas num ad: lista fixa e destaque que anda."
+      },
+      {
+        "t": 22,
+        "to": 33.5,
+        "tags": [
+          "ui real",
+          "texto"
+        ],
+        "note": "Celular na mão (live action) com a conversa da IA. Cada fala aparece como balão grande à direita do aparelho, primeiro apagado e depois com contorno destacado quando é dita, em sincronia com a voz: a legenda vira conversa. Para os vídeos de Médico real e de IA: balões violeta ao lado do mockup, nunca texto pequeno dentro da tela."
+      },
+      {
+        "t": 33.9,
+        "to": 34.6,
+        "tags": [
+          "transição"
+        ],
+        "note": "Um círculo gigante com a forma do mascote sobe de baixo e cobre o live action em ~6 frames, virando o fundo em gradiente. A tela do app (sem moldura, cantos arredondados) sobe de baixo até o terço esquerdo com ease-out (~14 frames). Wipe com forma da marca: usar o símbolo Viva Mais ou um círculo violeta."
+      },
+      {
+        "t": 44,
+        "to": 46,
+        "tags": [
+          "fundo",
+          "ui real"
+        ],
+        "note": "O fundo do vídeo muda de rosa/laranja para roxo-noite ao mesmo tempo que a UI do app entra em modo noturno (crossfade de ~20 frames): o fundo acompanha o estado do app. Para o plantão noturno do Viva Mais: o fundo só escurece um pouco, para lavanda, quando o app mostra atendimento 24h."
+      },
+      {
+        "t": 61,
+        "to": 66.5,
+        "tags": [
+          "efeito",
+          "câmera"
+        ],
+        "note": "Íris circular desfocada em volta do celular na mão, com uma notificação da IA saltando da tela; depois a íris fecha com zoom e blur até o mascote. Para notificações do app (\"Seu médico entrou na sala\") saindo do aparelho em tamanho legível."
+      },
+      {
+        "t": 70.9,
+        "to": 76,
+        "tags": [
+          "encerramento",
+          "transição"
+        ],
+        "note": "A barra de abas do app desce de cima, atrás do mascote (~1s), e o mascote encolhe em ~12 frames até pousar como ícone central da tab bar; depois vem o cartão final \"Your empathetic AI companion by headspace\". O elemento que atravessa o vídeo termina no lugar real dele no produto. Para nós: o ícone da IA do Viva Mais voando até a aba dele no app antes do logo."
+      }
+    ],
+    "avoid": "Paleta laranja/rosa/amarelo saturada e o roxo-escuro noturno como fundo principal, o personagem com rosto e a abertura com apresentadora em estúdio (0:00–0:05), que não acrescenta. Manter fundos claros e violeta.",
+    "sheet": "references/frames/mxiddpvv-20dad6.jpg",
+    "kit": [
+      "kit-texto-lista"
+    ]
+  },
+  {
+    "id": "mxiddpvw-08246f",
+    "kind": "video",
+    "title": "Superhuman · Introducing Superhuman (suíte)",
+    "note": "Filme de 60s que apresenta a suíte Superhuman (Grammarly, Coda, Mail, Go) em fundos lavanda claros, com janelas de app flutuando. A mesma estrutura de capítulo se repete 4 vezes: ícone escolhido → zoom no ícone → cartão com logo → gradiente + janela real com 2 linhas de texto. Referência para vídeos com vários produtos ou públicos (paciente, médico, empresa) e para encerramento de marca.",
+    "tags": [
+      "abertura",
+      "câmera",
+      "efeito",
+      "ritmo",
+      "transição",
+      "ui real",
+      "texto",
+      "encerramento",
+      "desktop"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://www.youtube.com/watch?v=4XKq7qGnJus",
+    "source": "youtube",
+    "src": "references/media/mxiddpvw-08246f.mp4",
+    "media": [
+      "references/media/mxiddpvw-08246f.mp4"
+    ],
+    "video": {
+      "duration": 60.442,
+      "width": 1280,
+      "height": 720,
+      "fps": 24
+    },
+    "moments": [
+      {
+        "t": 0,
+        "to": 5.5,
+        "tags": [
+          "abertura",
+          "câmera"
+        ],
+        "note": "Frase única num fundo de nuvens lavanda (\"All work depends on people\", com a última palavra entrando por último). Aos 0:02 um cartão com foto surge abaixo e a câmera avança até a foto encher a tela, enquanto ícones de app orbitam a pessoa. Abertura calma, com 1 linha e 1 imagem. Para o vídeo institucional: \"Saúde depende de gente\" + retrato de médico."
+      },
+      {
+        "t": 6,
+        "to": 14,
+        "tags": [
+          "efeito",
+          "ritmo"
+        ],
+        "note": "Seletor em anel: ícones dos produtos em arco em volta da seta da marca. A cada ~1,5s a seta gira e aponta para um ícone, que ganha um halo branco. Funciona como índice do vídeo. Para nós: Paciente / Médico / Empresa em volta do símbolo, com a seta escolhendo o capítulo."
+      },
+      {
+        "t": 14,
+        "to": 16.7,
+        "tags": [
+          "transição",
+          "câmera"
+        ],
+        "note": "Zoom-through no ícone: o chip escolhido cresce ~10x em ~20 frames (ease-in), vira um círculo branco que enche a tela e pousa num cartão off-white com logo + nome (fica ~1s). Então o gradiente do capítulo sobe de baixo em ~10 frames e a janela do app entra de blur para nítido. Transição sem costura para separar públicos."
+      },
+      {
+        "t": 16.7,
+        "to": 24.5,
+        "tags": [
+          "ui real"
+        ],
+        "note": "Janela do app pequena (~45% da largura), centralizada sob 2 linhas de texto fixo; o cursor clica e uma sugestão da IA aparece como popover dentro da UI (0:21–0:23). Mostra o app inteiro pequeno com uma frase explicando, sem zoom. Para o prontuário com IA: a sugestão da IA surgindo no lugar real."
+      },
+      {
+        "t": 39,
+        "to": 43.5,
+        "tags": [
+          "ui real",
+          "texto"
+        ],
+        "note": "Popover \"Ask AI\": a pergunta é digitada no campo e a resposta aparece em bloco logo abaixo. Simples e legível; modelo para mostrar o médico pedindo algo à IA do prontuário."
+      },
+      {
+        "t": 56.2,
+        "to": 59,
+        "tags": [
+          "encerramento",
+          "texto"
+        ],
+        "note": "Os ícones dos produtos entram da esquerda para a direita com ~4 frames de intervalo (de blur para nítido, subindo um pouco), se fundem no símbolo único (0:57.6) e o nome \"SUPERHUMAN\" é digitado letra a letra, com blur em cada letra; a URL aparece por último. Encerramento de marca em 3s."
+      }
+    ],
+    "avoid": "Os gradientes verde-água (capítulo Grammarly, 0:16–0:24) e magenta (0:48): usar só lavanda e violeta. Também evitar as nuvens do fundo em movimento constante (viram idle wobble) e fotos de banco de imagem.",
+    "sheet": "references/frames/mxiddpvw-08246f.jpg"
+  },
+  {
+    "id": "mxiddpvx-3b9200",
+    "kind": "video",
+    "title": "Notion · Meet Notion Calendar",
+    "note": "Lançamento de 80s do Notion Calendar apresentado pelo líder do produto, alternando fala para a câmera e gravações de tela num MacBook com papel de parede claro. É o formato do nosso \"Médico real\": pessoa real falando + app real na tela. Referência de como cortar entre fala e tela sem perder o fio e de como abrir o app de forma natural.",
+    "tags": [
+      "abertura",
+      "transição",
+      "toque",
+      "câmera",
+      "ui real",
+      "ritmo",
+      "encerramento",
+      "desktop"
+    ],
+    "createdAt": "2026-12-11T02:36:00.501Z",
+    "url": "https://www.youtube.com/watch?v=C4Q2ezioTUM",
+    "source": "youtube",
+    "src": "references/media/mxiddpvx-3b9200.mp4",
+    "media": [
+      "references/media/mxiddpvx-3b9200.mp4"
+    ],
+    "video": {
+      "duration": 79.598,
+      "width": 1280,
+      "height": 720,
+      "fps": 23.976
+    },
+    "moments": [
+      {
+        "t": 0,
+        "to": 4.3,
+        "tags": [
+          "abertura",
+          "texto"
+        ],
+        "note": "Começa direto na pessoa falando, em plano aberto no sofá, com uma legenda pequena de nome e cargo no canto inferior esquerdo de 0:01 a 0:04. Sem cartão de título. Para os vídeos com médico real: nome + CRM/especialidade em 2 linhas pequenas, só nos primeiros 3s."
+      },
+      {
+        "t": 4.4,
+        "to": 7.6,
+        "tags": [
+          "transição",
+          "toque",
+          "ui real"
+        ],
+        "note": "Corte para o Dock num fundo branco: o ícone do Calendar entra no Dock empurrando os vizinhos (~8 frames), com riscos de brilho; o cursor entra por baixo e clica, e a janela se abre a partir do ícone enquanto a câmera recua e revela o MacBook (~10 frames). Abrir o app com um gesto real: para o médico web, clicar no atalho do Viva Mais e a janela crescer a partir dele."
+      },
+      {
+        "t": 20,
+        "to": 22.4,
+        "tags": [
+          "transição",
+          "câmera"
+        ],
+        "note": "Plano de detalhe das mãos no trackpad (1,2s) e corte direto para a tela, onde a janela cresce de um ponto até ficar cheia (~15 frames). Ação física → resultado na tela, como um match cut. Usar quando o médico real toca no celular ou notebook e cortamos para a tela recriada."
+      },
+      {
+        "t": 27.7,
+        "to": 33.5,
+        "tags": [
+          "câmera",
+          "ui real"
+        ],
+        "note": "De dentro do laptop, a câmera avança (~18 frames) até um recorte da grade da agenda com o cursor no centro, e o menu de contexto abre em tamanho legível. Alterna \"laptop inteiro para situar → recorte para ler\". Aplicar no prontuário: mostrar a tela inteira por 2s e depois aproximar no campo da receita."
+      },
+      {
+        "t": 34,
+        "to": 44,
+        "tags": [
+          "ritmo"
+        ],
+        "note": "Fala de ~3s → tela de ~5s → fala: os cortes para a pessoa servem de respiro entre as demonstrações, e o áudio da fala continua por cima da tela. Regra de ritmo para Médico real: nunca passar de ~8s de tela sem voltar ao rosto."
+      },
+      {
+        "t": 74.8,
+        "to": 78,
+        "tags": [
+          "encerramento",
+          "efeito"
+        ],
+        "note": "Ícones de páginas espalhados flutuam em volta do ícone do Calendar e convergem para ele (0:76.1–0:76.6, ~13 frames, ease-in). O ícone mostra camadas coloridas empilhadas que colapsam numa só (0:77.4), e entra o wordmark Notion no branco. Para fechar: ícones de especialidades e recursos sugados pelo ícone do app Viva Mais, depois o logo."
+      }
+    ],
+    "avoid": "Papel de parede multicolorido (laranja/azul/rosa) atrás da janela: usar fundo claro violeta. Também evitar o cursor pequeno do macOS (no nosso estilo o cursor e o toque são grandes e visíveis) e o b-roll genérico.",
+    "sheet": "references/frames/mxiddpvx-3b9200.jpg",
+    "kit": [
+      "kit-abre-filmagem"
+    ]
+  },
+  {
     "id": "mwtbjiz1-d6fdd2",
     "kind": "carousel",
     "title": "@amplimedbr · 2026-10-19",

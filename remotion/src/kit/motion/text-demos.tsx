@@ -1,9 +1,11 @@
+import { useVideoConfig } from 'remotion';
 import { Caption, Headline, Phone, Scene, Screen, phonePlace } from '..';
 import { BigStat } from './big-stat';
 import { CaptionWords } from './caption-words';
 import { Checklist } from './checklist';
 import { CountUp } from './count-up';
 import { EndCard } from './end-card';
+import { FeatureList } from './feature-list';
 import { LineMask } from './line-mask';
 import { LowerThird } from './lower-third';
 import { Pill } from './pill';
@@ -105,3 +107,20 @@ export const DemoHeadline = () => (
     <Caption text="Uma linha, descreve a ação. Palavra de destaque em gradiente." from={8} y={600} />
   </Scene>
 );
+
+const DEMO_ITEMS = [
+  { label: 'Agenda', at: 30 },
+  { label: 'Plantão', at: 62 },
+  { label: 'Financeiro', at: 94 },
+  { label: 'Modelos', at: 126 },
+];
+
+export const DemoFeatureList = () => {
+  const { width, height } = useVideoConfig();
+  const wide = width > height;
+  return (
+    <Scene ground="tile">
+      <FeatureList items={DEMO_ITEMS} from={6} to={160} rect={wide ? { x: 1196, y: 254, w: 644, h: 688 } : { x: 88, y: 700, w: 904, h: 384 }} />
+    </Scene>
+  );
+};

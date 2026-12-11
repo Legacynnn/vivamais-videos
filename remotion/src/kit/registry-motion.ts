@@ -44,6 +44,7 @@ const FR = {
   checklist: 130,
   bigStat: 110,
   wordSwap: 190,
+  featureList: 180,
   endCard: 100,
   captionWords: 130,
 };
@@ -194,6 +195,18 @@ const TEXT_ENTRIES: Entry[] = [
     source: DIR + 'word-swap.tsx',
     demo: 'DemoWordSwap',
     markers: [46, 100].map((f, i) => ({ frame: f, to: f + 14, label: `Troca ${i + 1}`, kind: 'texto' as const })),
+  }),
+  text({
+    id: 'kit-texto-lista',
+    title: 'Lista com destaque que anda',
+    size: V,
+    frames: FR.featureList,
+    description: 'Rótulos fixos em coluna, todos a 35 % de opacidade; em cada tempo o item ativo vai a 100 % com o gradiente de acento e o anterior volta a 35 % em 8 frames. Sem ícones nem marcadores. O tamanho sai do retângulo (largo e baixo no 9:16, alto no 16:9). Vale como o texto da cena: sem Headline junto.',
+    usage: `<FeatureList items={[{ label: 'Agenda', at: 52 }, { label: 'Plantão', at: 76 }]} from={44} to={148} rect={{ x: 88, y: 1116, w: 904, h: 384 }} />`,
+    tags: ['lista', 'destaque', 'candidato'],
+    source: DIR + 'feature-list.tsx',
+    demo: 'DemoFeatureList',
+    markers: [30, 62, 94, 126].map((f, i) => ({ frame: f, to: f + 8, label: `Item ${i + 1}`, kind: 'texto' as const })),
   }),
   text({
     id: 'kit-texto-cartao-final',

@@ -1,7 +1,8 @@
 import { DoctorPublicProfileScreen } from '~/components/doctor/DoctorPublicProfileScreen';
 import { shiftDay } from '~/lib/format/date';
 
-import { anaCompany, profileQueries, profileQueries99, tomorrow, today } from '@screens/fixtures/agendamento';
+import { anaCompany, camilaPartner, camilaProfileQueries, profileQueries, profileQueries99, tomorrow, today } from '@screens/fixtures/agendamento';
+import { camilaNextTimes, helena } from '@screens/fixtures/helena';
 
 export const meta = { title: 'Perfil do médico', route: '(client)/doctor/[id]' };
 
@@ -17,6 +18,7 @@ export const states = {
   'preco-day': { ...base, queries: profileQueries99, press: [day] },
   'preco-day-tarde': { ...base, queries: profileQueries99, press: [day, 'Tarde, 5 horários'] },
   'preco-slot': { ...base, queries: profileQueries99, press: [day, 'Tarde, 5 horários', '14:30'] },
+  'camila-slot': { user: helena, queries: camilaProfileQueries, props: { id: camilaPartner.id, specialtyParam: 'Clínica geral', dateParam: tomorrow, timeParam: camilaNextTimes[0] } },
 };
 
 export default DoctorPublicProfileScreen;

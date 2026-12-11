@@ -20,4 +20,5 @@ screens/.cache/
 studio/dist/
 
 assets/posts/generated/
+assets/footage/generated/
 .env

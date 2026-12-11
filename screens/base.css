@@ -25,3 +25,5 @@
 :where(.vms) :where(svg) { display: block; flex-shrink: 0; }
 
 @tailwind utilities;
+
+.vms [role="button"].flex-1 { flex-basis: auto; }

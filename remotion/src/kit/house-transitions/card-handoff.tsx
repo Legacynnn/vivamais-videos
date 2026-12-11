@@ -16,7 +16,7 @@ function Presentation({ children, presentationProgress: p, presentationDirection
     const sc = 1 - (1 - card) * shrink;
     return (
       <>
-        <Backing ground={ground} />
+        <Backing ground={ground} p={p} />
         <Layer
           style={{
             transform: `translate(${v.x * q * dist}px, ${v.y * q * dist}px) scale(${sc})`,

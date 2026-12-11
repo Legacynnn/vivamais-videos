@@ -28,6 +28,8 @@ export type Entry = {
   audience?: 'paciente' | 'medico' | 'empresa';
   group?: string;
   source?: string;
+  formats?: ('9:16' | '16:9' | '4:5')[];
+  alpha?: boolean;
   load: () => Promise<Loaded>;
 };
 
@@ -97,6 +99,59 @@ const VIDEOS: Entry[] = [
       return { component: as(m.Agendamento), durationInFrames: m.AGENDAMENTO_FRAMES };
     },
   },
+  {
+    id: 'denuncia',
+    title: 'Canal de denúncias',
+    folder: 'Vídeos',
+    fps: 30,
+    width: 1080,
+    height: 1920,
+    audience: 'empresa',
+    description: 'Filme de produto 9:16 do canal de denúncias (v2, sem aparelhos): telas reais soltas e grandes, câmera viajando por elas, peças da UI voando, mergulhos e texto cinético; abre e fecha no cartão do logo. Funcionário no app, empresa no painel, gravação de prova, conversa, resolução e link público. Mudo, cronometrado para VO.',
+    source: 'remotion/src/denuncia/Denuncia.tsx',
+    load: async () => {
+      const [m, t] = await Promise.all([import('./denuncia/Denuncia'), import('./denuncia/timeline')]);
+      return { component: as(m.Denuncia), durationInFrames: m.DENUNCIA_FRAMES, markers: t.MARKERS };
+    },
+  },
+  {
+    id: 'denuncia-v1',
+    title: 'Canal de denúncias (v1)',
+    folder: 'Vídeos',
+    fps: 30,
+    width: 1080,
+    height: 1920,
+    audience: 'empresa',
+    description: 'Corte v1 do canal de denúncias, mantido para comparar com a v2.',
+    source: 'remotion/src/denuncia/v1/Denuncia.tsx',
+    load: async () => {
+      const [m, t] = await Promise.all([import('./denuncia/v1/Denuncia'), import('./denuncia/v1/timeline')]);
+      return { component: as(m.Denuncia), durationInFrames: m.DENUNCIA_FRAMES, markers: t.MARKERS };
+    },
+  },
+  ...(
+    [
+      ['painel-medico', 'Painel do médico', 1080, 1920],
+      ['painel-medico--16x9', 'Painel do médico (16:9)', 1920, 1080],
+    ] as const
+  ).map(
+    ([id, title, width, height]): Entry => ({
+      id,
+      title,
+      folder: 'Vídeos',
+      fps: 30,
+      width,
+      height,
+      audience: 'medico',
+      description:
+        'Anúncio de 30 s do painel web do médico: gancho com filmagem, recursos do painel pelo menu real, paciente agendando pela Super IA, página do paciente e prontuário com IA. Master 9:16 e corte 16:9 com as mesmas cenas. Trilha leve, funciona mudo.',
+      source: 'remotion/src/painel-medico/PainelMedico.tsx',
+      load: async () => {
+        const [m, t] = await Promise.all([import('./painel-medico/PainelMedico'), import('./painel-medico/timeline')]);
+        return { component: as(m.PainelMedico), durationInFrames: m.PAINEL_MEDICO_FRAMES, markers: t.MARKERS };
+      },
+    }),
+  ),
   {
     id: 'booking',
     title: 'Booking (piloto)',

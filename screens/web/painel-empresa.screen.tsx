@@ -63,8 +63,8 @@ const dashboard = {
   whistleblowing: {
     open: 2, resolved_this_month: 3, average_response_days: 4,
     recent: [
-      { id: 'w1', protocol: 'DEN-2026-0148', title: 'Condições de segurança no canteiro', status: 'IN_REVIEW', status_label: 'Em análise', created_at: '2026-11-21T14:10:00-03:00' },
-      { id: 'w2', protocol: 'DEN-2026-0141', title: 'Conduta inadequada de encarregado', status: 'OPEN', status_label: 'Recebida', created_at: '2026-11-17T09:42:00-03:00' },
+      { id: 'w1', protocol: 'DEN-2026-0148', title: 'Condições de segurança no canteiro', status: 'IN_PROGRESS', status_label: 'Em análise', created_at: '2026-11-21T14:10:00-03:00' },
+      { id: 'w2', protocol: 'DEN-2026-0141', title: 'Conduta inadequada de encarregado', status: 'RECEIVED', status_label: 'Recebida', created_at: '2026-11-17T09:42:00-03:00' },
     ],
   },
   top_users: [

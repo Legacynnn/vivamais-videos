@@ -1,11 +1,11 @@
 import * as React from "react";
 import { ArrowSquareOut, ArrowsClockwise, CaretLeft, CaretRight, Check, Copy, DownloadSimple, Gif, PencilSimple, Pause, Play, Repeat, SkipBack, SkipForward, SpinnerGap, Trash, X } from "@phosphor-icons/react";
 import { cn } from "@/ui/lib/utils";
-import { clipsApi, previewsApi, timecode, type Clip } from "./api";
+import { api, clipsApi, previewsApi, timecode, useJobs, type Clip, type Job } from "./api";
 import { AUDIENCE_LABEL, ClipForm, clipSeconds, download } from "./clips";
 import type { Item, PreviewState } from "./kit-tile";
 import { Btn, Seg, faint, hairline, muted } from "./panels";
-import { isFromFrame, type CatalogEntry, type Marker, type Meta, type Options, type ToFrame } from "./protocol";
+import { isFromFrame, type CatalogEntry, type FormatId, type Marker, type Meta, type Options, type ToFrame } from "./protocol";
 
 const MARKER_COLOR: Record<Marker["kind"], string> = { cena: "#7C3AED", transicao: "#f59e0b", texto: "#60a5fa" };
 
@@ -73,7 +73,7 @@ function Scrubber({ frame, duration, markers, onSeek }: { frame: number; duratio
   );
 }
 
-function LivePlayer({ entry, onKey }: { entry: CatalogEntry; onKey: (key: string) => boolean }) {
+function LivePlayer({ entry, format, onKey }: { entry: CatalogEntry; format: FormatId | null; onKey: (key: string) => boolean }) {
   const iframe = React.useRef<HTMLIFrameElement>(null);
   const [meta, setMeta] = React.useState<Meta | null>(null);
   const [frame, setFrame] = React.useState(0);
@@ -141,7 +141,7 @@ function LivePlayer({ entry, onKey }: { entry: CatalogEntry; onKey: (key: string
   return (
     <>
       <div className="relative min-h-0 flex-1 bg-[#111014]">
-        <iframe ref={iframe} title="player" src={`/video.html?id=${encodeURIComponent(entry.id)}`} className="absolute inset-0 size-full border-0" />
+        <iframe ref={iframe} title="player" src={`/video.html?id=${encodeURIComponent(entry.id)}${format ? `&format=${encodeURIComponent(format)}` : ""}`} className="absolute inset-0 size-full border-0" />
         {error && !meta ? <div className="absolute inset-x-3 top-3 rounded-md bg-[#7f1d1d]/90 p-2.5 font-mono text-[11px] whitespace-pre-wrap text-white">{error.slice(0, 400)}</div> : null}
       </div>
       <div className={cn("flex h-12 shrink-0 items-center gap-1 border-t px-3", hairline)}>
@@ -245,7 +245,88 @@ function SourceView({ path, k }: { path: string; k: ReturnType<typeof useCopy> }
   );
 }
 
-function EntryPanel({ entry, state, onRegen }: { entry: CatalogEntry; state: PreviewState; onRegen: () => void }) {
+function ExportSection({ entry, format }: { entry: CatalogEntry; format: FormatId }) {
+  const [props, setProps] = React.useState("{}");
+  const [error, setError] = React.useState<string | null>(null);
+  const [mine, setMine] = React.useState<string | null>(null);
+  const { jobs } = useJobs(() => {});
+  const job: Job | undefined = mine ? jobs.find((j) => j.jid === mine) : undefined;
+  const running = job?.status === "fila" || job?.status === "rodando";
+  React.useEffect(() => {
+    setMine(null);
+    setError(null);
+    setProps("{}");
+  }, [entry.id]);
+  const start = async (alpha: boolean) => {
+    setError(null);
+    let parsed: unknown;
+    try {
+      parsed = props.trim() ? JSON.parse(props) : {};
+    } catch {
+      setError("JSON inválido nas props");
+      return;
+    }
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      setError("As props precisam ser um objeto JSON");
+      return;
+    }
+    try {
+      const j = await api.kitExport({ id: entry.id, format, alpha, props: parsed as Record<string, unknown> });
+      setMine(j.jid);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Erro");
+    }
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <Label>Exportar · {format}</Label>
+      <textarea
+        value={props}
+        onChange={(e) => setProps(e.target.value)}
+        spellCheck={false}
+        rows={3}
+        placeholder="{}"
+        title="Props da peça (JSON)"
+        className={cn(codeBox, "resize-y bg-black/30 outline-none focus:ring-1 focus:ring-[#7C3AED]")}
+      />
+      <div className="flex flex-wrap gap-1.5">
+        <Btn disabled={running} onClick={() => start(false)}>
+          <DownloadSimple /> MP4
+        </Btn>
+        {entry.alpha ? (
+          <Btn disabled={running} onClick={() => start(true)}>
+            <DownloadSimple /> MOV transparente
+          </Btn>
+        ) : null}
+      </div>
+      {error ? <span className="text-[11.5px] text-[#f87171]">{error}</span> : null}
+      {job && running ? (
+        <div className="flex flex-col gap-1">
+          <div className="h-1.5 overflow-hidden rounded-full bg-[color:color-mix(in_oklab,var(--foreground)_10%,transparent)]">
+            <div className="h-full rounded-full bg-[#7C3AED] transition-[width]" style={{ width: `${Math.round(job.progress * 100)}%` }} />
+          </div>
+          <span className={cn("text-[11px]", muted)}>{job.status === "fila" ? "Na fila" : job.stage}</span>
+        </div>
+      ) : null}
+      {job?.status === "erro" ? <span className="text-[11.5px] whitespace-pre-wrap text-[#f87171]">{job.log.slice(-3).join("\n") || "Falhou"}</span> : null}
+      {job?.status === "pronto" ? (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className={cn("min-w-0 flex-1 truncate font-mono text-[10.5px]", faint)} title={job.output}>
+            {job.output.split("/").pop()}
+          </span>
+          <Btn onClick={() => download(api.fileUrl(job.output, true))}>
+            <DownloadSimple /> Baixar
+          </Btn>
+          <Btn onClick={() => api.reveal(job.output)}>
+            <ArrowSquareOut /> Mostrar no Finder
+          </Btn>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function EntryPanel({ entry, format, state, onRegen }: { entry: CatalogEntry; format: FormatId | null; state: PreviewState; onRegen: () => void }) {
   const [tab, setTab] = React.useState<"uso" | "codigo">("uso");
   const k = useCopy();
   React.useEffect(() => setTab("uso"), [entry.id]);
@@ -297,6 +378,7 @@ function EntryPanel({ entry, state, onRegen }: { entry: CatalogEntry; state: Pre
               <CopyBtn text={`vm:video/${entry.id}`} label={`vm:video/${entry.id}`} k={k} />
             </div>
           </div>
+          {entry.formats?.length ? <ExportSection entry={entry} format={format ?? entry.formats[0]} /> : null}
           <div className="flex flex-wrap gap-1.5">
             <Btn onClick={() => (window.location.hash = `/videos/${encodeURIComponent(entry.id)}`)}>
               <ArrowSquareOut /> Abrir no editor
@@ -475,6 +557,10 @@ export function Detail({
 
   const title = item.kind === "entry" ? item.entry.title : item.clip.title;
   const entry = item.kind === "entry" ? item.entry : null;
+  const [picked, setPicked] = React.useState<FormatId | null>(null);
+  React.useEffect(() => setPicked(null), [item.key]);
+  const formats = entry?.formats ?? [];
+  const format = entry && formats.length ? (picked && formats.includes(picked) ? picked : formats[0]) : null;
 
   return (
     <div className="fixed inset-0 z-40 bg-black/65 p-5 backdrop-blur-[2px]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -484,6 +570,11 @@ export function Detail({
             <span className="rounded-full bg-[color:color-mix(in_oklab,#7C3AED_22%,transparent)] px-2 text-[11px] leading-[18px] text-[#ddd6fe]">{category}</span>
             <span className="min-w-0 truncate text-[13.5px] font-medium text-[color:var(--foreground)]">{title}</span>
             <span className="flex-1" />
+            {format ? (
+              <div className="w-[170px] shrink-0">
+                <Seg value={format} onChange={setPicked} options={formats.map((f) => ({ value: f, label: f }))} />
+              </div>
+            ) : null}
             <span className={cn("font-mono text-[11px] tabular-nums", faint)}>
               {index + 1} / {list.length}
             </span>
@@ -497,11 +588,11 @@ export function Detail({
               <X />
             </Tool>
           </div>
-          {item.kind === "entry" ? <LivePlayer key={item.key} entry={item.entry} onKey={onKey} /> : <ClipStage clip={item.clip} onChange={onClipsChange} />}
+          {item.kind === "entry" ? <LivePlayer key={`${item.key}:${format ?? ""}`} entry={item.entry} format={format} onKey={onKey} /> : <ClipStage clip={item.clip} onChange={onClipsChange} />}
         </div>
         <aside className={cn("flex w-[400px] shrink-0 flex-col border-l", hairline)}>
           {entry ? (
-            <EntryPanel key={item.key} entry={entry} state={previewState(entry.id)} onRegen={() => onRegen(entry.id)} />
+            <EntryPanel key={item.key} entry={entry} format={format} state={previewState(entry.id)} onRegen={() => onRegen(entry.id)} />
           ) : item.kind === "clip" ? (
             <ClipPanel
               key={item.key}

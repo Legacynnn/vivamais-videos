@@ -445,5 +445,539 @@
       "label": "Atender Helena"
     }
   },
-  "doctor-shift-patient--default": {}
+  "doctor-shift-patient--default": {},
+  "canal-publico-movel--form": {
+    "_height": 1557,
+    "hero": {
+      "label": "Sua voz importa"
+    },
+    "anonima": {
+      "label": "Denúncia anônima",
+      "climb": 310
+    },
+    "titulo": {
+      "label": "Canal de Ética Horizonte"
+    },
+    "_web": true
+  },
+  "canal-publico-movel--enviada": {
+    "_height": 1584,
+    "hero": {
+      "label": "Sua voz importa"
+    },
+    "salve": {
+      "label": "Salve seu link de acompanhamento",
+      "climb": 340
+    },
+    "copiar": {
+      "label": "Copiar link de acompanhamento"
+    },
+    "titulo": {
+      "label": "Canal de Ética Horizonte"
+    },
+    "_web": true
+  },
+  "denuncia-perfil--default": {
+    "canal": {
+      "label": "Canal de denúncias",
+      "climb": 340
+    },
+    "empresa": {
+      "label": "Empresa",
+      "climb": 340
+    }
+  },
+  "denuncia-canal--default": {
+    "orientacoes": {
+      "label": "Relate situações de assédio*",
+      "climb": 340
+    },
+    "nova": {
+      "label": "Nova denúncia"
+    },
+    "suas": {
+      "label": "Suas denúncias",
+      "climb": 360
+    }
+  },
+  "denuncia-canal--nova": {
+    "nova": {
+      "label": "Nova denúncia"
+    },
+    "novaDenuncia": {
+      "label": "Encarregado grita*"
+    },
+    "suas": {
+      "label": "Suas denúncias",
+      "climb": 360
+    }
+  },
+  "denuncia-canal--vazio": {
+    "nova": {
+      "label": "Nova denúncia"
+    },
+    "fazer": {
+      "label": "Fazer uma denúncia"
+    }
+  },
+  "denuncia-nova--inicio": {
+    "anonima": {
+      "label": "Enviar como anônima",
+      "climb": 340
+    },
+    "titulo": {
+      "label": "Título"
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--titulo": {
+    "anonima": {
+      "label": "Enviar como anônima",
+      "climb": 340
+    },
+    "titulo": {
+      "label": "Título"
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--tipo": {
+    "anonima": {
+      "label": "Enviar como anônima",
+      "climb": 340
+    },
+    "titulo": {
+      "label": "Título"
+    },
+    "assedio": {
+      "label": "Assédio"
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--preenchida": {
+    "anonima": {
+      "label": "Enviar como anônima",
+      "climb": 340
+    },
+    "titulo": {
+      "label": "Título"
+    },
+    "assedio": {
+      "label": "Assédio"
+    },
+    "alta": {
+      "label": "Alta"
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--local-vazio": {
+    "local": {
+      "label": "Local"
+    },
+    "data": {
+      "label": "Data aproximada",
+      "climb": 340
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--local-sem-data": {
+    "local": {
+      "label": "Local"
+    },
+    "data": {
+      "label": "Data aproximada",
+      "climb": 340
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--local": {
+    "local": {
+      "label": "Local"
+    },
+    "data": {
+      "label": "Data aproximada",
+      "climb": 340
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--provas": {
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    }
+  },
+  "denuncia-nova--provas-enviando": {
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "enviar": {
+      "label": "Enviando"
+    }
+  },
+  "denuncia-data--open": {
+    "usar": {
+      "label": "Usar esta data"
+    },
+    "naoSei": {
+      "label": "Não sei"
+    }
+  },
+  "denuncia-detalhe--recebida": {
+    "protocolo": {
+      "label": "Protocolo DEN-2026-0152*"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--recebida-toast": {
+    "toast": {
+      "label": "Denúncia registrada com segurança."
+    },
+    "protocolo": {
+      "label": "Protocolo DEN-2026-0152*"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--recebida-conversa": {
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--resposta-topo": {
+    "protocolo": {
+      "label": "Protocolo DEN-2026-0152*"
+    },
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "compositor": {
+      "label": "Mensagem para a empresa"
+    },
+    "enviar": {
+      "label": "Enviar"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--resposta-meio": {
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "bolha": {
+      "label": "Obrigado pelo relato. Já abrimos a apuração e vamos te atualizar por aqui.",
+      "up": 1
+    },
+    "compositor": {
+      "label": "Mensagem para a empresa"
+    },
+    "enviar": {
+      "label": "Enviar"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--resposta": {
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "bolha": {
+      "label": "Obrigado pelo relato. Já abrimos a apuração e vamos te atualizar por aqui.",
+      "up": 1
+    },
+    "compositor": {
+      "label": "Mensagem para a empresa"
+    },
+    "enviar": {
+      "label": "Enviar"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--resposta-digitada": {
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "bolha": {
+      "label": "Obrigado pelo relato. Já abrimos a apuração e vamos te atualizar por aqui.",
+      "up": 1
+    },
+    "compositor": {
+      "label": "Mensagem para a empresa"
+    },
+    "enviar": {
+      "label": "Enviar"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--andamento": {
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "bolha": {
+      "label": "Obrigado pelo relato. Já abrimos a apuração e vamos te atualizar por aqui.",
+      "up": 1
+    },
+    "resposta": {
+      "label": "Aconteceu de novo ontem, no fim do turno.",
+      "up": 1
+    },
+    "compositor": {
+      "label": "Mensagem para a empresa"
+    },
+    "enviar": {
+      "label": "Enviar"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--andamento-toast": {
+    "toast": {
+      "label": "Mensagem enviada."
+    },
+    "bolha": {
+      "label": "Obrigado pelo relato. Já abrimos a apuração e vamos te atualizar por aqui.",
+      "up": 1
+    },
+    "compositor": {
+      "label": "Mensagem para a empresa"
+    },
+    "enviar": {
+      "label": "Enviar"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--andamento-topo": {
+    "protocolo": {
+      "label": "Protocolo DEN-2026-0152*"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--resolvida": {
+    "posicao": {
+      "label": "Posição da empresa",
+      "climb": 360
+    },
+    "protocolo": {
+      "label": "Protocolo DEN-2026-0152*"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-detalhe--resolvida-conversa": {
+    "conversa": {
+      "label": "Conversa com a empresa",
+      "climb": 360
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-provas-conceito--opcoes": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    },
+    "corpo": {
+      "label": "@scroll"
+    },
+    "opcaoAudio": {
+      "label": "Áudio"
+    },
+    "opcaoGaleria": {
+      "label": "Galeria"
+    },
+    "opcaoVideo": {
+      "label": "Vídeo"
+    },
+    "opcaoCamera": {
+      "label": "Câmera"
+    },
+    "opcaoDocumento": {
+      "label": "Documento"
+    }
+  },
+  "denuncia-provas-conceito--gravando": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "gravador": {
+      "label": "Descartar gravação",
+      "climb": 400
+    },
+    "parar": {
+      "label": "Enviar áudio"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-provas-conceito--gravado": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-provas-conceito--galeria": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-provas-conceito--galeria-video": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "denuncia-provas-conceito--provas-completo": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
+  "ai-chat--agendar": {
+    "pergunta": {
+      "label": "Quero uma consulta com clínico geral amanhã",
+      "up": 1
+    },
+    "cartao": {
+      "label": "Dra. Camila Rocha, Clínica geral*",
+      "climb": 360
+    },
+    "horario": {
+      "label": "Agendar com Dra. Camila Rocha, Amanhã às 09:00"
+    }
+  },
+  "doctor-profile--camila-slot": {
+    "agendar": {
+      "label": "Agendar"
+    }
+  }
 }

@@ -10,7 +10,7 @@ import { Btn, Seg, faint, field, hairline, muted } from "./panels";
 import { useNavBottom } from "./page";
 import { isFromFrame, type CatalogEntry } from "./protocol";
 
-const CATEGORIES = ["Clipes", "Aberturas", "Transições", "Textos", "Componentes", "Telas", "Movimento", "Efeitos", "Encerramentos", "Estilo", "Exemplos"];
+const CATEGORIES = ["Clipes", "Cenas", "Mockups", "Aberturas", "Transições", "Textos", "Componentes", "Telas", "Movimento", "Efeitos", "Encerramentos", "Estilo", "Exemplos"];
 const PREFIX = "Kit · ";
 const GRID = { gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))" };
 

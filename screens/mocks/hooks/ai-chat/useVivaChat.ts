@@ -1,12 +1,12 @@
-import { legacyMessagesToUIMessages, type PersistedLegacyMessage } from '@vivamais/ai-client';
+import { legacyMessagesToUIMessages, type PersistedLegacyMessage, type VivaUIMessage } from '@vivamais/ai-client';
 
 import { fixture } from '@screens/fixture';
 
 const idle = async () => {};
 
 export function useVivaChat(_options?: unknown) {
-  const { vivaMessages = [], vivaStatus = 'ready' } = fixture() as { vivaMessages?: PersistedLegacyMessage[]; vivaStatus?: string };
-  const messages = legacyMessagesToUIMessages(vivaMessages);
+  const { vivaMessages = [], vivaUIMessages = [], vivaStatus = 'ready' } = fixture() as { vivaMessages?: PersistedLegacyMessage[]; vivaUIMessages?: VivaUIMessage[]; vivaStatus?: string };
+  const messages = vivaUIMessages.length > 0 ? vivaUIMessages : legacyMessagesToUIMessages(vivaMessages);
   return {
     id: 'viva-fixture',
     messages,

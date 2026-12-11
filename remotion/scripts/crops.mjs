@@ -12,7 +12,7 @@ const spec = JSON.parse(readFileSync(join(pkg, "shots.json"), "utf8"));
 
 mkdirSync(join(out, "crops"), { recursive: true });
 const host = join(dist, "_crops.html");
-writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/screens/screens.css"><style>html,body{margin:0;width:402px;overflow:hidden}[aria-label="Super IA disponível"] .rn-view{box-shadow:none!important}[aria-label="Super IA disponível"]{filter:drop-shadow(0 3px 5px rgba(106,36,219,.3))}</style></head><body><div id="root" class="vms" style="position:relative;width:402px;overflow:hidden"></div></body></html>`);
+writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/screens/screens.css"><link rel="stylesheet" href="assets/screens/web.css"><style>html,body{margin:0;width:402px;overflow:hidden}[aria-label="Super IA disponível"] .rn-view{box-shadow:none!important}[aria-label="Super IA disponível"]{filter:drop-shadow(0 3px 5px rgba(106,36,219,.3))}</style></head><body><div id="root" class="vms" style="position:relative;width:402px;overflow:hidden"></div></body></html>`);
 
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
 const page = await browser.newPage();
@@ -21,13 +21,14 @@ const result = {};
 const stripInfo = {};
 
 for (const [shot, entry] of Object.entries(spec)) {
-  const { _height: height = 874, _overlay: _o, ...targets } = entry;
+  const { _height: height = 874, _overlay: _o, _web: web = false, ...targets } = entry;
   await page.setViewport({ width: 402, height, deviceScaleFactor: 3 });
   await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
-  await page.evaluate((h) => {
+  await page.evaluate((h, web) => {
     document.documentElement.style.height = document.body.style.height = `${h}px`;
     document.getElementById("root").style.height = `${h}px`;
-  }, height);
+    document.getElementById("root").className = web ? "" : "vms";
+  }, height, web);
   const html = readFileSync(join(dist, "assets/screens/html", `${shot}.html`), "utf8");
   await page.evaluate((markup) => (document.getElementById("root").innerHTML = markup), html);
   await page.evaluate(async () => {
@@ -77,7 +78,7 @@ for (const [shot, entry] of Object.entries(spec)) {
     // "@tomorrow" is the day after the screen was built, which is the day fixtures press.
     const built = statSync(join(dist, "assets/screens/html", `${shot}.html`)).mtime;
     const label = t.label === "@tomorrow" ? String(new Date(built.getTime() + 864e5).getDate()) : t.label;
-    const rect = await page.evaluate(({ label, scope, climb, nth }) => {
+    const rect = await page.evaluate(({ label, scope, climb, nth, up }) => {
       const base = document.getElementById("root");
       const sheets = [...base.querySelectorAll("div")].filter((n) => n.style.zIndex === "40");
       const root = scope === "sheet" && sheets.length ? sheets[sheets.length - 1] : base;
@@ -87,16 +88,23 @@ for (const [shot, entry] of Object.entries(spec)) {
         const r = panel.getBoundingClientRect();
         return { x: r.left, y: r.top, w: r.width, h: r.height, radius: 28 };
       }
+      if (label === "@scroll") {
+        const area = [...base.querySelectorAll(".rn-scroll")].sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+        if (!area) return null;
+        const r = area.getBoundingClientRect();
+        return { x: r.left, y: r.top, w: r.width, h: r.height, radius: 0 };
+      }
       const prefix = label.endsWith("*");
       const text = prefix ? label.slice(0, -1) : label;
       const match = (v) => v != null && (prefix ? v.startsWith(text) : v === text);
       const all = [...root.querySelectorAll("*")];
       const byLabel = all.filter((el) => match(el.getAttribute("aria-label")));
-      const pool = byLabel.length ? byLabel : all.filter((el) => el.childElementCount === 0 && match(el.textContent?.trim()));
+      const pool = byLabel.length ? byLabel : all.filter((el) => (el.childElementCount === 0 || el.tagName === "BUTTON") && match(el.textContent?.trim()));
       const list = pool.filter((el) => el.getClientRects().length > 0).reverse();
       let el = list[Math.min(nth ?? 0, list.length - 1)];
       if (!el) return null;
       while (climb && el.getBoundingClientRect().width < climb && el.parentElement) el = el.parentElement;
+      for (let n = 0; n < (up ?? 0) && el.parentElement; n++) el = el.parentElement;
       const r = el.getBoundingClientRect();
       const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
       return { x: r.left, y: r.top, w: r.width, h: r.height, radius };

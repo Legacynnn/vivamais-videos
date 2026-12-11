@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { homedir } from "node:os";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -56,6 +57,9 @@ window.__vms = {
   },
   queries: () => [...globalThis.__vmsQueryLog],
   press: (state) => states[state].press ?? [],
+  scroll: (state) => states[state].scroll ?? null,
+  fill: (state) => states[state].fill ?? [],
+  rects: () => (screen.rects ? screen.rects() : null),
 };`;
   const result = await build({
     stdin: { contents: entry, resolveDir: here, loader: "js" },
@@ -118,16 +122,33 @@ const dropFiles = (id, state) => {
   rmSync(join(dist, "shots", `${id}--${state}.png`), { force: true });
 };
 const failed = [];
+const localeChrome = () => {
+  const base = join(homedir(), ".cache/vm-chrome/chrome");
+  if (!existsSync(base)) return null;
+  for (const version of readdirSync(base).sort().reverse()) {
+    const bin = join(base, version, "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
+    if (existsSync(bin)) return bin;
+  }
+  return null;
+};
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit"] });
+let nativeBrowser = null;
+const launchNative = () => {
+  const bin = process.env.CHROME_LOCALE ?? localeChrome();
+  if (!bin) throw new Error("locale: 'pt-BR' needs a full Chrome: npx @puppeteer/browsers install chrome@stable --path ~/.cache/vm-chrome (or set CHROME_LOCALE)");
+  return puppeteer.launch({ executablePath: bin, headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit", "--lang=pt-BR", ...(process.platform === "darwin" ? ["-AppleLanguages", "(pt-BR)"] : [])] });
+};
 const errors = [];
 const pages = new Map();
 
-async function pageFor(target) {
-  if (pages.has(target)) return pages.get(target);
-  const host = join(dist, `_host-${target.scope}.html`);
+async function pageFor(target, native = false) {
+  const key = `${target.scope}:${native}`;
+  if (pages.has(key)) return pages.get(key);
+  const host = join(dist, `_host-${target.scope}${native ? "-pt" : ""}.html`);
   const { scope, width, height } = target;
   writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/screens/${target.css}"><style>html,body{margin:0;width:${width}px;height:${height}px;overflow:hidden}</style></head><body><div id="root" class="${scope}"></div></body></html>`);
-  const page = await browser.newPage();
+  if (native) nativeBrowser ??= await launchNative();
+  const page = await (native ? nativeBrowser : browser).newPage();
   await page.setViewport({ width, height, deviceScaleFactor: target.scale });
   if (target === targets.web) {
     await page.emulateTimezone("America/Sao_Paulo");
@@ -143,14 +164,14 @@ async function pageFor(target) {
   }
   page.on("pageerror", (error) => errors.push(error.message));
   const entry = { page, host };
-  pages.set(target, entry);
+  pages.set(key, entry);
   return entry;
 }
 
 for (const { file, target } of files) {
   const name = basename(file);
   try {
-    const { page, host } = await pageFor(target);
+    const { page, host } = await pageFor(target, /locale:\s*['"]pt-BR['"]/.test(readFileSync(file, "utf8")));
     const screen = await bundle(file, target);
     if (existsSync(join(target.cache, "img"))) cpSync(join(target.cache, "img"), join(out, "img"), { recursive: true });
     await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
@@ -158,9 +179,15 @@ for (const { file, target } of files) {
     await page.addScriptTag({ path: screen.bundlePath });
     if (errors.length) throw new Error(errors[0]);
     const { meta, states } = await page.evaluate(() => ({ meta: window.__vms.meta, states: window.__vms.states }));
+    const view = { width: target.width, height: target.height, scale: target.scale, ...(meta.viewport ?? {}) };
     for (const state of states) {
       errors.length = 0;
+      await page.setViewport({ width: view.width, height: view.height, deviceScaleFactor: view.scale });
       await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
+      await page.evaluate((w, h) => {
+        document.documentElement.style.width = document.body.style.width = `${w}px`;
+        document.documentElement.style.height = document.body.style.height = `${h}px`;
+      }, view.width, view.height);
       await page.addScriptTag({ path: screen.bundlePath });
       if (target === targets.web) await page.evaluate(() => Promise.all(["400", "500", "700"].flatMap((w) => [`${w} 14px "DM Sans"`, `${w} 14px "Space Grotesk"`]).map((font) => document.fonts.load(font))));
       await page.evaluate((name) => window.__vms.mount(name, document.getElementById("root")), state);
@@ -177,21 +204,55 @@ for (const { file, target } of files) {
         if (!found) throw new Error(`${state}: nothing to press for "${label}"`);
         await new Promise((done) => setTimeout(done, 60));
       }
+      for (const { placeholder, value } of await page.evaluate((name) => window.__vms.fill(name), state)) {
+        const found = await page.evaluate(({ placeholder, value }) => {
+          const field = [...document.querySelectorAll("textarea, input")].find((el) => el.placeholder === placeholder);
+          if (!field) return false;
+          const proto = field.tagName === "TEXTAREA" ? HTMLTextAreaElement : HTMLInputElement;
+          Object.getOwnPropertyDescriptor(proto.prototype, "value").set.call(field, value);
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+          return true;
+        }, { placeholder, value });
+        if (!found) throw new Error(`${state}: no field with placeholder "${placeholder}"`);
+        await new Promise((done) => setTimeout(done, 60));
+      }
+      const scroll = await page.evaluate((name) => window.__vms.scroll(name), state);
+      if (scroll) {
+        await page.evaluate((s) => {
+          const el = [...document.querySelectorAll(s.selector)][0];
+          if (el) el.scrollTop = s.to === "end" ? el.scrollHeight : s.to;
+        }, scroll);
+      }
       await page.evaluate(async (settle) => {
         await document.fonts.ready;
         await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
         await new Promise((done) => setTimeout(done, settle));
       }, target.settle);
       if (errors.length) throw new Error(`${state}: ${errors[0]}`);
+      if (view.fit) {
+        const full = await page.evaluate(() => document.getElementById("root").scrollHeight);
+        if (full > view.height) {
+          await page.setViewport({ width: view.width, height: full, deviceScaleFactor: view.scale });
+          await page.evaluate((h) => {
+            document.documentElement.style.height = document.body.style.height = `${h}px`;
+          }, full);
+          await new Promise((done) => setTimeout(done, 200));
+        }
+      }
       const html = await page.evaluate(() => document.getElementById("root").innerHTML);
       writeFileSync(join(out, "html", `${screen.id}--${state}.html`), `<div class="${target.scope}" data-screen="${screen.id}" data-state="${state}" data-layout-ignore>${html}</div>\n`);
       await page.screenshot({ path: join(dist, "shots", `${screen.id}--${state}.png`) });
+      const rects = await page.evaluate(() => window.__vms.rects());
+      if (rects) {
+        mkdirSync(join(dist, "rects"), { recursive: true });
+        writeFileSync(join(dist, "rects", `${screen.id}--${state}.json`), `${JSON.stringify(rects, null, 1)}\n`);
+      }
       if (showKeys) for (const [key, hit] of await page.evaluate(() => window.__vms.queries())) console.log(`  ${screen.id}/${state} ${hit ? "fed " : "idle"} ${key}`);
     }
     const known = lock[screen.id];
     const changed = Boolean(known) && known.hash !== screen.hash && known.commit !== commit;
     if (stamp || !changed) lock[screen.id] = { hash: screen.hash, commit };
-    manifest[screen.id] = { ...meta, device: target.device, width: target.width, height: target.height, states, sources: screen.sources.length, changed: changed && !stamp };
+    manifest[screen.id] = { ...meta, device: target.device, width: view.width, height: view.height, states, sources: screen.sources.length, changed: changed && !stamp };
     for (const stale of (previous[screen.id]?.states ?? []).filter((s) => !states.includes(s))) dropFiles(screen.id, stale);
     console.log(`${screen.id}: ${states.join(", ")} (${screen.sources.length} app files)${changed && !stamp ? ` — app source changed since ${known.commit.slice(0, 9)}; review the shots, then \`pnpm run screens --stamp ${screen.id}\`` : ""}`);
   } catch (error) {
@@ -203,6 +264,7 @@ for (const { file, target } of files) {
 }
 
 await browser.close();
+await nativeBrowser?.close();
 for (const { host } of pages.values()) rmSync(host, { force: true });
 if (!only.length) {
   for (const id of Object.keys(manifest).filter((id) => !seen.has(id))) {
@@ -216,7 +278,7 @@ writeFileSync(join(dist, "manifest.json"), `${JSON.stringify(manifest, null, 2)}
 const cards = Object.entries(manifest)
   .flatMap(([id, entry]) =>
     entry.states.map((state) => {
-      const desktop = entry.device === "desktop";
+      const desktop = entry.device === "desktop" && entry.width >= 1000;
       return `<figure><div class="${desktop ? "desktop" : "phone"}">${readFileSync(join(out, "html", `${id}--${state}.html`), "utf8")}</div><figcaption><b>${id}</b> ${state}${entry.changed ? " · changed upstream" : ""}<br>${entry.title ?? ""}</figcaption></figure>`;
     })
   )

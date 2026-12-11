@@ -64,6 +64,7 @@ export const api = {
   renders: (id: string) => fetch(`/api/video/renders?id=${id}`).then((r) => json<Render[]>(r)),
   jobs: () => fetch("/api/video/jobs").then((r) => json<Job[]>(r)),
   render: (spec: Record<string, unknown>) => fetch("/api/video/render", { method: "POST", body: JSON.stringify(spec) }).then((r) => json<Job>(r)),
+  kitExport: (body: { id: string; format: string; alpha: boolean; props: Record<string, unknown> }) => fetch("/api/video/kit/export", { method: "POST", body: JSON.stringify(body) }).then((r) => json<Job>(r)),
   cancel: (jid: string) => fetch(`/api/video/jobs/${jid}/cancel`, { method: "POST" }).then((r) => json<Job>(r)),
   reveal: (path: string) => fetch("/api/video/reveal", { method: "POST", body: JSON.stringify({ path }) }),
   fileUrl: (path: string, download = false) => `/api/video/file?path=${encodeURIComponent(path)}${download ? "&download" : ""}`,

@@ -12,4 +12,6 @@ export const states = {
   default: { user: doctorMe, params: { id: doctorProfileId }, pathname: `/doctor/home/${doctorProfileId}`, queries },
 };
 
+export { homeRects as rects } from '@screens/kit/doctor-web-rects';
+
 export default DoctorHomePage;

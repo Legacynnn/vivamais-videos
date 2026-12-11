@@ -8,6 +8,7 @@ import juliaPhoto from '@screens/../assets/people/doctors/julia.jpg';
 import marcosPhoto from '@screens/../assets/people/doctors/d1.jpeg';
 
 import { anaCompany, anaCompanyQueries } from '@screens/fixtures/ana-company';
+import { camilaNextTimes, helenaQueries, partner as camilaDetail } from '@screens/fixtures/helena';
 
 export const today = toLocalISOString(new Date());
 export const tomorrow = shiftDay(today, 1);
@@ -131,9 +132,9 @@ export const rafaelPartner = {
 };
 
 const times = ['08:30', '09:00', '09:30', '10:30', '11:30', '14:00', '14:30', '15:30', '16:00', '17:30'];
-const slotDay = (date: string, only = times) => ({
+const slotDay = (date: string, seed: DoctorSeed = rafael, only = times) => ({
   date,
-  slots: only.map((time) => ({ time, start: `${date}T${time}:00-03:00`, status: 'free', type: 'online', max_duration: '00:30:00', specialty: 'Cardiologia', specialty_id: 'cat-cardio', partner_specialty_id: `ps-${rafael.id}-cardio` })),
+  slots: only.map((time) => ({ time, start: `${date}T${time}:00-03:00`, status: 'free', type: 'online', max_duration: '00:30:00', specialty: catalog[seed.kind].name, specialty_id: catalog[seed.kind].id, partner_specialty_id: `ps-${seed.id}-${seed.kind}` })),
 });
 
 export const rafaelSlots = { partner_id: rafael.id, days: [...Array.from({ length: 10 }, (_, i) => slotDay(shiftDay(today, i + 1)))] };
@@ -163,4 +164,18 @@ export const profileQueries = [
   { key: ['/partners/slots/range/'], data: rafaelSlots },
   { key: ['/consultations/doctor-ratings/'], data: rafaelRatings },
   ...base,
+];
+
+const camilaSeed: DoctorSeed = { ...seeds.find((seed) => seed.id === 'doc-camila')!, id: camilaDetail.id, next: { date: tomorrow, time: camilaNextTimes[0]! } };
+
+export const camilaPartner = { ...card(camilaSeed), user: camilaDetail.user, addresses: [], clinic: null };
+
+export const camilaSlots = { partner_id: camilaSeed.id, days: Array.from({ length: 10 }, (_, i) => slotDay(shiftDay(today, i + 1), camilaSeed)) };
+
+export const camilaProfileQueries = [
+  { key: [`/partners/${camilaSeed.id}/`], data: camilaPartner },
+  { key: ['/partners/slots/range/'], data: camilaSlots },
+  { key: ['/consultations/doctor-ratings/'], data: rafaelRatings },
+  { key: ['specialties'], data: specialtyList },
+  ...helenaQueries,
 ];

@@ -20,6 +20,7 @@
     "@remotion/google-fonts": "4.0.540",
     "@remotion/transitions": "4.0.540",
     "react": "19.2.0",
+    "qrcode": "^1.5.4",
     "react-dom": "19.2.0",
     "remotion": "4.0.540"
   },

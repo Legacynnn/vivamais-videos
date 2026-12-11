@@ -1,0 +1,31 @@
+import { useCurrentFrame } from 'remotion';
+import { COLOR, EASE, clamp01, lerp, ramp } from '../tokens';
+import { DeviceContent, SHADOW_EVEN, Tablet, TABLET } from './devices';
+import { Enter, MockScene, pick, useLayout } from './shared';
+
+export const TABLET_GIRANDO_FRAMES = 150;
+
+export type TabletGirandoProps = { ground?: string; portrait?: string; landscape?: string };
+
+export function TabletGirando({ ground, portrait = 'client-home--default', landscape = 'doctor-web-home--default' }: TabletGirandoProps) {
+  const l = useLayout();
+  const frame = useCurrentFrame();
+  const p = ramp(frame, 28, 80, EASE.inOut);
+  const k0 = pick(l, 1.1, 0.8, 1.0);
+  const k1 = pick(l, 0.8, 1.0, 0.8);
+  const t = clamp01((p - 0.4) / 0.2);
+  return (
+    <MockScene ground={ground ?? 'tile'}>
+      <Enter dur={24} dy={28}>
+        <Tablet cx={l.w / 2} cy={l.h / 2 - pick(l, 40, 0, 0)} k={lerp(k0, k1, p)} rotation={-90 * p} shadow={SHADOW_EVEN}>
+          <div style={{ position: 'absolute', inset: 0, opacity: 1 - t }}>
+            <DeviceContent source={{ kind: 'screen', id: portrait }} w={TABLET.w} h={TABLET.h} matte={COLOR.ink100} />
+          </div>
+          <div style={{ position: 'absolute', left: TABLET.w / 2 - TABLET.h / 2, top: TABLET.h / 2 - TABLET.w / 2, width: TABLET.h, height: TABLET.w, transform: `rotate(${(90 * p).toFixed(3)}deg)`, opacity: t }}>
+            <DeviceContent source={{ kind: 'screen', id: landscape }} w={TABLET.h} h={TABLET.w} matte={COLOR.ink100} />
+          </div>
+        </Tablet>
+      </Enter>
+    </MockScene>
+  );
+}

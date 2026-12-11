@@ -100,6 +100,16 @@ export function EntryCard({ entry, state, onOpen }: { entry: CatalogEntry; state
             <SpinnerGap size={11} className="animate-spin" /> gerando
           </span>
         ) : null}
+        {entry.formats?.length || entry.alpha ? (
+          <span className="absolute bottom-2 left-2 flex gap-1">
+            {entry.formats?.map((f) => (
+              <span key={f} className="rounded-full bg-black/60 px-1.5 font-mono text-[9.5px] leading-[18px] text-white">
+                {f}
+              </span>
+            ))}
+            {entry.alpha ? <span className="rounded-full bg-[#7C3AED] px-1.5 font-mono text-[9.5px] leading-[18px] text-white">alfa</span> : null}
+          </span>
+        ) : null}
       </Frame>
       <div className="flex min-w-0 flex-col gap-1 px-0.5">
         <span className="truncate text-[13px] font-medium text-[color:var(--foreground)]">{entry.title}</span>

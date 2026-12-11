@@ -20,7 +20,7 @@ function Presentation({ children, presentationProgress: p, presentationDirection
   if (presentationDirection === 'exiting') {
     return (
       <>
-        <Backing ground={ground} />
+        <Backing ground={ground} p={p} />
         <Layer style={{ transform: `translate(${toward.x * e * drift}px, ${toward.y * e * drift}px)` }}>{children}</Layer>
       </>
     );

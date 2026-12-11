@@ -254,6 +254,18 @@ function enqueuePreview(id) {
   return enqueue({ id, kind: "video", preset: "preview", codec: "h264", crf: 18, output: join(out, "previews", `${id}.render.mp4`), preview: { id } });
 }
 
+const KIT_FORMATS = ["9:16", "16:9", "4:5"];
+
+function enqueueKitExport(body) {
+  const id = safeId(body.id);
+  if (!id || !KIT_FORMATS.includes(body.format)) return null;
+  const alpha = body.alpha === true;
+  let props = {};
+  if (body.props && typeof body.props === "object" && !Array.isArray(body.props)) props = body.props;
+  const output = join(out, "kit", id, `${id}--${body.format.replace(":", "x")}.${alpha ? "mov" : "mp4"}`);
+  return enqueue({ id, kind: "video", preset: "kit", format: body.format, props, output, ...(alpha ? { codec: "prores", alpha: true } : { codec: "h264", crf: 16 }), kit: { id, format: body.format, alpha } });
+}
+
 function readSource(path) {
   const file = normalize(join(root, String(path ?? "")));
   if (!file.startsWith(src + sep) || !SOURCE_EXT.has(extname(file)) || !existsSync(file) || !statSync(file).isFile() || statSync(file).size > 400000) return null;
@@ -388,6 +400,12 @@ export function videosApi() {
             job.child?.kill("SIGINT");
             return send(res, 200, publicJob(job));
           }
+        }
+
+        if (parts[0] === "kit" && parts[1] === "export" && req.method === "POST") {
+          const job = enqueueKitExport(await readBody(req));
+          if (!job) return send(res, 400, { error: "pedido inválido" });
+          return send(res, 202, publicJob(job));
         }
 
         if (parts[0] === "render" && req.method === "POST") {

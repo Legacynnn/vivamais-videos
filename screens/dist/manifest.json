@@ -36,7 +36,8 @@
       "empty",
       "answer",
       "summary",
-      "cardio"
+      "cardio",
+      "agendar"
     ],
     "sources": 162,
     "changed": true
@@ -341,7 +342,8 @@
       "preco-default",
       "preco-day",
       "preco-day-tarde",
-      "preco-slot"
+      "preco-slot",
+      "camila-slot"
     ],
     "sources": 127,
     "changed": true
@@ -1152,5 +1154,186 @@
     ],
     "sources": 4336,
     "changed": true
+  },
+  "denuncia-perfil": {
+    "audience": "empresa",
+    "title": "Perfil com Canal de denúncias",
+    "route": "(client)/profile",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default"
+    ],
+    "sources": 133,
+    "changed": false
+  },
+  "denuncias-inbox": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Canal de denúncias · caixa de entrada",
+    "route": "painel-empresarial/denuncias/[id]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "default"
+    ],
+    "sources": 73,
+    "changed": false
+  },
+  "denuncia-canal": {
+    "audience": "empresa",
+    "title": "Canal de denúncias",
+    "route": "(client)/profile/reports",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "default",
+      "nova",
+      "vazio"
+    ],
+    "sources": 50,
+    "changed": false
+  },
+  "denuncia-nova": {
+    "audience": "empresa",
+    "title": "Nova denúncia",
+    "route": "(client)/profile/reports/new",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "inicio",
+      "titulo",
+      "tipo",
+      "preenchida",
+      "local-vazio",
+      "local-sem-data",
+      "local",
+      "provas",
+      "provas-enviando"
+    ],
+    "sources": 47,
+    "changed": false
+  },
+  "denuncias-detalhe": {
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Canal de denúncias · detalhe da denúncia",
+    "route": "painel-empresarial/denuncias/[id]?report=",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "recebida",
+      "andamento-novo",
+      "andamento-novo-conversa",
+      "andamento-novo-digitada",
+      "andamento-respondida-conversa",
+      "andamento-respondida-toast",
+      "andamento",
+      "andamento-conversa",
+      "andamento-status",
+      "andamento-resolvida",
+      "andamento-resolvida-digitada",
+      "resolvida",
+      "resolvida-conversa",
+      "resolvida-toast",
+      "resolvida-pdf-toast",
+      "status-aberto"
+    ],
+    "sources": 73,
+    "changed": false
+  },
+  "denuncia-data": {
+    "audience": "empresa",
+    "title": "Quando aconteceu",
+    "route": "(client)/profile/reports/occurred-at",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "open"
+    ],
+    "sources": 19,
+    "changed": false
+  },
+  "denuncia-detalhe": {
+    "audience": "empresa",
+    "title": "Detalhe da denúncia",
+    "route": "(client)/profile/reports/[id]",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "recebida",
+      "recebida-toast",
+      "recebida-conversa",
+      "resposta-topo",
+      "resposta-meio",
+      "resposta",
+      "resposta-digitada",
+      "andamento",
+      "andamento-toast",
+      "andamento-topo",
+      "resolvida",
+      "resolvida-conversa"
+    ],
+    "sources": 47,
+    "changed": false
+  },
+  "canal-publico": {
+    "locale": "pt-BR",
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Canal de denúncias · página pública",
+    "route": "canal-denuncias/[publicId]",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      "form",
+      "enviada"
+    ],
+    "sources": 17,
+    "changed": false
+  },
+  "canal-publico-movel": {
+    "locale": "pt-BR",
+    "audience": "empresa",
+    "device": "desktop",
+    "title": "Canal de denúncias · página pública (celular)",
+    "route": "canal-denuncias/[publicId]",
+    "viewport": {
+      "width": 402,
+      "height": 874,
+      "scale": 3,
+      "fit": true
+    },
+    "width": 402,
+    "height": 874,
+    "states": [
+      "form",
+      "enviada"
+    ],
+    "sources": 17,
+    "changed": false
+  },
+  "denuncia-provas-conceito": {
+    "audience": "empresa",
+    "title": "Provas: gravar e galeria (conceito)",
+    "route": "(client)/profile/reports/new",
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "states": [
+      "opcoes",
+      "gravando",
+      "gravado",
+      "galeria",
+      "galeria-video",
+      "provas-completo"
+    ],
+    "sources": 55,
+    "changed": false
   }
 }

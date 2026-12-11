@@ -30,7 +30,10 @@ The app on screen is the app people will open. Doctors and companies notice when
 ## References and library
 
 - References: Studio › Referências, `references/index.json`. Video refs carry timestamped `moments` (what to copy and how), `avoid` (what not to copy), a contact sheet (`references/frames/<id>.jpg`) and stills per moment. `pnpm run referencias video [termos]` lists them for agents; look at the sheets and stills, not only the notes. Every brief cites 2–3 refs with the moment it takes from each and the scene that applies it; the review checks it was applied. When a ref inspires a kit piece, link it (`pnpm run referencias kit <ref> <kit-id>`).
-- Library: build from the kit before writing anything new. Every scene picks its opener, transitions, effects and closer from `Kit · Aberturas`, `Kit · Transições`, `Kit · Efeitos`, `Kit · Encerramentos` (READMEs in `src/kit/openers/`, `house-transitions/`, `effects/`, `closers/`), plus `Textos`, `Componentes`, `Telas`, `Movimento`. Entries tagged `aprovado` are house defaults; `candidato` pieces are allowed but say so in the brief so the user judges them on the cut. A new reusable piece goes into the kit (component + demo + registry entry tagged `candidato`), never only inside one video.
+- Ready-made pieces: `Kit · Cenas` (generated people + real app on their devices, teleconsulta both sides; `src/kit/cenas/`), `Kit · Mockups` (Phone, `MockTablet`, Laptop playing a real screen, an app clip or footage; the app's real call screens with video in their own video slots; `ScreenOnFootage` puts a real screen on a device in footage from a per-frame quad; `src/kit/mockups/`), gradient transitions `grad*` (`src/kit/gradientes/`) and text overlays `kit-txt-*` (`src/kit/textos-prontos/`). Entries with `formats` play and export in 9:16, 16:9 and 4:5; entries with `alpha` take `transparent` and export as ProRes 4444 to lay over any edit (Studio Kit detail › Exportar, or `pnpm run kit:exportar <id> --formato 9:16,16:9,4:5 [--alpha] [--props '<json>']`, files in `remotion/out/kit/<id>/`).
+- Gradient transitions are the one place a brand gradient may cover the whole frame: around the cut only, at most 12 frames of full cover.
+- People footage: generated clips in `public/footage/gerado/` (`index.json` has prompt, model, cost; `.screen.json` has the device screen quad per frame for `ScreenOnFootage`), made with `pnpm run gerar:video "<prompt>" --imagem <still> [--modelo veo]` from a still made with `pnpm run imagine -m nb` (never Nano Banana Pro; the AIML key has a spending limit, keep spend low and report it). Screen quads: `tools/footage-screens.py <slug>`. People are fictional: never present them as real doctors or patients, and the person in a video slot matches the name and photo the real screen shows. Stock with a HeyGen watermark (`paciente.mp4`, `doutora.mp4`) is never used.
+- Library: build from the kit before writing anything new. Every scene picks its opener, transitions, effects and closer from `Kit · Aberturas`, `Kit · Transições`, `Kit · Efeitos`, `Kit · Encerramentos` (READMEs in `src/kit/openers/`, `house-transitions/`, `gradientes/`, `effects/`, `closers/`), plus `Cenas`, `Mockups`, `Textos`, `Componentes`, `Telas`, `Movimento`. Entries tagged `aprovado` are house defaults; `candidato` pieces are allowed but say so in the brief so the user judges them on the cut. A new reusable piece goes into the kit (component + demo + registry entry tagged `candidato`), never only inside one video.
 
 ## Catalog
 
@@ -40,7 +43,7 @@ The app on screen is the app people will open. Doctors and companies notice when
 | Colours, fonts, formats, eases, durations | `COLOR`, `FONT`, `FORMATS`, `EASE`, `DUR` | `tokens.ts` |
 | One-line headline, caption | `Headline`, `Caption` | `text.tsx` |
 | Real screen (mobile 402px, desktop 1440px), scroll, crop | `Screen`, `Crop`, `shotRect`, `PANES` | `screen.tsx`, `shots.ts` |
-| Phone and browser frames | `Phone`, `Desktop`, `phonePlace`, `deskPlace`, `toCanvas`, `pointOn` | `devices.tsx` |
+| Phone, browser and tablet frames | `Phone`, `Desktop`, `Tablet` (web screens 1440x900, no browser bar; candidato), `phonePlace`, `deskPlace`, `tabletPlace`, `toCanvas`, `pointOn` | `devices.tsx` |
 | Taps | `Finger`, `Cursor` | `pointer.tsx` |
 | Camera | `Camera`, `CameraKey` | `camera.tsx` |
 | Detail out of the device | `Pop` | `pop.tsx` |
@@ -82,6 +85,7 @@ Import from `@/kit`. Each takes `from`/`to` frames and a `y`; headline rules abo
 | `Checklist` | consultation deliverables ticked one by one |
 | `BigStat` | one big number with label, real data only |
 | `WordSwap` | one word of a fixed phrase swapped (specialties) |
+| `FeatureList` | fixed list of real menu labels, highlight walks item to item on each click; it is the scene's text, no `Headline` with it (candidato) |
 | `EndCard` | ad closing: lockup from `brand/logos`, gradient headline (allowed in closings), CTA; never on product films |
 | `CaptionWords` | spoken-word caption pill, active word violet |
 

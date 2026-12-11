@@ -28,7 +28,7 @@ function Presentation({ children, presentationProgress: p, presentationDirection
   const style = { transform: `translate(${v.x * shift}px, ${v.y * shift}px)`, filter: sd > 0.4 ? `url(#${id})` : undefined };
   return (
     <>
-      {entering ? null : <Backing ground={ground} />}
+      {entering ? null : <Backing ground={ground} p={p} />}
       <svg width={0} height={0} style={{ position: 'absolute' }}>
         <defs>
           <filter id={id} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">

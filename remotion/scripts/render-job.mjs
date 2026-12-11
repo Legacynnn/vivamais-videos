@@ -31,7 +31,11 @@ const serveUrl = await bundle({
 });
 process.once("exit", () => rmSync(serveUrl, { recursive: true, force: true }));
 
-const composition = await selectComposition({ serveUrl, id: spec.id, inputProps: {} });
+const FORMAT_SIZE = { "9:16": [1080, 1920], "16:9": [1920, 1080], "4:5": [1080, 1350] };
+const inputProps = { ...(spec.props ?? {}), ...(spec.alpha ? { transparent: true } : {}) };
+const selected = await selectComposition({ serveUrl, id: spec.id, inputProps });
+const size = FORMAT_SIZE[spec.format];
+const composition = size ? { ...selected, width: size[0], height: size[1] } : selected;
 mkdirSync(dirname(spec.output), { recursive: true });
 const chromiumOptions = { gl: "angle" };
 
@@ -70,13 +74,14 @@ if (spec.kind === "still") {
     serveUrl,
     codec: spec.codec ?? "h264",
     outputLocation: spec.output,
-    inputProps: {},
+    inputProps,
     scale: renderScale,
     frameRange: spec.range ? [from, to] : null,
     ...(spec.clip || spec.preview ? { muted: true } : {}),
-    imageFormat: spec.codec === "prores" ? "png" : "jpeg",
+    imageFormat: spec.codec === "prores" || spec.alpha ? "png" : "jpeg",
     jpegQuality: spec.jpegQuality ?? 90,
-    ...(spec.codec === "prores" ? { proResProfile: spec.proResProfile ?? "hq" } : { crf: spec.crf }),
+    ...(spec.codec === "prores" ? { proResProfile: spec.alpha ? "4444" : (spec.proResProfile ?? "hq") } : { crf: spec.crf }),
+    ...(spec.codec === "prores" && spec.alpha ? { pixelFormat: "yuva444p10le" } : {}),
     ...(spec.codec === "h264" && spec.x264Preset ? { x264Preset: spec.x264Preset } : {}),
     ...(spec.codec === "h264" ? { pixelFormat: "yuv420p" } : {}),
     concurrency: spec.concurrency ?? 4,

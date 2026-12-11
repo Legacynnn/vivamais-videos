@@ -190,6 +190,20 @@
         "agendamentos",
         "pesquisas-nr1"
       ]
+    },
+    {
+      "label": "Canal de denúncias",
+      "flows": [
+        "denuncia-perfil",
+        "denuncia-canal",
+        "denuncia-nova",
+        "denuncia-data",
+        "denuncia-detalhe",
+        "denuncias-inbox",
+        "denuncias-detalhe",
+        "canal-publico",
+        "canal-publico-movel"
+      ]
     }
   ]
 }

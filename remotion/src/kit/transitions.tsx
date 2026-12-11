@@ -11,8 +11,9 @@ import { whipPan } from '../components/remocn/whip-pan';
 import { COLOR } from './tokens';
 import { zoomBlur } from '../components/remocn/zoom-blur';
 import { cardHandoff, diveIn, gradientSweep, nudgeSlide, plusMask, sheetRise, tapIris } from './house-transitions';
+import { GRAD_TRANSITIONS, type GradId } from './gradientes/specs';
 
-export type TransitionId = 'pushThrough' | 'zoomBlur' | 'whipPan' | 'focusPull' | 'lensZoom' | 'pressWarpDive' | 'lightBurn' | 'hotSlab' | 'plusMask' | 'tapIris' | 'sheetRise' | 'cardHandoff' | 'nudgeSlide' | 'diveIn' | 'gradientSweep';
+export type TransitionId = 'pushThrough' | 'zoomBlur' | 'whipPan' | 'focusPull' | 'lensZoom' | 'pressWarpDive' | 'lightBurn' | 'hotSlab' | 'plusMask' | 'tapIris' | 'sheetRise' | 'cardHandoff' | 'nudgeSlide' | 'diveIn' | 'gradientSweep' | GradId;
 
 export type TransitionSpec = {
   id: TransitionId;
@@ -27,7 +28,7 @@ const cast = (p: unknown) => p as TransitionPresentation<Record<string, unknown>
 export const TRANSITIONS: Record<TransitionId, TransitionSpec> = {
   pushThrough: { id: 'pushThrough', label: 'Push-through', frames: 24, use: 'Abertura de ato ou virada grande: a cena atravessa e a próxima chega do fundo.', make: () => cast(pushThrough({ zoom: 2.4, blur: 14 })) },
   zoomBlur: { id: 'zoomBlur', label: 'Zoom-blur', frames: 18, use: 'Troca padrão entre dois passos do mesmo fluxo; suave e curta.', make: () => cast(zoomBlur({ blur: 16 })) },
-  whipPan: { id: 'whipPan', label: 'Whip-pan', frames: 14, use: 'Salto de assunto ou de dispositivo (celular para desktop); rápida.', make: () => cast(whipPan({ direction: 'left', blur: 24 })) },
+  whipPan: { id: 'whipPan', label: 'Whip-pan', frames: 14, use: 'Salto de assunto ou de dispositivo (celular para desktop); rápida.', make: (o) => cast(whipPan({ direction: 'left', blur: 24, ...o })) },
   focusPull: { id: 'focusPull', label: 'Focus-pull', frames: 20, use: 'Troca calma entre telas parecidas; desfoca e refoca.', make: () => cast(focusPull({ blur: 16 })) },
   lensZoom: { id: 'lensZoom', label: 'Lens-zoom', frames: 28, use: 'Experimental: mergulho de lente com distorção; só para virada de ato.', make: (o) => cast(lensZoom({ shakeAmount: 0, redScale: 1, blueScale: 1, ...o })) },
   pressWarpDive: { id: 'pressWarpDive', label: 'Press-warp-dive', frames: 30, use: 'Experimental: o toque num botão suga a tela e abre a seguinte; passe point no botão.', make: (o) => cast(pressWarpDive({ orb: COLOR.violet500, rim: 'rgba(255,255,255,0.55)', ...o })) },
@@ -40,6 +41,7 @@ export const TRANSITIONS: Record<TransitionId, TransitionSpec> = {
   nudgeSlide: { id: 'nudgeSlide', label: 'Nudge-slide', frames: 34, use: 'Empurrão lento, rápido, lento (10/65/25) com desfoque de movimento; troca padrão na corrente do filme.', make: (o) => cast(nudgeSlide(o)) },
   diveIn: { id: 'diveIn', label: 'Dive-in', frames: 22, use: 'Mergulho em um ponto: a cena entra no ponto desfocada e a próxima chega de 0,86; entrar mais fundo no mesmo assunto.', make: (o) => cast(diveIn(o)) },
   gradientSweep: { id: 'gradientSweep', label: 'Gradient-sweep', frames: 22, use: 'Faixa fina violeta, iris e azure varre o quadro e o corte acontece sob ela; destaque de marca, usar pouco.', make: (o) => cast(gradientSweep(o)) },
+  ...GRAD_TRANSITIONS,
 };
 
 export type SceneItem = { frames: number; node: ReactNode };

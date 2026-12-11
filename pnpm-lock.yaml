@@ -86,6 +86,9 @@ importers:
       '@remotion/transitions':
         specifier: 4.0.540
         version: 4.0.540(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      qrcode:
+        specifier: ^1.5.4
+        version: 1.5.4
       react:
         specifier: 19.2.0
         version: 19.2.0

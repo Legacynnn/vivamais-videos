@@ -1,0 +1,10 @@
+export { CelularFlutuando as DemoCelularFlutuando } from './celular-flutuando';
+export { CelularTeleconsulta as DemoCelularTeleconsulta } from './celular-teleconsulta';
+export { TabletTeleconsulta as DemoTabletTeleconsulta } from './tablet-teleconsulta';
+export { NotebookSala as DemoNotebookSala } from './notebook-sala';
+export { TelaDividida as DemoTelaDividida } from './tela-dividida';
+export { Trio as DemoTrio } from './trio';
+export { NotebookAbrindo as DemoNotebookAbrindo } from './notebook-abrindo';
+export { TabletGirando as DemoTabletGirando } from './tablet-girando';
+export { CelularNaMao as DemoCelularNaMao } from './celular-na-mao';
+export { DemoAoVivo } from './ao-vivo';

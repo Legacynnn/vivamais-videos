@@ -81,6 +81,8 @@ jobs:
           node tools/sync-monorepo.mjs
           node tools/sync-brand.mjs
           node studio/scripts/link-monorepo.mjs
+      - name: Chrome with pt-BR locale
+        run: npx -y @puppeteer/browsers install chrome@stable --path ~/.cache/vm-chrome
       - name: Build screens
         id: screens
         continue-on-error: true

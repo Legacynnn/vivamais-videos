@@ -12,6 +12,8 @@ export const states = {
   ia: { ...base, press: ['Falar com a IA'] },
 };
 
+export { roomRects as rects } from '@screens/kit/doctor-web-rects';
+
 export default function Screen() {
   try {
     window.localStorage.setItem('room-panels-intro:v1', '1');

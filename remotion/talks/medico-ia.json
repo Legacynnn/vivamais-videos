@@ -133,7 +133,7 @@
           "src": "corpo-b",
           "in": 193.6,
           "out": 195.2,
-          "note": "Respiro: IA termina de escrever (só tela, som ambiente)",
+          "layout": "app",
           "app": {
             "beat": "desktop",
             "opts": {
@@ -142,10 +142,10 @@
               "rate": "0.45"
             }
           },
-          "layout": "app",
           "caption": {
             "off": true
-          }
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "receita",
@@ -160,6 +160,20 @@
           "note": "Losartana → receita (app)"
         },
         {
+          "id": "receita-respiro",
+          "src": "corpo-b",
+          "in": 193.4,
+          "out": 194.8,
+          "layout": "app",
+          "app": {
+            "beat": "receita"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
+        },
+        {
           "id": "documentos",
           "src": "corpo-b",
           "in": 195.86,
@@ -170,6 +184,20 @@
           },
           "enter": "zoom",
           "note": "Qualquer documento (app)"
+        },
+        {
+          "id": "documentos-respiro",
+          "src": "corpo-b",
+          "in": 199.1,
+          "out": 200.5,
+          "layout": "app",
+          "app": {
+            "beat": "documentos"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "resumo",
@@ -192,6 +220,25 @@
             "y": 0.33,
             "zoom": 1.3
           }
+        },
+        {
+          "id": "resumo-respiro",
+          "src": "parte-4",
+          "in": 43.5,
+          "out": 44.9,
+          "layout": "app",
+          "app": {
+            "beat": "desktop",
+            "opts": {
+              "trecho": "historico",
+              "offset": "2",
+              "rate": "0.3"
+            }
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "conhece",
@@ -241,7 +288,7 @@
           "src": "parte-4",
           "in": 152.9,
           "out": 154.4,
-          "note": "Respiro: resposta com fontes (só tela)",
+          "layout": "app",
           "app": {
             "beat": "desktop",
             "opts": {
@@ -250,10 +297,10 @@
               "rate": "0.45"
             }
           },
-          "layout": "app",
           "caption": {
             "off": true
-          }
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "interage",
@@ -274,6 +321,23 @@
             "y": 0.33,
             "zoom": 1.3
           }
+        },
+        {
+          "id": "interage-respiro",
+          "src": "parte-4",
+          "in": 212.8,
+          "out": 214.2,
+          "layout": "app",
+          "app": {
+            "beat": "revisao-ia",
+            "opts": {
+              "review": "receita"
+            }
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "salva-vidas",
@@ -404,7 +468,7 @@
           "src": "corpo-b",
           "in": 193.6,
           "out": 195.2,
-          "note": "Respiro: IA termina de escrever (só tela, som ambiente)",
+          "layout": "app",
           "app": {
             "beat": "desktop",
             "opts": {
@@ -413,10 +477,10 @@
               "rate": "0.45"
             }
           },
-          "layout": "app",
           "caption": {
             "off": true
-          }
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "receita",
@@ -431,6 +495,20 @@
           "note": "Losartana → receita (app)"
         },
         {
+          "id": "receita-respiro",
+          "src": "corpo-b",
+          "in": 193.4,
+          "out": 194.8,
+          "layout": "app",
+          "app": {
+            "beat": "receita"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
+        },
+        {
           "id": "documentos",
           "src": "corpo-b",
           "in": 195.86,
@@ -441,6 +519,20 @@
           },
           "enter": "zoom",
           "note": "Qualquer documento (app)"
+        },
+        {
+          "id": "documentos-respiro",
+          "src": "corpo-b",
+          "in": 199.1,
+          "out": 200.5,
+          "layout": "app",
+          "app": {
+            "beat": "documentos"
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "resumo",
@@ -458,6 +550,25 @@
           },
           "enter": "whip",
           "note": "Resume do meu jeito (desktop)"
+        },
+        {
+          "id": "resumo-respiro",
+          "src": "parte-4",
+          "in": 43.5,
+          "out": 44.9,
+          "layout": "app",
+          "app": {
+            "beat": "desktop",
+            "opts": {
+              "trecho": "historico",
+              "offset": "2",
+              "rate": "0.3"
+            }
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "conhece",
@@ -497,7 +608,7 @@
           "src": "parte-4",
           "in": 152.9,
           "out": 154.4,
-          "note": "Respiro: resposta com fontes (só tela)",
+          "layout": "app",
           "app": {
             "beat": "desktop",
             "opts": {
@@ -506,10 +617,10 @@
               "rate": "0.45"
             }
           },
-          "layout": "app",
           "caption": {
             "off": true
-          }
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "interage",
@@ -525,6 +636,23 @@
           },
           "enter": "blur",
           "note": "Interação: IA avisa (app)"
+        },
+        {
+          "id": "interage-respiro",
+          "src": "parte-4",
+          "in": 212.8,
+          "out": 214.2,
+          "layout": "app",
+          "app": {
+            "beat": "revisao-ia",
+            "opts": {
+              "review": "receita"
+            }
+          },
+          "caption": {
+            "off": true
+          },
+          "note": "Respiro: só a tela, som ambiente"
         },
         {
           "id": "salva-vidas",

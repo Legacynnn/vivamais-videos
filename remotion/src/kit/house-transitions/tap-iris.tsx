@@ -14,7 +14,7 @@ function Presentation({ children, presentationProgress: p, presentationDirection
   if (presentationDirection === 'exiting') {
     return (
       <>
-        <Backing ground={ground} />
+        <Backing ground={ground} p={p} />
         <Layer style={{ transform: `scale(${1 + 0.045 * e})`, transformOrigin: origin }}>{children}</Layer>
       </>
     );

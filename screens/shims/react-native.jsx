@@ -73,7 +73,9 @@ const Text = React.forwardRef(function Text({ className, style, children, number
 
 const ScrollView = React.forwardRef(function ScrollView({ className, style, contentContainerStyle, contentContainerClassName, horizontal, children, onLayout, onContentSizeChange, contentOffset, ...rest }, forwarded) {
   const ref = useNode(forwarded, onLayout);
-  const shift = contentOffset && (contentOffset.y || contentOffset.x) ? { transform: `translate(${-(contentOffset.x || 0)}px, ${-(contentOffset.y || 0)}px)` } : null;
+  const fixed = !contentOffset && !horizontal ? globalThis.__vmsFixture?.scroll : 0;
+  const offset = fixed ? { x: 0, y: fixed } : contentOffset;
+  const shift = offset && (offset.y || offset.x) ? { transform: `translate(${-(offset.x || 0)}px, ${-(offset.y || 0)}px)` } : null;
   return (
     <div ref={ref} className={cx("rn-view rn-scroll", horizontal && "rn-row", className)} style={css(style)} {...domProps(rest)}>
       <div className={cx("rn-view rn-scroll-content", horizontal && "rn-row", contentContainerClassName)} style={shift ? { ...css(contentContainerStyle), ...shift } : css(contentContainerStyle)}>
@@ -115,6 +117,10 @@ function Image({ className, style, source: src, resizeMode, contentFit, contentP
 }
 
 function TextInput({ className, style, value, defaultValue, placeholder, placeholderTextColor, secureTextEntry, multiline, ...rest }) {
+  const typed = globalThis.__vmsFixture?.type?.[rest.accessibilityLabel];
+  React.useEffect(() => {
+    if (typed && !value) rest.onChangeText?.(typed);
+  }, [typed]);
   const text = value ?? defaultValue ?? "";
   const shown = text ? (secureTextEntry ? "•".repeat(String(text).length) : text) : placeholder;
   return (

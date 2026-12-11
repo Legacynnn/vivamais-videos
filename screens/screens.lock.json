@@ -338,5 +338,45 @@
   "doctor-web-finalize": {
     "hash": "f399debd48201304834c403f89b9dc699214f6da",
     "commit": "36fb7fac4d2abcb2341bdd254623e10c2c8b4aa2"
+  },
+  "denuncia-perfil": {
+    "hash": "dfd9103d87dc8578e2b8fc61505213ad7e651038",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncias-inbox": {
+    "hash": "ad9db35dc4e4b480e4fc34929bc8e137ae3bc52e",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncia-canal": {
+    "hash": "155301a2f39edb1b87526724b317a9f8b044d8cf",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncia-nova": {
+    "hash": "4c7a7136d04b21f6cb531e3e195c2da8775d768b",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncias-detalhe": {
+    "hash": "ad9db35dc4e4b480e4fc34929bc8e137ae3bc52e",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncia-data": {
+    "hash": "5d18e90b5f0b9b42f0b5af8bbd16609acd5c73e3",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncia-detalhe": {
+    "hash": "7469ea6e24aa06e48d5d937b9992490ddac647e6",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "canal-publico": {
+    "hash": "909d8c69a07736678a91e977bc237ea25fef26bc",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "canal-publico-movel": {
+    "hash": "909d8c69a07736678a91e977bc237ea25fef26bc",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+  },
+  "denuncia-provas-conceito": {
+    "hash": "16834c9159c204d48db97bae41985e36c22a416c",
+    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
   }
 }

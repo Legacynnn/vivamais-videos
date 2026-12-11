@@ -17,6 +17,8 @@ export const states = {
   documentos: { ...base, scrollTo: 'patient.documents' },
 };
 
+export { patientRects as rects } from '@screens/kit/doctor-web-rects';
+
 export default function Page() {
   const anchor = fixture().scrollTo as string | undefined;
   useEffect(() => {
