@@ -22,7 +22,7 @@
     "states": [
       "answer"
     ],
-    "sources": 162,
+    "sources": 4084,
     "changed": true
   },
   "ai-chat": {
@@ -36,10 +36,9 @@
       "empty",
       "answer",
       "summary",
-      "cardio",
-      "agendar"
+      "cardio"
     ],
-    "sources": 162,
+    "sources": 4084,
     "changed": true
   },
   "anamnese-fill": {
@@ -56,7 +55,7 @@
       "health",
       "sent"
     ],
-    "sources": 136,
+    "sources": 4057,
     "changed": true
   },
   "call-chat": {
@@ -75,7 +74,7 @@
       "rafael-open",
       "rafael-photo"
     ],
-    "sources": 112,
+    "sources": 4033,
     "changed": true
   },
   "client-home-company": {
@@ -89,7 +88,7 @@
       "default",
       "loading"
     ],
-    "sources": 235,
+    "sources": 4156,
     "changed": true
   },
   "client-home-specialties": {
@@ -102,7 +101,7 @@
     "states": [
       "default"
     ],
-    "sources": 235,
+    "sources": 4156,
     "changed": true
   },
   "client-home": {
@@ -118,7 +117,7 @@
       "helena",
       "empty"
     ],
-    "sources": 235,
+    "sources": 4156,
     "changed": true
   },
   "consult-chat": {
@@ -136,7 +135,7 @@
       "m4",
       "full"
     ],
-    "sources": 129,
+    "sources": 4050,
     "changed": true
   },
   "consultation-record": {
@@ -165,7 +164,7 @@
       "calendar",
       "list"
     ],
-    "sources": 127,
+    "sources": 4048,
     "changed": true
   },
   "doctor-ai-chat": {
@@ -179,7 +178,7 @@
       "empty",
       "answer"
     ],
-    "sources": 162,
+    "sources": 4084,
     "changed": true
   },
   "doctor-assistente": {
@@ -192,7 +191,7 @@
     "states": [
       "default"
     ],
-    "sources": 92,
+    "sources": 4014,
     "changed": true
   },
   "doctor-calendar": {
@@ -207,7 +206,7 @@
       "preco-open",
       "preco-picked"
     ],
-    "sources": 132,
+    "sources": 4053,
     "changed": true
   },
   "doctor-client-details": {
@@ -221,7 +220,7 @@
       "agendada",
       "concluida"
     ],
-    "sources": 168,
+    "sources": 4089,
     "changed": true
   },
   "doctor-consultation-completed": {
@@ -234,7 +233,7 @@
     "states": [
       "default"
     ],
-    "sources": 190,
+    "sources": 4111,
     "changed": true
   },
   "doctor-dashboard": {
@@ -247,7 +246,7 @@
     "states": [
       "default"
     ],
-    "sources": 209,
+    "sources": 4130,
     "changed": true
   },
   "doctor-documents-history": {
@@ -260,7 +259,7 @@
     "states": [
       "default"
     ],
-    "sources": 92,
+    "sources": 4013,
     "changed": true
   },
   "doctor-faturamento": {
@@ -273,7 +272,7 @@
     "states": [
       "default"
     ],
-    "sources": 90,
+    "sources": 4011,
     "changed": true
   },
   "doctor-history": {
@@ -286,7 +285,7 @@
     "states": [
       "default"
     ],
-    "sources": 118,
+    "sources": 4039,
     "changed": true
   },
   "doctor-patient-detail": {
@@ -299,7 +298,7 @@
     "states": [
       "default"
     ],
-    "sources": 123,
+    "sources": 4044,
     "changed": true
   },
   "doctor-patients": {
@@ -312,7 +311,7 @@
     "states": [
       "default"
     ],
-    "sources": 77,
+    "sources": 3998,
     "changed": true
   },
   "doctor-perfil": {
@@ -325,7 +324,7 @@
     "states": [
       "default"
     ],
-    "sources": 120,
+    "sources": 4041,
     "changed": true
   },
   "doctor-profile": {
@@ -342,10 +341,9 @@
       "preco-default",
       "preco-day",
       "preco-day-tarde",
-      "preco-slot",
-      "camila-slot"
+      "preco-slot"
     ],
-    "sources": 127,
+    "sources": 4048,
     "changed": true
   },
   "doctor-renewals": {
@@ -358,7 +356,7 @@
     "states": [
       "default"
     ],
-    "sources": 88,
+    "sources": 4009,
     "changed": true
   },
   "doctor-shift-patient": {
@@ -371,7 +369,7 @@
     "states": [
       "default"
     ],
-    "sources": 88,
+    "sources": 4009,
     "changed": true
   },
   "doctor-shift-summary": {
@@ -384,7 +382,7 @@
     "states": [
       "default"
     ],
-    "sources": 78,
+    "sources": 3999,
     "changed": true
   },
   "doctor-shift": {
@@ -400,7 +398,7 @@
       "in-progress",
       "empty"
     ],
-    "sources": 115,
+    "sources": 4036,
     "changed": true
   },
   "health-profile": {
@@ -413,7 +411,7 @@
     "states": [
       "default"
     ],
-    "sources": 3904,
+    "sources": 4025,
     "changed": true
   },
   "kit-buttons": {
@@ -473,7 +471,7 @@
     "states": [
       "default"
     ],
-    "sources": 47,
+    "sources": 3968,
     "changed": true
   },
   "kit-selection": {
@@ -498,7 +496,7 @@
     "states": [
       "company"
     ],
-    "sources": 121,
+    "sources": 4042,
     "changed": true
   },
   "plantao-anamnese-steps": {
@@ -512,7 +510,7 @@
       "since-blank",
       "where"
     ],
-    "sources": 136,
+    "sources": 4057,
     "changed": true
   },
   "plantao-anamnese": {
@@ -530,7 +528,7 @@
       "health",
       "done"
     ],
-    "sources": 136,
+    "sources": 4057,
     "changed": true
   },
   "plantao-called": {
@@ -544,7 +542,7 @@
       "reading",
       "calling"
     ],
-    "sources": 265,
+    "sources": 4187,
     "changed": true
   },
   "plantao-checkout": {
@@ -573,7 +571,7 @@
       "video",
       "chat"
     ],
-    "sources": 125,
+    "sources": 4046,
     "changed": true
   },
   "plantao-pay": {
@@ -586,7 +584,7 @@
     "states": [
       "credit"
     ],
-    "sources": 209,
+    "sources": 4130,
     "changed": true
   },
   "plantao-queue-countdown": {
@@ -599,7 +597,7 @@
     "states": [
       "position-2"
     ],
-    "sources": 265,
+    "sources": 4187,
     "changed": true
   },
   "plantao-queue": {
@@ -614,7 +612,7 @@
       "position-3",
       "position-1"
     ],
-    "sources": 265,
+    "sources": 4187,
     "changed": true
   },
   "plantao-success": {
@@ -627,7 +625,7 @@
     "states": [
       "default"
     ],
-    "sources": 76,
+    "sources": 3997,
     "changed": true
   },
   "post-consultation": {
@@ -641,7 +639,7 @@
       "preparing",
       "ready"
     ],
-    "sources": 138,
+    "sources": 4059,
     "changed": true
   },
   "search-benefit": {
@@ -655,7 +653,7 @@
       "especialistas",
       "preco"
     ],
-    "sources": 280,
+    "sources": 4201,
     "changed": true
   },
   "search-filters": {
@@ -669,7 +667,7 @@
       "default",
       "set"
     ],
-    "sources": 280,
+    "sources": 4201,
     "changed": true
   },
   "search-results": {
@@ -685,7 +683,7 @@
       "cardio",
       "cardio-filtered"
     ],
-    "sources": 280,
+    "sources": 4201,
     "changed": true
   },
   "signin": {
@@ -713,7 +711,7 @@
       "open",
       "cardio"
     ],
-    "sources": 280,
+    "sources": 4201,
     "changed": true
   },
   "video-call": {
@@ -726,7 +724,7 @@
     "states": [
       "in-call"
     ],
-    "sources": 155,
+    "sources": 4076,
     "changed": true
   },
   "agendamentos": {
@@ -794,7 +792,7 @@
     "states": [
       "default"
     ],
-    "sources": 71,
+    "sources": 76,
     "changed": true
   },
   "grupos-assinatura": {
@@ -859,7 +857,7 @@
     "states": [
       "default"
     ],
-    "sources": 4136,
+    "sources": 4260,
     "changed": true
   },
   "doctor-web-prepare": {
@@ -872,7 +870,7 @@
     "states": [
       "default"
     ],
-    "sources": 4263,
+    "sources": 4418,
     "changed": true
   },
   "doctor-web-patients": {
@@ -886,7 +884,7 @@
       "lista",
       "novo-paciente"
     ],
-    "sources": 205,
+    "sources": 207,
     "changed": true
   },
   "doctor-web-agenda": {
@@ -900,7 +898,7 @@
       "semana",
       "dia"
     ],
-    "sources": 216,
+    "sources": 218,
     "changed": true
   },
   "doctor-web-consultations": {
@@ -913,7 +911,7 @@
     "states": [
       "default"
     ],
-    "sources": 221,
+    "sources": 223,
     "changed": true
   },
   "doctor-web-finance": {
@@ -927,7 +925,7 @@
       "remuneracoes",
       "transferencias"
     ],
-    "sources": 4136,
+    "sources": 4260,
     "changed": true
   },
   "doctor-web-models": {
@@ -940,7 +938,7 @@
     "states": [
       "default"
     ],
-    "sources": 210,
+    "sources": 212,
     "changed": true
   },
   "doctor-web-oncall": {
@@ -955,7 +953,7 @@
       "fila",
       "em-atendimento"
     ],
-    "sources": 201,
+    "sources": 203,
     "changed": true
   },
   "doctor-web-model": {
@@ -968,7 +966,7 @@
     "states": [
       "default"
     ],
-    "sources": 4150,
+    "sources": 4292,
     "changed": true
   },
   "doctor-web-anamnese-models": {
@@ -981,7 +979,7 @@
     "states": [
       "default"
     ],
-    "sources": 218,
+    "sources": 220,
     "changed": true
   },
   "doctor-web-anamnese-model": {
@@ -994,7 +992,7 @@
     "states": [
       "default"
     ],
-    "sources": 225,
+    "sources": 227,
     "changed": true
   },
   "doctor-web-skills": {
@@ -1007,7 +1005,7 @@
     "states": [
       "default"
     ],
-    "sources": 206,
+    "sources": 208,
     "changed": true
   },
   "doctor-web-availability": {
@@ -1020,7 +1018,7 @@
     "states": [
       "default"
     ],
-    "sources": 216,
+    "sources": 218,
     "changed": true
   },
   "doctor-web-close": {
@@ -1035,7 +1033,8 @@
       "documentos"
     ],
     "sources": 4263,
-    "changed": true
+    "changed": true,
+    "stale": true
   },
   "doctor-web-patient": {
     "audience": "medico",
@@ -1049,7 +1048,7 @@
       "historico",
       "documentos"
     ],
-    "sources": 239,
+    "sources": 241,
     "changed": true
   },
   "doctor-web-ai": {
@@ -1063,7 +1062,7 @@
       "vazio",
       "conversa"
     ],
-    "sources": 4069,
+    "sources": 4234,
     "changed": true
   },
   "doctor-web-profile": {
@@ -1078,7 +1077,8 @@
       "dados"
     ],
     "sources": 4046,
-    "changed": true
+    "changed": true,
+    "stale": true
   },
   "doctor-web-credenciamento": {
     "audience": "medico",
@@ -1096,7 +1096,7 @@
       "registro-profissional",
       "certificado-digital"
     ],
-    "sources": 217,
+    "sources": 219,
     "changed": true
   },
   "doctor-web-record": {
@@ -1111,7 +1111,8 @@
       "receita-exames"
     ],
     "sources": 4217,
-    "changed": true
+    "changed": true,
+    "stale": true
   },
   "doctor-web-signup": {
     "audience": "medico",
@@ -1138,7 +1139,7 @@
       "prontuario",
       "ia"
     ],
-    "sources": 4336,
+    "sources": 4496,
     "changed": true
   },
   "doctor-web-finalize": {
@@ -1153,192 +1154,7 @@
       "revisao-ia"
     ],
     "sources": 4336,
-    "changed": true
-  },
-  "denuncia-perfil": {
-    "audience": "empresa",
-    "title": "Perfil com Canal de denúncias",
-    "route": "(client)/profile",
-    "device": "mobile",
-    "width": 402,
-    "height": 874,
-    "states": [
-      "default"
-    ],
-    "sources": 133,
-    "changed": false
-  },
-  "denuncias-inbox": {
-    "audience": "empresa",
-    "device": "desktop",
-    "title": "Canal de denúncias · caixa de entrada",
-    "route": "painel-empresarial/denuncias/[id]",
-    "width": 1440,
-    "height": 900,
-    "states": [
-      "default"
-    ],
-    "sources": 73,
-    "changed": false
-  },
-  "denuncia-canal": {
-    "audience": "empresa",
-    "title": "Canal de denúncias",
-    "route": "(client)/profile/reports",
-    "device": "mobile",
-    "width": 402,
-    "height": 874,
-    "states": [
-      "default",
-      "nova",
-      "vazio"
-    ],
-    "sources": 50,
-    "changed": false
-  },
-  "denuncia-nova": {
-    "audience": "empresa",
-    "title": "Nova denúncia",
-    "route": "(client)/profile/reports/new",
-    "device": "mobile",
-    "width": 402,
-    "height": 874,
-    "states": [
-      "inicio",
-      "titulo",
-      "tipo",
-      "preenchida",
-      "local-vazio",
-      "local-sem-data",
-      "local",
-      "provas",
-      "provas-enviando"
-    ],
-    "sources": 47,
-    "changed": false
-  },
-  "denuncias-detalhe": {
-    "audience": "empresa",
-    "device": "desktop",
-    "title": "Canal de denúncias · detalhe da denúncia",
-    "route": "painel-empresarial/denuncias/[id]?report=",
-    "width": 1440,
-    "height": 900,
-    "states": [
-      "recebida",
-      "andamento-novo",
-      "andamento-novo-conversa",
-      "andamento-novo-digitada",
-      "andamento-respondida-conversa",
-      "andamento-respondida-toast",
-      "andamento",
-      "andamento-conversa",
-      "andamento-status",
-      "andamento-resolvida",
-      "andamento-resolvida-digitada",
-      "resolvida",
-      "resolvida-conversa",
-      "resolvida-toast",
-      "resolvida-pdf-toast",
-      "status-aberto"
-    ],
-    "sources": 73,
-    "changed": false
-  },
-  "denuncia-data": {
-    "audience": "empresa",
-    "title": "Quando aconteceu",
-    "route": "(client)/profile/reports/occurred-at",
-    "device": "mobile",
-    "width": 402,
-    "height": 874,
-    "states": [
-      "open"
-    ],
-    "sources": 19,
-    "changed": false
-  },
-  "denuncia-detalhe": {
-    "audience": "empresa",
-    "title": "Detalhe da denúncia",
-    "route": "(client)/profile/reports/[id]",
-    "device": "mobile",
-    "width": 402,
-    "height": 874,
-    "states": [
-      "recebida",
-      "recebida-toast",
-      "recebida-conversa",
-      "resposta-topo",
-      "resposta-meio",
-      "resposta",
-      "resposta-digitada",
-      "andamento",
-      "andamento-toast",
-      "andamento-topo",
-      "resolvida",
-      "resolvida-conversa"
-    ],
-    "sources": 47,
-    "changed": false
-  },
-  "canal-publico": {
-    "locale": "pt-BR",
-    "audience": "empresa",
-    "device": "desktop",
-    "title": "Canal de denúncias · página pública",
-    "route": "canal-denuncias/[publicId]",
-    "width": 1440,
-    "height": 900,
-    "states": [
-      "form",
-      "enviada"
-    ],
-    "sources": 17,
-    "changed": false
-  },
-  "canal-publico-movel": {
-    "locale": "pt-BR",
-    "audience": "empresa",
-    "device": "desktop",
-    "title": "Canal de denúncias · página pública (celular)",
-    "route": "canal-denuncias/[publicId]",
-    "viewport": {
-      "width": 402,
-      "height": 874,
-      "scale": 3,
-      "fit": true
-    },
-    "width": 402,
-    "height": 874,
-    "states": [
-      "form",
-      "enviada"
-    ],
-    "sources": 17,
-    "changed": false
-  },
-  "denuncia-provas-conceito": {
-    "audience": "empresa",
-    "title": "Provas: gravar e galeria (conceito)",
-    "route": "(client)/profile/reports/new",
-    "device": "mobile",
-    "width": 402,
-    "height": 874,
-    "states": [
-      "vazio",
-      "opcoes",
-      "gravando",
-      "gravando-2",
-      "gravando-3",
-      "gravando-4",
-      "gravado",
-      "galeria",
-      "galeria-video",
-      "provas-completo",
-      "provas-completo-enviando"
-    ],
-    "sources": 55,
-    "changed": false
+    "changed": true,
+    "stale": true
   }
 }
