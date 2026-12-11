@@ -31,19 +31,25 @@ const form = {
 
 const base = { user: anaCompany, queries: channelQueries, props: { channelId }, scroll: 1040 };
 const withFiles = (files: unknown[], extra: Record<string, unknown> = {}) => ({ ...base, ...extra, draft: { form, files } });
+const recording = (seconds: number, samples: number) => withFiles([], { concept: 'gravando', clock: { seconds, samples } });
 
 export const states = {
+  vazio: withFiles([]),
   opcoes: withFiles([], { concept: 'opcoes' }),
-  gravando: withFiles([], { concept: 'gravando' }),
+  gravando: recording(7, 40),
+  'gravando-2': recording(7, 45),
+  'gravando-3': recording(8, 51),
+  'gravando-4': recording(8, 56),
   gravado: withFiles([audio]),
   galeria: withFiles([photo]),
   'galeria-video': withFiles([video]),
   'provas-completo': withFiles([audio, photo, video]),
+  'provas-completo-enviando': withFiles([audio, photo, video], { hang: true, press: ['Enviar denúncia'] }),
 };
 
-function freezeTimers() {
+function freezeTimers({ seconds, samples }: { seconds: number; samples: number }) {
   window.setInterval = ((callback: () => void, delay?: number) => {
-    const runs = delay !== undefined && delay >= 1000 ? 7 : delay !== undefined && delay <= 100 ? 40 : 0;
+    const runs = delay !== undefined && delay >= 1000 ? seconds : delay !== undefined && delay <= 100 ? samples : 0;
     for (let i = 0; i < runs; i += 1) callback();
     return 0;
   }) as unknown as typeof window.setInterval;
@@ -63,7 +69,7 @@ function Recording() {
 function Concept() {
   const mode = fixture().concept as string | undefined;
   useState(() => {
-    if (mode === 'gravando') freezeTimers();
+    if (mode === 'gravando') freezeTimers(fixture().clock as { seconds: number; samples: number });
     return null;
   });
   return (

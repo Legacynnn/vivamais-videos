@@ -153,6 +153,22 @@ const VIDEOS: Entry[] = [
     }),
   ),
   {
+    id: 'glp1',
+    title: 'GLP-1',
+    folder: 'Vídeos',
+    fps: 30,
+    width: 1080,
+    height: 1920,
+    audience: 'paciente',
+    description:
+      'Anúncio 9:16 de ~41 s dos planos GLP-1, à maneira do filme do Wellhub: gancho em texto grande, fileira dos três planos, médicos de todo o Brasil ligados ao paciente, perfil real do app lido pelo médico, desconto de até 30% nas farmácias parceiras e fecho no lockup. Palco emoldurado, emendas da casa e de gradiente. Mudo.',
+    source: 'remotion/src/glp1/Glp1.tsx',
+    load: async () => {
+      const [m, t] = await Promise.all([import('./glp1/Glp1'), import('./glp1/timeline')]);
+      return { component: as(m.Glp1), durationInFrames: m.GLP1_FRAMES, markers: t.MARKERS };
+    },
+  },
+  {
     id: 'booking',
     title: 'Booking (piloto)',
     folder: 'Pilotos',

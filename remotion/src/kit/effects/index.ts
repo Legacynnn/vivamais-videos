@@ -1,4 +1,5 @@
 export * from './effect-ground';
+export * from './ground-track';
 export * from './grain';
 export * from './glass-sheen';
 export * from './defocus';

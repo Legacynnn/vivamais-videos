@@ -841,6 +841,23 @@
       "label": "@scroll"
     }
   },
+  "denuncia-provas-conceito--vazio": {
+    "anexar": {
+      "label": "Anexar prova",
+      "climb": 340
+    },
+    "provas": {
+      "label": "Anexar prova",
+      "climb": 340,
+      "up": 1
+    },
+    "enviar": {
+      "label": "Enviar denúncia"
+    },
+    "corpo": {
+      "label": "@scroll"
+    }
+  },
   "denuncia-provas-conceito--opcoes": {
     "anexar": {
       "label": "Anexar prova",
@@ -871,6 +888,11 @@
     },
     "opcaoDocumento": {
       "label": "Documento"
+    },
+    "folha": {
+      "label": "Anexar",
+      "climb": 400,
+      "up": 2
     }
   },
   "denuncia-provas-conceito--gravando": {
@@ -894,6 +916,33 @@
       "label": "@scroll"
     }
   },
+  "denuncia-provas-conceito--gravando-2": {
+    "gravador": {
+      "label": "Descartar gravação",
+      "climb": 400
+    },
+    "parar": {
+      "label": "Enviar áudio"
+    }
+  },
+  "denuncia-provas-conceito--gravando-3": {
+    "gravador": {
+      "label": "Descartar gravação",
+      "climb": 400
+    },
+    "parar": {
+      "label": "Enviar áudio"
+    }
+  },
+  "denuncia-provas-conceito--gravando-4": {
+    "gravador": {
+      "label": "Descartar gravação",
+      "climb": 400
+    },
+    "parar": {
+      "label": "Enviar áudio"
+    }
+  },
   "denuncia-provas-conceito--gravado": {
     "anexar": {
       "label": "Anexar prova",
@@ -909,6 +958,9 @@
     },
     "corpo": {
       "label": "@scroll"
+    },
+    "linhaAudio": {
+      "label": "audio-26-11.m4a*"
     }
   },
   "denuncia-provas-conceito--galeria": {
@@ -960,6 +1012,17 @@
     },
     "corpo": {
       "label": "@scroll"
+    },
+    "linhaImagem": {
+      "label": "IMG_2041.jpg*"
+    },
+    "linhaVideo": {
+      "label": "VID_2042.mov*"
+    }
+  },
+  "denuncia-provas-conceito--provas-completo-enviando": {
+    "enviar": {
+      "label": "Enviando"
     }
   },
   "ai-chat--agendar": {

@@ -1326,12 +1326,17 @@
     "width": 402,
     "height": 874,
     "states": [
+      "vazio",
       "opcoes",
       "gravando",
+      "gravando-2",
+      "gravando-3",
+      "gravando-4",
       "gravado",
       "galeria",
       "galeria-video",
-      "provas-completo"
+      "provas-completo",
+      "provas-completo-enviando"
     ],
     "sources": 55,
     "changed": false

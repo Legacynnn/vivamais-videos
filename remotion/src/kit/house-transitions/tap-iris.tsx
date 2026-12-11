@@ -1,10 +1,10 @@
 import type { TransitionPresentation, TransitionPresentationComponentProps } from '@remotion/transitions';
-import { Backing, E, Layer, originAt, type Pt2, useUnit } from './shared';
+import { Backing, E, Layer, MaskFill, originAt, type Pt2, useUnit } from './shared';
 
-export type TapIrisProps = { point?: Pt2; ground?: string };
+export type TapIrisProps = { point?: Pt2; ground?: string; fill?: string };
 
 function Presentation({ children, presentationProgress: p, presentationDirection, passedProps }: TransitionPresentationComponentProps<TapIrisProps>) {
-  const { point = [0.5, 0.5], ground } = passedProps;
+  const { point = [0.5, 0.5], ground, fill } = passedProps;
   const { w, h, s } = useUnit();
   const e = E.reveal(p);
   const x = point[0] * w;
@@ -24,6 +24,7 @@ function Presentation({ children, presentationProgress: p, presentationDirection
   const r = 14 * s + (far - 14 * s) * e;
   return (
     <Layer style={{ clipPath: `circle(${r}px at ${x}px ${y}px)` }}>
+      {p < 1 ? <MaskFill fill={fill} /> : null}
       <Layer style={{ transform: `scale(${0.93 + 0.07 * e})`, transformOrigin: origin }}>{children}</Layer>
     </Layer>
   );

@@ -5,6 +5,7 @@ Camadas de acabamento e fundo. Tudo guiado pelo frame (30 fps), determinístico,
 | Componente | Uso | Não use | Frames |
 | --- | --- | --- | --- |
 | `EffectGround` | Chão da cena vindo de um fundo salvo no Toolkit (`brand/effects.json`) | Fundos escuros em filme de produto; trocar de fundo no meio da cena | 12 de fade opcional, deriva lenta contínua |
+| `GroundTrack`, `TrackGround` | Um chão por ato na raiz do filme: `steps` com o frame de cada troca, corte seco (`fade` 0, sob uma transição que cobre o quadro) ou crossfade linear centrado em `at`; `drift` 0 por padrão (congelado) | Trocar sem transição por cima; mais de uma troca por segundo; fundos escuros ou fortes em filme de produto | `fade` frames por troca |
 | `Grain` | Grão de filme semeado, opacidade máx. 0,06, muda a cada 2 frames | Sobre fundos do Toolkit que já têm grão | cena toda |
 | `GlassSheen` | Uma faixa de luz cruza o vidro do aparelho uma vez | Repetir; durante toque ou troca de tela | 28 |
 | `Defocus` | Afasta (desfoque + escala) a camada enquanto um `Pop` está à frente | Sobre o `Pop` ou títulos; para esconder tela | 14 entra, 12 sai |

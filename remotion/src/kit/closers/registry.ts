@@ -138,4 +138,20 @@ export const ENTRIES: Entry[] = [
       { frame: 82, to: 100, label: 'Endereço', kind: 'texto' },
     ],
   }),
+  closer({
+    id: 'kit-fim-marca-fecha',
+    title: 'O + fecha na marca',
+    size: V,
+    frames: 150,
+    description: 'O MarkOpen ao contrário, sem aparelho: o + do símbolo (brand/logos, intacto) fecha sobre os children, o símbolo para no centro, sobe até o lugar do lockup enquanto o lockup abre e a frase final entra em duas linhas, palavra por palavra. O cartão final é o mesmo do LogoOpen (lockup 620 no topo y 640, texto em y 880), para o filme fechar no cartão em que abriu. Fora do + aparece o chão da raiz. Use só com pedido do usuário em filme de produto. Não use com aparelho nem junto de outro encerramento.',
+    usage: `<EffectGround id="fundo-halo-claro" drift={0} />\n<MarkClose from={76} lines={['Pra que falar não custe', 'nada a quem fala.']} accent="nada">\n  <TrackGround id="fundo-simbolo-suave" />\n  <FreeScreen ... />\n</MarkClose>\n// t = frame - from: fecha 0-26, parado 26-32, sobe e abre 32-54, texto a partir de 46`,
+    tags: ['candidato', 'marca', 'cartão', 'sem aparelho'],
+    file: 'mark-close',
+    demo: 'DemoMarkClose',
+    markers: [
+      { frame: 24, to: 50, label: 'O + fecha', kind: 'transicao' },
+      { frame: 56, to: 78, label: 'Símbolo sobe, lockup abre', kind: 'cena' },
+      { frame: 70, to: 102, label: 'Frase final', kind: 'texto' },
+    ],
+  }),
 ];

@@ -57,6 +57,19 @@ export const ENTRIES: Entry[] = [
     tags: ['referência'],
   }),
   fx({
+    id: 'kit-fx-fundo-por-ato',
+    title: 'Fundo por ato',
+    size: V,
+    frames: 144,
+    file: 'ground-track.tsx',
+    demo: 'DemoGroundTrack',
+    description:
+      'Um chão por ato do filme, na raiz da composição: steps diz em que frame cada fundo entra (ids de brand/effects.json ou tile, white, mesh). Com fade 0 a troca é no frame at (para ficar sob uma transição que cobre o quadro); com fade > 0 é um crossfade linear de fade frames centrado em at. drift é 0 por padrão: o chão fica congelado, nada se mexe sozinho. Só fundos claro + calmo (PRODUCT_GROUNDS) em filme de produto. Não troque de chão sem uma transição por cima e não use mais de uma troca por segundo.',
+    usage: `<GroundTrack steps={[\n  { at: 0, id: 'fundo-halo-claro', fade: 0 },\n  { at: 105, id: 'fundo-nevoa-lilas', fade: 0 },\n  { at: 1113, id: 'fundo-pauta-clara', fade: 8 },\n]} />\n// TrackGround id="..." desenha um desses chãos parado (children de LogoOpen / MarkClose, fill de máscaras)`,
+    markers: [m(0, 'Halo claro', 36), m(36, 'Névoa lilás (corte)', 72), m(68, 'Pauta clara (8 f)', 76), m(105, 'Símbolo suave (6 f)', 111)],
+    tags: ['fundo'],
+  }),
+  fx({
     id: 'kit-fx-grao',
     title: 'Grão de filme',
     size: V,

@@ -18,7 +18,28 @@ export function lifecycle(frame: number, from: number, to?: number, inLen = DUR.
   return { opacity: enter * (1 - leave), y: (1 - enter) * 16 - leave * 16, visible: frame >= from && (to === undefined || frame < to + outLen) };
 }
 
-export function Headline({ text, accent, from = 0, to, size, y, style }: { text: string; accent?: string; from?: number; to?: number; size?: number; y?: number; style?: CSSProperties }) {
+export type TextTravel = 'left' | 'right';
+
+export const TRAVEL = { enter: 120, exit: 160, blur: 10 } as const;
+
+const travelSign = (d: TextTravel) => (d === 'right' ? 1 : -1);
+
+export function travelIn(frame: number, from: number, enter?: TextTravel, len: number = DUR.textIn) {
+  const k = enter ? 1 - ramp(frame, from, from + len, EASE.out) : 0;
+  return { x: enter ? -travelSign(enter) * TRAVEL.enter * k : 0, blur: TRAVEL.blur * k };
+}
+
+export function travelOut(frame: number, to?: number, exit?: TextTravel) {
+  const k = exit && to !== undefined ? ramp(frame, to, to + DUR.textOut, EASE.in) : 0;
+  return { x: exit ? travelSign(exit) * TRAVEL.exit * k : 0, blur: TRAVEL.blur * k };
+}
+
+export const travelStyle = (x: number, blur: number, y = 0): CSSProperties => ({
+  transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`,
+  filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined,
+});
+
+export function Headline({ text, accent, from = 0, to, size, y, enter, exit, style }: { text: string; accent?: string; from?: number; to?: number; size?: number; y?: number; enter?: TextTravel; exit?: TextTravel; style?: CSSProperties }) {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const f = FORMATS[formatOf(width, height)];
@@ -30,6 +51,11 @@ export function Headline({ text, accent, from = 0, to, size, y, style }: { text:
   const at = accent ? text.indexOf(accent) : -1;
   const before = at >= 0 ? text.slice(0, at) : text;
   const after = at >= 0 ? text.slice(at + (accent ?? '').length) : '';
+  const tin = travelIn(frame, from, enter);
+  const tout = travelOut(frame, to, exit);
+  const rise = enter ? 0 : (1 - ramp(frame, from, from + DUR.textIn, EASE.out)) * 16;
+  const sink = exit || to === undefined ? 0 : ramp(frame, to, to + DUR.textOut, EASE.in) * 16;
+  const motion: CSSProperties = enter || exit ? travelStyle(tin.x + tout.x, Math.max(tin.blur, tout.blur), rise - sink) : { transform: `translateY(${l.y.toFixed(2)}px)` };
   return (
     <div
       style={{
@@ -48,7 +74,7 @@ export function Headline({ text, accent, from = 0, to, size, y, style }: { text:
         color: COLOR.ink900,
         whiteSpace: 'nowrap',
         opacity: l.opacity,
-        transform: `translateY(${l.y.toFixed(2)}px)`,
+        ...motion,
         zIndex: 90,
         ...style,
       }}

@@ -27,6 +27,7 @@ import { Confetti } from './confetti';
 import { Defocus } from './defocus';
 import { EffectGround, groundById } from './effect-ground';
 import { GlassSheen } from './glass-sheen';
+import { GroundTrack, groundAt, type GroundStep } from './ground-track';
 import { Grain } from './grain';
 import { MotionBlur } from './motion-blur';
 import { Parallax } from './parallax';
@@ -85,6 +86,24 @@ export function DemoGroundGallery() {
         );
       })}
     </AbsoluteFill>
+  );
+}
+
+const TRACK: GroundStep[] = [
+  { at: 0, id: 'fundo-halo-claro', fade: 0 },
+  { at: 36, id: 'fundo-nevoa-lilas', fade: 0 },
+  { at: 72, id: 'fundo-pauta-clara', fade: 8 },
+  { at: 108, id: 'fundo-simbolo-suave', fade: 6 },
+];
+
+export function DemoGroundTrack({ steps = TRACK }: { steps?: GroundStep[] }) {
+  const frame = useCurrentFrame();
+  const now = groundAt(steps, frame);
+  return (
+    <Scene ground="tile">
+      <GroundTrack steps={steps} />
+      <div style={{ position: 'absolute', left: 88, bottom: 460, padding: '14px 28px', borderRadius: 999, background: COLOR.white, fontFamily: FONT.body, fontWeight: 500, fontSize: 34, color: COLOR.ink900 }}>{groundById(now.id)?.name ?? now.id}</div>
+    </Scene>
   );
 }
 

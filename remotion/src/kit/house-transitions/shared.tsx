@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, Easing, useVideoConfig } from 'remotion';
+import { EffectGround, groundById } from '../effects/effect-ground';
+import { Ground, type GroundId } from '../scene';
 import { COLOR, clamp01 } from '../tokens';
 
 export type Dir = 'left' | 'right' | 'up' | 'down';
@@ -32,6 +34,15 @@ export function Backing({ ground = COLOR.tile, p }: { ground?: string; p?: numbe
   // TransitionSeries wraps a scene in its exit presentation at progress 0 while it is still entering, so an opaque ground there would hide the scene before it.
   if (p !== undefined && p <= 0) return null;
   return <AbsoluteFill style={{ background: ground }} />;
+}
+
+const GROUND_IDS: readonly string[] = ['tile', 'white', 'mesh'];
+
+export function MaskFill({ fill }: { fill?: string }) {
+  if (!fill) return null;
+  if (GROUND_IDS.includes(fill)) return <Ground id={fill as GroundId} />;
+  if (fill.startsWith('fundo-') || groundById(fill)) return <EffectGround id={fill} drift={0} />;
+  return <AbsoluteFill style={{ background: fill }} />;
 }
 
 export function Layer({ style, children }: { style?: CSSProperties; children?: ReactNode }) {

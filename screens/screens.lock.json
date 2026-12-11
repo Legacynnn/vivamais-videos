@@ -345,7 +345,7 @@
   },
   "denuncias-inbox": {
     "hash": "ad9db35dc4e4b480e4fc34929bc8e137ae3bc52e",
-    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+    "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
   },
   "denuncia-canal": {
     "hash": "155301a2f39edb1b87526724b317a9f8b044d8cf",
@@ -357,7 +357,7 @@
   },
   "denuncias-detalhe": {
     "hash": "ad9db35dc4e4b480e4fc34929bc8e137ae3bc52e",
-    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+    "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
   },
   "denuncia-data": {
     "hash": "5d18e90b5f0b9b42f0b5af8bbd16609acd5c73e3",
@@ -365,18 +365,18 @@
   },
   "denuncia-detalhe": {
     "hash": "7469ea6e24aa06e48d5d937b9992490ddac647e6",
-    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+    "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
   },
   "canal-publico": {
     "hash": "909d8c69a07736678a91e977bc237ea25fef26bc",
-    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+    "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
   },
   "canal-publico-movel": {
     "hash": "909d8c69a07736678a91e977bc237ea25fef26bc",
-    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+    "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
   },
   "denuncia-provas-conceito": {
     "hash": "16834c9159c204d48db97bae41985e36c22a416c",
-    "commit": "7b51a120802464beb70ecd6a112cdeae7af93f46"
+    "commit": "77aeba5f60053c3509f7d46a9b4c2899e9f84190"
   }
 }

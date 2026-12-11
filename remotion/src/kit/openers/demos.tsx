@@ -1,10 +1,15 @@
-import { useVideoConfig } from 'remotion';
+import { AbsoluteFill, useVideoConfig } from 'remotion';
+import { EffectGround } from '../effects/effect-ground';
+import { TrackGround } from '../effects/ground-track';
 import { Scene } from '../scene';
+import { Screen } from '../screen';
+import { shotSize } from '../shots';
 import { AppOn } from './app-on';
 import { DeskWide } from './desk-wide';
 import { tabletPlace } from '../devices';
 import { FootageDive, footagePoint } from './footage-dive';
 import { HookLine } from './hook-line';
+import { LogoOpen } from './logo-open';
 import { MarkOpen } from './mark-open';
 import { MidTap } from './mid-tap';
 import { PhotoDive } from './photo-dive';
@@ -60,9 +65,42 @@ export const DemoSplitPair = () => (
   </Scene>
 );
 
-export const DemoMarkOpen = () => (
-  <Scene ground="mesh">
-    <MarkOpen screen="client-home--default" text="Saúde ao seu alcance" accent="alcance" />
+export const DemoMarkOpen = ({ free }: { free?: boolean }) =>
+  free ? (
+    <Scene ground="tile">
+      <EffectGround id="fundo-halo-claro" drift={0} />
+      <MarkOpen from={76}>
+        <DemoFreePage id="denuncia-perfil--default" ground="fundo-nevoa-lilas" />
+      </MarkOpen>
+    </Scene>
+  ) : (
+    <Scene ground="mesh">
+      <MarkOpen screen="client-home--default" text="Saúde ao seu alcance" accent="alcance" />
+    </Scene>
+  );
+
+export function DemoFreePage({ id, ground, top = 404, width }: { id: string; ground: string; top?: number; width?: number }) {
+  const frame = useVideoConfig();
+  const size = shotSize(id);
+  const k = width ? width / size.w : (frame.height - 40 - top) / size.h;
+  return (
+    <AbsoluteFill>
+      <TrackGround id={ground} />
+      <div style={{ position: 'absolute', left: frame.width / 2 - (size.w * k) / 2, top, width: size.w * k, height: Math.min(size.h * k, frame.height - 40 - top), borderRadius: 40, overflow: 'hidden', boxShadow: '0 40px 80px rgba(34,8,74,.14), 0 8px 24px rgba(34,8,74,.08)' }}>
+        <div style={{ transform: `scale(${k})`, transformOrigin: '0 0', width: size.w, height: size.h }}>
+          <Screen id={id} style={{ height: size.h }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+export const DemoLogoOpen = ({ lines = ['Denunciar é difícil', 'quando o seu nome vai junto.'], accent = 'seu nome' }: { lines?: [string, string]; accent?: string }) => (
+  <Scene ground="tile">
+    <EffectGround id="fundo-halo-claro" drift={0} />
+    <LogoOpen lines={lines} accent={accent}>
+      <DemoFreePage id="denuncia-perfil--default" ground="fundo-nevoa-lilas" />
+    </LogoOpen>
   </Scene>
 );
 

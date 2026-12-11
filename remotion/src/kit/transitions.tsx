@@ -10,10 +10,10 @@ import { pressWarpDive } from '../components/remocn/press-warp-dive';
 import { whipPan } from '../components/remocn/whip-pan';
 import { COLOR } from './tokens';
 import { zoomBlur } from '../components/remocn/zoom-blur';
-import { cardHandoff, diveIn, gradientSweep, nudgeSlide, plusMask, sheetRise, tapIris } from './house-transitions';
+import { cardHandoff, diveIn, gradientSweep, lineWipe, nudgeSlide, plusMask, sheetRise, tapIris } from './house-transitions';
 import { GRAD_TRANSITIONS, type GradId } from './gradientes/specs';
 
-export type TransitionId = 'pushThrough' | 'zoomBlur' | 'whipPan' | 'focusPull' | 'lensZoom' | 'pressWarpDive' | 'lightBurn' | 'hotSlab' | 'plusMask' | 'tapIris' | 'sheetRise' | 'cardHandoff' | 'nudgeSlide' | 'diveIn' | 'gradientSweep' | GradId;
+export type TransitionId = 'pushThrough' | 'zoomBlur' | 'whipPan' | 'focusPull' | 'lensZoom' | 'pressWarpDive' | 'lightBurn' | 'hotSlab' | 'plusMask' | 'tapIris' | 'sheetRise' | 'cardHandoff' | 'nudgeSlide' | 'diveIn' | 'gradientSweep' | 'lineWipe' | GradId;
 
 export type TransitionSpec = {
   id: TransitionId;
@@ -41,6 +41,7 @@ export const TRANSITIONS: Record<TransitionId, TransitionSpec> = {
   nudgeSlide: { id: 'nudgeSlide', label: 'Nudge-slide', frames: 34, use: 'Empurrão lento, rápido, lento (10/65/25) com desfoque de movimento; troca padrão na corrente do filme.', make: (o) => cast(nudgeSlide(o)) },
   diveIn: { id: 'diveIn', label: 'Dive-in', frames: 22, use: 'Mergulho em um ponto: a cena entra no ponto desfocada e a próxima chega de 0,86; entrar mais fundo no mesmo assunto.', make: (o) => cast(diveIn(o)) },
   gradientSweep: { id: 'gradientSweep', label: 'Gradient-sweep', frames: 22, use: 'Faixa fina violeta, iris e azure varre o quadro e o corte acontece sob ela; destaque de marca, usar pouco.', make: (o) => cast(gradientSweep(o)) },
+  lineWipe: { id: 'lineWipe', label: 'Line-wipe', frames: 14, use: 'Salto de tempo na mesma tela: linha fina violeta e iris a 20° cruza o quadro e atrás dela já é o estado seguinte; mesma janela e mesma escala dos dois lados.', make: (o) => cast(lineWipe(o)) },
   ...GRAD_TRANSITIONS,
 };
 

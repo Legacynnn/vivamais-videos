@@ -3,6 +3,7 @@ export * from './lockup';
 export * from './settle-wide';
 export * from './result-hold';
 export * from './device-to-mark';
+export * from './mark-close';
 export * from './cta-press';
 export * from './loop-seam';
 export * from './qr-outro';

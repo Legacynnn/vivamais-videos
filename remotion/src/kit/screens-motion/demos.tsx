@@ -8,6 +8,10 @@ import { StackPush } from './stack-push';
 import { StateSwap } from './state-swap';
 import { ToastIn } from './toast-in';
 import { TypeReveal } from './type-reveal';
+import { FlyOut, flyDock } from '../fly-out';
+import { FREE_WINDOW, FreeScreen, freeFull, freeViewAt, freeWide, type FreeKey, type FreeView } from './free-screen';
+import { SheetOver } from './sheet-over';
+import { RollSwap } from './roll-swap';
 
 export const PHONE_AT = phonePlace(540, 950, 1.3);
 export const DESK_AT = deskPlace(540, 950, 0.675);
@@ -96,7 +100,7 @@ export function DemoScrollSwapDesk() {
         <ScrollSwap
           stops={[
             { id: 'denuncias-detalhe--andamento', y: 0 },
-            { id: 'denuncias-detalhe--andamento-conversa', y: 185 },
+            { id: 'denuncias-detalhe--andamento-conversa', y: 257 },
           ]}
           clip={DESK_BODY}
           from={d.from}
@@ -344,6 +348,171 @@ export function DemoDeskSwapSingle() {
       <Tablet place={TABLET_AT}>
         <DeskSwap from="painel-empresa--default" to="relatorios--default" at={20} left={256} />
       </Tablet>
+    </Scene>
+  );
+}
+
+export const DEMO_FREE = {
+  solta: { frames: 150, rise: 4, push: 40, pull: 86, drop: 128 },
+  painel: { frames: 150, meio: 30, dir: 74, click: 112 },
+  toque: { frames: 110, a: 40, b: 78 },
+  voo: { frames: 150, a: 20, holdA: 24, b: 84, holdB: 30 },
+  pouso: { frames: 90, from: 20 },
+  folha: { frames: 136, open: 30, close: 92 },
+  rolagem: { frames: 70, at: 28, dur: 14 },
+};
+
+type ProofProps = { proof?: string };
+
+const FREE_ID = 'denuncia-perfil--default';
+const FREE_FULL = freeFull();
+const FREE_CLOSE = freeWide(40);
+
+export function DemoFreeScreen({ proof }: ProofProps) {
+  const d = DEMO_FREE.solta;
+  const path: FreeKey[] =
+    proof === 'wide'
+      ? [{ at: 0, view: FREE_CLOSE }]
+      : [
+          { at: 0, view: FREE_FULL },
+          { at: d.push, view: FREE_CLOSE },
+          { at: d.pull, view: FREE_FULL },
+        ];
+  return (
+    <Scene ground="tile">
+      <Headline text="A tela solta, sem aparelho" accent="sem aparelho" from={4} />
+      {proof === 'screen' ? (
+        <div style={{ position: 'absolute', left: FREE_FULL.ox, top: FREE_FULL.oy, width: 402, height: 874, transformOrigin: '0 0', transform: `scale(${FREE_FULL.k})` }}>
+          <Screen id={FREE_ID} />
+        </div>
+      ) : (
+        <FreeScreen id={FREE_ID} path={path} enter={proof ? undefined : { kind: 'rise', at: d.rise }} exit={proof ? undefined : { kind: 'drop', at: d.drop }} />
+      )}
+    </Scene>
+  );
+}
+
+const INBOX = 'denuncias-inbox--default';
+const CAIXA = PANES[INBOX].caixa;
+const K_ROW = 1.6;
+const rowAt = (x: number): FreeView => ({ ox: FREE_WINDOW.x - x * K_ROW, oy: FREE_WINDOW.y - CAIXA.y * K_ROW, k: K_ROW, pane: CAIXA });
+
+export function DemoFreePane() {
+  const d = DEMO_FREE.painel;
+  const path: FreeKey[] = [
+    { at: 0, view: rowAt(CAIXA.x) },
+    { at: d.meio, dur: 24, view: rowAt(540) },
+    { at: d.dir, dur: 22, view: rowAt(CAIXA.x + CAIXA.w - FREE_WINDOW.w / K_ROW) },
+  ];
+  const g = tap(freeViewAt(d.click, path), PANES[INBOX].gerenciar);
+  return (
+    <Scene ground="tile">
+      <Headline text="Um painel inteiro, solto" accent="solto" from={4} />
+      <FreeScreen id={INBOX} path={path} enter={{ kind: 'settle', at: 0 }} exit={{ kind: 'left', at: d.click + 22 }} />
+      <Cursor
+        size={(1.7 * K_ROW) / 2.5}
+        path={[
+          { t: d.dir + 8, x: 760, y: 1640 },
+          { t: d.click - 8, x: g.x, y: g.y, hold: 12 },
+        ]}
+        clicks={[d.click]}
+      />
+    </Scene>
+  );
+}
+
+export function DemoTouch() {
+  const d = DEMO_FREE.toque;
+  const view = freeWide(281);
+  return (
+    <Scene ground="tile">
+      <Headline text="O toque, sem mão" accent="sem mão" from={4} />
+      <FreeScreen path={[{ at: 0, view }]}>
+        <StateSwap a="denuncia-nova--titulo" steps={[{ at: d.a, id: 'denuncia-nova--tipo' }, { at: d.b, id: 'denuncia-nova--preenchida' }]} />
+      </FreeScreen>
+      <Finger mode="touch" size={1.9} T={d.a} at={tap(view, shotRect('denuncia-nova--tipo', 'assedio'))} />
+      <Finger mode="touch" size={1.9} T={d.b} at={tap(view, shotRect('denuncia-nova--preenchida', 'alta'))} />
+    </Scene>
+  );
+}
+
+const FLY_ID = 'denuncia-canal--default';
+const FLY_VIEW = freeWide(105);
+
+export function DemoFlyOut({ proof }: ProofProps) {
+  const d = DEMO_FREE.voo;
+  const card = shotRect(FLY_ID, 'orientacoes');
+  const pill = shotRect(FLY_ID, 'nova');
+  return (
+    <Scene ground="tile">
+      <Headline text="A peça real voa da tela" accent="voa" from={4} />
+      <FreeScreen id={FLY_ID} path={[{ at: 0, view: FLY_VIEW }]} />
+      {proof === 'none' ? null : (
+        <>
+          <FlyOut src={FLY_ID} rect={card} place={FLY_VIEW} radius={12} from={d.a} peak={flyDock(card, FLY_VIEW, 1.06)} hold={d.holdA} land="back" />
+          <FlyOut src={FLY_ID} rect={pill} place={FLY_VIEW} radius={22} from={d.b} peak={{ x: 540, y: 760, scale: 2.2 }} hold={d.holdB} creep={{ scale: 2.32 }} land={{ exit: 'right' }} />
+        </>
+      )}
+    </Scene>
+  );
+}
+
+const LAND_FROM = 'denuncia-provas-conceito--gravado';
+const LAND_TO = 'denuncia-provas-conceito--provas-completo';
+const LAND_VIEW = freeWide(281);
+
+export function DemoFlyInto({ proof }: ProofProps) {
+  const d = DEMO_FREE.pouso;
+  const rows = [shotRect(LAND_TO, 'linhaImagem'), shotRect(LAND_TO, 'linhaVideo')];
+  return (
+    <Scene ground="tile">
+      <Headline text="Chega de fora e pousa na tela" accent="pousa" from={4} />
+      <FreeScreen path={[{ at: 0, view: LAND_VIEW }]}>
+        <StateSwap a={LAND_FROM} b={LAND_TO} at={d.from + 24} />
+      </FreeScreen>
+      {proof === 'none'
+        ? null
+        : rows.map((rect, i) => (
+            <FlyOut key={rect.y} src={LAND_TO} rect={rect} place={LAND_VIEW} from={d.from} arrive={{ from: { x: 540, y: 2060 + i * 230 }, scale: 1.5 }} land={{ into: rect, place: LAND_VIEW }} />
+          ))}
+    </Scene>
+  );
+}
+
+const SHEET_UNDER = 'denuncia-provas-conceito--gravado';
+const SHEET_ID = 'denuncia-provas-conceito--opcoes';
+const SHEET_VIEW: Place = { ox: FREE_WINDOW.x + FREE_WINDOW.w / 2 - 201 * 2.1, oy: FREE_WINDOW.y - 335 * 2.1, k: 2.1 };
+
+export function DemoSheetOver({ proof }: ProofProps) {
+  const d = DEMO_FREE.folha;
+  const path: FreeKey[] = [
+    { at: 0, view: FREE_FULL },
+    { at: d.open + 2, dur: 20, view: SHEET_VIEW },
+    { at: d.close + 2, dur: 20, view: FREE_FULL },
+  ];
+  return (
+    <Scene ground="tile">
+      <Headline text="A folha do app sobe na tela" accent="folha do app" from={4} />
+      <FreeScreen path={path}>
+        {proof === 'screen' ? <Screen id={SHEET_ID} /> : <SheetOver under={SHEET_UNDER} sheet={SHEET_ID} rect={shotRect(SHEET_ID, 'folha')} from={d.open} to={d.close} />}
+      </FreeScreen>
+      <Finger mode="touch" size={1.3} T={d.open} at={tap(freeViewAt(d.open, path), shotRect(SHEET_UNDER, 'anexar'))} />
+      <Finger mode="touch" size={1.6} T={d.close} at={tap(freeViewAt(d.close, path), shotRect(SHEET_ID, 'opcaoAudio'))} />
+    </Scene>
+  );
+}
+
+const ROLL_A = 'denuncia-nova--local-sem-data';
+const ROLL_B = 'denuncia-provas-conceito--vazio';
+
+export function DemoRollSwap() {
+  const d = DEMO_FREE.rolagem;
+  return (
+    <Scene ground="tile">
+      <Headline text="O tempo salta, a tela rola" accent="rola" from={4} />
+      <FreeScreen path={[{ at: 0, view: freeWide(40) }]}>
+        <RollSwap a={ROLL_A} b={ROLL_B} at={d.at} dur={d.dur} clip={shotRect(ROLL_A, 'corpo')} surface="#ffffff" />
+      </FreeScreen>
     </Scene>
   );
 }

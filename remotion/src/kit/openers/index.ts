@@ -8,4 +8,5 @@ export * from './word-window';
 export * from './desk-wide';
 export * from './split-pair';
 export * from './mark-open';
+export * from './logo-open';
 export * from './footage-dive';

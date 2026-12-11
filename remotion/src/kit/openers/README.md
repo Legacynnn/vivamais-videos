@@ -14,7 +14,10 @@ Primeiros 1 a 3 s de um vídeo. O frame 0 já é um still legível e na marca (m
 | `DeskWide` | 16:9: janela web com push-in leve e cursor já em movimento, clique no 28 | Abertura principal em 9:16; quando o texto vem primeiro | 22 de assentar (demo 96) |
 | `SplitPair` | Plataforma de duas pontas: celular do paciente e desktop do médico | Fluxos de um só usuário | 24 + 4 de atraso (demo 90) |
 | `MarkOpen` | Só anúncios: símbolo intacto, zoom por dentro dele até o app | Filmes de produto e tutoriais; fundo escuro exigido | 26 de zoom, título aos 27 (demo 96) |
+| `LogoOpen` | Cartão sem aparelho: lockup (620, topo y 640) e 1ª linha já compostos no f0, 2ª linha palavra por palavra, lockup recolhe ao símbolo e a câmera mergulha pelo + até os `children` no quadro inteiro | Filme de produto sem pedido de logo; aparelho dentro do + | texto 0 a `hold` (56), recolhe `hold`+2 a +22, mergulho `hold`+23 a +49 (demo 120) |
 
 Defaults da casa: `AppOn` (tutorial, fluxo, produto), `HookLine` (anúncio com pergunta ou promessa), `DeskWide` (web 16:9). `PhotoDive`, `FootageDive`, `WordWindow` e `MarkOpen` são de efeito: uma vez por filme, em anúncios.
+
+`MarkOpen` aceita `children` (o que aparece dentro do +, no lugar do `Phone`): com eles o recorte é vetorial e o + cresce até cobrir o quadro (`markReach`), então os `children` precisam ser de quadro inteiro e desenhar o próprio chão; fora do + fica o chão da raiz. `LogoOpen` e `MarkClose` (Encerramentos) usam o mesmo `MarkWindow` e o mesmo cartão (`MARK_CARD`, `CardLines`), por isso o filme fecha no cartão em que abriu.
 
 Notas: `MarkOpen` usa `logos/simbolo-violeta.svg` sem alteração e, enquanto o anel atravessa o quadro (cerca de 10 frames), ele cobre boa parte da imagem em violeta escuro; é a marca passando, mas dobra a regra de "sem camada escura". Em 16:9 o símbolo fica abaixo do centro porque o celular tem de cair em `phonePlace`.

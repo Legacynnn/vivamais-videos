@@ -3,6 +3,20 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+export function findLocaleChrome() {
+  if (process.env.CHROME_LOCALE) return process.env.CHROME_LOCALE;
+  const base = join(homedir(), ".cache/vm-chrome/chrome");
+  if (existsSync(base)) {
+    for (const version of readdirSync(base).sort().reverse()) {
+      const bin = join(base, version, "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
+      if (existsSync(bin)) return bin;
+    }
+  }
+  throw new Error("locale: 'pt-BR' needs a full Chrome: npx @puppeteer/browsers install chrome@stable --path ~/.cache/vm-chrome (or set CHROME_LOCALE)");
+}
+
+export const localeArgs = (locale) => [`--lang=${locale}`, ...(process.platform === "darwin" ? ["-AppleLanguages", `(${locale})`] : [])];
+
 export function findChrome() {
   if (process.env.CHROME) return process.env.CHROME;
   const system = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

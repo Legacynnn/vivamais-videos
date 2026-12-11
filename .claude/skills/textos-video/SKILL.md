@@ -13,13 +13,14 @@ Texto de vídeo bom soa como uma pessoa falando com outra sobre algo que importa
 2. **Virada por batida.** Para cada cena, anote em meia linha qual pedaço da tensão ela resolve e com qual fato real do app (tela, campo, texto da UI, regra do código). Pronto quando toda cena tem um fato do app que dá pra apontar na tela; cena sem virada fica sem título e vive só da imagem.
 3. **Escrever nas faixas**, cada uma com seu trabalho:
    - **Cartão de abertura** (logo + texto, sem UI): a tensão dita como a pessoa diria. Uma ou duas frases curtas.
-   - **Título na tela**: uma linha, 3 a 7 palavras, o resultado humano da batida ("Ninguém fica sabendo que foi você."). Pode ser frase completa com ponto. Uma palavra de destaque em gradiente, a que carrega a virada.
+   - **Título na tela**: uma linha, 3 a 7 palavras, o resultado humano da batida ("Ninguém sabe quem foi."). Pode ser frase completa com ponto. Uma palavra de destaque em gradiente, a que carrega a virada.
    - **Locução**: fala, 2,3 palavras/s, uma ou duas frases por cena. Acrescenta o porquê ou o como que a tela não mostra; nunca lê o título.
    - **Cartão de fecho**: nome do recurso + uma frase que fecha a tensão da abertura (eco, não resumo).
 4. **Três versões** de cada título e do cartão de abertura; escolha pelos testes abaixo e guarde as outras duas na tabela como alternativas.
 5. **Testes**, linha por linha. Pronto quando toda linha passa em todos:
-   - **Concreta**: tem um substantivo ou verbo que dá pra ver (nome, protocolo, galeria, gravar, RH, link).
-   - **Humana**: fala de uma pessoa (você, quem denunciou, o RH), não do sistema.
+   - **Concreta**: tem um substantivo ou verbo que dá pra ver (nome, protocolo, galeria, gravar, painel, link).
+   - **Humana**: fala de uma pessoa em terceira pessoa, pelo papel no app (o colaborador, quem denunciou, a empresa, o médico, o paciente), não do sistema. Sem "você" e sem imperativo dirigido ao espectador ("Conte", "Grave", "Mande").
+   - **Nome do app**: o lado de quem gerencia é o que o app chama (painel da empresa, a empresa), nunca um cargo que o app não usa (RH).
    - **Falada**: lida em voz alta, soa como alguém conversando; vírgulas onde se respira.
    - **Verdadeira**: cada afirmação bate com o app (copy da UI, código) ou com o BRIEF; recurso que não existe só aparece marcado `conceito` e pedido pelo usuário. Sem números, leis ou estudos que não estejam numa fonte.
    - **Sem molde**: nenhum sinal da lista abaixo.
@@ -42,8 +43,11 @@ Texto de molde é o que serviria pra qualquer produto. Ao revisar, procure e ree
 
 | Antes (molde) | Depois | Por quê |
 | --- | --- | --- |
-| Um canal seguro no app | Conte sem ir até o RH. | Ação concreta que a pessoa evita, em vez do adjetivo. |
-| Anônima por padrão | Ninguém sabe que foi você. | O medo dito e resolvido; "por padrão" é jargão. |
+| Um canal seguro no app | Sem precisar se expor. | O medo concreto que o app tira, em vez do adjetivo. |
+| Anônima por padrão | Ninguém sabe quem foi. | O medo dito e resolvido; "por padrão" é jargão. |
 | Com protocolo | Um protocolo. Nenhum nome. | O protocolo só importa porque não leva o nome. |
-| Converse sem expor ninguém | O RH pergunta às cegas. | Pessoa e cena concretas no lugar da promessa. |
-| Até o fim | Você sabe o que foi feito. | Responde ao "não vai dar em nada". |
+| Converse sem expor ninguém | A empresa pergunta às cegas. | Quem age e a cena concreta no lugar da promessa. |
+| Até o fim | O colaborador vê o desfecho. | Responde ao "não vai dar em nada". |
+| Aconteceu de novo? Grave. (usuário recusou) | Aconteceu de novo? Gravou. | Narra o colaborador em vez de mandar o espectador. |
+| A resposta chega até você. (usuário recusou) | A resposta chega no app. | Sem "você"; o lugar concreto. |
+| Enquanto isso, no RH. (usuário recusou) | Agora, no painel da empresa. | O app diz "painel da empresa", não RH; palavras do usuário. |

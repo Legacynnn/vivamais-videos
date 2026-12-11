@@ -74,8 +74,11 @@ Import from `@/kit`. Each takes `from`/`to` frames and a `y`; headline rules abo
 | Component | Use |
 | --- | --- |
 | `Headline`, `Caption` | default title with gradient accent word, one line |
-| `WordRise` | phrase that opens a step, word by word with blur |
+| `WordRise` | phrase that opens a step, word by word with blur; `dx`/`dy`/`blur`/`per` shape the entrance and `late` holds one word back until a frame (candidato) |
 | `LineMask` | act or chapter opener, line rises from a mask |
+| `enter` / `exit` on `Headline`, `WordRise`, `LineMask` | direction of travel (`left`, `right`) around a whip: the title leaves the way the whip goes and the next one arrives the same way, never two on screen (candidato) |
+| `TypeLine` | a real address or short command typed straight on the ground, no card, parts with their own size and colour (candidato) |
+| `CardLines` | the two centred lines under the lockup in `LogoOpen` / `MarkClose` cards |
 | `TwoLineTitle` | opening or closing only: context line plus gradient line and rule |
 | `Typewriter` | Super IA prompt in a white card with typed text |
 | `CountUp` | price counting up (illustrative values in the demo) |

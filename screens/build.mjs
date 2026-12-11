@@ -1,12 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { homedir } from "node:os";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import puppeteer from "puppeteer-core";
-import { findChrome } from "../tools/chrome.mjs";
+import { findChrome, findLocaleChrome, localeArgs } from "../tools/chrome.mjs";
 import { git, readLock, requireCheckout, root } from "../tools/monorepo.mjs";
 import * as mobileResolver from "./resolver.mjs";
 import * as webResolver from "./resolver-web.mjs";
@@ -122,22 +121,9 @@ const dropFiles = (id, state) => {
   rmSync(join(dist, "shots", `${id}--${state}.png`), { force: true });
 };
 const failed = [];
-const localeChrome = () => {
-  const base = join(homedir(), ".cache/vm-chrome/chrome");
-  if (!existsSync(base)) return null;
-  for (const version of readdirSync(base).sort().reverse()) {
-    const bin = join(base, version, "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
-    if (existsSync(bin)) return bin;
-  }
-  return null;
-};
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit"] });
 let nativeBrowser = null;
-const launchNative = () => {
-  const bin = process.env.CHROME_LOCALE ?? localeChrome();
-  if (!bin) throw new Error("locale: 'pt-BR' needs a full Chrome: npx @puppeteer/browsers install chrome@stable --path ~/.cache/vm-chrome (or set CHROME_LOCALE)");
-  return puppeteer.launch({ executablePath: bin, headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit", "--lang=pt-BR", ...(process.platform === "darwin" ? ["-AppleLanguages", "(pt-BR)"] : [])] });
-};
+const launchNative = () => puppeteer.launch({ executablePath: findLocaleChrome(), headless: true, args: ["--disable-gpu-vsync", "--disable-frame-rate-limit", ...localeArgs("pt-BR")] });
 const errors = [];
 const pages = new Map();
 

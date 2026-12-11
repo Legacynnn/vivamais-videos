@@ -1,5 +1,5 @@
 import { useVideoConfig } from 'remotion';
-import { Caption, Headline, Phone, Scene, Screen, phonePlace } from '..';
+import { COLOR, Caption, Headline, Phone, Scene, Screen, phonePlace } from '..';
 import { BigStat } from './big-stat';
 import { CaptionWords } from './caption-words';
 import { Checklist } from './checklist';
@@ -11,6 +11,7 @@ import { LowerThird } from './lower-third';
 import { Pill } from './pill';
 import { QuoteCard } from './quote-card';
 import { TwoLineTitle } from './two-line-title';
+import { TypeLine } from './type-line';
 import { Typewriter } from './typewriter';
 import { WordRise } from './word-rise';
 import { WordSwap } from './word-swap';
@@ -18,6 +19,30 @@ import { WordSwap } from './word-swap';
 export const DemoWordRise = () => (
   <Scene ground="tile">
     <WordRise text="Receita digital em segundos" accent="segundos" from={8} to={70} y={820} />
+  </Scene>
+);
+
+export const DemoKinetic = () => (
+  <Scene ground="tile">
+    <WordRise text="Aconteceu de novo? Grave." accent="Grave." from={6} to={150} late={{ word: 'Grave.', at: 40 }} y={420} />
+    <WordRise text="Conte sem ir até o RH." accent="sem ir" from={6} to={150} dx={14} dy={-14} per={8} stagger={5} y={620} />
+    <Headline text="O RH pergunta às cegas." accent="às cegas" from={6} to={56} exit="right" y={880} />
+    <Headline text="A resposta chega até você." accent="até você" from={70} to={116} enter="right" exit="left" y={880} />
+    <Headline text="Cada decisão, por escrito." accent="por escrito" from={130} enter="left" y={880} />
+    <WordRise text="Entra para a direita" accent="direita" from={70} to={116} enter="right" exit="right" y={1100} />
+    <LineMask lines={['Sem login,', 'só com o link.']} accent="só com o link" from={70} to={116} enter="left" exit="left" y={1300} size={72} />
+  </Scene>
+);
+
+const URL_PARTS = [
+  { text: 'app.vivamais.ai/', size: 40, color: COLOR.ink600, br: true },
+  { text: 'canal-denuncias/horizonte-etica', size: 56, color: COLOR.violet600 },
+];
+
+export const DemoTypeLine = () => (
+  <Scene ground="tile">
+    <TypeLine parts={URL_PARTS} from={10} to={82} y={396} />
+    <TypeLine parts={[{ text: 'vivamais.ai', size: 64, color: COLOR.violet600 }]} from={20} cpf={0.5} y={900} align="left" />
   </Scene>
 );
 

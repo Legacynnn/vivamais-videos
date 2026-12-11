@@ -2,18 +2,18 @@
 id: denuncia
 modelo: filme
 formatos: [9:16]
-duração: 79.9
+duração: 80.1
 público: empresa
 áudio: mudo (VO pt-BR depois)
-status: plano
-hml: 7b51a120802464beb70ecd6a112cdeae7af93f46
+status: construindo
+hml: 77aeba5f60053c3509f7d46a9b4c2899e9f84190
 ---
 
 # Canal de denúncias v2 (sem aparelhos, bem animado)
 
-Composition `denuncia`, Remotion, 1080×1920, 30 fps, **2398 f (79,9 s)**, 16 cenas. Mesma história e mesmo loop da v1 (funcionário → empresa → funcionário → link público). A v1 está em `BRIEF.v1.md` e o código dela em `src/denuncia/v1/` (entrada `denuncia-v1`): não mexer.
+Composition `denuncia`, Remotion, 1080×1920, 30 fps, **2404 f (80,1 s)**, 16 cenas. Mesma história e mesmo loop da v1 (funcionário → empresa → funcionário → link público). A v1 está em `BRIEF.v1.md` e o código dela em `src/denuncia/v1/` (entrada `denuncia-v1`): não mexer.
 
-`hml`: o `monorepo.lock` ainda é `7b51a12`; um build mais novo do `hml` foi pedido ao CI em 2026-12-11. Antes de construir as cenas: `pnpm run equipe telas` e `pnpm run video:telas atualizar` (os stills são recarimbados; hoje `video:telas` diz "em dia", 118 telas), e este campo passa a ter o sha novo.
+`hml`: `monorepo.lock` em `77aeba5` (2026-12-11). `pnpm run equipe telas` + `pnpm run video:telas atualizar` rodados em 2026-12-11: 118 telas em dia; nenhum still `denuncia*` mudou entre `7b51a12` e `77aeba5`.
 
 ## Mensagem
 
@@ -34,7 +34,7 @@ Pedido do usuário: "terminar o vídeo do canal de denúncia, bem animado, não 
 | Chão `mesh` único | **Chão por ato** (K10) com fundos claros de `brand/effects.json`; troca no corte, sob a transição. |
 | Saltos de tempo com `focusPull` / `zoomBlur`; três `whipPan` | **`lineWipe`** (K8) nos três saltos de tempo; dois `whipPan` com título na direção do whip; **`gradWipe`** uma vez (13\|14); mergulhos que atravessam o elemento (K6). |
 | Textos em rascunho | **Textos v2 aprovados** (T01–T16), já em `timeline.ts`. |
-| 2394 f | 2398 f. |
+| 2394 f | 2422 f. |
 
 Mantido: tudo real e inteiro (telas de `screens/dist`, toques reais, `TypeReveal` para digitar), um título por vez, câmera parada nos 8 f de cada toque, lei de direção, decisões já tomadas (seção "Decisões").
 
@@ -88,7 +88,7 @@ Fundos claros e calmos de `brand/effects.json` (`PRODUCT_GROUNDS`), congelados (
 | Empresa | `fundo-pauta-clara` | 9–11, 13 | 1113 (corte do mergulho, 8 f); 1761 (meio do whip, 6 f) |
 | Link público | `fundo-simbolo-suave` | 15–16 | 2066 (dentro do +, pelo `fill`) |
 
-Nas cenas 1 e 16 o que está dentro do + (os `children` de `MarkOpen` / `MarkClose`) desenha o próprio chão do ato; a raiz fica com o chão do cartão. Até K10 existir a raiz usa `Ground id="mesh"` (trocar quando K10 existir).
+Nas cenas 1 e 16 o que está dentro do + (os `children` de `MarkOpen` / `MarkClose`) desenha o próprio chão do ato; a raiz fica com o chão do cartão. A raiz usa `GroundTrack steps={GROUND_STEPS}`.
 
 ## Telas
 
@@ -101,14 +101,14 @@ Todas de `screens/dist` no `hml` acima, inteiras, sem redesenho. Ações conferi
 | 4 | `denuncia-nova--inicio` → `--titulo` | still | "Enviar como anônima" já ligado (`isAnonymous`); toque no campo Título, `TypeReveal` "Encarregado grita com a equipe à noite". |
 | 5 | `--tipo`, `--preenchida`, `--local-vazio`, `--local-sem-data` | still | Chips "Assédio" e "Alta" (`StateSwap` em T); rolagem real (`ScrollSwap` 0 → 620, clip `corpo`); Local digitado "Canteiro · Bloco B". |
 | 6 | `denuncia-provas-conceito--vazio` | `conceito`, **adição** | Mesma rolagem dos outros estados conceito; Provas só com "Anexar prova"; botão "Enviar denúncia". |
-| 6–7 | `denuncia-provas-conceito--opcoes` | `conceito` (pronto) | Toque `anexar` → folha "Anexar" (`BrandSheet` + `AttachmentPicker`: Câmera, Vídeo, Galeria, Documento, Áudio), fundo `ink.950` a 38 % (`AttachmentSheetBackdrop`). |
+| 6–7 | `denuncia-provas-conceito--opcoes` | `conceito` (pronto) | Toque `anexar` → folha "Anexar" (`BrandSheet` + `AttachmentPicker`: Câmera, Vídeo, Galeria, Documento, Áudio), fundo `rgba(13,12,18,.55)` (medido do still `--opcoes`). |
 | 6 | `--gravando` (pronto) + `--gravando-2`, `-3`, `-4` | `conceito`, **3 adições** | Toque `opcaoAudio` → a folha desce e a barra do `AudioRecorder` fica no lugar do botão (lixeira, ponto vermelho, cronômetro, ondas, enviar). Ao vivo = troca de estado a cada 13 f. |
 | 6–7 | `--gravado` | `conceito` (pronto) | Toque `parar` (botão violeta da barra) → `audio-26-11.m4a` em Provas, botão "Enviar denúncia" de volta. |
 | 7–8 | `--provas-completo` (pronto) + `--provas-completo-enviando` | `conceito`, **adição** | Depois de `opcaoGaleria` (o seletor de fotos é do sistema, não aparece): `audio-26-11.m4a`, `IMG_2041.jpg`, `VID_2042.mov`. Toque `enviar` → botão "Enviando" (`create.sending`). |
 | 8 | `denuncia-detalhe--recebida`, `--recebida-toast` | still | `router.replace('…/reports/[id]')` → `StackPush`; toast "Denúncia registrada com segurança.". |
 | 9 | `denuncias-inbox--default` | still (desk) | Painel `caixa`; clique em "Gerenciar" da DEN-2026-0152 (`onManage={setSelectedReportId}` abre `CompanyReportDetailDialog` sobre a caixa). |
 | 10 | `denuncias-detalhe--recebida` | still (desk) | Painel `colunaEsq` do diálogo. |
-| 11 | `denuncias-detalhe--andamento-novo` → `-novo-conversa` → `-novo-digitada` → `andamento-respondida-conversa` | still (desk) | Salto: o RH passou para "Em andamento". Rolagem do corpo (0 → 185), campo "Escreva uma resposta ao denunciante", `TypeReveal`, enviar. |
+| 11 | `denuncias-detalhe--andamento-novo` → `-novo-conversa` → `-novo-digitada` → `andamento-respondida-conversa` | still (desk) | Salto: o RH passou para "Em andamento". Rolagem do corpo (0 → 257), campo "Escreva uma resposta ao denunciante", `TypeReveal`, enviar. |
 | 12 | `denuncia-detalhe--recebida-conversa` → `--resposta` → `--resposta-digitada` → `--andamento` (+ `--andamento-toast`) | still | A mensagem da empresa chega na "Conversa com a empresa"; campo "Escreva para a empresa", "Enviar" → toast "Mensagem enviada.". |
 | 13 | `denuncias-detalhe--andamento` → `-status` → `-resolvida` → `-resolvida-digitada` → `resolvida` (+ `resolvida-pdf-toast`) | still (desk) | Painel `coluna`: seletor "Escolha o status" → "Resolvida" → "Posicionamento da empresa" → "Atualizar status" → "Baixar relatório PDF" (toast "Relatório PDF gerado."). |
 | 14 | `denuncia-detalhe--resolvida` | still | Painel "Posição da empresa". |
@@ -180,8 +180,8 @@ Conferido antes de pedir peça nova: `house-transitions/` (`gradientSweep` é fa
 - Regras: uma peça (ou um par lançado junto) por vez; nunca nos 8 f de um toque; peça que sai do quadro no fim da cena sai na direção da emenda seguinte (lei de direção).
 
 **K7 `SheetOver`** · Kit · Telas em movimento · `src/kit/screens-motion/sheet-over.tsx` · id `kit-tela-folha-app`
-- A folha modal do app sobre um still, em px de tela (fica recortada pelo `FreeScreen`). Props: `under: string | ReactNode`, `sheet: string` (still com a folha aberta), `rect: Rect` (`shotRect(sheet, 'folha')`), `from`, `to?`, `after?` (still de baixo a partir de `to`), `scrim?: { color; opacity }` (padrão `ink.950` a 0,38, lido de `AttachmentSheetBackdrop` em `.monorepo/apps/mobile/src/components/chat/AttachmentPicker.tsx`).
-- Abre em 18 f `EASE.out`: fundo do app escurece de 0 a 0,38 sobre `under`; o recorte `rect` de `sheet` sobe de fora da tela até o lugar real. Fecha em 14 f `EASE.inOut`.
+- A folha modal do app sobre um still, em px de tela (fica recortada pelo `FreeScreen`). Props: `under: string | ReactNode`, `sheet: string` (still com a folha aberta), `rect: Rect` (`shotRect(sheet, 'folha')`), `from`, `to?`, `after?` (still de baixo a partir de `to`), `scrim?: { color; opacity }` (padrão `rgba(13,12,18)` a 0,55, o fundo real do still `--opcoes`).
+- Abre em 18 f `EASE.out`: fundo do app escurece de 0 a 0,55 sobre `under`; o recorte `rect` de `sheet` sobe de fora da tela até o lugar real. Fecha em 14 f `EASE.inOut`.
 - Prova: no fim da abertura, diff 0 contra `<Screen id={sheet} />`.
 
 **K11 Textos cinéticos** · Kit · Textos · `src/kit/motion/`
@@ -215,29 +215,128 @@ Conferido antes de pedir peça nova: `house-transitions/` (`gradientSweep` é fa
 **K10 `GroundTrack`** · Kit · Efeitos · `src/kit/effects/ground-track.tsx` · id `kit-fx-fundo-por-ato`
 - Props: `steps: { at: number; id: string; fade: number }[]` (`GROUND_STEPS`), `drift?` (0). Desenha o `EffectGround` (ou `Ground`) do passo atual; com `fade` > 0, crossfade linear de `fade` frames centrado em `at`.
 
-Provisórios no esqueleto (para o typecheck e o Studio não quebrarem): emendas 5\|6, 10\|11, 15\|16 usam `focusPull` em 14 f (**trocar quando K8 existir**: `kind: 'lineWipe'`, tirar `frames` e `pending`); as opções `fill`, `depth`, `through`, `pointIn` já estão em `timeline.ts` e são ignoradas até K5/K6; a raiz usa `Ground id="mesh"` (**trocar quando K10 existir**). A conta de frames não muda em nenhuma troca.
+Esqueleto sem provisórios (2026-12-11): K1–K11 construídas; emendas 5\|6, 10\|11, 15\|16 em `lineWipe`; `fill`, `depth`, `through`, `pointIn` ativos; raiz em `GroundTrack`. Total 2422 f.
 
-## Textos v2 (aprovados em 2026-12-11)
+## API das peças (como foram construídas, 2026-12-11)
 
-Aprovados pelo usuário como escritos. Estão em `timeline.ts` (`HEADLINES`). Uma linha cada (T01 e T16 em duas). Frames locais da cena.
+Tudo exportado de `@/kit`. As cenas codam contra isto; onde difere do texto de "Peças novas", vale isto.
+
+```ts
+type FreeSize = { w: number; h: number };
+type FreeView = Place & { pane?: Rect };
+type FreeKey = { at: number; dur?: number; view: FreeView };
+type FreeEnter = { kind: 'rise' | 'settle'; at: number; dur?: number };
+type FreeExit = { kind: 'drop' | 'left' | 'right'; at: number; dur?: number };
+FreeScreen: { id?: string; children?: ReactNode; size?: FreeSize; path: readonly FreeKey[]; window?: Rect; radius?: number; enter?: FreeEnter; exit?: FreeExit; overlay?: (place: Place) => ReactNode }
+freeViewAt(frame, path, window = FREE_WINDOW, size?): FreeView
+freeMoving(frame, path): boolean
+freeFull(size?, window?): Place; freeWide(top, size?, window?): Place; freePane(pane: Rect, k: number, to: Pt): FreeView
+
+Finger: { T: number; at: Pt; from?: Pt; size?: number; mode?: 'travel' | 'touch' }
+
+type FlyPeak = { x: number; y: number; scale: number; rotate?: number };
+type FlyLand = 'back' | 'stay' | { exit: 'left' | 'right' | 'up' | 'down' } | { into: Rect; place: Place };
+FlyOut: { src: string; rect: Rect; place: Place; from: number; out?: number; peak?: FlyPeak; hold?: number; land: FlyLand; arrive?: { from: Pt; scale: number }; creep?: { scale: number; origin?: Pt }; radius?: number }
+flyOutTimes({ from, out, peak, hold, land, arrive }): { top: number; leave: number; end: number }
+flyDock(rect: Rect, place: Place, scale: number, top = 408, x = 540): FlyPeak
+
+SheetOver: { under: string | ReactNode; sheet: string; rect: Rect; from: number; to?: number; after?: string | ReactNode; scrim?: { color: string; opacity: number }; radius?: number }
+
+Headline: { text; accent?; from?; to?; size?; y?; enter?: 'left' | 'right'; exit?: 'left' | 'right'; style? }
+WordRise: Headline props + { stagger?; dx?; dy?; blur?; per?; late?: { word: string; at: number } }
+LineMask: { lines: readonly string[]; accent?; from?; to?; size?; y?; stagger?; enter?; exit?; style? }
+TypeLine: { parts: readonly { text: string; color?: string; size?: number; br?: boolean }[]; from?: number; cpf?: number; to?: number; y: number; align?: 'left' | 'center' | 'right'; size?: number; color?: string }
+typeLineEnd(parts, from = 0, cpf = 1.5): number
+CardLines: { lines: readonly string[]; accent?; top?; size?; from?; composed?; stagger?; to? }
+MARK_CARD = { lockupW: 620, lockupTop: 640, textTop: 880, textSize: 60, leading: 1.2, padX: 56 }
+
+LogoOpen: { lines: readonly [string, string]; accent?: string; hold?: number; push?: number; reach?: number; lockupW?; lockupTop?; textTop?; children: ReactNode }
+logoOpenEnd(hold = 56, push = 26): number
+MarkClose: { children: ReactNode; from?: number; pull?: number; reach?: number; lines: readonly [string, string]; accent?: string; lockupW?; lockupTop?; textTop?; stagger?: number }
+markCloseText(from = 0, pull = 26): number
+TrackGround: { id: string; drift?: number }
+GroundTrack: { steps: readonly { at: number; id: string; fade: number }[]; drift?: number }
+```
+
+Notas de uso:
+- **Títulos:** `<Titles id="<cena>" />` de `scenes/shared.tsx` desenha os títulos `WordRise` / `LineMask` / `Headline` da cena a partir de `HEADLINES` (com `late`, `enter`, `exit`). T01 (`Card`) vai nas `lines` do `LogoOpen`; T16 (`EndLine`) nas `lines` do `MarkClose`.
+- **`FreeScreen` com `children` e sem `id`:** tamanho padrão 402×874. Painel de computador: `size={{ w: 1440, h: 900 }}` (ou `id` junto, usado só para o tamanho). Página pública: `size` do still (402×1557 / 402×1584).
+- **`freeViewAt` em `SUB_WINDOW`:** passar a janela no 3º argumento (a interpolação ancora no centro da janela).
+- **`FREE_WINDOW`:** importar de `./shared` (reexporta o do kit).
+- **`FlyOut`:** `hold` é duração em frames no pico (com `land: 'stay'`, a duração do avanço); `peak`, `arrive.from`, `creep.origin` em px de quadro; `radius` em px de tela; `creep.scale` é a escala final absoluta; sem `peak`, `arrive` + `into` voa direto em 24 f. Encaixe sob o título: `flyDock(rect, place, scale)`. Nos frames de repouso a cópia não é desenhada (emenda diff 0).
+- **`SheetOver`:** `rect={shotRect(sheet, 'folha')}` (o raio vem do alvo); fundo padrão 0,55 (o do still).
+- **Toque:** `<Finger mode="touch" T={T} at={pointOn(freeViewAt(T, path), x, y)} size={touchSize(k)} />`.
+- **`MarkClose`:** o anel só aparece ~6 f depois de `from`; se o trecho ficar parado, adiantar `from` em ~4 f. **`LogoOpen`:** `children` aparecem dentro do + com fade de `hold`+10 a `hold`+20; o quadro final (f105 com os padrões) são os `children` em quadro inteiro.
+- **Chão dentro do +** (cenas 1 e 16): `<TrackGround id={GROUNDS.x} />` como primeiro filho dos `children`.
+- **Stills alinhados em 2026-12-11:** rolagem do corpo do diálogo 0 → 257; `conversa`, `bolha`, `resposta` do detalhe do funcionário 58,5 px mais abaixo (as `VIEW` já seguem); `dados` só aparece inteiro nos estados sem rolagem; `badge` só nos estados sem rolagem; `bolhaEmpresa` só nos estados rolados. Centros medidos: DEN-2026-0152 da linha (142,4; 1019,2) e título do diálogo (182,6; 470,9) contra `POINTS` (142; 1018) e (182; 469): a cena ajusta a vista para o centro cair exatamente no ponto fixo.
+- **Stills da cena isolada:** `node scripts/stills.mjs <dir> <frames do filme> --comp=denuncia --props='{"only":"<id>"}' --scale=0.5` (uma renderização por vez, o script enfileira).
+
+## Ajustes da revisão (2026-12-11)
+
+Dois revisores (cenas 1–8 e 9–16) conferiram o corte contra este plano, o `STYLE.md` e as refs. O que mudou em relação às tabelas abaixo (onde divergir, vale isto e o `timeline.ts`):
+
+- **Duração 2404 f (80,1 s).** Cena 1: 120 f (`hold` 64, T01 inteiro por mais tempo; `MARK.openFrom/openEnd` 84/113). Cena 2: 76 f. Cena 6: 178 f (estados do gravador em 100/108/116, parar em T=136, voo da linha de áudio 140–170). Cena 16: 220 f (+24 f de cartão final). Os frames de filme das cenas 7 em diante ficam 18 f antes dos das tabelas; `MARKERS` no Studio estão certos.
+- **`FlyOut` levanta no lugar.** Peça voada que para longe do original deixa um gêmeo ou uma linha repetida à vista. Regra nova: a cópia sobe no próprio lugar (pico no centro do próprio retângulo, escala 1,04–1,1, avanço lento durante a espera) e cobre o original inteiro. Encaixe sob o título só ficou nas cenas 4 (linha "Enviar como anônima") e 10 (cartão "Anônimo" na largura do painel, escala ≈ 2,49). Cena 5: voa a linha inteira de Gravidade, não só o chip. Cena 8: a peça do protocolo tem corpo (retângulo com respiro, raio 14). Cena 13: o histórico fica no alto (`land: 'stay'`) até o fim e o toast do PDF pousa logo abaixo. Cena 14: o painel "Posição da empresa" levanta no lugar e o `plusMask` nasce dele (`POINTS.posicao`).
+- **Vistas:** `VIEW.conversa` `wide(180)`, `VIEW.compositor` `mid(312)` (toques acima de y 1500), `VIEW.publicoAnonima` e `VIEW.enviadaSalve` `wide(392, SUB_WINDOW)`; painel `PANE.conversa` { 264, 471, 598, 402 } com `K_CONV` = `K_DLG` (o título "Conversa com o denunciante" não é mais cortado).
+- **Cursor:** `tipAt(p, size)` em `scenes/shared.tsx` põe a ponta da seta no alvo; chega ≥ 4 f antes do clique; some 6 f depois do clique que abre um mergulho.
+- **Kit:** `TypeReveal` ganhou `counter` (contador de caracteres ao vivo, cena 13); `LogoOpen` só mostra os `children` dentro do + quando o mergulho começa; `crops.mjs` renderiza no idioma do `meta.locale` da tela (página pública com controles nativos em pt-BR).
+- **Segunda revisão (2026-12-11):** todo `FlyOut` das cenas 8, 9, 11, 12 e 13 passou a levantar no lugar (×1,08–1,3) cobrindo o original; `POINTS.protocolo` [0,3807, 0,4123] (o número no lugar); cena 13 fecha com o painel em k 1,71 e topo y 404 (PDF + Histórico inteiros), aviso do PDF em y 857 (a nota "histórico fica no alto" não vale mais); `VIEW.provas` `mid(341)` no fim da cena 7 e começo da 8 (o topo da janela cai entre duas linhas); título que termina no corte seco precisa de `to ≤ frames − 9` (T02 `to` 66). Ficaram para julgar: cena 12, restos do estado vazio ao lado do balão que chega (6 f) e campo crescendo na 1ª tecla (faltam stills intermediários).
+- **Para julgar no corte** (não bloqueiam): o número do protocolo na caixa é pequeno no pouso do mergulho 8\|9; texto de painel de computador em 22–27 px; chão pautado atrás de tabelas; anel do símbolo cobrindo o quadro ~6–10 f na abertura e no fecho.
+
+## Movimento v3 (pedido do usuário, 2026-12-11)
+
+O usuário viu o primeiro corte: algumas transições boas, alguns zooms e transições fracos. Auditoria quadro a quadro do render apontou três causas. Onde divergir do resto deste arquivo, vale esta seção e o `timeline.ts`.
+
+**O que estava fraco**
+1. `lineWipe` (5\|6, 10\|11, 15\|16): um fio cruzando duas telas quase iguais; lê como piscada.
+2. Zoom que afasta até a tela inteira (`full()`, tela com ~620 px de largura e texto ilegível) e volta: cenas 5→6, 8, 12, 14; coluna de status da cena 13 com 500–560 px de largura; caixa de entrada inteira com texto de 11 px.
+3. Peça levantada que desliza sozinha para fora nos whips (11\|12, 12\|13) e deixa o original embaixo (gêmeo).
+
+**Regras v3**
+- **Tamanho:** tela de celular parada só em `wide` (k 2,49, 1000 px) ou `mid` (k 2,1). `full()` só de passagem (≤ 12 f, sem parar); única exceção, o pouso da abertura da marca (1→2), que já sai empurrando no f0.
+- **A câmera viaja, não afasta:** de um ponto a outro da mesma tela, pan vertical em `wide`/`mid` (`EASE.inOut`, 18–24 f). Nunca "afasta até a tela inteira e volta".
+- **Computador enche a largura:** borda do painel na borda da janela (1000 px) sempre que a peça em foco couber. Coluna de status (cena 13): k ≥ 2,6 com a câmera seguindo o cursor de campo em campo. Caixa de entrada (cena 9): k ≥ 2,0 na linha; caixa inteira só de passagem (≤ 20 f).
+- **Texto de UI em foco ≥ 26 px no canvas** (meta 30+).
+- **Gramática das emendas** (uma por tipo de passagem):
+  - toque abre a tela seguinte → `tapIris` do ponto tocado (3\|4 e, novo, 15\|16 no botão "Enviar denúncia" da página pública, `POINTS.enviarPublico`);
+  - mesma tela, o tempo passa → corte seco idêntico + **`RollSwap`** dentro da tela (5\|6 e 10\|11): o conteúdo rolável sai para cima acelerando e desfocando, corta no meio, o estado seguinte chega de baixo desacelerando; cabeçalho e rodapé do app parados; a janela não se mexe;
+  - o objeto leva → `diveIn` (8\|9, 9\|10);
+  - troca de lado (colaborador ↔ empresa) → `whipPan` (11\|12, 12\|13);
+  - desfecho → `gradWipe` (13\|14); marca → `plusMask` (14\|15), `MarkOpen`/`MarkClose`.
+  - `lineWipe` saiu do filme (a peça fica no kit como candidata).
+- **Peça levantada antes de emenda:** `FlyOut` volta ao lugar (`land: 'back'`) antes de a emenda começar, ou não levanta. Nunca desliza sozinha.
+- Continuam valendo: levantar no lugar cobrindo o original, câmera parada 8 f em volta de cada toque, nenhum quadro parado > 24 f, título que acaba em corte seco com `to ≤ frames − 9`, nada de texto cortado na borda da janela em quadro parado.
+
+**`RollSwap`** · Kit · Telas em movimento · `src/kit/screens-motion/roll-swap.tsx` · `candidato`
+- Filho do `FreeScreen` (px de tela). Props: `a`, `b` (stills), `at`, `dur` (14), `travel` (300 px de tela), `blur` (14), `dir` (`up` = rolar para baixo), `clip` (área rolável; fora dela o still fica parado), `surface` (cor de fundo da área rolável do app). Até `at` = still `a` exato; de `at + dur` em diante = still `b` exato.
+
+**Contratos dos cortes secos novos**
+- 5\|6: último frame da cena 5 = still `denuncia-nova--local-sem-data` na vista `VIEW.formFim` (em `shared.tsx`; o construtor da 5 ajusta o valor), sem toque nem peça voando nem título. A cena 6 começa nesse mesmo quadro e faz o `RollSwap` para `denuncia-provas-conceito--vazio`.
+- 10\|11: último frame da cena 10 = still `denuncias-detalhe--recebida` no lugar em que a cena já termina, sem cursor, peça ou título. A cena 11 começa nesse mesmo quadro e faz o `RollSwap` (clip = corpo do diálogo) direto para o estado em andamento já rolado na conversa; o levantar do selo "Em andamento" sai.
+
+**Por cena:** 2 empurra desde o f0 · 5 termina em `VIEW.formFim` (sem `full()`) · 6 começa pelo `RollSwap`, folha "Anexar" em `mid`/`wide` · 8 detalhe em `wide(0…)` depois do envio (aviso + protocolo legíveis), `POINTS.protocolo` novo · 9 linha em k ≥ 2,0 · 10 fim limpo · 11 começa pelo `RollSwap`, balão volta ao lugar antes do whip · 12 sem `full()`, balão volta ao lugar antes do whip · 13 coluna k ≥ 2,6 seguindo o cursor · 14 começa em `wide`, não em `full()` · 15 toque em "Enviar denúncia" e `tapIris` · 16 abre sob o `tapIris`.
+
+## Textos v2 (revisão do usuário, 2026-12-11)
+
+Revisados pelo usuário após o primeiro corte: sem "você" (terceira pessoa, colaborador) e sem "RH" (é o painel da empresa). Estão em `timeline.ts` (`HEADLINES`). Uma linha cada (T01 e T16 em duas). Frames locais da cena.
 
 | Slot | Cena | Tratamento | Frames | Título | Locução |
 | --- | --- | --- | --- | --- | --- |
-| T01 | 1 | cartão sob o logo; 1ª linha composta no f0, 2ª palavra por palavra | 0–56 | Denunciar é difícil / quando o **seu nome** vai junto. | Contar o que você viu no trabalho já é difícil. Fica pior quando dá medo de ser identificado. |
-| T02 | 2 | `WordRise` | 4–68 | Conte **sem ir** até o RH. | Na Viva Mais, o canal de denúncias fica no app que o colaborador já usa. |
-| T03 | 3 | `Headline` + encaixe das orientações | 6–92 | As regras da **sua empresa**. | Ele abre com as orientações que a sua empresa escreveu. |
-| T04 | 4 | `Headline` + encaixe da linha "Enviar como anônima" | 22–134 | Ninguém sabe que **foi você**. | A denúncia já começa anônima: a empresa não recebe o seu nome. |
-| T05 | 5 | `Headline` + chip "Alta" voando | 4–172 | Você diz o quanto é **grave**. | Quem, onde e quando são opcionais. Conta só o que quiser. |
-| T06 | 6 | `WordRise`, "Grave." entra no f92, quando a gravação começa (`late`) | 14–182 | Aconteceu de novo? **Grave.** | Dá pra gravar um áudio ali mesmo… |
-| T07 | 7 | `Headline` | 4–132 | Ou mande o que **já tem**. | …ou mandar a foto e o vídeo que já estão na galeria. |
-| T08 | 8 | `Headline` | 50–126 | Um protocolo. **Nenhum nome**. | Ao enviar, sai um protocolo. É com ele que a pessoa acompanha o caso. |
-| T09a | 9 | `LineMask` (ato empresa) | 22–62 | Enquanto isso, **no RH**. | — |
-| T09b | 9 | `Headline` + contador "Urgentes" voando | 74–136 | O **urgente** aparece primeiro. | No painel, cada denúncia chega com tipo e gravidade, e as urgentes ficam em destaque. |
+| T01 | 1 | cartão sob o logo; 1ª linha composta no f0, 2ª palavra por palavra | 0–56 | Denunciar é difícil / quando **o nome** vai junto. | Contar o que viu no trabalho já é difícil. Fica pior quando o colaborador tem medo de ser identificado. |
+| T02 | 2 | `WordRise` | 4–66 | Sem precisar **se expor**. | Na Viva Mais, o canal de denúncias fica no app que o colaborador já usa. |
+| T03 | 3 | `Headline` + encaixe das orientações | 6–92 | As regras são **da empresa**. | Ele abre com as orientações que a empresa escreveu. |
+| T04 | 4 | `Headline` + encaixe da linha "Enviar como anônima" | 22–134 | Ninguém sabe **quem foi**. | A denúncia já começa anônima: a empresa não recebe o nome de quem enviou. |
+| T05 | 5 | `Headline` + chip "Alta" voando | 4–172 | Quem viu define a **gravidade**. | Quem, onde e quando são opcionais. O colaborador conta só o que quiser. |
+| T06 | 6 | `WordRise`, "Gravou." entra no f92, quando a gravação começa (`late`) | 14–182 | Aconteceu de novo? **Gravou.** | Dá pra gravar um áudio ali mesmo… |
+| T07 | 7 | `Headline` | 4–132 | Ou anexou o que **já tinha**. | …ou anexar a foto e o vídeo que já estão na galeria. |
+| T08 | 8 | `Headline` | 50–126 | Um protocolo. **Nenhum nome**. | Ao enviar, sai um protocolo. É com ele que o colaborador acompanha o caso. |
+| T09a | 9 | `LineMask` (ato empresa) | 22–62 | Agora, no **painel da empresa**. | — |
+| T09b | 9 | `Headline` + contador "Urgentes" voando | 74–136 | O **urgente** aparece primeiro. | No painel da empresa, cada denúncia chega com tipo e gravidade, e as urgentes ficam em destaque. |
 | T10 | 10 | `Headline` + encaixe do bloco "Anônimo" | 22–114 | Chega o relato, **não o nome**. | O relato e as provas chegam inteiros. Quem enviou, não. |
-| T11 | 11 | `Headline`, sai para a direita (`exit`) | 14–186 | O RH pergunta **às cegas**. | Se faltar alguma coisa, a empresa pergunta ali mesmo. |
-| T12 | 12 | `Headline`, entra viajando para a direita, sai para a esquerda | 14–172 | A resposta chega **até você**. | A resposta chega no app, e a conversa continua de onde parou. |
+| T11 | 11 | `Headline`, sai para a direita (`exit`) | 14–186 | A empresa pergunta **às cegas**. | Se faltar alguma coisa, a empresa pergunta ali mesmo. |
+| T12 | 12 | `Headline`, entra viajando para a direita, sai para a esquerda | 14–172 | A resposta chega **no app**. | O colaborador recebe a resposta no app, e a conversa continua de onde parou. |
 | T13 | 13 | `Headline`, entra viajando para a esquerda | 14–178 | Cada decisão, **por escrito**. | Ao concluir, a empresa registra o que foi feito, e o caso vira um relatório em PDF. |
-| T14 | 14 | `Headline` | 24–88 | Você sabe **o que foi feito**. | E quem denunciou vê como terminou. |
+| T14 | 14 | `Headline` | 24–88 | O colaborador vê **o desfecho**. | E quem denunciou vê como terminou. |
 | T15 | 15 | `LineMask` (ato link público) + URL digitada | 26–150 | Sem login, **só com o link**. | Quem não tem o app usa o link público do canal, sempre anônimo. |
 | T16 | 16 | frase final sob o lockup, palavra por palavra | 122–fim | Pra que falar não custe / **nada** a quem fala. | Canal de denúncias Viva Mais. Pra que falar não custe nada a quem fala. |
 
@@ -260,7 +359,7 @@ Em 64 px a faixa comporta ~26 caracteres; T09b e T10 (27) caem para ~62 px pelo 
 
 ## Cenas
 
-Frames locais; entre parênteses, frames do filme. Soma das cenas 2584 − transições 186 = **2398**. Um arquivo por cena em `scenes/`; constantes de vista em `scenes/shared.tsx` (`full()`, `wide(topo)`, `mid(topo)`, `VIEW`, `DESK`, `PANE`). VO = locução da tabela de textos.
+Frames locais; entre parênteses, frames do filme. Soma das cenas 2608 − transições 186 = **2422** (cena 16 com +24 f de cartão final, pedido da revisão). Um arquivo por cena em `scenes/`; constantes de vista em `scenes/shared.tsx` (`full()`, `wide(topo)`, `mid(topo)`, `VIEW`, `DESK`, `PANE`). VO = locução da tabela de textos.
 
 | # | arquivo (reuso da v1) | Modo · chão | Frames | Texto | O que acontece | Saída |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -274,12 +373,12 @@ Frames locais; entre parênteses, frames do filme. Soma das cenas 2584 − trans
 | 8 | `08-enviar` (de `v1/05-provas` + `06-protocolo`) | Tela solta · névoa | 0–156 (968–1124) | T08 50–126 | `--provas-completo` em `mid(335)`. Toque T=20 "Enviar denúncia" → `--provas-completo-enviando`. `StackPush` 30–48 → `denuncia-detalhe--recebida`, com pull-out 30–50 até `full()`. `ToastIn` (`--recebida-toast`) 44–54, sai 96–104. `FlyOut` da linha `protocolo` 70–86 até o centro (540, 1050), escala 1,55, `land: 'stay'`, avanço lento até 1,62 com origem em `POINTS.protocolo`. | `diveIn` 22 em `POINTS.protocolo`, 8× (1102–1124) |
 | 9 | `09-caixa` (novo) | Painel solto · pauta | 0–170 (1102–1272) | T09a 22–62; T09b 74–136 | `denuncias-inbox--default`, `pane` `caixa`, `DESK.linhaEsq` (k 1,6; DEN-2026-0152 em `POINTS.linha`). Câmera 26–50 pela linha até `DESK.linhaMeio` ("Anônimo", "Assédio", "Alta", "Recebida" e o contador "Urgentes" à vista). `FlyOut` `urgentes` 76–92 até (540, 520), escala 1,6, segura 92–106, volta 106–118. Câmera 120–140 até `DESK.linhaDir`. Cursor aparece 124, clique T=148 em `gerenciar`. | `diveIn` 22 em `POINTS.gerenciar`, 8× (1250–1272) |
 | 10 | `10-identidade` (novo) | Painel solto · pauta | 0–140 (1250–1390) | T10 22–114 | `denuncias-detalhe--recebida`, `pane` `colunaEsq`, `DESK.dialogo` (k 1,672; título em `POINTS.dialogo`). `FlyOut` `dados` (o relato) 30–44 até (540, 1010), escala 1,04, segura 44–56, volta 56–68. `FlyOut` `denunciante` ("Anônimo · Identidade protegida pelo canal") 70–86, encaixe sob o título, segura 86–112, volta 112–124. | `lineWipe` 14 (1376–1390) |
-| 11 | `11-conversa` (de `v1/09-conversa`) | Painel solto · pauta | 0–210 (1376–1586) | T11 14–186, sai à direita | `--andamento-novo`, mesma vista. `FlyOut` `badge` ("Em andamento") 18–32, encaixe (escala 3), segura 32–46, volta 46–58. `ScrollSwap` do corpo 0 → 185 em 60–84 (→ `--andamento-novo-conversa`). Câmera 86–106 até o `pane` `conversa` (k 1,742, centro em (540, 900)). Cursor aparece 96; clique T=118 em `mensagem`; `TypeReveal` 122–158 (2,1 cpf, texto e retângulo de `v1/09`) → `--andamento-novo-digitada`. Clique T=170 em `enviarMsg` → `--andamento-respondida-conversa`. `FlyOut` `bolhaEmpresa` 172–186 até (540, 760), escala 1,15, sai pela direita 188–196. | `whipPan` `right` (1572–1586) |
-| 12 | `12-resposta` (de `v1/10-resposta`) | Tela solta · névoa | 0–196 (1572–1768) | T12 14–172, entra para a direita, sai à esquerda | `denuncia-detalhe--recebida-conversa` em `VIEW.conversa` (`wide(150)`). O balão da empresa (recorte `bolha` de `--resposta`) entra pela esquerda no f6 em escala 1,2 e pousa no lugar no f30 (`FlyOut arrive` + `into`); no pouso `StateSwap` → `--resposta`. Câmera 50–72 até `VIEW.compositor` (`wide(390)`). Toque T=88 no campo; `TypeReveal` "Aconteceu de novo ontem, no fim do turno." 92–114 → `--resposta-digitada`. Toque T=132 "Enviar" → `--andamento`. Pull-out 134–154 até `full()`; `ToastIn` "Mensagem enviada." 138–148, sai 166–174. `FlyOut` do balão "Você" (alvo `resposta`) 156–170 até (540, 820), escala 1,5, sai pela esquerda 174–182. | `whipPan` `left` (1754–1768) |
+| 11 | `11-conversa` (de `v1/09-conversa`) | Painel solto · pauta | 0–210 (1376–1586) | T11 14–186, sai à direita | `--andamento-novo`, mesma vista. `FlyOut` `badge` ("Em andamento") 18–32, encaixe (escala 3), segura 32–46, volta 46–58. `ScrollSwap` do corpo 0 → 257 em 60–84 (→ `--andamento-novo-conversa`). Câmera 86–106 até o `pane` `conversa` (k 1,742, centro em (540, 900)). Cursor aparece 96; clique T=118 em `mensagem`; `TypeReveal` 122–158 (2,1 cpf, texto e retângulo de `v1/09`) → `--andamento-novo-digitada`. Clique T=170 em `enviarMsg` → `--andamento-respondida-conversa`. `FlyOut` `bolhaEmpresa` 172–186 até (540, 760), escala 1,15, sai pela direita 188–196. | `whipPan` `right` (1572–1586) |
+| 12 | `12-resposta` (de `v1/10-resposta`) | Tela solta · névoa | 0–196 (1572–1768) | T12 14–172, entra para a direita, sai à esquerda | `denuncia-detalhe--recebida-conversa` em `VIEW.conversa` (`wide(208.5)`). O balão da empresa (recorte `bolha` de `--resposta`) entra pela esquerda no f6 em escala 1,2 e pousa no lugar no f30 (`FlyOut arrive` + `into`); no pouso `StateSwap` → `--resposta`. Câmera 50–72 até `VIEW.compositor` (`wide(281)`: balão da empresa inteiro + compositor). Toque T=88 no campo; `TypeReveal` "Aconteceu de novo ontem, no fim do turno." 92–114 → `--resposta-digitada`. Toque T=132 "Enviar" → `--andamento`. Pull-out 134–154 até `full()`; `ToastIn` "Mensagem enviada." 138–148, sai 166–174. `FlyOut` do balão "Você" (alvo `resposta`) 156–170 até (540, 820), escala 1,5, sai pela esquerda 174–182. | `whipPan` `left` (1754–1768) |
 | 13 | `13-posicionamento` (de `v1/11-posicionamento`) | Painel solto · pauta | 0–212 (1754–1966) | T13 14–178, entra para a esquerda | `denuncias-detalhe--andamento`, `pane` `coluna` inteira (k 1,94, centrada na janela, sem viagem). Cursor aparece 16. Cliques: T=30 `seletor` → `--andamento-status`; T=48 `opcaoResolvida` → `--andamento-resolvida`; T=62 `texto`; `TypeReveal` do posicionamento 66–114 (2,8 cpf, texto e linhas de `v1/11`) → `--andamento-resolvida-digitada`; T=128 `atualizar` → `--resolvida`. `FlyOut` `historico` 132–146 até (540, 1000), escala 1,3, segura 146–152, volta 152–162. Clique T=172 em `pdf`. O toast "Relatório PDF gerado." (recorte `toast` de `--resolvida-pdf-toast`) chega de baixo à direita 174–186 até (540, 1380), escala 1,1, e fica. | `gradWipe` `right` 24 (1942–1966) |
-| 14 | `14-resolvida` (de `v1/12-resolvida`) | Tela solta · névoa | 0–124 (1942–2066) | T14 24–88 | `denuncia-detalhe--resolvida` em `full()`. Push-in 28–50 até `VIEW.posicao` (`wide(110)`: pills, título, protocolo, "Posição da empresa" inteira). `FlyOut` `posicao` 54–70 até (540, 960), escala 1,05, `land: 'stay'`, avanço lento até 1,1. | `plusMask` 26 em `POINTS.centro`, `fill` símbolo-suave (2040–2066) |
+| 14 | `14-resolvida` (de `v1/12-resolvida`) | Tela solta · névoa | 0–124 (1942–2066) | T14 24–88 | `denuncia-detalhe--resolvida` em `full()`. Push-in 28–50 até `VIEW.posicao` (`wide(110)`: pills, título, protocolo, "Posição da empresa" inteira). `FlyOut` `posicao` 54–70 no próprio lugar (centro (540, 1123), cobre o original inteiro), escala 1,05, `land: 'stay'`, avanço lento até 1,1. | `plusMask` 26 em `POINTS.posicao`, `fill` símbolo-suave (2040–2066) |
 | 15 | `15-link-publico` (de `v1/13-link-publico`) | Cartão de ato → página solta · símbolo-suave | 0–176 (2040–2216) | T15 26–150 | O + abre sobre o chão novo. `TypeLine` 20–52 em y 396: `app.vivamais.ai/` (40 px, `ink600`), quebra, `canal-denuncias/horizonte-etica` (56 px, `violet600`); fica até a cena 16. `FreeScreen` `canal-publico-movel--form` em `SUB_WINDOW`, `enter rise` 46–64, `VIEW.publicoTopo`. Câmera 70–94 até `VIEW.publicoAnonima`. `FlyOut` `anonima` ("Denúncia anônima") 98–112 até (540, 940), escala 1,06, segura 112–126, volta 126–138. Câmera 140–160 pelo formulário até `VIEW.publicoFim` (botão "Enviar denúncia"). | `lineWipe` 14 (2202–2216) |
-| 16 | `16-fim` (parte de `v1/14-fim`) | Página solta → cartão · símbolo-suave → halo-claro | 0–196 (2202–2398) | T16 122–fim | `canal-publico-movel--enviada` em `VIEW.enviadaTopo`, URL no mesmo lugar. Câmera 14–34 até `VIEW.enviadaSalve`. `FlyOut` `salve` ("Salve seu link de acompanhamento") 36–50 até (540, 900), escala 1,04, segura 50–60, volta 60–70. URL sai 68–76. `MarkClose` (K4) em 76: + fecha sobre a página 76–102, símbolo parado 102–108, sobe e o lockup abre 108–130, T16 palavra por palavra 122–154, segura até 196. | fim |
+| 16 | `16-fim` (parte de `v1/14-fim`) | Página solta → cartão · símbolo-suave → halo-claro | 0–220 (2202–2422) | T16 122–fim | `canal-publico-movel--enviada` em `VIEW.enviadaTopo`, URL no mesmo lugar. Câmera 14–34 até `VIEW.enviadaSalve`. `FlyOut` `salve` ("Salve seu link de acompanhamento") 36–50 até (540, 900), escala 1,04, segura 50–60, volta 60–70. URL sai 68–76. `MarkClose` (K4) em 76: + fecha sobre a página 76–102, símbolo parado 102–108, sobe e o lockup abre 108–130, T16 palavra por palavra 122–154, segura até 220. | fim |
 
 Arquivos da v1 sem reuso: `v1/02-canal`, `v1/07-caixa`, `v1/08-identidade`.
 
@@ -300,7 +399,7 @@ Arquivos da v1 sem reuso: `v1/02-canal`, `v1/07-caixa`, `v1/08-identidade`.
 | 11 \| 12 | 1572–1586 | `whipPan` 14 | `right`, `blur 10` | conversa da empresa; balão já saiu pela direita, título saiu pela direita | conversa do funcionário vazia; balão entra pela esquerda no f6 | empresa → funcionário; chão pauta → névoa em 6 f no meio (1579); nenhum título dentro da janela |
 | 12 \| 13 | 1754–1768 | `whipPan` 14 | `left`, `blur 10` | tela inteira; balão "Você" e título já saíram pela esquerda | coluna de status | funcionário → empresa; chão névoa → pauta (1761) |
 | 13 \| 14 | 1942–1966 | `gradWipe` 24 (única vez) | `right` | coluna com o PDF e o toast | denúncia resolvida em `full()` | empresa → funcionário; corte e troca de chão (1954) sob o gradiente; cobertura total ≤ 12 f |
-| 14 \| 15 | 2040–2066 | `plusMask` 26 (assinatura, única) | `POINTS.centro` (540, 960), `fill` símbolo-suave | painel "Posição da empresa" no alto, no centro | chão novo, URL começando a digitar | o + nasce do painel voado; app → link público |
+| 14 \| 15 | 2040–2066 | `plusMask` 26 (assinatura, única) | `POINTS.posicao` (540, 1123), `fill` símbolo-suave | painel "Posição da empresa" no alto, no centro | chão novo, URL começando a digitar | o + nasce do painel voado; app → link público |
 | 15 \| 16 | 2202–2216 | `lineWipe` 14 (provisório `focusPull` 14) | esquerda → direita | formulário em `SUB_WINDOW`, URL parada | `--enviada` no topo, mesma janela, URL no mesmo pixel | salto: preencher e enviar; URL idêntica dos dois lados |
 
 ## Decisões (valem desde a v1 e o plano v2)
@@ -318,7 +417,7 @@ Arquivos da v1 sem reuso: `v1/02-canal`, `v1/07-caixa`, `v1/08-identidade`.
 
 ## Perguntas em aberto e riscos
 
-1. **Nomes das provas não batem** entre funcionário (conceito: `audio-26-11.m4a`, `IMG_2041.jpg`, `VID_2042.mov`) e empresa (`foto-bloco-b.jpg`, `audio-turno-noite.mp3`). Ficam à vista na cena 10 sem destaque. Corrigir pede alinhar `screens/fixtures/denuncia.ts` e remedir `PANES` (adição 4). Fazer agora ou aceitar?
+1. **Nomes das provas:** decidido alinhar (orquestrador, 2026-12-11). Os fixtures passam a ter os três anexos do conceito (`audio-26-11.m4a`, `IMG_2041.jpg`, `VID_2042.mov`) no detalhe do funcionário e no diálogo da empresa; `PANES` e alvos remedidos (adição 4).
 2. **11 peças de kit novas ou estendidas** (K1–K11), todas `candidato`: o corte depende de K1, K2, K7 e K9 antes de qualquer cena; K3/K4 só travam as cenas 1 e 16; K5, K6, K8, K10 e K11 têm provisório.
 3. **`hml` novo a caminho:** recarimbar os stills antes de construir; se algum estado `denuncia*` mudar de layout, as vistas (`VIEW`) e os pontos fixos precisam de conferência.
 4. **Zona segura de Reels:** a tela solta vai até y 1880; alvos e picos ficam acima de 1500, mas a parte de baixo da tela pode ser coberta pela interface do Reels.

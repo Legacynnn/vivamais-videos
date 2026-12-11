@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react';
 import { Img, staticFile } from 'remotion';
-import { COLOR, FONT } from '../tokens';
+import { COLOR, FONT, type Rect } from '../tokens';
 
 export const LOCKUP_RATIO = 343.95 / 88.82;
 export const SYMBOL_FRACTION = 89.77 / 343.95;
+
+export const lockupSymbolRect = (lockupW: number, left: number, top: number): Rect => ({ x: left, y: top, w: lockupW * SYMBOL_FRACTION, h: lockupW / LOCKUP_RATIO });
 
 export function Lockup({ width, reveal = 1, style }: { width: number; reveal?: number; style?: CSSProperties }) {
   const visible = SYMBOL_FRACTION + (1 - SYMBOL_FRACTION) * reveal;

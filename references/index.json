@@ -1725,7 +1725,12 @@
       }
     ],
     "avoid": "Tilt 3D da janela (0:10–0:16), GIF de meme com confete (0:36) e o fundo do gradiente indo a quase preto (usar o gradiente dos tokens). Também não copiar a UI escura dentro do mockup.",
-    "sheet": "references/frames/mxiddpvq-3fb7fb.jpg"
+    "sheet": "references/frames/mxiddpvq-3fb7fb.jpg",
+    "kit": [
+      "kit-txt-cinetico",
+      "kit-abre-logo",
+      "kit-fim-marca-fecha"
+    ]
   },
   {
     "id": "mxiddpvr-ff885d",
@@ -1815,7 +1820,11 @@
       }
     ],
     "avoid": "Fundos cinza-escuro e preto, palavras rotacionadas, a palavra \"video\" em 3D com sombra (0:36) e UI em perspectiva inclinada (0:13, 0:29). Também evitar a quantidade de trocas: mais de uma troca de fundo por segundo cansa em vídeos longos.",
-    "sheet": "references/frames/mxiddpvr-ff885d.jpg"
+    "sheet": "references/frames/mxiddpvr-ff885d.jpg",
+    "kit": [
+      "kit-fx-fundo-por-ato",
+      "kit-mov-voo-pouso"
+    ]
   },
   {
     "id": "mxiddpvs-c399eb",
@@ -1979,7 +1988,12 @@
       }
     ],
     "avoid": "Fundo preto e azul saturado nos cartões de título, a grade de linhas no fundo e o celular Android genérico. Trocar por fundo claro e pelo mockup de celular do kit.",
-    "sheet": "references/frames/mxiddpvt-e0a8b0.jpg"
+    "sheet": "references/frames/mxiddpvt-e0a8b0.jpg",
+    "kit": [
+      "kit-tela-solta",
+      "kit-mov-toque",
+      "kit-trans-line-wipe"
+    ]
   },
   {
     "id": "mxiddpvu-04dcb7",

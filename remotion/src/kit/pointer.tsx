@@ -31,7 +31,51 @@ export function Ripples({ at, start, size = 1 }: { at: Pt; start: number; size?:
   );
 }
 
-export function Finger({ T, at, from, size = 1 }: { T: number; at: Pt; from?: Pt; size?: number }) {
+export type FingerMode = 'travel' | 'touch';
+
+export const TOUCH_DOT = { appear: 14, settle: 6, press: 8, squeeze: 4, leave: 6, big: 1.25, small: 0.85, d: 64 };
+
+function TouchDot({ T, at, size }: { T: number; at: Pt; size: number }) {
+  const frame = useCurrentFrame();
+  const start = T - TOUCH_DOT.appear;
+  const down = T - TOUCH_DOT.press;
+  const end = T + TOUCH_DOT.leave;
+  if (frame < start || frame >= end) return null;
+  const arrive = ramp(frame, start, start + TOUCH_DOT.settle);
+  const scale =
+    frame < down
+      ? TOUCH_DOT.big + (1 - TOUCH_DOT.big) * arrive
+      : frame < T
+        ? 1 + (TOUCH_DOT.small - 1) * ramp(frame, down, down + TOUCH_DOT.squeeze)
+        : TOUCH_DOT.small + (1 - TOUCH_DOT.small) * ramp(frame, T, T + TOUCH_DOT.squeeze);
+  const d = TOUCH_DOT.d * size;
+  return (
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 60 }}>
+      <Ripples at={at} start={down} size={size} />
+      <div
+        style={{
+          position: 'absolute',
+          left: at.x - d / 2,
+          top: at.y - d / 2,
+          width: d,
+          height: d,
+          borderRadius: '50%',
+          background: `${COLOR.violet500}8C`,
+          boxShadow: `0 0 0 ${3 * size}px #FFFFFF, 0 ${4 * size}px ${14 * size}px rgba(34,8,74,.2)`,
+          transform: `scale(${scale.toFixed(3)})`,
+          opacity: clamp01((frame - start + 1) / TOUCH_DOT.settle) * (1 - clamp01((frame - T) / TOUCH_DOT.leave)),
+        }}
+      />
+    </div>
+  );
+}
+
+export function Finger({ T, at, from, size = 1, mode = 'travel' }: { T: number; at: Pt; from?: Pt; size?: number; mode?: FingerMode }) {
+  if (mode === 'touch') return <TouchDot T={T} at={at} size={size} />;
+  return <TravelFinger T={T} at={at} from={from} size={size} />;
+}
+
+function TravelFinger({ T, at, from, size }: { T: number; at: Pt; from?: Pt; size: number }) {
   const frame = useCurrentFrame();
   const down = T - DUR.tapHold;
   const start = down - DUR.tapArrive;

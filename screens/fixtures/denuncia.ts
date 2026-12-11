@@ -69,8 +69,9 @@ export const resolutionText =
   'Apuramos o relato, o encarregado foi afastado da equipe e passou por advertência formal. A equipe recebeu treinamento sobre conduta.';
 
 export const attachments = [
-  { id: 'att-1', display_name: 'foto-bloco-b.jpg', file_extension: 'jpg', mime_type: 'image/jpeg', file_size: 2411724, download_url: 'https://example.invalid/foto-bloco-b.jpg', created_at: '2026-11-26T09:41:00-03:00' },
-  { id: 'att-2', display_name: 'audio-turno-noite.mp3', file_extension: 'mp3', mime_type: 'audio/mpeg', file_size: 1887436, download_url: 'https://example.invalid/audio-turno-noite.mp3', created_at: '2026-11-26T09:41:00-03:00' },
+  { id: 'att-1', display_name: 'audio-26-11.m4a', file_extension: 'm4a', mime_type: 'audio/m4a', file_size: 412000, download_url: 'https://example.invalid/audio-26-11.m4a', created_at: '2026-11-26T09:41:00-03:00' },
+  { id: 'att-2', display_name: 'IMG_2041.jpg', file_extension: 'jpg', mime_type: 'image/jpeg', file_size: 2411724, download_url: 'https://example.invalid/IMG_2041.jpg', created_at: '2026-11-26T09:41:00-03:00' },
+  { id: 'att-3', display_name: 'VID_2042.mov', file_extension: 'mov', mime_type: 'video/quicktime', file_size: 18874368, download_url: 'https://example.invalid/VID_2042.mov', created_at: '2026-11-26T09:41:00-03:00' },
 ];
 
 export const draftFiles = [

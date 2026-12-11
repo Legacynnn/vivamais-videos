@@ -203,4 +203,22 @@ export const ENTRIES: Entry[] = [
       { frame: 27, to: 43, label: 'título entra', kind: 'texto' },
     ],
   }),
+  opener({
+    id: 'kit-abre-logo',
+    title: 'Logo abre para a tela',
+    size: V,
+    frames: 120,
+    demo: 'DemoLogoOpen',
+    source: 'logo-open.tsx',
+    tags: ['abertura', 'marca', 'cartão', 'sem aparelho'],
+    description:
+      'Cartão de abertura sem aparelho: no frame 0 o lockup (brand/logos, intacto, largura 620, topo y 640) e a 1ª linha do texto já estão compostos; a 2ª linha entra palavra por palavra a partir do f3. O texto sai em hold, o lockup recolhe para o símbolo, o símbolo vai ao centro e a câmera mergulha pelo + até os children ocuparem o quadro inteiro (logoOpenEnd = hold + 49). Os children desenham o próprio chão; a raiz fica com o chão do cartão. Enquanto atravessa, o anel do símbolo cobre boa parte do quadro por alguns frames: é a marca passando. Use só quando o pedido quer abrir com logo. Não use em filme de produto sem pedido, nem com aparelho dentro do +.',
+    usage: `<EffectGround id="fundo-halo-claro" drift={0} />\n<LogoOpen lines={['Denunciar é difícil', 'quando o seu nome vai junto.']} accent="seu nome" hold={56}>\n  <TrackGround id="fundo-nevoa-lilas" />\n  <FreeScreen id="denuncia-perfil--default" path={[{ at: 0, view: full() }]} />\n</LogoOpen>\n// fim (f105 com hold 56): children no quadro inteiro, sem símbolo; MarkClose fecha no mesmo cartão`,
+    markers: [
+      { frame: 0, to: 56, label: 'cartão', kind: 'texto' },
+      { frame: 3, to: 36, label: '2ª linha palavra por palavra', kind: 'texto' },
+      { frame: 58, to: 78, label: 'lockup recolhe', kind: 'cena' },
+      { frame: 79, to: 105, label: 'mergulho pelo +', kind: 'transicao' },
+    ],
+  }),
 ];

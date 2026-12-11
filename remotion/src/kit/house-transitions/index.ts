@@ -5,4 +5,5 @@ export * from './card-handoff';
 export * from './nudge-slide';
 export * from './dive-in';
 export * from './gradient-sweep';
+export * from './line-wipe';
 export * from './device-morph';

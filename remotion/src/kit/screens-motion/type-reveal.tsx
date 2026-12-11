@@ -6,6 +6,8 @@ import { COLOR, clamp01, type Rect } from '../tokens';
 
 export type TypeFont = { size: number; weight?: number; family?: string; tracking?: number };
 
+export type TypeCounter = { rect: Rect; total: number; suffix: string; font?: TypeFont; color?: string };
+
 type Layout = { lines: string[]; prefix: number[][]; ascent: number; descent: number; bg: string };
 
 const fontOf = (f: TypeFont) => `${f.weight ?? 400} ${f.size}px '${f.family ?? 'DM Sans'}'`;
@@ -97,6 +99,7 @@ export function TypeReveal({
   bg,
   caret = COLOR.violet500,
   caretFade = 4,
+  counter,
 }: {
   empty: string;
   filled: string;
@@ -110,6 +113,7 @@ export function TypeReveal({
   bg?: string;
   caret?: string | false;
   caretFade?: number;
+  counter?: TypeCounter;
 }) {
   const frame = useCurrentFrame();
   const layout = useLayout(filled, rect, text, font, lines, bg);
@@ -152,6 +156,30 @@ export function TypeReveal({
       {covers.map((c, i) => (
         <div key={i} style={{ position: 'absolute', left: c.x, top: c.y, width: c.w, height: c.h, background: layout.bg }} />
       ))}
+      {counter && typed < total ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: counter.rect.x,
+            top: counter.rect.y,
+            width: counter.rect.w,
+            height: counter.rect.h,
+            background: layout.bg,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            fontFamily: `'${counter.font?.family ?? 'DM Sans'}'`,
+            fontWeight: counter.font?.weight ?? 400,
+            fontSize: counter.font?.size ?? 12,
+            letterSpacing: counter.font?.tracking,
+            color: counter.color ?? COLOR.ink500,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {Math.round((typed / total) * counter.total)}
+          {counter.suffix}
+        </div>
+      ) : null}
       {caret && caretAlpha > 0 ? (
         <div style={{ position: 'absolute', left: caretX - 0.5, top: caretTop, width: 2, height: content, borderRadius: 1, background: caret, opacity: caretAlpha }} />
       ) : null}

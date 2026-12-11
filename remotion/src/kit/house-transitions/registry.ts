@@ -86,6 +86,50 @@ const DEFS: Def[] = [
     options: "{ direction: 'left', band: 0.1 }",
     tags: ['candidato', 'transição', 'marca'],
   },
+  {
+    id: 'kit-trans-line-wipe',
+    key: 'lineWipe',
+    demo: 'DemoLineWipe',
+    title: 'Line-wipe (salto de tempo)',
+    file: 'line-wipe.tsx',
+    description:
+      'Uma linha fina de 4 px, de violeta 600 a iris 500, inclinada 20 graus, cruza o quadro; a cena que sai fica recortada do lado à frente da linha e a que entra do lado de trás, nunca as duas no mesmo pixel, então funciona com cenas transparentes sobre o chão da raiz. Sem escala, sem desfoque, sem fade. Use para salto de tempo na mesma tela: mesma janela e mesma escala dos dois lados, só o estado muda. Não use para trocar de assunto, de tela ou de chão.',
+    options: "{ direction: 'right', angle: 20, ground: 'transparent' }",
+    tags: ['candidato', 'transição', 'tempo', 'transparente'],
+  },
+  {
+    id: 'kit-trans-tap-iris-fill',
+    key: 'tapIris',
+    demo: 'DemoTapIrisFill',
+    title: 'Tap-iris com chão no círculo (fill)',
+    file: 'tap-iris.tsx',
+    description:
+      'Tap-iris para cenas transparentes sobre o chão da raiz: fill desenha um chão dentro do círculo, sem escala, sob a cena que entra, e a cena antiga não aparece atrás da nova. fill aceita um id de Ground (tile, white, mesh), um fundo salvo fundo-* (congelado, drift 0) ou um background CSS. Use o mesmo chão da raiz e ground transparent. Sem fill fica igual ao Tap-iris.',
+    options: "{ point: [fingerX / 1080, fingerY / 1920], fill: 'fundo-nevoa-lilas', ground: 'transparent' }",
+    tags: ['candidato', 'transição', 'toque', 'transparente'],
+  },
+  {
+    id: 'kit-trans-plus-mask-fill',
+    key: 'plusMask',
+    demo: 'DemoPlusMaskFill',
+    title: 'Plus-mask com chão no + (fill)',
+    file: 'plus-mask.tsx',
+    description:
+      'Plus-mask para cenas transparentes: fill desenha o chão do próximo ato dentro do +, sem escala, sob a cena que entra; a raiz troca para o mesmo chão no último frame da transição, então a troca de chão acontece pelo +. fill aceita um id de Ground, um fundo salvo fundo-* (congelado, drift 0) ou um background CSS. Sem fill fica igual ao Plus-mask.',
+    options: "{ point: [0.5, 0.5], fill: 'fundo-simbolo-suave', ground: 'transparent' }",
+    tags: ['candidato', 'transição', 'assinatura', 'transparente'],
+  },
+  {
+    id: 'kit-trans-dive-in-through',
+    key: 'diveIn',
+    demo: 'DemoDiveThrough',
+    title: 'Dive-in que atravessa (through)',
+    file: 'dive-in.tsx',
+    description:
+      'Mergulho que atravessa o elemento: depth 7 faz a cena que sai crescer até 8 vezes em ease-in a partir de point; com through ela fica opaca até 80% do trecho e chega a 60% no corte, e a que entra vai de 60% a 100% no primeiro quarto, a partir de pointIn (o elemento correspondente do outro lado). O elemento enche o quadro e pousa no seguinte sem passar pelo chão vazio. Use com cut 0.5 e cenas transparentes. Não use para voltar. Sem as opções fica igual ao Dive-in.',
+    options: "{ point: [0.33, 0.53], pointIn: [0.13, 0.53], depth: 7, cut: 0.5, through: true, ground: 'transparent' }",
+    tags: ['candidato', 'transição', 'profundidade', 'transparente'],
+  },
 ];
 
 const markers = (key: TransitionId): Marker[] => {

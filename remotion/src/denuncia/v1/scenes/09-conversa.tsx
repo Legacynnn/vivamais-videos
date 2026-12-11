@@ -59,7 +59,7 @@ export function Conversa() {
             <Screen id={RESPONDIDA} />
           ) : (
             <>
-              {typing ? null : <ScrollSwap stops={[{ id: NOVO, y: 0 }, { id: CONVERSA, y: 185 }]} clip={PANES[NOVO].corpo} from={SCROLL.from} dur={SCROLL.dur} />}
+              {typing ? null : <ScrollSwap stops={[{ id: NOVO, y: 0 }, { id: CONVERSA, y: 257 }]} clip={PANES[NOVO].corpo} from={SCROLL.from} dur={SCROLL.dur} />}
               <div style={{ position: 'absolute', inset: 0, visibility: typing ? 'visible' : 'hidden' }}>
                 <TypeReveal empty={CONVERSA} filled={DIGITADA} rect={VALUE} text={TEXT} from={TYPE.from} cpf={TYPE.cpf} font={{ size: 14 }} lineHeight={20} />
               </div>

@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
-import { findChrome } from "../../tools/chrome.mjs";
+import { findChrome, findLocaleChrome, localeArgs } from "../../tools/chrome.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..");
@@ -15,13 +15,21 @@ const host = join(dist, "_crops.html");
 writeFileSync(host, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/screens/screens.css"><link rel="stylesheet" href="assets/screens/web.css"><style>html,body{margin:0;width:402px;overflow:hidden}[aria-label="Super IA disponível"] .rn-view{box-shadow:none!important}[aria-label="Super IA disponível"]{filter:drop-shadow(0 3px 5px rgba(106,36,219,.3))}</style></head><body><div id="root" class="vms" style="position:relative;width:402px;overflow:hidden"></div></body></html>`);
 
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
-const page = await browser.newPage();
-await page.setViewport({ width: 402, height: 874, deviceScaleFactor: 3 });
+const manifest = JSON.parse(readFileSync(join(dist, "manifest.json"), "utf8"));
+const pages = new Map([[undefined, { browser, page: await browser.newPage() }]]);
+const pageFor = async (locale) => {
+  if (!pages.has(locale)) {
+    const native = await puppeteer.launch({ executablePath: findLocaleChrome(), headless: true, args: localeArgs(locale) });
+    pages.set(locale, { browser: native, page: await native.newPage() });
+  }
+  return pages.get(locale).page;
+};
 const result = {};
 const stripInfo = {};
 
 for (const [shot, entry] of Object.entries(spec)) {
   const { _height: height = 874, _overlay: _o, _web: web = false, ...targets } = entry;
+  const page = await pageFor(manifest[shot.split("--")[0]]?.locale);
   await page.setViewport({ width: 402, height, deviceScaleFactor: 3 });
   await page.goto(pathToFileURL(host).href, { waitUntil: "load" });
   await page.evaluate((h, web) => {
@@ -120,6 +128,6 @@ for (const [shot, entry] of Object.entries(spec)) {
   }
 }
 
-await browser.close();
+for (const entry of pages.values()) await entry.browser.close();
 writeFileSync(join(pkg, "src/shots.gen.json"), `${JSON.stringify(result, null, 2)}\n`);
 console.log(`shots: ${Object.keys(result).length} screens, ${Object.values(result).reduce((n, r) => n + Object.keys(r).length, 0)} targets`);

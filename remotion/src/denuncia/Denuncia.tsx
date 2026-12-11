@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { linearTiming, TransitionSeries } from '@remotion/transitions';
 import { AbsoluteFill, Easing } from 'remotion';
-import { BrandFonts, Ground, TRANSITIONS } from '@/kit';
+import { BrandFonts, GroundTrack, TRANSITIONS } from '@/kit';
 import { Abertura } from './scenes/01-abertura';
 import { Perfil } from './scenes/02-perfil';
 import { Canal } from './scenes/03-canal';
@@ -18,7 +18,7 @@ import { Posicionamento } from './scenes/13-posicionamento';
 import { Resolvida } from './scenes/14-resolvida';
 import { LinkPublico } from './scenes/15-link-publico';
 import { Fim } from './scenes/16-fim';
-import { SCENES, TOTAL, seamFrames, type SceneId } from './timeline';
+import { GROUND_STEPS, SCENES, TOTAL, seamFrames, type SceneId } from './timeline';
 
 export const DENUNCIA_FRAMES = TOTAL;
 
@@ -63,7 +63,7 @@ export function Denuncia({ only }: { only?: SceneId }) {
   return (
     <AbsoluteFill>
       <BrandFonts />
-      <Ground id="mesh" />
+      <GroundTrack steps={GROUND_STEPS} />
       <TransitionSeries>{items}</TransitionSeries>
     </AbsoluteFill>
   );
